@@ -38,7 +38,8 @@ Hot-stamped foil in place of ink. `print.mjs new <dir> --format stamp-foil` star
 ```
 
 How holographic foil is drawn, so you can steer it: one light strikes the sheet. Most of the foil stays silver;
-the spectrum shows in one band of rings round where the light strikes, violet nearest it and red farthest; and the
+the spectrum shows in rings round where the light strikes, violet nearest it and red farthest, then a silver gap
+and a fainter second order (the banding a grating gives); and the
 foil is pressed into the paper, so each form of the drawing (a wing, a petal) is a low dome that bends the rings.
 That is what makes it read as metal following the anatomy, not as a rainbow laid over a shape. Why it changed: three
 judges in a row called the earlier foil "a one-click gradient map", "one left-to-right ramp that ignores the wing's

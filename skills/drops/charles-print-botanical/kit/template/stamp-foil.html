@@ -13,8 +13,9 @@
      The picture must be lines only (print.mjs plate --mono --black 0.1 --white 0.5 --density 1.5 --despeckle 90).
      The picture is data-finish="foil" (holographic); the title and value data-finish="foil-flat" (the same foil
      read as bright silver: a hue running through letters reads as gradient-filled text). The rest stays plain. The stamp is 600 x 900. Place the
-     picture, render, read "bare paper at the frame's corners", and hang each block in an empty corner. */
-  :root { --ink: oklch(0.21 0.025 70); --ground: #0c0b0a; --light: #EDE3CF; }
+     picture, render, read "bare paper at the frame's corners", and hang the two blocks in two empty corners (never
+     all four: a centred creature with a block in every corner was called "a stock layout"). */
+  :root { --ink: oklch(0.21 0.025 70); --ground: oklch(0.25 0.05 262); --light: #EDE3CF; }
   #stamp { left: 240px; top: 225px; --inset: 60px; --hang-gap: 12px; }
   .panel { left: 32px; top: 32px; width: 536px; height: 836px; }
   .picture { left: 36px; top: 36px; width: 528px; height: 828px; overflow: hidden; }   /* 4 px inside the panel */
@@ -33,13 +34,10 @@
     </div>
     <div class="hang tl">
       <h1 class="title serif-fine" data-step="3" data-layer="headline" data-finish="foil-flat">Two words</h1>
-      <p class="tiny serif-fine knock ink" data-step="4" data-layer="small">Genus species</p>
+      <p class="tiny serif-fine knock ink" data-step="4" data-layer="small">Genus species<br>Its maker sculp. · year</p>
     </div>
     <div class="hang tr">
       <div class="value serif-fine lining" data-step="3" data-layer="headline" data-finish="foil-flat">15</div>
-    </div>
-    <div class="hang bl">
-      <p class="tiny serif-fine knock ink" data-step="4" data-layer="small">Its maker sculp. · year</p>
     </div>
   </print-stamp>
   <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>

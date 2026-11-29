@@ -71,6 +71,9 @@ node <kit>/print.mjs grid <dir>/pic/plate.png                # read focal points
 
 ## 4. Compose from the picture
 
+For a set, start from ACROSS (one plate running through the gutters, the set templates' default); take DETAILS
+(one subject a stamp) only when the idea needs it.
+
 ```
 What does the plate give you?
 ├── a bouquet or a plant with stems, paper round it → VIGNETTE: the mass sits low and covers 55 to 70% of the

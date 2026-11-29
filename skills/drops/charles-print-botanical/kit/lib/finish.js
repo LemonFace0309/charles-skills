@@ -114,7 +114,7 @@
     const s = Math.max(30 * d, Math.sqrt(s2 / M) || 30 * d);
     // the light strikes ON the subject, up and to one side of its centre: a white-hot core (the specular break real
     // foil shows under a lamp) with the rings of colour round it, instead of one sweep across the piece
-    let Sx = cx + 0.42 * s, Sy = cy - 0.38 * s;
+    let Sx = cx + 0.55 * s, Sy = cy - 0.5 * s;
     if (typeof o.light === 'string' && o.light.trim()) { const [fx, fy] = o.light.trim().split(/[\s,]+/).map(parseFloat); if (isFinite(fx) && isFinite(fy)) { Sx = fx * W; Sy = fy * H; } }
     // relief: the drawing's lines filled into forms; each form a low dome, each engraved line a small ridge
     const body = blur(m, W, H, 4 * d); for (let i = 0; i < body.length; i++) body[i] = sstep(0.05, 0.3, body[i]);
@@ -137,7 +137,7 @@
       SPEC[k * 3] = P.toLin(rgb[0] / 255); SPEC[k * 3 + 1] = P.toLin(rgb[1] / 255); SPEC[k * 3 + 2] = P.toLin(rgb[2] / 255);
     }
     const sil = P.oklchToRgb(0.86, 0.018, 285).map((v) => P.toLin(v / 255));     // silver with the faint lilac of a hologram
-    const r0 = 0.32 * s * o.reach, r1 = 1.55 * s * o.reach, shift = 0.5 * s * o.reach * o.relief;
+    const r0 = 0.3 * s * o.reach, r1 = 2.15 * s * o.reach, shift = 0.5 * s * o.reach * o.relief;
     const px = base;
     for (let y = bb[1]; y < bb[3]; y++) {
       for (let x = bb[0]; x < bb[2]; x++) {
@@ -156,8 +156,10 @@
         // where this point reflects: its place, moved by its tilt, measured from where the light strikes
         const ex = x - Sx + nx * shift + drift[i] * 0.12 * s, ey = y - Sy + ny * shift + drift[i] * 0.08 * s;
         const dist = Math.hypot(ex, ey);
-        // the spectrum runs violet to red and on into a second, fainter order: banding, as a grating gives
-        let t = clamp01((dist - r0) / (r1 - r0)) * 1.45; t = t - Math.floor(t);
+        // diffraction orders: violet to red, a silver gap, violet to red again, each order fainter (a grating's
+        // banding; one smooth sweep was read as "a gradient map" four times)
+        const tt = clamp01((dist - r0) / (r1 - r0)) * 2.3, order = Math.floor(tt), t = tt - order;
+        const env = Math.pow(Math.sin(Math.PI * t), 0.7) * (1 - 0.22 * Math.min(order, 2));
         const hk = Math.min(N - 1, Math.max(0, Math.round((t + (flake[i] - 0.5) * 0.012 * o.grain) * (N - 1)))) * 3;
         // how much colour: none at the light itself (silver), full in the band, fading back to silver past red
         const band = sstep(r0 * 0.55, r0 * 1.25, dist) * (1 - sstep(r1 - 0.1 * s, r1 + 0.45 * s, dist));
@@ -165,18 +167,22 @@
         const lx = -ex / (dist + 1), ly = -ey / (dist + 1);
         const face = nx * lx + ny * ly;
         // the core blazes nearly white; the metal falls off with distance and turns with the forms
-        const core = Math.exp(-Math.pow(dist / (0.55 * r0 + 1), 2));
-        let I = 0.7 + 0.5 * core + 0.16 * Math.exp(-Math.pow(dist / (1.3 * s * o.reach), 2)) + 0.34 * face + tooth[i] * 0.1 * o.grain + (flake[i] - 0.5) * 0.08 * o.grain;
-        // flat foil (type) is a bright silver with a slow sheen across the sheet, not a hue
-        const Iflat = 0.8 + 0.16 * Math.exp(-Math.pow(dist / (3.2 * s), 2)) + tooth[i] * 0.06 * o.grain;
+        // the core is bright but keeps the hatching: blown to flat white it read as "lavender-white blotches"
+        const core = Math.exp(-Math.pow(dist / (0.35 * r0 + 1), 2));
+        let I = 0.7 + 0.42 * core + 0.16 * Math.exp(-Math.pow(dist / (1.3 * s * o.reach), 2)) + 0.34 * face + tooth[i] * 0.1 * o.grain + (flake[i] - 0.5) * 0.08 * o.grain;
+        // flat foil (type) is metal, not grey ink: a bright streak runs across the letters on a diagonal, as a lamp
+        // catches a stamped word, with no hue (a running hue read as gradient-filled text)
+        const uu = ((x - bb[0]) * 0.8 + (y - bb[1]) * 0.6) / (Math.hypot(bb[2] - bb[0], bb[3] - bb[1]) + 1);
+        const Iflat = 0.62 + 0.42 * Math.exp(-Math.pow((uu - 0.36) / 0.11, 2)) + 0.08 * (1 - uu) + tooth[i] * 0.06 * o.grain;
         I = Math.max(0.12, Math.min(1.25, I * (1 - flat) + Iflat * flat));
         // type and filled shapes stay silver with only a breath of colour: a hue running through letters reads as
         // gradient-filled text, not foil
-        const satK = o.flatOnly ? 0 : o.sat * band * (1 - o.silver * 0.4) * sstep(0.34, 0.72, I) * (1 - 0.94 * flat);
+        const satK = o.flatOnly ? 0 : o.sat * band * env * (1 - o.silver * 0.3) * sstep(0.34, 0.72, I) * (1 - 0.94 * flat);
         let r = sil[0] + (SPEC[hk] - sil[0]) * satK, g = sil[1] + (SPEC[hk + 1] - sil[1]) * satK, b = sil[2] + (SPEC[hk + 2] - sil[2]) * satK;
         r *= I; g *= I; b *= I;
-        // a hot glint where a slope faces the light squarely
-        const hot = Math.pow(clamp01(face - 0.55) * 2.2, 2) * 0.45 * (1 - flat);
+        // a hot glint where a slope faces the light squarely, and along engraved lines whose ridge faces it
+        const rf = (rx * lx + ry * ly) / (Math.hypot(rx, ry) + 0.15);
+        const hot = Math.pow(clamp01(face - 0.55) * 2.2, 2) * 0.4 * (1 - flat) + Math.pow(clamp01(rf - 0.55) * 2.2, 3) * 0.3 * (1 - flat) * band;
         r += (1 - r) * hot; g += (1 - g) * hot; b += (1 - b) * hot;
         px[q] = px[q] * (1 - a) + lin2s(r) * a; px[q + 1] = px[q + 1] * (1 - a) + lin2s(g) * a; px[q + 2] = px[q + 2] * (1 - a) + lin2s(b) * a;
       }

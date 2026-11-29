@@ -285,9 +285,20 @@
       const name = im.getAttribute('src'), px = (v) => Math.round(v / a.S);
       out.push(`check: ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame${a.line ? ' (line work: measured by its outline)' : ''} (${px(a.bw)} x ${px(a.bh)} px)`);
       if (a.cover < 0.4 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame: under 40% the stamp reads as empty and safe. Raise data-zoom until the art covers 55% or more (one bloom or creature alone: 55% of the frame's width or more). If the whole subject cannot reach 40% without an edge clipping it, it is too thin to carry the frame whole: change the stamp's shape to the subject's, or crop close on its densest part.`);
+      // one picture running across the gutters (data-across): the sides that face a neighbouring stamp cut the
+      // picture on purpose, so they are not judged as tips, near-misses or the scan's own edge
+      const inner = new Set();
+      const cellEl = im.closest('print-cell'), sheetEl = im.closest('print-stamp');
+      if (cellEl && sheetEl && im.hasAttribute('data-across')) {
+        const cs = [...sheetEl.querySelectorAll('print-cell')], k = cs.indexOf(cellEl);
+        const cols = parseInt(sheetEl.getAttribute('cols') || '1', 10), rows = parseInt(sheetEl.getAttribute('rows') || '1', 10);
+        const cx = k % cols, cy = Math.floor(k / cols);
+        if (cx > 0) inner.add('left'); if (cx < cols - 1) inner.add('right'); if (cy > 0) inner.add('top'); if (cy < rows - 1) inner.add('bottom');
+      }
       const flip = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }, push = { left: 'right', right: 'left', top: 'down', bottom: 'up' };
       const near = Math.max(14, Math.round(0.05 * Math.min(px(a.bw), px(a.bh))));
       for (const e of a.edges) {
+        if (inner.has(e.side)) continue;
         const along = e.side === 'left' || e.side === 'right' ? 'px down the frame' : 'px along the frame';
         if (e.nicks.length) {
           const worst = Math.max(...e.nicks.map((n) => n.hidden)), at = e.nicks.map((n) => px(n.at)).join(', ');

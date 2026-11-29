@@ -31,21 +31,24 @@ When two fit, take the one no other piece in the job uses. A set (pair, strip, b
 | | ENGRAVED | PLATE | GRAVURE | DIECUT | FOIL |
 | --- | --- | --- | --- | --- | --- |
 | Start | `new --issue engraved` | `new --issue plate` | `new --issue gravure` | `new --issue diecut` | `new --format stamp-foil` |
-| Picture | the lines in ONE ink: `plate --ink "<deep colour>" --despeckle 90` (bottle green, carmine, Prussian blue, sepia, violet-black) | the plate in its own colours, multiplied into the paper | full colour to its own edge (`plate --mode keep` for a painted ground), with the template's fine gravure grain | the plate on a pale panel of its own: a tint of a colour from the plate, lightness 0.88 to 0.93, chroma 0.03 to 0.06, never cream or pale yellow (hue 70 to 105 reads as the scan's own paper: "a pasted JPEG") | lines only, in foil on a dark panel |
+| Picture | the lines in ONE ink: `plate --ink "<deep colour>" --despeckle 90` (bottle green, carmine, Prussian blue, sepia, violet-black) | the plate in its own colours, multiplied into the paper | full colour to its own edge (`plate --mode keep` for a painted ground), with the template's fine gravure grain; if its whites print grey beside the margin, lift them on the img (`style="filter: brightness(1.12) contrast(1.05)"`) until the brightest white meets the paper | the plate filling the stamp inside the die-cut margin, on a tinted field of its own (a tint of a colour from the plate, lightness 0.88 to 0.93, chroma 0.03 to 0.06, never cream or pale yellow: "a pasted JPEG"); no header band and no window: "name, value, credit line and image window" was called the stock layout twice | lines only, in foil on a dark panel |
 | Paper | chalk white `#F5F2EA` | bone `#F3EAD9` to `#EFE5D2` | white `#F3F0E6` | warm white `#F6F3EC` | bone margin, dark panel |
 | Frame | `frame-double` in the ink | `keyline` | none: the picture's own edge | none: the panel's edge | the panel's edge |
 | Title | the plate's period face (below) in tracked capitals; the Latin in its italic | the period face or Newsreader, sentence case, one key word in italic | lettered under the picture, centred, in the italic of the picture's period face, as the plate itself was lettered | Bodoni Moda, 56 to 62 px at a low optical size (`"opsz" 28`) so the hairlines hold on a phone; every word in that one family | Cormorant Garamond italic, in foil, kept silver |
-| Value | bare figures in a `roundel` (a ring and a hairline, echoing the frame) | figures with a raised mark (¢), or figures over the currency word | bare figures in the period face, printed into the picture's darkest corner in paper colour | bare figures in the Didone | bare figures, in foil |
+| Value | bare figures in a `roundel` (a ring and a hairline, echoing the frame) | figures with a raised mark (¢), or figures over the currency word | bare figures in the period face, printed into a dark corner of the picture in paper colour, aligned to the picture's edges (`hang` at the template's inset); if no corner is dark, lettered in ink at the right end of the title's line | bare figures in the Didone | bare figures, in `foil-flat` |
 | Issuer word | none | `POSTAGE` or an invented issuer | an issuer taken from the source (the book's title, the garden's name) | none | none |
-| Small type | the Latin and one credit, inside the frame | lists, the Latin, the imprint in the margin | one credit line in small capitals under the title | one italic line under the title, in the Didone | the Latin and the credit, in paper-coloured ink inside the panel |
+| Small type | the Latin and one credit, inside the frame | lists, the Latin, the imprint in the margin | one credit line in small capitals under the title | one italic line under the title, in the Didone; the title block and the value set ON the picture's bare paper, in two corners | the Latin and the credit, in paper-coloured ink inside the panel |
 | Edge | comb, `perf` 30 to 34, `offset="4 -3"` | comb, `perf` 28 to 32 | comb, coarse: `perf` 34 to 36, `hole="0.6"` | `kind="serpentine"` (`perf` is the wave's length: keep what `new --shape` sets) | comb, as `new --shape` sets it |
-| Ground | black, or a deep colour of another hue than the ink (green ink on green is one note) | the ground tree below | the picture's darkest colour, or black | the plate's hot colour, deepened to lightness 0.40 to 0.50 | black |
+| Ground | black, or a deep colour of another hue than the ink (green ink on green is one note) | the ground tree below | the picture's darkest colour, or black | the plate's hot colour, deepened to lightness 0.40 to 0.50 | a deep colour, lightness 0.22 to 0.30, chroma 0.04 to 0.07 (navy, plum, bottle green), never black: a black panel on black "reads as a cream frame around dead black" (two judges) |
 
 The period face goes with the picture's date: before 1720 `garamond` (EB Garamond) or `fell` (IM Fell, for an inked,
 uneven 17th-century voice); 1720 to 1790 `caslon` (Libre Caslon); 1790 to 1840 `bodoni` (Bodoni Moda); after 1840
-`oldstd` (Old Standard) or `serif` (Newsreader). List the face in `<html data-fonts="...">`. Why: the face is the
+`oldstd` (Old Standard) or `serif` (Newsreader). The class sets the face; `<html data-fonts="...">` loads it by its key:
+`eb-garamond`, `im-fell`, `libre-caslon`, `bodoni-moda`, `old-standard`, `newsreader`, `cormorant`, `archivo`.
+Bodoni Moda's hairlines break on a phone above `"opsz" 28`: set that on titles and values. Why: the face is the
 first thing that dates a stamp; a 1592 lily in a 2020s news serif is a mockup.
 
+- **The issue's ground wins** over the ground tree below where they differ (the tree is for PLATE and sets).
 - **Two stamps in one job never share an issue,** unless they are cells of one set. After the renders, run
   `node <kit>/print.mjs house <dir> <dir> ...`: it reads each piece's `out/house.json` (faces, value form, issuer
   word, frame, imprint, edge, paper) and refuses two that share four visible choices. Why: three makers in a row
@@ -201,9 +204,12 @@ Which corners hold bare paper (from the render)?
 ├── two opposite corners (the subject runs on a diagonal) → title in the larger, value in the other
 ├── paper all round one centred subject (a specimen)     → title tc, value bc; or all four corners: title tl,
 │                                                          value tr, one list bl, one list br
-└── no corner holds 40% x 12% of the frame               → give the type a band: shorten the picture box to the top
-                                                           70 to 80% of the frame, draw the template's `.band` rule
-                                                           under it, title `bl` and value `br` on the band
+└── no corner holds 40% x 12% of the frame               → a single stamp gives the type a band: shorten the picture
+                                                           box to the top 70 to 80% of the frame, draw the template's
+                                                           `.band` rule under it, title `bl` and value `br` on it. A
+                                                           set's cell never takes a band: zoom out or move the picture
+                                                           until a corner opens (a band in every cell was called "a
+                                                           museum-label template, identical three times")
 ```
 
 3. The title goes in at the largest size from the table that fits its corner in three lines or fewer with 12 px
@@ -231,8 +237,8 @@ their own sizes in the same ranges. A set's cell has its own sizes.
 | Title | 54 to 62 px (a set's cell: 34 to 40) | -0.02em | 0.98 to 1.0 |
 | Value numerals | 62 to 68 px (a set's cell: the title's size to 1.6 times it) | -0.02em | |
 | The ¢ or currency mark | 0.48 x the numerals, raised to their cap line | | |
-| Stacked lists, POSTAGE, captions | 12.5 to 13 px capitals on a single stamp; 11 px in a set's cell | 0.2 to 0.26em | 1.6 |
-| Imprint line, credit | 12 to 13 px capitals (11 px in a set's cell) | 0.16 to 0.24em | |
+| Stacked lists, POSTAGE, captions | 12.5 to 13 px capitals on a single stamp; 11.5 px in a set's cell | 0.2 to 0.26em | 1.6 |
+| Imprint line, credit | 12 to 13 px capitals (11.5 px in a set's cell) | 0.16 to 0.24em | |
 | A "No. 27", a Latin name or a motto in italic | 16 to 21 px | 0 | 1.2 |
 
 - Nothing on a single stamp is set under 12 px, nothing in a set's cell under 11.5 px. Why: judges called our small
@@ -290,9 +296,13 @@ Optional, and only on a stamp with bare paper for it beside the picture. `<print
   caption rule with its base shaved off.
 - Each value means something (the Words table) and, where the numbers allow, they rise in reading order. A strip
   or cluster has a lead: one stamp carries the set's name or the largest picture.
-- A pair or block may share ONE picture across the gutter, each stamp showing its own part: the strongest peak a set
-  can have. Put the SAME `<img class="plate" data-across data-focus=".." data-zoom=".." data-at="..">` in every
-  cell: the kit places it as in the first cell and carries it on through the gutters.
+- **By default a set runs ONE picture across its gutters,** each stamp showing its own part: the strongest peak a
+  set can have, and what judges asked for in two rounds ("run the art across the shared perforation so the pair has
+  to stay a pair"). The set templates start that way: the SAME `<img class="plate" data-across data-focus=".."
+  data-zoom=".." data-at="..">` in every cell, placed as in the first cell and carried on through the gutters.
+  Prepare that plate with `--max 4000`: it is shown two to three and a half boxes wide.
+  Separate plates, one subject a cell, are for an idea that needs them (one species a stamp); then each cell hangs
+  its type in its own bare corners, never in a band.
 - Number the set truthfully ("No. 2 of 4") or not at all.
 
 ## What the render must show
@@ -311,7 +321,9 @@ Then walk the frame of every stamp at full size, edge by edge. `print.mjs look o
 enlarges a region of the render (fractions of the image) so you can read it:
 
 - **No slivers.** A scrap of a neighbouring subject, a dot of colour, a leaf tip at an edge: erase it
-  (`print.mjs erase`) or move the crop.
+  (`print.mjs erase`) or move the crop. Erase only on bare paper, never through a picture's mass: a box erased
+  across a plant leaves a feathered white smear ("clone-tool slips", a judge said). When more than two tips nick,
+  the crop is wrong: change it.
 - **No scan residue.** A ghost of the plate's signature, a plate number, a fold line, the plate mark as a straight
   grey line, the page's dark edge in the first rows of a scan, an engraver's cast shadow: erase it or crop it out.
   Specks lying alone on the paper go with `plate --despeckle 90` (stipple inside the drawing stays).
