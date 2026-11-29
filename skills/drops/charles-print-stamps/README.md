@@ -41,6 +41,7 @@ free and download as you go.
 ## Pairs with
 
 A style gives the stamp its look: [charles-print-botanical](../charles-print-botanical/) for old plant plates.
+[charles-print-design](../charles-print-design/) picks the style for you.
 
 ## Credits
 

@@ -46,7 +46,8 @@ checks call Wikipedia's and Jisho's public APIs.
 
 ## Pairs with
 
-[charles-print-stamps](../charles-print-stamps/) for stamp sets, grounds and foil.
+[charles-print-stamps](../charles-print-stamps/) for stamp sets, grounds and foil, and
+[charles-print-design](../charles-print-design/) if you're not sure which print style you want.
 
 ## Credits
 

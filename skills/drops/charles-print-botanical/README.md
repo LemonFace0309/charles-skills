@@ -42,7 +42,8 @@ the contact sheets of search results. The plates and fonts are free and download
 
 ## Pairs with
 
-[charles-print-stamps](../charles-print-stamps/) for sets, grounds and foil.
+[charles-print-stamps](../charles-print-stamps/) for sets, grounds and foil, and
+[charles-print-design](../charles-print-design/) if you're not sure which print style you want.
 
 ## Credits
 
