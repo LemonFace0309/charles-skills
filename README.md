@@ -109,6 +109,8 @@ Each drop goes deep on a single craft.
 | [charles-design-laws](skills/drops/charles-design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
 | [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
 | [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
+| [charles-print-stamps](skills/drops/charles-print-stamps/) | You want a postage stamp, or a set of them, that looks printed: real perforations, live type, a picture cropped to mean something, and foil, chrome or a blind emboss when you ask |
+| [charles-print-botanical](skills/drops/charles-print-botanical/) | You want a stamp or poster made from real botanical plates of the 1600s to 1800s, cropped hard on bone paper, with small serif type and words that are true of the plant |
 
 ### [Editing](skills/editing/): how I make my reels
 
