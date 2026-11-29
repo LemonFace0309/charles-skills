@@ -19,10 +19,12 @@ them working in my reels on [Instagram](https://www.instagram.com/charles.unempl
 there lives here.
 
 <p align="center">
-<a href="skills/design/charles-ux-animation/"><img src=".github/assets/ux-animation.jpg" width="49%" alt="charles-ux-animation: the 20 principles of UX and animation, shown before and after"></a>
-<a href="skills/drops/charles-hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="charles-hero-mockups: a poster-like hero for an electric motorcycle, with one line of signal red"></a>
-<a href="skills/design/charles-store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="charles-store-screenshots: Duolingo's store screenshots as AI makes them, and as the skill makes them"></a>
-<a href="skills/editing/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: 3D cutaways from my reel on the Instagram algorithm"></a>
+<a href="skills/drops/charles-hero-mockups/"><img src=".github/assets/hero-mockups.jpg" width="49%" alt="charles-hero-mockups: Mirage, a hot pink hero for a sunglasses brand, with a green visor"></a>
+<a href="skills/design/charles-ux-animation/"><img src=".github/assets/ux-animation.webp" width="49%" alt="charles-ux-animation: a shoe added to the bag. The button presses, a copy of the shoe arcs into the bag and the count lands"></a>
+<a href="skills/design/charles-store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="charles-store-screenshots: the first three frames of a Strava set, with one route running across all three"></a>
+<a href="skills/drops/charles-create-posters/"><img src=".github/assets/create-posters.jpg" width="49%" alt="charles-create-posters: a mouse under a Mickey-shaped shadow for Disney, and a ghost in a bedsheet for Snapchat"></a>
+<a href="skills/editing/charles-explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="charles-explainers-assets: six playful explainer cards: a prize wheel, You're a runner, a timed chest, a hungry Tamagotchi, a 46-day streak and top 2%"></a>
+<a href="skills/editing/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
 </p>
 
 ## Install
