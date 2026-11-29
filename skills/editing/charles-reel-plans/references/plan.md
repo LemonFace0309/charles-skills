@@ -124,8 +124,11 @@ checks measure: set `eye_line` from the format's last video, and leave out `face
 stand-in stayed at 860 while plans set his eyes at 820-850, and captions allowed right under his mouth landed on the
 stand-in's mouth ("it's consistently covering my mouth", 26 Nov 2026).
 
-Captions pushed up sit just under his chin, so a card under them starts lower too. It may run a little past y 1500 when
-it has to, as pictures may (reel-spec.json's `platform`), as long as its words stay above 1500.
+Captions pushed up sit just under his chin, so a card under them starts lower too. It may overflow the safe area, as any
+graphic or basic overlay may (reel-spec.json's `platform`): past y 1500, under the header or under the button column, as
+long as a good chunk of it (`platform.graphic_min_inside`, half of its area) stays inside and the part that carries its
+point is in that part. Captions never leave the safe area. So give a graphic the size it reads best at on a phone
+instead of shrinking it to fit: the accent reels' page card (920×613 at y 1118, about 60% of it inside) is the model.
 
 Captions written by the kit break at the sentence's own commas and full stops first, never end a line on a small word like
 "the" or "on" when the next line can take it, and drop commas and full stops at the end of a line. Write `caption` by hand

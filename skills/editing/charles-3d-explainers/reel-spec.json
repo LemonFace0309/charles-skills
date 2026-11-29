@@ -1,12 +1,13 @@
 {
-  "version": "2026-11-24",
+  "version": "2026-11-29",
   "about": "The frame every editing skill lays a reel out on. Positions are on the 1080x1920 grid: double them for a 2160x3840 export. charles-claude-editing owns these numbers. Every other editing skill ships an identical copy of this file, and the repository's scripts/check.mjs fails when a copy differs.",
   "frame": { "width": 1080, "height": 1920 },
   "platform": {
     "top": 200,
     "bottom": 1500,
     "buttons": { "left": 940, "top": 840 },
-    "why": "Instagram and TikTok draw their header above y 200, the username, post caption and audio below y 1500, and the like, comment and share column right of x 940 from y 840 down. Footage and pictures may run under all three. Words, faces that matter and anything else the viewer must see never do."
+    "graphic_min_inside": 0.5,
+    "why": "Instagram and TikTok draw their header above y 200, the username, post caption and audio below y 1500, and the like, comment and share column right of x 940 from y 840 down. Footage and pictures may run under all three. A graphic or basic overlay (a card, a poster, a screenshot, a clip) may overflow into them as long as a good chunk of it, graphic_min_inside of its area, stays in the safe area, with the part that carries its point in that part. Captions never go under them, and neither does a face that matters."
   },
   "text_inset": {
     "px": 60,

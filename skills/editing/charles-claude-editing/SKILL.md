@@ -64,7 +64,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * `check_cut.py` ends "every word whole, every join tight", and `--hear` heard every line's first and last word
 * Every row of `check_joins.py`'s sheet: nothing kept of me relaxing, glancing at my notes or reaching for the phone
 * Every caption checked against what I said: names, numbers, the comment keyword (caps, quotes, yellow), blocked words censored
-* Nothing I need to see under the platform's header, the username and caption zone, or the button column, and no caption over my face unless it's blurred
+* No caption under the platform's header, the username and caption zone, or the button column. A graphic or overlay that overflows into them still has a good chunk of itself (half or more) in the safe area. And no caption over my face unless it's blurred
 * Something new on screen every 2-3 s, and nothing still for more than 3 s unless I'm reading it out or it's the payoff
 * Every sound effect lands on the frame its event happens
 * The mix: my voice at -16 LUFS while I speak, the music 8-9 dB under it, -14 LUFS integrated
@@ -75,7 +75,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 
 * Cut any dead space that exists in the video. Stumbles, false starts and the moments after I finish a line all count (see Cuts)
 * When I say a line more than once, keep the last take I get through without a stumble or a mixed-up word, and cut the takes before it. I redo a line when I mess it up, so the last clean take is the one I meant
-* Safe area (1080x1920): the platform's header covers the top 200 px, the username, caption and audio sit below y 1500, and the like, comment and share buttons run down the right side, right of x 940 from y 840 down. Keep text at least 60 px inside both sides, and left of x 940 below y 840. Don't put key information in those areas, but don't cut off or shift videos and pictures in a weird way because of them: footage and images can still run into them
+* Safe area (1080x1920): the platform's header covers the top 200 px, the username, caption and audio sit below y 1500, and the like, comment and share buttons run down the right side, right of x 940 from y 840 down. Keep text at least 60 px inside both sides, and left of x 940 below y 840. Captions never go in those areas. Graphics and basic overlays (a card, a poster, a screenshot, a clip) can overflow into them, as long as a good chunk of the graphic (half of it or more) is still in the safe area. So make a graphic big enough to read instead of shrinking it to fit, and keep the part that carries its point in the safe part. Don't cut off or shift videos and pictures in a weird way because of those areas either: footage and images can still run into them
 * No gimmicks: no pop-ins, rounded corners (except for the hook title), black-background splits, emoji tiles, glow rims, lens ripples, card bounces or sparkly shimmers. The change itself is the wow, so nothing gets decorated on top of it
 * My framing is usually close, with my face filling the middle of the frame. In that case never zoom or punch in on my face. Only add slow zooms between cuts when my face is smaller than the middle third of the frame. Cover jump cuts with B-roll instead
 * Never stretch my footage to fill a frame: run it as filmed, or zoom it evenly by at most 6% and shift it. Why: a warped face looks wrong at once
@@ -127,7 +127,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Placement, for overlays that don't take over the whole screen with a blurred background:
    * Where my face sits decides it. If my face is closer to the top, put them below my face and move the captions lower with them. If it's closer to the bottom, put them above my eyes
    * Never cover my eyes or the captions
-   * Long screenshots can run off the bottom as long as the highlighted lines stay above y 1500. So can a card that the captions push down under my chin, as long as its words stay above y 1500
+   * They can overflow the safe area (General): long screenshots can run off the bottom as long as the highlighted lines stay above y 1500, and so can a card that the captions push down under my chin, or any graphic that reads better bigger, as long as a good chunk of it (half or more) stays in the safe area. The captions that go with it stay inside
 * Don't blur anything more than it needs, and show assets whole. Don't crop one so part of it gets cut off (ex: the side of a phone screen)
 * Never leave black bars around an asset. If it doesn't fill its space (ex: a web page with side margins, a screenshot on a black background), fill the edges with a blur of that same page or asset, or something else related. It's more aesthetic
 * You can also place me in front of an image, with an AI cutout of my body in the foreground covering part of it. It adds depth. Only do it when nothing relevant gets covered
