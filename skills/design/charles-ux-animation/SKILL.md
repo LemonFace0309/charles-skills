@@ -1,6 +1,6 @@
 ---
 name: charles-ux-animation
-description: "Decides how an interface moves and responds, and whether people can find, choose and finish things: easing, duration, origin, springs, stagger, arcs, icon swaps, press and hover states, tap targets, response time and the laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, reviewing an app's motion or a flow, or when it feels slow, janky or off. A final detail pass goes to charles-polish."
+description: "Decides how an interface moves and responds, and whether people can find, choose and finish things: easing, duration, origin, springs, stagger, arcs, icon swaps, number rolls, text morphs, fluid morphs, press and hover states, tap targets, response time and the laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, reviewing an app's motion or a flow, or when it feels slow, janky or off. A final detail pass goes to charles-polish."
 ---
 
 # UX & Animation
@@ -17,7 +17,7 @@ Every interaction answers six questions, in this order: should it move, does it 
 4. **Name the numbers.** Durations, curves and springs live in named tokens (custom properties, the theme, or one constants file), every animation uses them, and elements that behave alike share them. A sequence of three or more stages gets a storyboard ([storyboards](references/techniques.md#storyboards)). Why: a number nobody can find is a number nobody tunes, and two durations 20ms apart read as a mistake.
 5. **Verify** with the checks at the end.
 
-[recipes.md](references/recipes.md) has exact values and code for modals, drawers, popovers, tooltips, toasts, entrances, exits, expanders, icon swaps, async buttons, press, number rolls, progress bars, sliders, carousels and the theme switch. [techniques.md](references/techniques.md) has the curve library, springs, interruptibility, arcs, mapping one value to another, rubber banding, loops, masks, cross-fades, storyboards, live tuning, performance and a symptom table. Both open with a contents line; read the section a rule links to.
+[recipes.md](references/recipes.md) has exact values and code for modals, drawers, popovers, tooltips, toasts, entrances, exits, expanders, icon swaps, async buttons, press, number rolls, text morphs, fluid morphs, progress bars, sliders, carousels and the theme switch. [techniques.md](references/techniques.md) has the curve library, springs, interruptibility, arcs, mapping one value to another, rubber banding, loops, masks, cross-fades, storyboards, live tuning, performance and a symptom table. Both open with a contents line; read the section a rule links to.
 
 **Reviewing instead of building?** Unless asked to fix, change nothing. Open the report with the interaction list from step 2, then write one table row per finding: severity, rule, where (file and line, or the frame), before, after. Severity is **broken** (a wrong result, lost input, a blocked or skipped step, something a keyboard or screen-reader user can't reach, motion that hides what people need or ignores a reduced-motion setting), **friction** (slower or more confusing than it needs to be) or **polish**. Sort by severity, then by the six questions: a failed Verify check sorts under the question it serves (reduced motion under 4), and unnamed numbers (step 4) sort last. A bug no rule covers still gets a row, with "no rule" as its rule, so it sorts with the rest.
 
@@ -112,6 +112,19 @@ Only where a moment must register: an error on submit, a failed attempt (a wrong
 
 **Exits** are 20–30% shorter than their entrance, and quieter: a fade with at most a small move, an 8–16px nudge toward where it's going or back to the scale it entered from, never its full height. The exception is something whose destination is the point (a drawer closing, a card swiped away): it leaves the way it came. Never an instant `display: none` on something that animates in, which loses where it went; what question 1 keeps still shows and hides at once. Anything kept mounted so it can animate out is inert while closed (the `inert` attribute and `pointer-events: none`). Why: people stop watching something the moment they dismiss it, so a long exit only holds up what comes next.
 
+**Feel.** Motion carries a brand the way type and colour do. Pick its character once, from the brand, and put it in the tokens:
+
+```
+Product UI (anything people use to get a task done)? → the table as written, whatever the brand. Speed first.
+Marketing surfaces (landing pages, launch pages, the site around the product):
+├── The brand sells speed (developer tools, infrastructure) → the low end of every range, or no animation.
+├── The brand sells calm, trust or luxury → up to 1.5× the table, on `ease` instead of the ease-out curve.
+├── The brand is young and loud → the ease-in-out curve on entrances too.
+└── Unsure → the table as written.
+```
+
+Why: slow, soft motion reads as unhurried and premium, and instant motion reads as fast, but people use a product many times a day, so only marketing pages, which they see once, can spend time on feel.
+
 ### Easing
 
 ```
@@ -173,7 +186,7 @@ Anything that flips, tilts or turns gets real depth: `perspective` of 600–1000
 
 Borrow a real object's behaviour, so the motion carries the meaning, and never animate for its own sake:
 
-- **Roll numbers like an odometer.** A changing number rolls only the digits that change, upward when it grows and downward when it shrinks, in `tabular-nums` so nothing shifts ([number roll](references/recipes.md#number-roll)). A number tied to a slider ticks as the thumb moves. Why: a rolling digit says "counting" without a word, where a swapped number only flashes.
+- **Roll numbers per digit.** A changing number rolls only the digits that change, through a blur, rising when it grows and falling when it shrinks ("Text and numbers that change", below). A number tied to a slider ticks as the thumb moves. Why: a rolling digit says "counting" without a word, where a swapped number only flashes.
 - An item leaves toward where it went: a deleted row collapses, an archived one slides toward the archive, a sent message rises.
 - Something drawn as a physical object (a card, a letter, a ticket) moves like one: it never fades in or out while in view, never passes through another object, and clears its container's edges before it moves toward the viewer.
 - Finished things recede: a completed task collapses, fades back or stacks away, so what's left stands out.
@@ -181,12 +194,61 @@ Borrow a real object's behaviour, so the motion carries the meaning, and never a
 
 Why: motion that matches a real thing reads at once; motion that's only decoration has to earn a reason it doesn't have.
 
+### Text and numbers that change
+
+When text changes in place while people are looking at it, walk this:
+
+```
+Did the person type it, or does it change with every keystroke (a word count, characters left)?
+      → no animation. It updates on the next frame.
+A number (a count, a price, a stepper, a timer, a dial's readout)?
+      → per-digit blur roll ([number roll](references/recipes.md#number-roll)).
+A label of one to three words (a button, a status, a toggle's text)?
+      → text morph: letters both words share glide to their new places, the rest fade
+        ([text morph](references/recipes.md#text-morph)).
+Longer text?
+      → cross-fade in place, old and new at once, 200ms, through a 4px blur.
+```
+
+- **Roll per digit.** Compare the old and new text from the right, ones with ones, and animate only the characters that changed. The rest hold still. Why: rolling every digit hides which part changed.
+- **The value sets the direction, never the digit.** When the value grows, every changed digit rises: the old one leaves upward and the new one comes up from below. That includes a 9 → 0 carry and a clock going from 12:45 to 1:00. When it shrinks, they fall. Why: the direction says "more" or "less", and a per-digit direction would send a carry the wrong way.
+- **Blur in transit, and never two at once.** The leaving digit blurs out and is gone by 70% of the roll, and the arriving one sharpens as it lands. Why: two sharp digits overlapping read as a glitch.
+- **Fixed cells, no clipping.** Every digit sits in a `tabular-nums` cell. Never clip the roll with `overflow: hidden`: the digit fades out past the line instead. When the number gains or loses a digit (9 → 10), the new one rolls in from empty and the others glide to their new places. Why: a hard edge cuts the blurred digit in half and turns the roll into a slot window.
+- **Fast changes overlap.** Every change starts at once, and a digit still leaving keeps leaving. Never queue rolls. A jump (0 → 1,284) rolls once from the old value to the new one, and never counts through the values between unless the control really passes them, like a dial under a finger.
+- **Morph the label that changed meaning.** The point of a text morph is that people notice the control now does something else (Follow → Following, Copy → Copied, Edit → Save). Never morph headings, body copy or anything people are reading.
+- **Screen readers get the whole text.** The animated characters are `aria-hidden`, with the full text beside them, visually hidden.
+
+### Fluid interface
+
+Treat the interface as one space where any element can become another. When a state changes inside one region, walk this before animating anything:
+
+```
+Does an element in the old state have a counterpart in the new one?
+(the button that opens a form, the card that opens its detail, the tab under the highlight,
+ the paste button that becomes Clear, the illustration that becomes the input)
+├── Yes → it becomes its counterpart: one element morphing its position, size, radius and fill
+│         (Motion's layoutId, or a shared view-transition-name), 300–400ms on a spring with no bounce.
+│         Its content fades through a 4px blur and never stretches ([fluid morphs](references/recipes.md#fluid-morphs)).
+├── Is something going somewhere on screen (an item to the trash, a product to the cart)?
+│     → it travels there on an arc and lands. It never vanishes here and appears there.
+└── Nothing carries over → the container reshapes while the old content fades out and the new fades in.
+                           Never a hard cut.
+```
+
+- **Design the transition with the screens.** Before laying out the second state, decide what becomes what, then place and shape it so it can: the illustration sits where the input will be, at its width, and the button's fill becomes the panel's background. If two states can't line up, change the layout, not the animation. Why: fluidity is decided in the layout, and no curve can bridge two shapes that share nothing.
+- **Question 1 still decides first.** Changes made from the keyboard, or many times a day, stay instant.
+- **It comes after the product works.** In a review, missing fluidity is **polish**, ranked below every broken state, missing feature and bug. Why: it costs a lot of time, and on a product with bugs nobody notices it.
+- A shared-element move that runs while the page is busy, like a tab highlight sliding as the next page loads, runs in CSS or WAAPI ([performance](references/techniques.md#performance)).
+
+Why: a cut makes people find everything again. An element that becomes the next state keeps them oriented, and a change that flows feels faster than one that cuts, even when both take the same time to load.
+
 ### Swap in place
 
 When one element replaces another in the same spot (a label becomes a spinner, a copy icon becomes a check, one card replaces the next):
 
 - **Swap elements in place, both at once.** Never wait for the old one to finish leaving. Stack the two in one spot (one grid cell, or both absolutely positioned in the same box) so nothing around them moves. In Motion, use `AnimatePresence mode="popLayout"`: the default `sync` mode keeps the leaving element in the layout, so the two sit side by side and the new one jumps into place when the old is removed. Why: a swap in sequence doubles the wait for nothing new, and a swap that shifts the layout makes the icon jump.
 - **Blur between icons.** Cross-fade them through a 2px blur, with a deep scale (0.3 → 1) on a spring with no bounce ([icon swaps](references/recipes.md#icon-swaps)). Why: halfway through a plain cross-fade the eye sees two sharp icons stacked; the blur melts them into one shape that changes. When the curve and duration are right and two states still look disconnected, the same 2px blur bridges them.
+- **Blur anything two states share for a moment.** Text cross-fading in place and content arriving inside a morphing shape blur 4px; a rolling digit about 0.1em of its size. Never more than 20px. Why: blur reads as motion and hides the frames where two shapes overlap, and past 20px it drops frames, worst in Safari.
 - Something that's traveling or changing shape stays one element for the whole move. Why: a swap mid-move twitches.
 
 ### Interruptible
@@ -300,8 +362,10 @@ Run every check you can: if the page runs as it is (open the file, or use a dev 
 - [ ] **Tap the edges** of every small target on a phone. Each one hits, and no hover state sticks after a tap.
 - [ ] **Paste messy input** into every field (spaces, dashes, a date written three ways). Each value is parsed and shown back clean, and nothing typed is lost.
 - [ ] **Finish every flow** once as a new person. Defaults are filled in, progress is visible, and the last screen says what happened.
-- [ ] **Reduced motion** (`prefers-reduced-motion: reduce`; `useReducedMotion()` in Motion): every animation is off, fades included, autoplaying video waits for a play button, and every end state and piece of information is the same as with motion on. The one exception is an indicator that work is still happening (a spinner, a progress bar), which keeps moving, because a frozen spinner looks like a hang.
+- [ ] **Change every number and label.** Step each number up, down, across a carry (99 → 100 → 99) and quickly. Only the changed digits move, all in the value's direction, nothing beside them shifts, and no digit is cut off. Morph each label both ways; its container's edge moves with the letters.
+- [ ] **Reduced motion** (`prefers-reduced-motion: reduce`; `useReducedMotion()` in Motion, or `<MotionConfig reducedMotion="user">` around the app, since its default is `"never"`): nothing moves, scales or rotates, and nothing autoplays. Opacity and colour changes stay, so a slide becomes a fade, a number roll and a morph become cross-fades in place, and the information still arrives with the change. Loops stop on their best frame (`animation-play-state: paused` with a negative `animation-delay`), a visual that explains a concept jumps between its key frames, smooth scrolling is off, an animated image falls back to a still (`<picture>` with a media query), and video waits for a play button. Every end state is the same as with motion on. The one thing that keeps moving is an indicator that work is still happening (a spinner, a progress bar), because a frozen spinner looks like a hang. Why: some people get sick from movement, but a fade still explains the change.
 - [ ] **Switch the theme.** No colour transitions fire across the page ([theme switch](references/recipes.md#theme-switch)).
 - [ ] **Tenth use:** run each animation at full speed as someone seeing it for the tenth time today. Cut or shorten the one that starts to feel slow.
+- [ ] **Fresh eyes:** never sign off an animation in the session that made it. Someone who didn't build it (a fresh agent, or you the next day) replays each one at full speed and names what feels off, and that gets fixed first. Why: whoever built it has watched it a hundred times and no longer sees its flaws.
 
 **Appeal** is what you get when everything above holds. You can't add it at the end, only fail to lose it. Final pass: one set of named curves and durations used everywhere, every state designed (empty, loading, error, success, offline), and nothing appears from nowhere.

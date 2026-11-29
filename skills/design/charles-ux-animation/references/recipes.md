@@ -1,8 +1,8 @@
 # Recipes
 
-Contents: [the curves](#the-curves) · [exit timing in CSS](#exit-timing-in-css) · [modal](#modal) · [drawer and sheet](#drawer-and-sheet) · [popover and dropdown](#popover-and-dropdown) · [tooltip](#tooltip) · [toast](#toast) · [entrances](#entrances) · [exits](#exits) · [expanders](#expanders) · [icon swaps](#icon-swaps) · [async buttons](#async-buttons) · [press](#press) · [number roll](#number-roll) · [progress bar](#progress-bar) · [sliders](#sliders) · [carousels](#carousels) · [theme switch](#theme-switch)
+Contents: [the curves](#the-curves) · [exit timing in CSS](#exit-timing-in-css) · [modal](#modal) · [drawer and sheet](#drawer-and-sheet) · [popover and dropdown](#popover-and-dropdown) · [tooltip](#tooltip) · [toast](#toast) · [entrances](#entrances) · [exits](#exits) · [expanders](#expanders) · [icon swaps](#icon-swaps) · [async buttons](#async-buttons) · [press](#press) · [number roll](#number-roll) · [text morph](#text-morph) · [fluid morphs](#fluid-morphs) · [progress bar](#progress-bar) · [sliders](#sliders) · [carousels](#carousels) · [theme switch](#theme-switch)
 
-Values for the usual components, following SKILL.md: ease-out in and out, ease-in-out for moves on screen, exits 20–30% shorter than entrances, and only `transform`, `opacity` and blur under 20px animate (plus `grid-template-rows` for an expander). Every one is off under reduced motion. Keep the numbers and write them in the project's stack.
+Values for the usual components, following SKILL.md: ease-out in and out, ease-in-out for moves on screen, exits 20–30% shorter than entrances, and only `transform`, `opacity` and blur under 20px animate (plus `grid-template-rows` for an expander). Under reduced motion each keeps only its opacity and colour changes (SKILL.md, Verify). Keep the numbers and write them in the project's stack.
 
 ## The curves
 
@@ -288,7 +288,216 @@ function Button({ dense = false, className, ...props }) {
 
 ## Number roll
 
-Roll only the digits that change, like an odometer. Each digit is a column of 0–9 inside a window one digit tall with `overflow: hidden`, moved with `translateY` on `--ease-in-out` over 300–400ms: upward when the value grows, downward when it shrinks. A carry from 9 to 0 keeps rolling the same way (end the column with a second 0). Set the number in `tabular-nums`, so its width never shifts. When the number follows a slider, roll a step each time the thumb crosses one. Screen readers get the final value once: the columns are `aria-hidden`, and a visually hidden copy of the value sits in an `aria-live="polite"` region. Under reduced motion, the digits swap.
+A per-digit blur roll. Build it in this order, because each step fixes what the one before leaves:
+
+1. **Cells.** One cell per character, counted from the right, so ones always replace ones. Digits in `tabular-nums`, so a changing digit never moves its neighbors.
+2. **Roll the changed cells only.** A cell whose character is the same holds still.
+3. **Direction from the value.** Bigger: every changed character rises (the old one leaves upward, the new one comes up from below). Smaller: they fall.
+4. **Travel and blur.** Each travels 0.6em over 340ms on `cubic-bezier(0.33, 1, 0.68, 1)`. The leaving one blurs 0 → 0.1em and is fully transparent at 70% of the roll; the arriving one goes from 0.1em blur and opacity 0 to sharp and opaque.
+5. **Gaining or losing a digit.** The cell rolls in from empty, or out to empty, and the other cells glide to their new places over 220ms on the same curve as the number re-centers.
+6. **No clip, no queue.** No `overflow: hidden` on the cells or the line. A new change starts at once, and digits still leaving keep leaving.
+7. **Reduced motion:** the changed characters cross-fade in place over 150ms, with no travel, blur or glide.
+8. **A number tied to a slider** rolls a step each time the thumb crosses one.
+9. **Screen readers get the final value once:** the cells are `aria-hidden`, and the visually hidden copy of the value sits in an `aria-live="polite"` region when the change matters to them.
+
+```tsx
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+
+const EASE = [0.33, 1, 0.68, 1]; // ease-out cubic
+const ROLL = { duration: 0.34, ease: EASE };
+const GLIDE = { duration: 0.22, ease: EASE };
+
+const roll = {
+  enter: (dir) => ({ y: `${0.6 * dir}em`, opacity: 0, filter: "blur(0.1em)" }),
+  center: { y: "0em", opacity: 1, filter: "blur(0em)" },
+  leave: (dir) => ({
+    y: `${-0.6 * dir}em`,
+    opacity: 0,
+    filter: "blur(0.1em)",
+    // Gone at 70% of the roll, so the two digits never read as one smudge.
+    transition: { ...ROLL, opacity: { duration: 0.34 * 0.7, ease: EASE } },
+  }),
+};
+const fade = { enter: { opacity: 0 }, center: { opacity: 1 }, leave: { opacity: 0 } };
+
+/** `slots`: the most characters it will show, separators included ("12,345" is 6). */
+export function RollingNumber({ value, slots = 6, format = (n) => n.toLocaleString("en-US") }) {
+  const reduce = useReducedMotion();
+  const last = useRef(value);
+  const dir = value >= last.current ? 1 : -1; // the value decides the direction, never the digit
+  useEffect(() => {
+    last.current = value;
+  }, [value]);
+  const text = format(value);
+  // One cell per slot, counted from the right, so ones always replace ones.
+  const cells = Array.from({ length: slots }, (_, k) => text.charAt(text.length - slots + k));
+
+  return (
+    <span className="rolling-number">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {cells.map((ch, k) => (
+          <motion.span key={k} className="cell" layout={reduce ? false : "position"} transition={GLIDE}>
+            <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+              <motion.span
+                key={ch}
+                className="glyph"
+                custom={dir}
+                variants={reduce ? fade : roll}
+                initial="enter"
+                animate="center"
+                exit="leave"
+                transition={reduce ? { duration: 0.15 } : ROLL}
+              >
+                {ch}
+              </motion.span>
+            </AnimatePresence>
+          </motion.span>
+        ))}
+      </span>
+    </span>
+  );
+}
+```
+
+```css
+.rolling-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rolling-number .cell { position: relative; display: inline-block; } /* popLayout places the leaving glyph in its cell */
+.rolling-number .glyph { display: inline-block; }
+```
+
+`sr-only` is the usual visually hidden class (1px, `clip-path: inset(50%)`, `overflow: hidden`, absolute). Without Motion, keep the same cells and use WAAPI: on a change, make the old glyph `position: absolute` and animate it with `[{ transform: "none", opacity: 1, filter: "blur(0px)" }, { opacity: 0, offset: 0.7 }, { transform: "translateY(-0.6em)", opacity: 0, filter: "blur(0.1em)" }]` (flip the sign when the value falls), remove it on `finish`, append the new glyph and animate it in from `translateY(0.6em)`, then FLIP the cells: measure their left edges before and after the change and translate each from the difference to 0 over 220ms.
+
+## Text morph
+
+A short label that changes in place morphs letter by letter (the technique is Emil Kowalski's):
+
+- **Keys.** Key each letter by itself and which occurrence of it this is, so the letters both words share keep their identity. "Follow" → "Following" keeps F, o, l, l, o and w and fades in i, n and g. Keys are case-sensitive.
+- **Motion.** Kept letters glide to their new places on a spring of 0.25s with no bounce, and new and leaving letters fade on a 0.35s spring with no bounce. `AnimatePresence mode="popLayout"` takes leaving letters out of the flow at once, and `initial={false}` keeps the first render still.
+- **The container moves with them.** The button or pill around the label gets `layout` with the same 0.25s spring and its `borderRadius` in `style`, so its edge travels with the letters instead of jumping to the new width on the first frame.
+- **Reduced motion:** no `layout`, so letters cross-fade in place.
+
+```tsx
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+const MOVE = { type: "spring", duration: 0.25, bounce: 0 };
+const FADE = { type: "spring", duration: 0.35, bounce: 0 };
+
+// Each letter is keyed by itself and which occurrence it is, so "Follow" → "Following"
+// keeps F, o, l, l, o, w (the second "l" stays the second "l") and fades in i, n, g.
+function lettersOf(text) {
+  const seen = {};
+  return [...text].map((ch) => {
+    seen[ch] = (seen[ch] ?? -1) + 1;
+    return { ch: ch === " " ? " " : ch, key: `${ch}${seen[ch]}` };
+  });
+}
+
+export function MorphText({ children }) {
+  const reduce = useReducedMotion();
+  return (
+    <span className="morph-text">
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {lettersOf(children).map(({ ch, key }) => (
+            <motion.span
+              key={key}
+              layout={reduce ? false : "position"}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ ...MOVE, opacity: FADE }}
+              style={{ display: "inline-block" }}
+            >
+              {ch}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+      </span>
+    </span>
+  );
+}
+
+// The pill grows with its letters. Its radius is half its 48px height.
+<motion.button layout transition={MOVE} style={{ borderRadius: 24 }} onClick={toggle}>
+  <MorphText>{following ? "Following" : "Follow"}</MorphText>
+</motion.button>
+```
+
+Give `.morph-text` `white-space: nowrap`. Without Motion, FLIP the letters: before the change, measure each keyed letter's left edge; after it, translate each kept letter from its old place to 0, fade new letters in, and pin each leaving letter with `position: absolute` where it was while it fades out.
+
+## Fluid morphs
+
+An element that becomes its counterpart in the next state (SKILL.md, Fluid interface): a button that opens into a panel, a card that opens into its detail, a highlight that moves to the next tab.
+
+- **One shared element.** Both states carry the same `layoutId`, and Motion morphs position and size between them on a spring of 0.35s with no bounce. Wrap the two in `AnimatePresence mode="popLayout" initial={false}`, so the old state leaves the flow at once instead of pushing the new one aside.
+- **Real radii on both states,** set in `style` so Motion keeps corners round while it scales: a pill's radius is half its height, never 999px. Why: Motion animates the number, and 999 → 16 balloons the shape into an oval halfway through.
+- **Content never stretches.** Everything inside the morphing shape gets `layout="position"` (or its own `layoutId`), so it moves with the shape instead of scaling with it. It arrives through opacity and a 4px blur over 200ms, starting 100ms into the morph, and leaves in 100ms.
+- **Shared text keeps its width.** A label in both states shares its own `layoutId`, and keeps its natural width in the new layout (`justify-self: start` in a grid), or the grid stretches its box and the text squashes and stretches on the way.
+
+```tsx
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+
+const MORPH = { type: "spring", duration: 0.35, bounce: 0 };
+const SHOW = { duration: 0.2, delay: 0.1 }; // content arrives once the shape is mostly open
+
+// Content inside the morphing shape: it moves with the shape, never stretches with it,
+// and fades through a blur.
+const content = {
+  layout: "position",
+  initial: { opacity: 0, filter: "blur(4px)" },
+  animate: { opacity: 1, filter: "blur(0px)" },
+  exit: { opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } },
+  transition: { layout: MORPH, opacity: SHOW, filter: SHOW },
+};
+
+export function NoteButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <AnimatePresence mode="popLayout" initial={false}>
+      {open ? (
+        <motion.form
+          key="panel"
+          layoutId="note"
+          className="note-panel"
+          style={{ borderRadius: 16 }}
+          transition={MORPH}
+          onSubmit={(e) => {
+            e.preventDefault();
+            setOpen(false);
+          }}
+        >
+          <motion.span layoutId="note-label" className="note-label" transition={MORPH}>
+            Add note
+          </motion.span>
+          <motion.textarea {...content} autoFocus />
+          <motion.button {...content} type="submit">
+            Save
+          </motion.button>
+        </motion.form>
+      ) : (
+        <motion.button
+          key="button"
+          layoutId="note"
+          className="note-button"
+          style={{ borderRadius: 20 }} // half its 40px height: a real radius, never 999
+          transition={MORPH}
+          onClick={() => setOpen(true)}
+        >
+          <motion.span layoutId="note-label" className="note-label" transition={MORPH}>
+            Add note
+          </motion.span>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+```
+
+Without Motion, the View Transitions API does the same: give both states one `view-transition-name`, change the state inside `document.startViewTransition()` (in React, inside `flushSync`), and time `::view-transition-group(<name>)` to 350ms on the ease-in-out curve.
 
 ## Progress bar
 

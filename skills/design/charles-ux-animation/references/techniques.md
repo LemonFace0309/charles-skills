@@ -185,6 +185,7 @@ useEffect(() => {
 - Animate `transform` and `opacity`. Keep blur under 20px (it's slowest in Safari), and never animate a CSS custom property that's read deep in a tree, because each change restyles everything below it.
 - In React, never drive a per-frame animation through state, which re-renders every frame. Write styles straight to the element through a ref, or hand the motion to WAAPI or the library's own frame loop. In Motion, a full transform string (`animate={{ transform: "translateX(100px)" }}`) can run on the compositor where `x: 100` runs on the main thread, so use the string for things that move during heavy work on the page.
 - CSS transitions keep running smoothly through heavy JavaScript. JavaScript engines run on `requestAnimationFrame`, and you need them for springs, gestures and values worked out live. Use the simplest one that does the job.
+- Motion's `layout` and `layoutId` animations run on `requestAnimationFrame` too. A shared element that moves while the page does heavy work (a tab highlight sliding as the next page loads, a panel opening as a long list mounts) moves with a CSS transition or WAAPI on `transform` instead, or it drops frames exactly when people are watching.
 - `will-change: transform` goes only on an element that shifts by a pixel at the start or end of its move. Each element it promotes to its own layer costs memory, so never set it on everything.
 
 ## Symptoms

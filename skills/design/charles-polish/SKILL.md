@@ -144,11 +144,14 @@ Exits run 20–30% faster and quieter than enters. If it feels slow, cut duratio
 - Scale from the trigger. Paired elements share duration and easing.
 - Disable color transitions during theme swaps, so each part doesn't fade at its own speed.
 - If a value's effective state doesn't change, nothing repaints. Switching between two settings that resolve to the same look never repaints.
-- Animate only the delta: change one digit, not the whole number.
+- **Numbers roll per digit, through a blur.** Compare old and new from the right and move only the characters that changed. When the value grows every changed digit rises, a 9 → 0 carry included; when it shrinks they fall. Each travels 0.6em over 340ms on `cubic-bezier(0.33, 1, 0.68, 1)`, blurring to 0.1em as it leaves (gone by 70% of the roll) and sharpening from 0.1em as it lands. Digits sit in fixed `tabular-nums` cells that never clip (`overflow: hidden` cuts the blur into a slot window). A gained digit rolls in from empty while the others glide over 220ms. Fast changes overlap; never queue them. Why: only the changed part moves, so people see what changed and which way.
+- **Labels morph.** A label of one to three words that changes in place (Follow → Following, Copy → Copied) morphs: key each letter by itself and its occurrence, so shared letters glide to their new places (spring, 0.25s, no bounce) while the rest fade (0.35s), and the button around it resizes on the same spring. Longer text cross-fades in place through a 4px blur. Text the person types, and anything that changes with every keystroke (a word count), never animates. Why: the morph makes people notice the control now does something else.
+- **Fluid, never cut.** When a state changes inside one region, the element people touched becomes its counterpart (a shared `layoutId` or `view-transition-name`, 300–400ms, no bounce): the button opens into the panel, the paste button becomes Clear. Its content moves with it (`layout="position"`) instead of stretching, both states get real radii (a pill's is half its height, never 999px, which balloons into an oval mid-morph), and something going somewhere on screen travels there. Decide what becomes what before laying out the second state, and place it so it can. Why: a cut makes people find everything again, and a change that flows feels faster at the same load time.
+- **Blur where two states overlap.** In a cross-fade, swap or morph, the leaving state blurs out and the arriving one sharpens in: 2–4px on icons and labels, about 0.1em on large figures.
 - **No hand-offs between elements mid-morph.** Swapping a pill for a separate element mid-slide twitches. One shape continuously becomes the next (a button's fill narrows to a dot, the dot draws the check).
 - Icon morphs interpolate real paths on a spring, and must land on a readable icon.
 - Loading is worth watching or invisible: no bouncing dots or generic waves. Use a calm shimmer, timed steps, or optimistic state.
-- Respect `prefers-reduced-motion`: same information, no movement.
+- Respect `prefers-reduced-motion`: same information, no movement. Fades and color changes stay (a roll or a morph becomes a cross-fade in place), loops stop on their best frame, nothing autoplays, and in Motion `<MotionConfig reducedMotion="user">` wraps the app, because its default is `"never"`.
 - Don't play entrances on things already at rest at page load.
 
 ### Physical motion and choreography
@@ -198,6 +201,7 @@ Run one capture at a time, because screenshots time out on a busy machine. Check
 - [ ] **No collisions:** nothing overlaps or clips by accident.
 - [ ] **Text survives:** where text passes through refraction or a transform, glyphs bend without shattering or fringing.
 - [ ] **Reversal:** where it can be undone, interrupt it halfway. It returns smoothly, to the right place.
+- [ ] **Numbers and labels:** step each number up, down, across a carry (99 → 100 → 99) and fast. Only the changed digits move, in the value's direction, and nothing beside them shifts. Morph each label both ways; its container's edge moves with the letters.
 - [ ] **Same ending:** pointer, keyboard and reduced motion finish on the same state.
 - [ ] **Empty submit and stopped states** say something in words.
 - [ ] **Reduced motion,** keyboard path, and no console errors.

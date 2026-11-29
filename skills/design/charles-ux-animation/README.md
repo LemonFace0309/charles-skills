@@ -99,13 +99,18 @@ I wrote every rule in my own words. The ideas come from:
   [Practical Animation Tips](https://animations.dev/learn/animation-theory/practical-animation-tips), in his course
   [animations.dev](https://animations.dev). The rules on when to animate, easing, timing, springs, exits and reduced
   motion, and most of the recipes, follow the animation skill from his course on [aiforui.dev](https://aiforui.dev).
+  The text morph, fluid interfaces, motion that fits the brand, blur between two states, reviewing with fresh eyes and
+  the reduced-motion details come from his module
+  [Good vs Great animations](https://animations.dev/learn/good-vs-great-animations/the-big-little-details).
   Both courses are paid and the skill comes with no licence, so I took the ideas only and copied nothing. Principle
   20, frequency of use, is his rule too.
 - **Josh Puckett** ([@joshpuckett](https://x.com/joshpuckett) on X). Tips 15 to 19 come from the
   [Animations](https://www.interfacecraft.dev/library/animation-tips) lesson in his course
   [Interface Craft](https://www.interfacecraft.dev), along with the arc code, interruptible transitions and the slider
   thumb that stretches as it moves. The storyboards, mapping, loops, masks, rubber banding and the slider recipe follow
-  the course's other lessons. It's a paid course, so the ideas only, nothing copied.
+  the course's other lessons, and the per-digit number roll follows the number input in
+  [Conceptual Depth](https://www.interfacecraft.dev/library/conceptual-depth), with the travel, blur and timing of the
+  age dial in my app Pathlete. It's a paid course, so the ideas only, nothing copied.
 - Principles 1 to 18 are the ones on Raphael Salaja's [userinterface.wiki](https://www.userinterface.wiki): Disney's
   12 principles of animation from *The Illusion of Life* by Frank Thomas and Ollie Johnston, then six on targets,
   choices, memory, response time and input, which Jon Yablonski's [Laws of UX](https://lawsofux.com) covers in more
