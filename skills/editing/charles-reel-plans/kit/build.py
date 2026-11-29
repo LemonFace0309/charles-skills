@@ -787,6 +787,7 @@ def build(vd):
         "reel": {"hook": hook, "list": lst, "captions": {"y": plan.get("caption_y", CAPTION_HOME), "size": plan.get("caption_size", CAPTION_SIZE)},
                  "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": SIDE},
                  "eye_line": plan.get("eye_line", 860), "chin": CHIN,   # his chin's depth under his eyes, for "below"
+                 "face_x": plan.get("face_x", 0),   # how far right of centre he sits, for the stand-in
                  # a collage PNG is the zone plus a 40 px margin, placed 40 px up and left of the zone (collages.py)
                  "under_chin": (lambda z: [z[0] - 40, z[1] - 40, z[2] - z[0] + 80, z[3] - z[1] + 80])(
                      (plan.get("list") or {}).get("zone", [50, 1150, 1020, 1650]))},
@@ -884,8 +885,10 @@ def write_site(data, vd):
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(kept, out)
 
-    def put(page_src, size, quality, kind):
-        """page_src is how the local page reaches the file (../<path in the video folder>)."""
+    def put(page_src, size, quality, kind, sharp=False):
+        """page_src is how the local page reaches the file (../<path in the video folder>). `sharp` is a video whose
+        words have to be read (a visual with "text": true, like a split's recording of a file): it goes out up to 1080 px
+        wide instead of 720, where 30 px type came out soft on a phone."""
         key = (page_src, kind)
         if key in done:
             return done[key]
@@ -893,8 +896,9 @@ def write_site(data, vd):
         rel = Path(page_src[3:]) if page_src.startswith("../") else Path(src.name)
         if src.suffix.lower() in VID:
             out = media / kind / rel.with_suffix(".mp4")
-            encoded(src, out, ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-an", "-vf", "scale='min(720,iw)':-2",
-                               "-c:v", "libx264", "-crf", "28", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            vf, crf = ("scale='min(1080,iw)':-2:flags=lanczos", "22") if sharp else ("scale='min(720,iw)':-2", "28")
+            encoded(src, out, ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-an", "-vf", vf,
+                               "-c:v", "libx264", "-crf", crf, "-preset", "veryfast", "-pix_fmt", "yuv420p",
                                "-movflags", "+faststart", "OUT"])
         elif src.suffix.lower() == ".mp3" or kind == "poster":
             out = media / kind / rel.name
@@ -935,7 +939,7 @@ def write_site(data, vd):
         if v and v.get("alpha") and v["type"] == "video":
             v["src"], v["alt"] = put_alpha(v["src"])
         elif v:
-            v["src"] = put(v["src"], 1600, 84, "reel")
+            v["src"] = put(v["src"], 1600, 84, "reel", sharp=bool(v.get("text")))
     for a in d["assets"]:
         p = a["plate"]
         if p:

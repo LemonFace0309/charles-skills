@@ -269,7 +269,8 @@
     footage.hidden = !!v && v.place === "screen";
     const [dx, dy, s] = jump(i);
     const end = list && i === N - 1 && b.row == null && N > 1; // a list reel's sign-off punches in 6%, as list_reel.py does; nothing else zooms
-    person.style.transform = end ? `translate(-30px, ${20 + faceShift(v)}px) scale(1.06)` : `translate(${dx}px, ${dy + faceShift(v)}px) scale(${s})`;
+    const fx = R.face_x || 0;   // how far right of centre he sits (plan.json face_x), so the mockup shows what covers him
+    person.style.transform = end ? `translate(${fx - 30}px, ${20 + faceShift(v)}px) scale(1.06)` : `translate(${dx + fx}px, ${dy + faceShift(v)}px) scale(${s})`;
     light(i);
   }
 
@@ -334,9 +335,50 @@
     cap.hidden = false;
   }
 
+  // A line's "enter" moves its visual in on the reel's clock (so it scrubs and pauses with it), as the edit will:
+  // "push" slides a split's panel down from the top while his frame slides into the half it leaves him, and "grow" opens
+  // a full-screen clip out of the split's panel. One ease-out curve and one duration for every moving part, transform and
+  // clip-path only (emil-animations: a page-level move, 300-450 ms, paired elements share timing).
+  const ENTER = 0.42;
+  const bez = (() => {   // cubic-bezier(0.32, 0.72, 0, 1)
+    const [x1, y1, x2, y2] = [0.32, 0.72, 0, 1];
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (u) => ((ax * u + bx) * u + cx) * u, Y = (u) => ((ay * u + by) * u + cy) * u, dX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (x) => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let u = x;
+      for (let k = 0; k < 8; k++) { const e = X(u) - x, d = dX(u); if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break; u -= e / d; }
+      return Y(Math.min(1, Math.max(0, u)));
+    };
+  })();
+  function enterFx() {
+    const b = beats[shown], v = b && b.visual;
+    if (!v || !v.enter) { visual.style.transform = ""; visual.style.clipPath = ""; cap.style.transform = ""; return; }
+    const u = bez(Math.min(1, Math.max(0, (t - b.start) / (v.enter_dur || ENTER))));
+    if (v.enter === "push") {
+      const seam = v.seam || 936, [dx, dy, s] = jump(shown);
+      // a panel on top slides down from above the frame; one on the bottom ("side": "bottom") slides up from under it
+      const off = (v.side === "bottom" ? (1 - u) * (1920 - seam) : -(1 - u) * seam).toFixed(1);
+      visual.style.transform = `translateY(${off}px)`;
+      visual.style.clipPath = "";
+      cap.style.transform = `translateY(${off}px)`;   // the caption sits on the seam, so it rides in with it
+      person.style.transform = `translate(${dx + (R.face_x || 0)}px, ${(dy + eyeShift + (faceShift(v) - eyeShift) * u).toFixed(1)}px) scale(${s})`;
+    } else if (v.enter === "grow") {
+      // the clip opens down out of the split's panel; he stays in the split's lower part under it until it covers him
+      const from = v.grow_from || 768, [dx, dy, s] = jump(shown);
+      visual.style.transform = "";
+      cap.style.transform = "";
+      visual.style.clipPath = `inset(0 0 ${((1 - u) * (1920 - from)).toFixed(1)}px 0)`;
+      footage.hidden = u >= 1;
+      if (u < 1) person.style.transform = `translate(${dx + (R.face_x || 0)}px, ${dy + faceShift({ place: "split", seam: from })}px) scale(${s})`;
+    }
+  }
+
   function render() {
     const i = indexAt(t);
     if (i !== shown) show(i);
+    enterFx();
     syncClip();
     if (playing) prime(i);
     showCaption(beats[i]);
