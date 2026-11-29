@@ -111,6 +111,7 @@ Each drop goes deep on a single craft.
 | [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
 | [charles-print-stamps](skills/drops/charles-print-stamps/) | You want a postage stamp, or a set of them, that looks printed: real perforations, live type, a picture cropped to mean something, and foil, chrome or a blind emboss when you ask |
 | [charles-print-botanical](skills/drops/charles-print-botanical/) | You want a stamp or poster made from real botanical plates of the 1600s to 1800s, cropped hard on bone paper, with small serif type and words that are true of the plant |
+| [charles-print-neo-swiss](skills/drops/charles-print-neo-swiss/) | You want a neo-Swiss poster or label stamp: a real black-and-white photograph or a grainy gradient, a heavy grotesk headline, one hot colour, small type taken from the record and checked Japanese |
 
 ### [Editing](skills/editing/): how I make my reels
 

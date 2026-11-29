@@ -1,0 +1,70 @@
+{
+  "note": "Open-licence faces, fetched on first use into the cache (~/.cache/charles-print/fonts) with their licence files. Pinned to one commit of github.com/google/fonts so every machine gets the same files.",
+  "base": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/",
+  "faces": {
+    "archivo": {
+      "family": "Archivo",
+      "role": "Grotesk with a width axis: compressed black headlines and denominations (wdth 62), bold labels (wdth 100), wide black words (wdth 125).",
+      "licence": "OFL-1.1",
+      "dir": "archivo",
+      "files": [
+        { "file": "Archivo[wdth,wght].ttf", "style": "normal", "weight": "100 900", "stretch": "62% 125%" },
+        { "file": "Archivo-Italic[wdth,wght].ttf", "style": "italic", "weight": "100 900", "stretch": "62% 125%" }
+      ]
+    },
+    "anton": {
+      "family": "Anton",
+      "role": "One-weight ultra-condensed poster grotesk for a single giant word.",
+      "licence": "OFL-1.1",
+      "dir": "anton",
+      "files": [{ "file": "Anton-Regular.ttf", "style": "normal", "weight": "400" }]
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "role": "Mono small type: lists, coordinates, numbering. Slashed zero.",
+      "licence": "OFL-1.1",
+      "dir": "jetbrainsmono",
+      "files": [
+        { "file": "JetBrainsMono[wght].ttf", "style": "normal", "weight": "100 800" },
+        { "file": "JetBrainsMono-Italic[wght].ttf", "style": "italic", "weight": "100 800" }
+      ]
+    },
+    "newsreader": {
+      "family": "Newsreader",
+      "role": "High-contrast transitional serif with an optical-size axis: stamp titles and denominations, roman and italic.",
+      "licence": "OFL-1.1",
+      "dir": "newsreader",
+      "files": [
+        { "file": "Newsreader[opsz,wght].ttf", "style": "normal", "weight": "200 800" },
+        { "file": "Newsreader-Italic[opsz,wght].ttf", "style": "italic", "weight": "200 800" }
+      ]
+    },
+    "cormorant": {
+      "family": "Cormorant Garamond",
+      "role": "Light sharp Garamond: letterspaced small capitals, old-style numerals, binomial names in italic.",
+      "licence": "OFL-1.1",
+      "dir": "cormorantgaramond",
+      "files": [
+        { "file": "CormorantGaramond[wght].ttf", "style": "normal", "weight": "300 700" },
+        { "file": "CormorantGaramond-Italic[wght].ttf", "style": "italic", "weight": "300 700" }
+      ]
+    },
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "role": "Japanese gothic, to Black: the big vertical or horizontal Japanese word on bilingual pieces.",
+      "licence": "OFL-1.1",
+      "dir": "notosansjp",
+      "files": [{ "file": "NotoSansJP[wght].ttf", "style": "normal", "weight": "100 900" }]
+    },
+    "shippori-mincho": {
+      "family": "Shippori Mincho",
+      "role": "Japanese mincho for small vertical lines and seals.",
+      "licence": "OFL-1.1",
+      "dir": "shipporimincho",
+      "files": [
+        { "file": "ShipporiMincho-Regular.ttf", "style": "normal", "weight": "400" },
+        { "file": "ShipporiMincho-Bold.ttf", "style": "normal", "weight": "700" }
+      ]
+    }
+  }
+}
