@@ -16,6 +16,12 @@ Instagram DM on their phone, looking for one skill, so the READMEs come first an
   Nov 2026). claude-editing keeps no copies or links of these skills (Charles, 20 Nov 2026), so an edit made from any
   session lands in this repo: commit and push it from here. claude-editing's tools run some kits straight from this
   clone, at `../charles-skills/skills/<shelf>/<name>/`.
+- Each of Charles' Macs (his laptop and the Mac mini) keeps its clone current by itself. `scripts/install-auto-update.sh`,
+  run once per Mac, has launchd run `scripts/auto-update.sh` hourly and at login (fast-forward to origin/main, then
+  relink design, editing and qol), and adds a SessionStart hook that warns in every Claude Code session once the pull
+  has been stuck for 3 hours. It never commits, stashes or discards anyone's work, so an uncommitted edit that clashes
+  with new commits stops every update on that Mac until someone commits it: one did for five days in Nov 2026. Commit
+  and push your own changes as soon as they work, and never leave this clone on another branch.
 
 ## Adding, moving or renaming a skill
 
