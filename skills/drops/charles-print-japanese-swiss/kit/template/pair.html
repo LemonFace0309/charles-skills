@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-fonts="newsreader" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>se-tenant pair</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<style>
+  /* A se-tenant pair: two different stamps still joined, one gutter of holes between them. A pair is one idea told
+     twice: the second stamp answers the first (before and after, shut and open, the other half).
+     The sheet is 904 x 670 on the 1080 x 1350 ground (84% wide, 50% tall). Each <print-cell> is one
+     452 x 670 stamp: position inside it. Picture on top, a band of bare paper under it for the type: the layout for
+     pictures that are dense edge to edge. Fix the grid; vary only the picture, the title and the value. Use ONE
+     data-zoom for every cell when the crops come from one plate. */
+  :root { --ink: oklch(0.21 0.025 70); --ground: #F2EADD; }
+  #sheet { left: 88px; top: 340px; }
+  .keyline { left: 26px; top: 26px; width: 400px; height: 618px; opacity: 0.7; }
+  .picture { left: 27px; top: 27px; width: 398px; height: 517px; overflow: hidden; }
+  .band { left: 26px; top: 544px; width: 400px; border-top: 1px solid currentColor; opacity: 0.7; }
+  .title { left: 40px; top: 558px; font-size: 40px; line-height: 1; letter-spacing: -0.022em; font-variation-settings: "opsz" 72; }
+  .value { right: 40px; top: 558px; text-align: right; font-size: 40px; line-height: 1; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+  .value sup { font-size: 0.48em; vertical-align: 0.72em; margin-left: 0.05em; }
+  .tiny { font-size: 11px; line-height: 1.7; letter-spacing: 0.26em; font-variation-settings: "opsz" 8; font-weight: 500; }
+  .cap { left: 41px; top: 604px; }
+</style>
+</head>
+<body>
+<print-canvas w="1080" h="1350" ground="var(--ground)">
+  <print-stamp id="sheet" w="904" h="670" cols="2" perf="28" hole="0.58" paper="#F3EAD9" shadow="soft">
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="2" data-at="50% 50%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div><div class="band ink-clean" data-step="5" data-layer="ornaments"></div>
+      <h1 class="title serif ink" data-step="3" data-layer="headline">First</h1>
+      <div class="value serif ink lining" data-step="3" data-layer="headline">10<sup>¢</sup></div>
+      <p class="cap tiny serif ink caps" data-step="4" data-layer="small">What it is</p>
+    </print-cell>
+    <print-cell>
+      <div class="picture" data-step="1" data-layer="picture"><!-- <img class="plate" src="pic/plate.png" alt="" data-focus="0.5 0.5" data-zoom="2" data-at="50% 50%"> --></div>
+      <div class="keyline ink-clean" data-step="5" data-layer="ornaments"></div><div class="band ink-clean" data-step="5" data-layer="ornaments"></div>
+      <h1 class="title serif ink" data-step="3" data-layer="headline">Second</h1>
+      <div class="value serif ink lining" data-step="3" data-layer="headline">20<sup>¢</sup></div>
+      <p class="cap tiny serif ink caps" data-step="4" data-layer="small">Where it comes from</p>
+    </print-cell>
+  </print-stamp>
+  <print-grain amount="0.05" size="1" data-step="6" data-layer="texture"></print-grain>
+</print-canvas>
+</body>
+</html>

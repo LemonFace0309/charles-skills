@@ -60,7 +60,8 @@
         "./skills/drops/charles-app-audit",
         "./skills/drops/charles-print-stamps",
         "./skills/drops/charles-print-botanical",
-        "./skills/drops/charles-print-neo-swiss"
+        "./skills/drops/charles-print-neo-swiss",
+        "./skills/drops/charles-print-japanese-swiss"
       ]
     }
   ]

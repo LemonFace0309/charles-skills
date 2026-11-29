@@ -12,6 +12,7 @@ Specialist skills that each go deep on a single craft.
 | [charles-print-stamps](charles-print-stamps/) | You want a postage stamp, or a set of them, that looks printed: real perforations, live type, a picture cropped to mean something, and foil, chrome or a blind emboss when you ask |
 | [charles-print-botanical](charles-print-botanical/) | You want a stamp or poster made from real botanical plates of the 1600s to 1800s, cropped hard on bone paper, with small serif type and words that are true of the plant |
 | [charles-print-neo-swiss](charles-print-neo-swiss/) | You want a neo-Swiss poster or label stamp: a real black-and-white photograph or a grainy gradient, a heavy grotesk headline, one hot colour, small type taken from the record and checked Japanese |
+| [charles-print-japanese-swiss](charles-print-japanese-swiss/) | You want a Japanese Swiss poster or stamp: a real photograph or ink landscape, one red sun, bone and black, checked vertical Japanese and true facts in small type |
 
 Install one with `npx skills add LemonFace0309/charles-skills --skill <name>`, or the whole shelf in Claude Code:
 
