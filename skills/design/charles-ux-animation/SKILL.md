@@ -210,12 +210,10 @@ Longer text?
       → cross-fade in place, old and new at once, 200ms, through a 4px blur.
 ```
 
-- **Roll per digit.** Compare the old and new text from the right, ones with ones, and animate only the characters that changed. The rest hold still. Why: rolling every digit hides which part changed.
-- **The value sets the direction, never the digit.** When the value grows, every changed digit rises: the old one leaves upward and the new one comes up from below. That includes a 9 → 0 carry and a clock going from 12:45 to 1:00. When it shrinks, they fall. Why: the direction says "more" or "less", and a per-digit direction would send a carry the wrong way.
-- **Blur in transit, and never two at once.** The leaving digit blurs out and is gone by 70% of the roll, and the arriving one sharpens as it lands. Why: two sharp digits overlapping read as a glitch.
-- **Fixed cells, no clipping.** Every digit sits in a `tabular-nums` cell. Never clip the roll with `overflow: hidden`: the digit fades out past the line instead. When the number gains or loses a digit (9 → 10), the new one rolls in from empty and the others glide to their new places. Why: a hard edge cuts the blurred digit in half and turns the roll into a slot window.
-- **Fast changes overlap.** Every change starts at once, and a digit still leaving keeps leaving. Never queue rolls. A jump (0 → 1,284) rolls once from the old value to the new one, and never counts through the values between unless the control really passes them, like a dial under a finger.
-- **Morph the label that changed meaning.** The point of a text morph is that people notice the control now does something else (Follow → Following, Copy → Copied, Edit → Save). Never morph headings, body copy or anything people are reading.
+- **Only what changed moves.** A number compares old and new from the right, ones with ones, and rolls only the digits that differ; the rest hold still. Why: rolling every digit hides which part changed.
+- **The value sets the direction, never the digit.** When the value grows every changed digit rises, a 9 → 0 carry included; when it shrinks they fall. Why: the direction says "more" or "less", and a per-digit direction would send a carry the wrong way.
+- **Never queue.** Each change starts at once, and a digit still leaving keeps leaving. A jump (0 → 1,284) rolls once, and never counts through the values between unless the control really passes them, like a dial under a finger.
+- **Morph a label because its meaning changed,** so people notice the control now does something else. Never morph headings, body copy or anything being read.
 - **Screen readers get the whole text.** The animated characters are `aria-hidden`, with the full text beside them, visually hidden.
 
 ### Fluid interface
@@ -224,8 +222,7 @@ Treat the interface as one space where any element can become another. When a st
 
 ```
 Does an element in the old state have a counterpart in the new one?
-(the button that opens a form, the card that opens its detail, the tab under the highlight,
- the paste button that becomes Clear, the illustration that becomes the input)
+(the button that opens a form, the card that opens its detail, the highlight under the selected tab)
 ├── Yes → it becomes its counterpart: one element morphing its position, size, radius and fill
 │         (Motion's layoutId, or a shared view-transition-name), 300–400ms on a spring with no bounce.
 │         Its content fades through a 4px blur and never stretches ([fluid morphs](references/recipes.md#fluid-morphs)).
@@ -363,7 +360,7 @@ Run every check you can: if the page runs as it is (open the file, or use a dev 
 - [ ] **Paste messy input** into every field (spaces, dashes, a date written three ways). Each value is parsed and shown back clean, and nothing typed is lost.
 - [ ] **Finish every flow** once as a new person. Defaults are filled in, progress is visible, and the last screen says what happened.
 - [ ] **Change every number and label.** Step each number up, down, across a carry (99 → 100 → 99) and quickly. Only the changed digits move, all in the value's direction, nothing beside them shifts, and no digit is cut off. Morph each label both ways; its container's edge moves with the letters.
-- [ ] **Reduced motion** (`prefers-reduced-motion: reduce`; `useReducedMotion()` in Motion, or `<MotionConfig reducedMotion="user">` around the app, since its default is `"never"`): nothing moves, scales or rotates, and nothing autoplays. Opacity and colour changes stay, so a slide becomes a fade, a number roll and a morph become cross-fades in place, and the information still arrives with the change. Loops stop on their best frame (`animation-play-state: paused` with a negative `animation-delay`), a visual that explains a concept jumps between its key frames, smooth scrolling is off, an animated image falls back to a still (`<picture>` with a media query), and video waits for a play button. Every end state is the same as with motion on. The one thing that keeps moving is an indicator that work is still happening (a spinner, a progress bar), because a frozen spinner looks like a hang. Why: some people get sick from movement, but a fade still explains the change.
+- [ ] **Reduced motion** (`prefers-reduced-motion: reduce`; in Motion, `<MotionConfig reducedMotion="user">` around the app, since its default is `"never"`): nothing moves, scales or rotates, and nothing plays by itself (video, animated images, smooth scrolling). Opacity and colour changes stay, so a slide becomes a fade and a roll or a morph a cross-fade in place. A loop stops on its most telling frame. Every end state is the same as with motion on, and only an indicator of work in progress (a spinner, a progress bar) keeps moving, because a frozen one looks like a hang. Why: movement makes some people sick, but a fade still explains the change.
 - [ ] **Switch the theme.** No colour transitions fire across the page ([theme switch](references/recipes.md#theme-switch)).
 - [ ] **Tenth use:** run each animation at full speed as someone seeing it for the tenth time today. Cut or shorten the one that starts to feel slow.
 - [ ] **Fresh eyes:** never sign off an animation in the session that made it. Someone who didn't build it (a fresh agent, or you the next day) replays each one at full speed and names what feels off, and that gets fixed first. Why: whoever built it has watched it a hundred times and no longer sees its flaws.

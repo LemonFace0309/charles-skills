@@ -295,7 +295,7 @@ A per-digit blur roll. Build it in this order, because each step fixes what the 
 3. **Direction from the value.** Bigger: every changed character rises (the old one leaves upward, the new one comes up from below). Smaller: they fall.
 4. **Travel and blur.** Each travels 0.6em over 340ms on `cubic-bezier(0.33, 1, 0.68, 1)`. The leaving one blurs 0 → 0.1em and is fully transparent at 70% of the roll; the arriving one goes from 0.1em blur and opacity 0 to sharp and opaque.
 5. **Gaining or losing a digit.** The cell rolls in from empty, or out to empty, and the other cells glide to their new places over 220ms on the same curve as the number re-centers.
-6. **No clip, no queue.** No `overflow: hidden` on the cells or the line. A new change starts at once, and digits still leaving keep leaving.
+6. **No clip, no queue.** No `overflow: hidden` on the cells or the line: a hard edge cuts the blurred digit in half and turns the roll into a slot window. A new change starts at once, and digits still leaving keep leaving.
 7. **Reduced motion:** the changed characters cross-fade in place over 150ms, with no travel, blur or glide.
 8. **A number tied to a slider** rolls a step each time the thumb crosses one.
 9. **Screen readers get the final value once:** the cells are `aria-hidden`, and the visually hidden copy of the value sits in an `aria-live="polite"` region when the change matters to them.

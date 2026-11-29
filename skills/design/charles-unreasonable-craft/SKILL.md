@@ -74,7 +74,7 @@ Once the direction is set, go extremely deep on polish. This covers **everything
 
 - Every value should be chosen on purpose. No framework defaults left in by accident.
 - Every animation should have a purpose, a named principle, a tuned curve and duration, and a clean interruption path.
-- Design the transitions with the screens. Before laying out a second state, decide which element of the first becomes which in it (the button becomes the panel, the illustration becomes the input), then place and shape both so it can. A fluid interface is decided in the layout; charles-polish has the motion rules.
+- Design the transitions with the screens. Before laying out a second state, decide which element of the first becomes which in it (the card becomes its detail, the search icon becomes the field), then place and shape both so it can. A fluid interface is decided in the layout; charles-polish has the motion rules.
 - Consistency is the biggest sign of care. Anything that's the odd one out reads as a bug.
 
 **Copy: say less.** Cut redundancy. Every heading, label, and line of body text has to earn its place. If the design already says it, the text shouldn't repeat it. No subtitle that restates the title, no description that paraphrases the button, and no "feature" text that a visual already shows.
