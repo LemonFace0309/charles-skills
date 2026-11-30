@@ -43,8 +43,9 @@ measure a full-bleed picture's subject on `print.mjs grid`).
 
 | The sheet is carried by | The subject measures |
 | --- | --- |
-| a cut-out or lifted plate (a plant, a building, a figure) | 55 to 100% of the sheet's height, or 70% of its width for a wide subject; it covers 35 to 60% of the sheet |
+| a cut-out or lifted plate (a plant, a building, a figure) | 55 to 100% of the sheet's height, or 70% of its width for a wide subject; it covers 30 to 60% of the sheet (a spray or a hanging bunch has air in it and sits at the low end) |
 | a full-bleed photograph or painting | the whole sheet or a band 55 to 75% of the height; the subject inside it at least 45% of the sheet's height |
+| a wide subject that cannot be tall (an aircraft, a bridge, a horizon) | a band 36 to 45% of the height across the full width, under a NUMERAL or ONE WORD that is the peak instead |
 | a window (a slit, a panel, tiles) | the window 22 to 36% of the width and 80% of the height or more; or tiles over 70% of the sheet |
 | no picture: a numeral, a word, a gradient | the numeral's capitals 40% of the width or more; a gradient's turn a third to a half of the sheet wide |
 
@@ -72,12 +73,19 @@ What does the picture offer?
 ├── a picture in a panel or window
 │       → BREAK OUT: the subject crosses the panel's edge by 8 to 20% of the panel's width on one or two sides,
 │         into the margin where the title sits
+├── a picture that cannot leave its window (a strip of a painting, tiles)
+│       → MARK, drawn from the headline: a hairline in the hot colour from the headline's last word to the
+│         thing that word names, ending in a ring round it
 ├── a point of the photograph the idea is about (a summit, a hatch, a tether, a horizon)
 │       → MARK: one drawn mark sits exactly on it (a crosshair, a line traced over the thing in the hot colour)
 └── a glyph or numeral that is itself the peak
         → WOVEN: the subject passes in front of some strokes and behind others (two copies of the glyph, one
           under the picture and one over it clipped to where it should win)
 ```
+
+IN FRONT needs the subject to hide what is under it. A lifted plate is multiplied into the paper, so type shows
+through it: put a paper-coloured copy of the subject's filled outline between the type and the plate. Where both
+are one finish (foil over foil), cut the headline's own layer with a `clip-path` of the subject's outline instead.
 
 Say the meeting in one line before you render ("the cable runs in front of the C and the A"): which branch, which
 letters or which edge, how far. If you cannot say it, the poster does not have one yet.
@@ -119,14 +127,16 @@ The headline's form comes from the fact, then the size from the form.
 | ONE WORD | a name that is its own picture | 14 to 18% | 1, wall to wall inside the margins |
 | TWO WORDS | a name | 11 to 15%, the block 84 to 92% wide | 2, line pitch 1.0 to 1.13 x the cap height |
 | STATEMENT | a sentence that adds what the picture cannot show (a number, a consequence, a name), nine words at most | 5.5 to 7.5% | 3 or 4, line pitch 1.18 to 1.28 x |
-| NAME, lettered | a plant, a painting, a person, set in a serif | 5 to 7% | 1 or 2 |
+| NAME, lettered | a plant, a painting, a person, set in a serif | 5 to 8% on the cover; 12 to 14%, a word or two a line, when it stands alone on a flat field of the tall sheet | 1 to 3 |
 | GLYPH | one to five Japanese characters that are real content | each 14 to 40% of the width | a column or a row |
 
 - Second line (a name beside a glyph, a subtitle): 3 to 6%. Use it or do not; never two second lines.
 - Facts and credits: cap height 1.3 to 2.2% (14 to 24 px on the cover). The floor is 1.2%: smaller and a phone
   shows a grey bar.
-- The headline is 6 to 10 times the facts. Three or four sizes on a sheet, never more than five; two families plus
-  Japanese.
+- A headline in capitals is 6 to 10 times the facts; a lettered serif title is 4.5 to 6 times (its lowercase
+  already reads large beside small capitals). Three or four sizes on a sheet, never more than five; two families
+  plus Japanese.
+- Line pitch is given for capitals. Lowercase lines sit at 1.05 to 1.1 times the font size.
 - Tracking: grotesk headlines 0 to -0.02em, a display serif -0.02 to -0.035em, small capitals 0.2 to 0.3em, mono 0
   to 0.04em.
 
@@ -173,8 +183,9 @@ template: five posters of five subjects on one bone sheet with one grain were re
 | WASHI | an ink painting, a woodblock print | `color="oklch(0.915 0.03 78)" cloud="1.9" mottle="0.7" fibre="2" specks="0.5" hairs="3"` | `amount="0.05" size="2.4" clump="0.8"` |
 | BLACK | a night sky, foil, a picture that is mostly dark | `color="oklch(0.17 0.006 80)" cloud="1.2" mottle="1.2" specks="0.6" hairs="0.4"` | `amount="0.09" size="1.3"` |
 
-A look's own sheet rule wins where it names one (a flat colour, a gradient); then give the paper and the grain a
-`seed` of their own, so two sheets of one stock never carry the same clouds.
+A look's own sheet rule wins for the COLOUR where it names one (a paper colour, a flat ground, a gradient); the
+texture settings still come from this table. Give the paper and the grain a `seed` of their own, so two sheets of
+one stock never carry the same clouds.
 
 ## Words
 

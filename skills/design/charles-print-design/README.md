@@ -20,8 +20,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 - Reads your request, or a reference image, and picks one look: botanical plates, Japanese Swiss or neo-Swiss. It
   asks you once when two fit, and never blends them
-- Makes a poster unless you ask for a stamp. A stamp can be a single, a se-tenant pair, a strip, a block of four or
-  a cluster, with real perforations
+- Makes a poster unless you ask for a stamp. A botanical or Japanese Swiss poster is a cover: the subject fills the
+  sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
+  or a cluster, with real perforations
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
   Library) and credits it. Nothing is generated
 - Sets every word as live type, and fills the small type with facts you can check: the species in the crop, the
@@ -46,6 +47,12 @@ Three looks. The Sakurajima poster and both neo-Swiss posters were made by agent
 </p>
 
 Stamps: a pair that shows one lily shut and open, and an etching's own lines stamped in holographic foil.
+
+<p align="center">
+<img src="examples/portugal-quince.jpg" width="45%" alt="A botanical cover poster on bone paper: Redouté's quince branch with one whole fruit and one cut across to show its five seed cells, titled Portugal quince, with the plate's imprint and volume mark in small serif type">
+</p>
+
+A botanical cover poster, made by an agent that had only the skill. A blind judge ranked it first of six.
 
 ## Try it
 
@@ -82,4 +89,6 @@ Commons). J. L. Prévost, *Collection des fleurs et des fruits*, Paris 1805, and
 1690 (both Cleveland Museum of Art, CC0), with a hoverfly from Jacob Hoefnagel's *Diversae insectarum volatilium
 icones*, 1630 (Rijksmuseum, public domain). *Lilium tigrinum splendens* from *Flore des serres et des jardins de
 l'Europe*, vol. 19, Ghent 1873 (Missouri Botanical Garden, via the Biodiversity Heritage Library; public domain).
-The Kind of Blue poster uses no picture: its timings are those printed on Columbia CL 1355, 1959.
+The Kind of Blue poster uses no picture: its timings are those printed on Columbia CL 1355, 1959. The quince is
+P. J. Redouté's *Cydonia communis* from the *Nouveau Duhamel*, vol. 4, Paris 1809 (New York Public Library, via
+Wikimedia Commons; public domain).
