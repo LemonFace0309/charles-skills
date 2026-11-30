@@ -1,7 +1,7 @@
 ---
 name: charles-print-design
-description: "Makes posters and postage stamps that look printed, from real plates and photographs with live type: botanical plates, Japanese Swiss (a red sun, vertical Japanese) or neo-Swiss (grotesk, grainy gradients), with foil, chrome, glass or emboss when asked. Use for a botanical, Japanese, Swiss or brutalist poster, a stamp, a stamp set or a foil stamp. Witty brand posters are charles-create-posters."
-compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the Japanese Swiss tools. Pictures, fonts and study references are fetched from the network on first use."
+description: "Makes posters and postage stamps that look printed, from real plates and photographs with live type: botanical plates, space age (NASA photos), Japanese Swiss (a red sun) or neo-Swiss (grotesk, grain), with foil, chrome, glass or emboss on request. Use for a botanical, space, Japanese, Swiss or brutalist poster, a stamp, a stamp set or a foil stamp. Witty brand posters are charles-create-posters."
+compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the Japanese Swiss and space-age tools. Pictures, fonts and study references are fetched from the network on first use."
 ---
 
 # Goal
@@ -36,8 +36,8 @@ What object did they ask for?
 ```
 
 - **POSTER:** the look's own reference carries its poster steps. Ask for the size only if they will print it; the
-  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed. A Japanese Swiss or
-  botanical poster is a cover poster as well: its sheet, how large the subject is, where headline and picture
+  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed. A Japanese Swiss,
+  botanical or space age poster is a cover poster as well: its sheet, how large the subject is, where headline and picture
   meet, its type sizes and what its render must show are in [references/poster.md](references/poster.md), and its
   default sheet is that page's cover, 1080 x 1440. A botanical poster also has its own compose tree and type
   table at sheet size: [references/botanical-poster.md](references/botanical-poster.md).
@@ -51,6 +51,7 @@ Match their words and their subject, top to bottom. The first row that fits wins
 | They say, or the subject is | Look | Read |
 | --- | --- | --- |
 | flowers, plants, fruit, fungi, insects, herbarium, garden, "botanical" | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face; a stamp, a set or a poster | [references/botanical.md](references/botanical.md) |
+| space, the Moon, orbit, rockets, astronauts, NASA, "space age" | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them; a poster (this look's stamps have not passed their rounds: for a stamp, say so and offer the poster) | [references/space-age.md](references/space-age.md) |
 | Japan, a red sun, Japanese words, kanji, Kamekura, ink landscape, "Japanese Swiss" | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts; a poster, a tutorial poster in steps or a stamp pair | [references/japanese-swiss.md](references/japanese-swiss.md) |
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients, a studio or event poster, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [references/neo-swiss.md](references/neo-swiss.md) |
 
@@ -89,7 +90,7 @@ exactly these, and walk them in this order:
 | --- | --- | --- |
 | A poster in a look | the look's reference | its steps, first to last |
 | A botanical poster | botanical.md, botanical-poster.md, poster.md | botanical.md's steps for the idea, the plate, its preparation and its colours; then botanical-poster.md in place of its compose step and its type table, to poster.md's numbers; then render and poster.md's checks |
-| A Japanese Swiss poster | japanese-swiss.md, poster.md | the look's steps for subject, picture and its preparation; then the poster's sheet, peak, presence and meeting (poster.md, with the look's poster steps deciding how); then the look's colours, type and words at poster.md's sizes; then render and poster.md's checks |
+| A Japanese Swiss or space age poster | the look's reference, poster.md | the look's steps for subject, picture and its preparation; then the poster's sheet, peak, presence and meeting (poster.md, with the look's poster steps deciding how); then the look's colours, type and words at poster.md's sizes; then render and poster.md's checks |
 | A stamp in a look | the look's reference, stamp-steps.md, stamp.md | the look's steps for subject, picture and its preparation; then stamp-steps.md's form, issue, shape and ground; then compose (the look's tree says what to keep of the picture, stamp-steps.md places it and hangs the type); then the look's colours, type and words; then stamp-steps.md's render, finish and checks |
 | A stamp with no look | stamp-steps.md, stamp.md | its steps, with their artwork as the picture |
 | Any piece with a finish | finishes.md as well | its recipe overrules the look's paper, ink and colour rules for whatever takes the finish |

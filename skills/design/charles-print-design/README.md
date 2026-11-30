@@ -18,9 +18,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look: botanical plates, Japanese Swiss or neo-Swiss. It
+- Reads your request, or a reference image, and picks one look: botanical plates, space age, Japanese Swiss or neo-Swiss. It
   asks you once when two fit, and never blends them
-- Makes a poster unless you ask for a stamp. A botanical or Japanese Swiss poster is a cover: the subject fills the
+- Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
   or a cluster, with real perforations
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
@@ -53,6 +53,14 @@ Stamps: a pair that shows one lily shut and open, and an etching's own lines sta
 </p>
 
 A botanical cover poster, made by an agent that had only the skill. A blind judge ranked it first of six.
+
+<p align="center">
+<img src="examples/saturn-v.jpg" width="30%" alt="A tall space age poster on black: the Apollo 11 Saturn V on its pad in bone ink with the launch tower printed in vermilion, SATURN V set vertically up the tower's edge, and four lines of facts above it">
+<img src="examples/untethered.jpg" width="30%" alt="A tall space age poster on black: Bruce McCandless floating free in bone ink above the Earth printed in its own blue, UNTETHERED set vertically beside him, three lines of facts at the top">
+</p>
+
+Space age: NASA's own photographs, one second ink taken from the subject. Both were made by agents that had only the
+skill, and each ranked first of six with a blind judge.
 
 ## Try it
 
@@ -91,4 +99,5 @@ icones*, 1630 (Rijksmuseum, public domain). *Lilium tigrinum splendens* from *Fl
 l'Europe*, vol. 19, Ghent 1873 (Missouri Botanical Garden, via the Biodiversity Heritage Library; public domain).
 The Kind of Blue poster uses no picture: its timings are those printed on Columbia CL 1355, 1959. The quince is
 P. J. Redouté's *Cydonia communis* from the *Nouveau Duhamel*, vol. 4, Paris 1809 (New York Public Library, via
-Wikimedia Commons; public domain).
+Wikimedia Commons; public domain). The Saturn V is NASA S69-38661, the Apollo 11 countdown demonstration test, 1969;
+the astronaut is NASA S84-27017, Bruce McCandless II on STS-41B, 7 February 1984 (both public domain).

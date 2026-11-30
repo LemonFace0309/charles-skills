@@ -61,7 +61,9 @@ Picture and headline meet once, and one is clearly in front.
 What does the picture offer?
 ├── a cut-out with a clean outline (a tower, a stem, a mountain, a figure)
 │       → IN FRONT: the subject stands over the headline and hides 10 to 25% of one word; every letter still
-│         reads. Put the headline under the picture in the page's order, never a mask painted by hand.
+│         reads. It crosses the word from a side or through it, hiding parts of two or three letters; it never
+│         shaves a whole line's feet or tops level (a judge: "it looks like an error, not an overlap"). Put the
+│         headline under the picture in the page's order, never a mask painted by hand.
 ├── a colour plate whose pale parts touch its own paper (a white stem, a pale bloom: a cut-out would lose them)
 │       → PRINTED OVER: lift the plate and let its DARK or line parts multiply over 10 to 25% of one word set in a
 │         pale tint (lightness 0.82 or more). Never a mid-tone word under a mid-tone part of the plate: a red
@@ -78,6 +80,10 @@ What does the picture offer?
 │         thing that word names, ending in a ring round it
 ├── a point of the photograph the idea is about (a summit, a hatch, a tether, a horizon)
 │       → MARK: one drawn mark sits exactly on it (a crosshair, a line traced over the thing in the hot colour)
+├── a drawn shape that is the peak (a sun, a disc)
+│       → BEHIND: the subject stands in front of the shape and crosses its rim; the headline clears both. The
+│         shape prints opaque under a paper-coloured copy of the subject's outline, never multiplied through it
+│         (ink over a red disc printed as mud)
 └── a glyph or numeral that is itself the peak
         → WOVEN: the subject passes in front of some strokes and behind others (two copies of the glyph, one
           under the picture and one over it clipped to where it should win)
@@ -91,6 +97,8 @@ Say the meeting in one line before you render ("the cable runs in front of the C
 letters or which edge, how far. If you cannot say it, the poster does not have one yet.
 
 Never a tangent: the two overlap by at least 8% of the headline's height or clear each other by 3% of the width.
+A hairline of the picture (a mast, a wire, a stem under 1% of the width) crossing a letter is a tangent too: it
+"looks accidental". The meeting is made with the subject's mass; move the type until every hairline clears it.
 Why: this is the largest measured difference between the approved posters and a tidy layout. A headline alone in
 its own band above a picture in its own box is the layout every judge called a template.
 
@@ -99,7 +107,8 @@ its own band above a picture in its own box is the layout every judge called a t
 Every edge of the sheet, and of any panel, clears the art by 3% of the width or cuts through its mass. Never a tip
 (a leaf point, a wing, a finger, the top of a sphere) nicked by an edge: the render names each one and how far to
 move. A subject that is larger than its box is cut on two or three sides on purpose. No image box: a photograph
-ends at the sheet's edge, a skyline, a window with an idea, or fades into the sheet's own field. Why: "a tight
+ends at the sheet's edge, a skyline, a window with an idea, or fades into the sheet's own field. A band's two long
+edges end the same way, both cut or both faded: one hard edge and one soft one "reads as a soft paste". Why: "a tight
 image box, not a decided bleed" was named on every piece that had one.
 
 ## Where the type goes
@@ -140,6 +149,10 @@ The headline's form comes from the fact, then the size from the form.
 - Tracking: grotesk headlines 0 to -0.02em, a display serif -0.02 to -0.035em, small capitals 0.2 to 0.3em, mono 0
   to 0.04em.
 
+Big type takes one of two inks and no third: solid (`ink`, or `knock ink` for light type) or the kit's letterpress
+(`ink-press`) only on capitals over 10% of the width, where its mottle reads as ink. On a serif title, on lowercase
+and on anything under 10% the mottle reads as "a texture fill" or "a filter preset": two posters lost places to it.
+
 Why the forms: a headline chosen by habit gave ten sheets one voice. Chosen from the fact, a height becomes a
 numeral and a sentence stays a sentence, and no two subjects share a skeleton.
 
@@ -156,7 +169,7 @@ What a cover carries in place of a stamp's value, issuer and cancellation. Each 
 | --- | --- | --- |
 | A number | says which, or how many | the subject's own number with its unit, or a plate, frame or catalogue number from the record. Never "01" for a series that does not exist |
 | A facts block | the record in three to five lines | one line a fact, in the look's small type, hung from a margin |
-| A drawn fact | makes one fact visible | a timeline to scale, a scale bar with true units, a cross-section, a path traced on the picture, a diagram |
+| A drawn fact | makes one fact visible | a timeline to scale, a scale bar with true units, a cross-section, a path traced on the picture, a diagram. It runs the way its quantity runs (a height stands, a distance lies, time reads left to right), names its unit and both of its ends, and is 2% of the width or more in its smallest type. A shape that needs a caption to be understood is not a drawn fact: delete it |
 | A credit line | who made the picture, when, where it is kept | one line at the foot, the smallest size |
 | Marks | point at something | at most three ornaments (`<print-orn>`), each alone in its own space and each pointing at or measuring a real thing |
 | A barcode | closes a label-like sheet | `<print-barcode>` holding a real identifier (the frame number, the accession number) |
