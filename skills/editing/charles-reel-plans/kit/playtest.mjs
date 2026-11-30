@@ -42,7 +42,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
 
 async function open(wholeFiles) {
-  const launch = { headless: true, args: ["--autoplay-policy=no-user-gesture-required"] };
+  // Chrome plays into its own silent output, which keeps time whatever the computer's sound device is: on 30 Nov 2026
+  // the Mac mini's default output was a remote-desktop app's virtual device whose clock stood still, so the music never
+  // advanced and the reel (which follows the music's clock) never left 0.00 s. The test is of the page, not the speakers.
+  const launch = { headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--disable-audio-output"] };
   const browser = await chromium.launch(process.env.CHROME_PATH ? { ...launch, executablePath: process.env.CHROME_PATH }
     : { ...launch, channel: "chrome" });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
