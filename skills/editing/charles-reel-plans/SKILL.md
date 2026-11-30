@@ -27,9 +27,9 @@ In the video's folder: `videos/<video>/` copied from `templates/video/` when the
 | `assets/<dir>/<group>/` | The real images, with `sources.json` beside them | The kit, the edit and the credits |
 | `research/` | `REFERENCE.md` (the teardown), the research notes, `ASSET-BRIEF.md` | You, and the next video in the format |
 | `README.md` | The brief, the files, the published link, the caption ready to paste, what's checked | Everyone |
-| The published page | The player: the reel over its music, a little short of the window's height, a play bar with full screen at its end, the **Safe area** and **Instagram UI** toggles, and the music under them. Then **Script** (SCRIPT.md as written, each line jumping the reel there), **Caption** (each option with Copy), **Assets** (each asset as the reel shows it, with its source and licence) and **References** (every post, reel and video the plan came from, linked, with what it gave this video) | Charles, on his phone |
+| The published page | The player: the reel over its music, a little short of the window's height, a play bar with a **1×/2×** speed toggle and full screen at its end, the **Safe area** and **Instagram UI** toggles, and the music under them. Then **Script** (SCRIPT.md as written, each line jumping the reel there), **Caption** (each option with Copy), **Assets** (each asset as the reel shows it, with its source and licence) and **References** (every post, reel and video the plan came from, linked, with what it gave this video) | Charles, on his phone |
 
-`kit/page/` builds exactly that page. Never add panels, labels or menus around the player: clutter there is what made the early pages hard to judge, while the sections and both toggles are what he uses.
+`kit/page/` builds exactly that page. Never add panels, labels or menus around the player: clutter there is what made the early pages hard to judge, while the sections, both toggles and the speed toggle are what he uses.
 
 # Where the look comes from
 

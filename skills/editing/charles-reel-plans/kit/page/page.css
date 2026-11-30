@@ -1,5 +1,5 @@
-/* The reel plan page: the player (the reel, a play bar with full screen, the Safe area and Instagram UI toggles and the
-   music, nothing else around it), then the script, the caption options, the assets and the references. Dark on purpose, like a phone in a dark room, so the reel reads as it will on
+/* The reel plan page: the player (the reel, a play bar with a 1x/2x speed toggle and full screen, the Safe area and
+   Instagram UI toggles and the music, nothing else around it), then the script, the caption options, the assets and the references. Dark on purpose, like a phone in a dark room, so the reel reads as it will on
    Instagram; the only accent is the list's orange. The reel itself (1080x1920) is laid out on the edit's grid and scaled
    to the phone, so what plays is where the edit will put it. Fonts the reel needs come inlined in the data. */
 
@@ -111,6 +111,14 @@ body.buffering .loading { opacity: 1; transition-delay: 300ms; }
   width: 32px; height: 32px; margin-right: -4px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
 }
 .bar .full-btn:hover { background: var(--surface); }
+/* 1× or 2×, one toggle, so a plan can be reviewed in half the time. The width holds still when the number changes. */
+.bar .speed-btn {
+  flex: none; min-width: 36px; height: 28px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.bar .speed-btn:hover { background: var(--surface); color: var(--text); }
+.bar .speed-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .full-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .full-btn .i-exit, .full .full-btn .i-full { display: none; }
 .full .full-btn .i-exit { display: block; }

@@ -207,6 +207,7 @@
   let t = 0;
   let playing = false;
   let lastTs = null;
+  let rate = 1;                        // 1 or 2: the speed toggle in the play bar ("so I can review these faster")
   let shown = -1;
   let shownCard = null;
   const total = V.total;
@@ -307,6 +308,7 @@
       vid.seekAt = now;
       try { vid.currentTime = want; } catch { /* not seekable until its metadata loads; loadedmetadata syncs again */ }
     }
+    if (vid.playbackRate !== rate) { vid.defaultPlaybackRate = rate; vid.playbackRate = rate; }
     if (run && vid.paused && vid.readyState >= 3) vid.play().catch(() => {});
     if (!run && !vid.paused) vid.pause();
   }
@@ -614,14 +616,14 @@
         // The music is far behind the reel: a seek it didn't take started it over. The reel keeps its place, and the
         // music is sent back to it at most once a second, instead of the reel going back to the start with it.
         // Twice at most: on a host that can't seek and no copy in memory, each try would start the music over again.
-        t += dt;
+        t += dt * rate;
         if (musicRetries < 2 && performance.now() - musicSeekAt > 1000) { musicRetries += 1; syncAudio(true); }
       } else {
         musicRetries = 0;
-        t = gap < 0 ? t + dt * 0.5 : heard;
+        t = gap < 0 ? t + dt * 0.5 * rate : heard;
       }
     } else if (!(waitingSince != null && ts - waitingSince < 1500)) {
-      t += dt;
+      t += dt * rate;
     }
     if (t >= total + HOLD) {
       t = 0;
@@ -688,6 +690,25 @@
   }
   optSafe.addEventListener("change", () => { $("#safe").hidden = !optSafe.checked; });
   optIg.addEventListener("change", () => { $("#ig").hidden = !optIg.checked; });
+
+  // 1× or 2×. The music keeps the reel's time, so it plays at the speed (its pitch held) and the clock follows it; each
+  // clip is set to the same speed in syncClip. A media element's speed goes back to its default when its file changes
+  // (the music's copy in memory goes in on a pause), so the default is set too.
+  const speedBtn = $("#speed");
+  function setRate(r) {
+    rate = r;
+    if (audio) {
+      audio.preservesPitch = true;
+      audio.defaultPlaybackRate = r;
+      audio.playbackRate = r;
+    }
+    clipEls.forEach((vid) => { vid.defaultPlaybackRate = r; vid.playbackRate = r; });
+    speedBtn.textContent = `${r}×`;
+    speedBtn.setAttribute("aria-pressed", String(r !== 1));
+    speedBtn.setAttribute("aria-label", r === 1 ? "Play at 2× speed" : "Play at normal speed");
+    syncClip(true);
+  }
+  speedBtn.addEventListener("click", () => setRate(rate === 1 ? 2 : 1));
 
   // Full screen: the browser's own where the page may use it, and otherwise the player filling the page's window, which
   // is all an iPhone allows (it only puts a bare <video> full screen).
@@ -907,6 +928,7 @@
   const params = new URLSearchParams(location.search);
   if (params.get("ig") === "1") { optIg.checked = true; $("#ig").hidden = false; }
   if (params.get("safe") === "1") { optSafe.checked = true; $("#safe").hidden = false; }
+  if (params.get("speed") === "2") setRate(2);
   render();
   if (params.has("solo")) {
     document.body.classList.add("solo", "started");

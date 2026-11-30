@@ -8,6 +8,7 @@
 //    clock, whether the music played, and how many files came into memory.
 // 2. Serves whole files to range requests, as a host without byte ranges does, and checks that pause, play and a jump
 //    to a later script line (--line, counted from 1; two thirds of the way in by default) carry on instead of starting over.
+// 3. Presses the 2× toggle once the files are in, and checks that the reel, its music and its clips all run at 2×.
 // It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and playwright-core, found from the video
 // folder, the folder you run it from, or this kit (`npm install --prefix <skill>/kit playwright-core` when none has it).
 import { createRequire } from "node:module";
@@ -177,6 +178,46 @@ const state = (page) => page.evaluate(() => {
   console.log(`whole files: playing ${a.t.toFixed(2)} s, paused at ${b.t.toFixed(2)}, playing again ${c.t.toFixed(2)} `
     + `(${c.t > b.t ? "carried on" : "STARTED OVER"}); ${jump}`);
   if (!(c.t > b.t)) failures.push("pause and play started the reel over");
+  await browser.close();
+}
+
+// 3. The 2× toggle: once the files are in, the reel, its music and its clips all run at twice the speed
+{
+  const { browser, page } = await open(false);
+  const s0 = await state(page);
+  const t0 = Date.now();
+  for (let s = s0; Date.now() - t0 < (3 * s0.total + 6) * 1000; s = await state(page)) {
+    const [inMem, files] = (s.mem.match(/(\d+)\/(\d+)/) || []).slice(1).map(Number);
+    if (files && inMem >= files) break;
+    await sleep(250);
+  }
+  await page.click("#speed");
+  await page.click("#play");
+  await sleep(1500);                                   // the music's start, which the reel waits up to 1.5 s for
+  const a = await state(page), wa = Date.now();
+  const drifts = [];
+  for (let k = 0; k < 16; k += 1) {
+    await sleep(250);
+    const s = await state(page);
+    if (s.drift != null && s.t - s.beats[s.i].start > 0.5) drifts.push(s.drift);
+    if (s.t >= s.total - 0.5) break;
+  }
+  const b = await state(page), wb = Date.now();
+  const speed = (b.t - a.t) / ((wb - wa) / 1000);
+  const media = await page.evaluate(() => ({
+    music: (document.querySelector("audio") || {}).playbackRate ?? null,
+    clips: [...document.querySelectorAll("video")].filter((v) => v.src && !v.closest(".sheets, dialog")).map((v) => v.playbackRate),
+    label: document.querySelector("#speed").textContent }));
+  drifts.sort((x, y) => x - y);
+  const med = drifts.length ? drifts[Math.floor(drifts.length / 2)] : null;
+  console.log(`2× toggle: the button reads ${media.label}; the reel ran ${speed.toFixed(2)}× real time from ${a.t.toFixed(2)} to ${b.t.toFixed(2)} s; `
+    + `music at ${media.music ?? "none"}×, clips at ${[...new Set(media.clips)].join("/") || "none"}×`
+    + (med != null ? `; clip median ${med.toFixed(3)} s off the clock` : ""));
+  if (media.label !== "2×") failures.push(`the speed button reads ${media.label} after one press`);
+  if (!(speed > 1.6 && speed < 2.4)) failures.push(`at 2× the reel ran ${speed.toFixed(2)}× real time`);
+  if (media.music != null && media.music !== 2) failures.push(`at 2× the music played at ${media.music}×`);
+  if (media.clips.some((r) => r !== 2)) failures.push("at 2× a clip played at another speed");
+  if (med != null && med > 0.25) failures.push(`at 2× the clips ran ${med.toFixed(2)} s off the reel's clock`);
   await browser.close();
 }
 
