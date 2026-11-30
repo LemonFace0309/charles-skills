@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "design",
-      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots",
+      "description": "Make UI look designed and feel finished: unslop, polish, motion that feels right, award-level craft, colour critique and App Store screenshots, plus posters and stamps that look printed",
       "source": "./",
       "strict": false,
       "skills": [
@@ -19,7 +19,8 @@
         "./skills/design/charles-ux-animation",
         "./skills/design/charles-unreasonable-craft",
         "./skills/design/charles-store-screenshots",
-        "./skills/design/charles-color-analysis"
+        "./skills/design/charles-color-analysis",
+        "./skills/design/charles-print-design"
       ]
     },
     {
@@ -57,12 +58,7 @@
         "./skills/drops/charles-design-tips",
         "./skills/drops/charles-design-laws",
         "./skills/drops/charles-create-posters",
-        "./skills/drops/charles-app-audit",
-        "./skills/drops/charles-print-design",
-        "./skills/drops/charles-print-stamps",
-        "./skills/drops/charles-print-botanical",
-        "./skills/drops/charles-print-neo-swiss",
-        "./skills/drops/charles-print-japanese-swiss"
+        "./skills/drops/charles-app-audit"
       ]
     }
   ]

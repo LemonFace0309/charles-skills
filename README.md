@@ -97,6 +97,7 @@ charles-ux-animation is the most requested skill I have: people have commented M
 | [charles-color-analysis](skills/design/charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
 | [charles-unreasonable-craft](skills/design/charles-unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
 | [charles-store-screenshots](skills/design/charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
+| [charles-print-design](skills/design/charles-print-design/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, Japanese Swiss or neo-Swiss look, with foil when you ask |
 
 ### [Drops](skills/drops/): specialist skills, one craft each
 
@@ -109,11 +110,6 @@ Each drop goes deep on a single craft.
 | [charles-design-laws](skills/drops/charles-design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
 | [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
 | [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
-| [charles-print-design](skills/drops/charles-print-design/) | You want a print poster or stamp but aren't sure which look: it reads your request or a reference image and hands you to the print style that makes it |
-| [charles-print-stamps](skills/drops/charles-print-stamps/) | You want a postage stamp, or a set of them, that looks printed: real perforations, live type, a picture cropped to mean something, and foil, chrome or a blind emboss when you ask |
-| [charles-print-botanical](skills/drops/charles-print-botanical/) | You want a stamp or poster made from real botanical plates of the 1600s to 1800s, cropped hard on bone paper, with small serif type and words that are true of the plant |
-| [charles-print-neo-swiss](skills/drops/charles-print-neo-swiss/) | You want a neo-Swiss poster or label stamp: a real black-and-white photograph or a grainy gradient, a heavy grotesk headline, one hot colour, small type taken from the record and checked Japanese |
-| [charles-print-japanese-swiss](skills/drops/charles-print-japanese-swiss/) | You want a Japanese Swiss poster or stamp: a real photograph or ink landscape, one red sun, bone and black, checked vertical Japanese and true facts in small type |
 
 ### [Editing](skills/editing/): how I make my reels
 
