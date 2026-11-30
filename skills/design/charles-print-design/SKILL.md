@@ -36,7 +36,10 @@ What object did they ask for?
 ```
 
 - **POSTER:** the look's own reference carries its poster steps. Ask for the size only if they will print it; the
-  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed.
+  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed. A Japanese Swiss poster is
+  a cover poster as well: its sheet, how large the subject is, where headline and picture meet, its type sizes and
+  what its render must show are in [references/poster.md](references/poster.md), and its default sheet is that
+  page's cover, 1080 x 1440.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md).
 
@@ -84,6 +87,7 @@ exactly these, and walk them in this order:
 | The piece | Read | Order |
 | --- | --- | --- |
 | A poster in a look | the look's reference | its steps, first to last |
+| A Japanese Swiss poster | japanese-swiss.md, poster.md | the look's steps for subject, picture and its preparation; then the poster's sheet, peak, presence and meeting (poster.md, with the look's poster steps deciding how); then the look's colours, type and words at poster.md's sizes; then render and poster.md's checks |
 | A stamp in a look | the look's reference, stamp-steps.md, stamp.md | the look's steps for subject, picture and its preparation; then stamp-steps.md's form, issue, shape and ground; then compose (the look's tree says what to keep of the picture, stamp-steps.md places it and hangs the type); then the look's colours, type and words; then stamp-steps.md's render, finish and checks |
 | A stamp with no look | stamp-steps.md, stamp.md | its steps, with their artwork as the picture |
 | Any piece with a finish | finishes.md as well | its recipe overrules the look's paper, ink and colour rules for whatever takes the finish |

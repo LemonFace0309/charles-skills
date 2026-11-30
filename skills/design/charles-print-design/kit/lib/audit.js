@@ -168,6 +168,8 @@
 
     // stamps: size on the ground, teeth
     const stamps = [...document.querySelectorAll('print-stamp')];
+    // a canvas with no stamp is a poster: its numbers are poster.md's, not stamp.md's
+    const poster = !stamps.length;
     stamps.forEach((s, i) => {
       const r = s.getBoundingClientRect(), cols = parseInt(s.getAttribute('cols') || '1', 10), rows = parseInt(s.getAttribute('rows') || '1', 10);
       const tx = parseInt(s.dataset.teethX, 10) / cols, ty = parseInt(s.dataset.teethY, 10) / rows, short = Math.min(tx, ty);
@@ -219,9 +221,9 @@
       out.push(`check: type: ${sizes.length} sizes from ${small}px to ${big}px (largest is ${(big / small).toFixed(1)}x the smallest; the smallest has a cap height of ${cap.toFixed(1)}px = ${((100 * cap) / W).toFixed(2)}% of the canvas width), ${fams.length} families (${fams.join(', ')}), ${words} words`);
       const floor = stamps.some(isSheet) ? 0.0066 : 0.0075;
       if (stamps.length && cap < W * floor) out.push(`PROBLEM the smallest type has a cap height of ${cap.toFixed(1)}px (${((100 * cap) / W).toFixed(2)}% of the canvas width). On a single stamp nothing goes under 0.75% (12 to 13 px, by face); in a set's cell under 0.66% (11 px). Judges called smaller type unreadable on a phone in four rounds: cut the line rather than shrink it.`);
-      if (stamps.length === 0 && cap < W * 0.018) out.push(`PROBLEM on a poster the smallest type is ${((100 * cap) / W).toFixed(2)}% of the width; the references keep mono small type at 2.2 to 3.0% so it reads on a phone.`);
+      if (poster && cap < W * 0.012) out.push(`PROBLEM on a poster the smallest type has a cap height of ${cap.toFixed(1)}px (${((100 * cap) / W).toFixed(2)}% of the width): under 1.2% a phone shows it as a grey bar. Facts and credits sit at 1.3 to 2.2% (poster.md, "Type sizes").`);
       if (fams.length > 3) out.push(`PROBLEM ${fams.length} type families. The references use two, sometimes three (a display face, a small face, Japanese).`);
-      if (sizes.length > 6) out.push(`PROBLEM ${sizes.length} type sizes. Six at most on a stamp (title, value, its raised mark, small capitals, imprint, one italic); merge the near-duplicates.`);
+      if (sizes.length > 6) out.push(poster ? `PROBLEM ${sizes.length} type sizes. Three or four on a poster, never more than five (poster.md, "Type sizes"); merge the near-duplicates.` : `PROBLEM ${sizes.length} type sizes. Six at most on a stamp (title, value, its raised mark, small capitals, imprint, one italic); merge the near-duplicates.`);
       for (const f of fams) {
         if (/^(inter|instrument serif)$/i.test(f)) out.push(`PROBLEM "${f}" is banned in this family of skills. Use a face from fonts.json.`);
         if (!document.fonts.check(`16px "${f}"`)) out.push(`PROBLEM the face "${f}" is not loaded: the text is falling back to a system font. Add it to data-fonts on <html>, or fix the family name.`);
@@ -279,12 +281,20 @@
       if (op < 0.72) out.push(`PROBLEM a postmark at ${Math.round(op * 100)}% opacity turns to grey hairlines and vanishes on a phone. Cancellations are struck in near-black ink: opacity 0.8 to 0.9 with class="ink-worn" for the uneven strike.`);
     }
     // pictures on bare paper: what the frame does to the art, how much of the frame it covers, where paper is left for type
+    const frames = new Set();
     for (const im of canvas.querySelectorAll('img')) {
+      // on a poster a second picture in the same box (a strokes layer over its plate) is the same art: measured once
+      const fr = im.parentElement.getBoundingClientRect(), fk = [fr.left, fr.top, fr.width, fr.height].map(Math.round).join(',');
+      if (poster && frames.has(fk)) continue;
       const a = im.naturalWidth ? P.artMap(im) : null; if (!a) continue;
+      if (poster) frames.add(fk);
       if (a.full) { for (const sd of a.strips || []) out.push(`PROBLEM ${im.getAttribute('src')}: a light strip runs along the picture's ${sd} edge: the scan's own margin or plate mark is in the frame. Crop it out (a tighter --box in plate, or raise data-zoom).`); continue; }
       const name = im.getAttribute('src'), px = (v) => Math.round(v / a.S);
-      out.push(`check: ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame${a.line ? ' (line work: measured by its outline)' : ''} (${px(a.bw)} x ${px(a.bh)} px)`);
-      if (a.cover < 0.4 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame: under 40% the stamp reads as empty and safe. Raise data-zoom until the art covers 55% or more (one bloom or creature alone: 55% of the frame's width or more). If the whole subject cannot reach 40% without an edge clipping it, it is too thin to carry the frame whole: change the stamp's shape to the subject's, or crop close on its densest part.`);
+      // poster.md's Presence is a share of the sheet: the art in a frame smaller than the sheet covers less of it
+      const sheet = (a.cover * Math.max(0, Math.min(fr.right, cb.right) - Math.max(fr.left, cb.left)) * Math.max(0, Math.min(fr.bottom, cb.bottom) - Math.max(fr.top, cb.top))) / (W * H);
+      out.push(`check: ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame${a.line ? ' (line work: measured by its outline)' : ''} (${px(a.bw)} x ${px(a.bh)} px)${poster ? `, ${(100 * sheet).toFixed(0)}% of the sheet` : ''}`);
+      if (poster) { if (sheet < 0.35 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * sheet).toFixed(0)}% of the sheet: under 35% a poster's subject does not own its frame. Crop in until it is 55% of the sheet's height or more (poster.md, "Presence").`); }
+      else if (a.cover < 0.4 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame: under 40% the stamp reads as empty and safe. Raise data-zoom until the art covers 55% or more (one bloom or creature alone: 55% of the frame's width or more). If the whole subject cannot reach 40% without an edge clipping it, it is too thin to carry the frame whole: change the stamp's shape to the subject's, or crop close on its densest part.`);
       // one picture running across the gutters (data-across): the sides that face a neighbouring stamp cut the
       // picture on purpose, so they are not judged as tips, near-misses or the scan's own edge
       const inner = new Set();
@@ -296,35 +306,42 @@
         if (cx > 0) inner.add('left'); if (cx < cols - 1) inner.add('right'); if (cy > 0) inner.add('top'); if (cy < rows - 1) inner.add('bottom');
       }
       const flip = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' }, push = { left: 'right', right: 'left', top: 'down', bottom: 'up' };
-      const near = Math.max(14, Math.round(0.05 * Math.min(px(a.bw), px(a.bh))));
+      const near = poster ? Math.round(0.03 * W) : Math.max(14, Math.round(0.05 * Math.min(px(a.bw), px(a.bh))));
+      // a poster cuts a subject larger than its box on purpose: only a cut hiding under 5% of the sheet's width is a nick
+      if (poster) for (const e of a.edges) e.nicks = e.nicks.filter((n) => px(n.hidden) < 0.05 * W);
       for (const e of a.edges) {
         if (inner.has(e.side)) continue;
         const along = e.side === 'left' || e.side === 'right' ? 'px down the frame' : 'px along the frame';
         if (e.nicks.length) {
           const worst = Math.max(...e.nicks.map((n) => n.hidden)), at = e.nicks.map((n) => px(n.at)).join(', ');
           const both = a.edges.find((o) => o.side === flip[e.side]).nicks.length > 0;
-          out.push(`PROBLEM ${name}: the frame's ${e.side} edge clips the art at ${at} ${along}, with only ${px(worst)} px of the clipped form hidden: it reads as art that did not fit (a cut must hide ${a.floating ? 'a quarter of the frame\'s width of the form when the subject floats in paper, as this one does' : '5% of the frame\'s width of the form or more'}). An edge either clears the art by ${near} px or more, or cuts through its mass. ` +
+          if (poster) out.push(`PROBLEM ${name}: the frame's ${e.side} edge nicks the art at ${at} ${along}, with only ${px(worst)} px of the clipped form hidden (under 5% of the sheet's width): it reads as art that did not fit. ` +
+            (both ? `It is nicked on the ${flip[e.side]} too: lower data-zoom until the subject clears both edges, or zoom in until both cut through its mass. ` : `Move the picture ${px(worst) + near + 2} px ${push[e.side]}, or zoom in until that edge cuts through the body of a form. `) +
+            `An edge clears the art by 3% of the width (${near} px) or cuts through its mass (poster.md, "Edges").`);
+          else out.push(`PROBLEM ${name}: the frame's ${e.side} edge clips the art at ${at} ${along}, with only ${px(worst)} px of the clipped form hidden: it reads as art that did not fit (a cut must hide ${a.floating ? 'a quarter of the frame\'s width of the form when the subject floats in paper, as this one does' : '5% of the frame\'s width of the form or more'}). An edge either clears the art by ${near} px or more, or cuts through its mass. ` +
             (both ? `It is clipped on the ${flip[e.side]} too: lower data-zoom until the whole subject clears both edges, or change the stamp's shape to the subject's.` : `Move the picture ${px(worst) + near + 2} px ${push[e.side]}, or zoom in until that edge cuts through the body of a form.`));
         }
-        if (e.gap > 1 && px(e.gap) < near) out.push(`PROBLEM ${name}: the art comes within ${px(e.gap)} px of the frame's ${e.side} edge without touching it: a near-miss pinches (a blind judge: "the near-tangent pinches"). An edge clears the art by ${near} px (5% of the frame) or more, or cuts through its mass: move the picture ${near + 2 - px(e.gap)} px ${push[e.side]}, zoom out, or zoom in until the edge cuts the form.`);
+        if (e.gap > 1 && px(e.gap) < near) out.push(poster ? `PROBLEM ${name}: the art comes within ${px(e.gap)} px of the frame's ${e.side} edge without touching it: a near-miss pinches. Move the picture ${near + 2 - px(e.gap)} px ${push[e.side]}, zoom out, or zoom in until the edge cuts the form. An edge clears the art by 3% of the width (${near} px) or cuts through its mass (poster.md, "Edges").` : `PROBLEM ${name}: the art comes within ${px(e.gap)} px of the frame's ${e.side} edge without touching it: a near-miss pinches (a blind judge: "the near-tangent pinches"). An edge clears the art by ${near} px (5% of the frame) or more, or cuts through its mass: move the picture ${near + 2 - px(e.gap)} px ${push[e.side]}, zoom out, or zoom in until the edge cuts the form.`);
         // the picture's own border had cut the form before the frame did (bottom excepted: stems run off there)
         if (e.own.length && e.side !== 'bottom' && (a.floating || a.cover < 0.55)) out.push(`PROBLEM ${name}: the art runs off the picture's own ${e.side} edge (at ${e.own.map((n) => px(n.at)).join(', ')} ${along}), so the frame shows a form cut flat when the plate was prepared. Prepare the plate again with a wider --box so the whole form is in the picture, then let it clear the frame or cut through its mass.`);
       }
       const host = (im.closest('print-cell') || im.closest('print-stamp') || canvas).getBoundingClientRect(), bx = im.parentElement.getBoundingClientRect();
       const ox = Math.round(bx.left - host.left), oy = Math.round(bx.top - host.top);
       const cor = a.corners.map((c) => `${c.name} ${c.w ? px(c.w) + ' x ' + px(c.h) : 'none'}`).join(', ');
-      out.push(`check: bare paper at the frame's corners, w x h px: ${cor}. Clear bands: top ${px(a.bands.top)} px, bottom ${px(a.bands.bottom)} px, left ${px(a.bands.left)} px, right ${px(a.bands.right)} px. (The frame starts ${ox} px in and ${oy} px down its stamp.)`);
-      // type on the art
+      out.push(`check: bare paper at the frame's corners, w x h px: ${cor}. Clear bands: top ${px(a.bands.top)} px, bottom ${px(a.bands.bottom)} px, left ${px(a.bands.left)} px, right ${px(a.bands.right)} px. (The frame starts ${ox} px in and ${oy} px down its ${poster ? 'sheet' : 'stamp'}.)`);
+      // type on the art. On a poster the meeting puts type on the picture on purpose, so it is a measurement to read
+      const onArt = [];
       for (const t of texts) {
         if (t.el.closest('print-postmark, print-orn, print-barcode')) continue;
         let over = 0, area = 0;
         for (const r of t.rects) { const o = a.over(r); over += o[0]; area += o[1]; }
-        if (area > 0 && over / area > 0.04) out.push(`PROBLEM type sits on the picture: "${t.text.slice(0, 30)}" (${Math.round((100 * over) / area)}% of it is over art). Type goes on bare paper: read the corners line above, or move the picture.`);
+        if (area > 0 && over / area > 0.04) { if (poster) onArt.push(`"${t.text.slice(0, 30)}" ${Math.round((100 * over) / area)}%`); else out.push(`PROBLEM type sits on the picture: "${t.text.slice(0, 30)}" (${Math.round((100 * over) / area)}% of it is over art). Type goes on bare paper: read the corners line above, or move the picture.`); }
       }
+      if (onArt.length) out.push(`check: type on ${name} (share of each block over art): ${onArt.join(', ')}. Right where the meeting puts it, wrong anywhere else: move any other block onto bare paper (poster.md, "The meeting").`);
     }
     // steps
     const stepped = canvas.querySelectorAll('[data-step]').length;
     if (stepped) out.push(`check: ${P.maxStep()} steps marked (render --steps writes one image per step)`);
-    return out;
+    return [...new Set(out)];     // an exact repeat (one picture shown twice) carries nothing new
   };
 })();
