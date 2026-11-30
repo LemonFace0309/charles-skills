@@ -106,9 +106,12 @@ Give each line of a talk reel a `place`: the layout charles-claude-editing would
 | Split 50/50: a tall video or a phone recording | `split`, seam 936 |
 | Split 40/60: a landscape video or a desktop recording | `split`, seam 768 |
 | A new screen that replaces him | `screen` |
+| Him cut out in front of content that fills the screen (TikTok's green screen, what he means by "green screen myself") | `screen`, plus `"me": "front"` on the line |
 | A list reel's item | `under-chin`, its collage (step 7) |
 
 A portrait asset (a phone screen, a tall post) in `below` draws about 85 px wide, so give it `spotlight` or a split.
+
+A green-screen line keeps the content big while he talks over it, so use it for a poster or page improved step by step, a screen he walks through, or a wall of images. Its captions go at `caption_y` 949, between the content and his hair. Until he films, the page plays a loop of him cut out and looking into the lens (`tools/standin/` in his repository, never copied into this skill, since it's his footage), and draws the blurred stand-in when that isn't there. `references/plan.md` (Green screen) has where he stands and what to tell him for filming. Why: he liked the cut-out in the tutorial plans and asked for it in future plans, on 30 Nov 2026.
 
 Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's pacing: no still up past `pacing.max_still_s`, and nothing on screen unchanged for `pacing.max_without_new_s`. Each beat's `say` is its phrase, and SCRIPT.md keeps the sentence whole for him to read. Never cut a word to make a beat fit: charles-scripting-voice keeps his small words ("which is", "so") on purpose. Why: his sentences run 15 to 35 words, longer than either limit.
 

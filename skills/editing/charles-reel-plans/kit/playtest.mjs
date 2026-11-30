@@ -9,6 +9,7 @@
 // 2. Serves whole files to range requests, as a host without byte ranges does, and checks that pause, play and a jump
 //    to a later script line (--line, counted from 1; two thirds of the way in by default) carry on instead of starting over.
 // 3. Presses the 2× toggle once the files are in, and checks that the reel, its music and its clips all run at 2×.
+// On a plan with green-screen lines ("me": "front"), 1 and 3 also time the stand-in loop against the reel's clock.
 // It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and playwright-core, found from the video
 // folder, the folder you run it from, or this kit (`npm install --prefix <skill>/kit playwright-core` when none has it).
 import { createRequire } from "node:module";
@@ -92,7 +93,14 @@ const state = (page) => page.evaluate(() => {
     const d = Math.abs(el.currentTime - want);
     drift = el.loop ? Math.min(d, el.duration - d) : d;
   }
-  return { t, i, shown, drift,
+  // the green-screen stand-in: a loop on the reel's clock (page.js syncMe), measured while it shows and plays
+  const mv = document.querySelector("#me:not([hidden]) video");
+  let meDrift = null;
+  if (mv && !mv.paused && Number.isFinite(mv.duration) && mv.duration > 0) {
+    const d = Math.abs(mv.currentTime - (t % mv.duration));
+    meDrift = Math.min(d, mv.duration - d);
+  }
+  return { t, i, shown, drift, meDrift,
     dot: !!document.querySelector(".heard-dot.on"), mem: (document.querySelector(".mem-note") || {}).textContent || "",
     total: V.total, beats: V.beats.map((x) => ({ start: x.start, dur: x.dur, say: x.say, visual: !!x.visual, video: !!(x.visual && x.visual.type === "video") })),
     script: (V.script || []).filter((ln) => ln.text.trim()).map((ln) => ({ i: ln.i, text: ln.text })) };
@@ -104,7 +112,7 @@ const state = (page) => page.evaluate(() => {
   const first = await state(page);
   const beats = first.beats, total = first.total;
   await page.click("#play");
-  const firstSeen = new Map(), drifts = new Map(), dotSeen = [];
+  const firstSeen = new Map(), drifts = new Map(), dotSeen = [], meDrifts = [];
   const t0 = Date.now();
   let last = first;
   const LIMIT = 3 * total + 6;   // slowed down on a busy computer it can hold for clips and run under real time
@@ -115,6 +123,7 @@ const state = (page) => page.evaluate(() => {
     if (s.i >= 0 && beats[s.i].visual && s.shown && !firstSeen.has(s.i)) firstSeen.set(s.i, s.t - beats[s.i].start);
     // a clip's drift counts from 0.5 s into its line, once the first seek has had time to land
     if (s.drift != null && s.t - beats[s.i].start > 0.5) drifts.set(s.i, [...(drifts.get(s.i) || []), s.drift]);
+    if (s.meDrift != null && s.t - beats[s.i].start > 0.5) meDrifts.push(s.meDrift);
     if (s.t >= total - 0.05) break;
     await sleep(50);
   }
@@ -141,6 +150,12 @@ const state = (page) => page.evaluate(() => {
   console.log(drifting.length ? `  clips off the reel's clock: ${drifting.join("; ")}`
     : !clips ? "  no clips to time"
     : `  every clip stayed on the reel's clock (${medians.length} of ${clips} clip lines measured, worst median ${Math.max(0, ...medians).toFixed(3)} s)`);
+  if (meDrifts.length) {
+    meDrifts.sort((x, y) => x - y);
+    const med = meDrifts[Math.floor(meDrifts.length / 2)];
+    console.log(`  the green-screen stand-in: median ${med.toFixed(3)} s off the reel's clock (${meDrifts.length} samples)`);
+    if (med > 0.25) failures.push(`the green-screen stand-in ran ${med.toFixed(2)} s off the reel's clock`);
+  }
   if (last.t < total - 0.1) failures.push(`the reel stopped at ${last.t.toFixed(2)} of ${total} s`);
   if (late.length) failures.push(`${late.length} visual(s) showed late`);
   if (drifting.length) failures.push(`${drifting.length} clip(s) ran off the reel's clock`);

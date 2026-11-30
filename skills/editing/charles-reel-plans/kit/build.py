@@ -260,6 +260,46 @@ def box(v, caption_y, eye, under_chin):
     sys.exit(f"unknown place \"{place}\" (above, below, bottom, spotlight, split, screen, under-chin, rect)")
 
 
+# TikTok's green screen (a line with "me": "front"): the line's visual fills the frame and he stands in front of it at the
+# bottom, cut out of his background, large, his shoulders and chest running off the bottom edge. His eyes, chin and face
+# centre land here on the 1080x1920 grid; the shadow and grade sit him on the content. These are the numbers of the
+# "this to this" tutorials' steps screen (claude-editing's videos/this-to-this/kit/LAYOUT.md, where each is explained):
+# his chin 25 px above Instagram's name and caption, his head a quarter of the frame. A plan can override any of them in
+# plan.json's "greenscreen".
+GREENSCREEN = {"eye_y": 1245, "chin_y": 1475, "x": 540, "shadow": "drop-shadow(28px 22px 20px rgba(0,0,0,.26))",
+               "filter": "sepia(0.12) saturate(1.04)"}
+HAIR_OVER_EYES = 225          # the top of his hair above his eyes at that size (the stand-in measures 227)
+STANDIN = Path("tools/standin/cutout")   # where his repository keeps the stand-in loop (cutout.webm and meta.json)
+
+
+def standin_folder(plan, vd):
+    """The cut-out the page plays: plan.json's greenscreen.standin (relative to the video folder), else the repository's
+    tools/standin/cutout/, looked for from the video folder up. None when neither is on this computer."""
+    named = (plan.get("greenscreen") or {}).get("standin")
+    tries = [vd / named] if named else [p / STANDIN for p in [vd, *vd.parents]]
+    return next((p.resolve() for p in tries if (p / "meta.json").exists() and (p / "cutout.webm").exists()), None)
+
+
+def greenscreen(plan, vd, beats):
+    """The green-screen lines' numbers for the page, and the stand-in loop when it's here (None without such lines)."""
+    if not any(b.get("me") == "front" for b in beats):
+        return None
+    gs = {**GREENSCREEN, **{k: x for k, x in (plan.get("greenscreen") or {}).items() if k in GREENSCREEN}}
+    folder = standin_folder(plan, vd)
+    if folder is None:
+        print("  green screen: no stand-in cut-out found (tools/standin/cutout/ in his repository, or plan.json's "
+              "greenscreen.standin), so the page draws the stand-in in front instead")
+        gs["standin"] = None
+        return gs
+    meta = json.loads((folder / "meta.json").read_text())
+    if not meta.get("loop"):
+        print(f"  green screen: {folder.name}/meta.json isn't a loop, so the page plays it round and round with a jump at its end")
+    gs["standin"] = {"src": os.path.relpath(folder / "cutout.webm", vd / "build"), "size": meta["size"],
+                     "eye_y": meta["eye_y"], "chin_y": meta["chin_y"], "centre_x": meta["centre_x"],
+                     "frames": meta["frames"], "fps": meta["fps"]}
+    return gs
+
+
 def checks(plan, vd, beats, hook, lst, music, under_chin):
     """The rules from charles-claude-editing that a plan can break, measured. Each failure is one sentence for the page."""
     out = []
@@ -288,6 +328,17 @@ def checks(plan, vd, beats, hook, lst, music, under_chin):
                 out.append(f"Line {n}: censor \"{word}\" on screen (TikTok holds videos back for it), as {word[0]}{'*' * (len(word) - 2)}{word[-1]}.")
         v = b["visual"]
         cy = b.get("caption_y") or cap_y
+        if b.get("me") == "front":
+            gs = {**GREENSCREEN, **{k: x for k, x in (plan.get("greenscreen") or {}).items() if k in GREENSCREEN}}
+            half = max((len(c["lines"]) for c in b["cards"]), default=0) * cap_size * 1.12 / 2
+            hair = gs["eye_y"] - HAIR_OVER_EYES
+            if not v or v["place"] != "screen":
+                out.append(f"Line {n}: a green-screen line (\"me\": \"front\") needs a visual with \"place\": \"screen\": "
+                           "the content fills the frame behind him.")
+            if lines and cy + half > hair - 20:
+                out.append(f"Line {n}: on a green-screen line the captions go above his hair (y {hair:.0f}); set this "
+                           f"line's caption_y to {hair - 20 - half:.0f} or less (videos/this-to-this/kit/LAYOUT.md uses 949).")
+            continue
         fl = 540 + plan.get("face_x", 0) - FACE_W / 2          # his face's left edge; eye_line is his eyes' height
         # Captions stay off his face, chin included, while it's on screen and sharp. An asset at the caption line can push
         # them up to just under his chin, never onto it. Right under his mouth sat on his chin in the edits and on the
@@ -764,7 +815,7 @@ def build(vd):
                 v = None
         beats.append({"start": round(t, 3), "dur": dur, "say": b["say"], "label": b.get("label"),
                       "number": b.get("number"), "row": row if b.get("number") is not None and is_list else None,
-                      "cards": cards, "caption_explicit": explicit, "caption_y": b.get("caption_y"), "visual": v,
+                      "cards": cards, "caption_explicit": explicit, "caption_y": b.get("caption_y"), "visual": v, "me": b.get("me"),
                       "group": b.get("group"), "note": b.get("note", ""), "sfx": b.get("sfx", ""), "pace": pace})
         if b.get("number") is not None and is_list:
             row += 1
@@ -788,6 +839,7 @@ def build(vd):
                  "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": SIDE},
                  "eye_line": plan.get("eye_line", 860), "chin": CHIN,   # his chin's depth under his eyes, for "below"
                  "face_x": plan.get("face_x", 0),   # how far right of centre he sits, for the stand-in
+                 "greenscreen": greenscreen(plan, vd, beats),   # lines with "me": "front": him cut out in front
                  # a collage PNG is the zone plus a 40 px margin, placed 40 px up and left of the zone (collages.py)
                  "under_chin": (lambda z: [z[0] - 40, z[1] - 40, z[2] - z[0] + 80, z[3] - z[1] + 80])(
                      (plan.get("list") or {}).get("zone", [50, 1150, 1020, 1650]))},
@@ -934,6 +986,21 @@ def write_site(data, vd):
         done[key] = (str(webm.relative_to(site)), str(hevc.relative_to(site)))
         return done[key]
 
+    gs = d["reel"].get("greenscreen")
+    if gs and gs.get("standin"):
+        # the green-screen stand-in loop, as an alpha clip goes out: WebM for Chrome, Edge and Firefox, HEVC for WebKit.
+        # Under media/standin/, since its source sits outside the video folder.
+        src = (vd / "build" / gs["standin"]["src"]).resolve()
+        webm, hevc = media / "standin/cutout.webm", media / "standin/cutout.mp4"
+        webm.parent.mkdir(parents=True, exist_ok=True)
+        vf = "format=rgba,premultiply=inplace=1,scale='min(1080,iw)':-2:flags=lanczos,unpremultiply=inplace=1"
+        encoded(src, webm, ["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", str(src), "-an", "-vf", vf,
+                            "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "30", "-row-mt", "1",
+                            "-auto-alt-ref", "0", "-deadline", "good", "-cpu-used", "4", "OUT"])
+        encoded(src, hevc, ["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", str(src), "-an", "-vf", vf + ",format=bgra",
+                            "-c:v", "hevc_videotoolbox", "-allow_sw", "1", "-alpha_quality", "0.75", "-q:v", "55",
+                            "-tag:v", "hvc1", "-movflags", "+faststart", "OUT"])
+        gs["standin"]["src"], gs["standin"]["alt"] = str(webm.relative_to(site)), str(hevc.relative_to(site))
     for b in d["beats"]:
         v = b["visual"]
         if v and v.get("alpha") and v["type"] == "video":

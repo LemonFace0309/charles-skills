@@ -11,7 +11,8 @@
   const assets = V.assets || [];
   // A clip with a transparent background ships twice (kit/build.py): HEVC with alpha for Safari and every iOS browser,
   // which are all WebKit and can't show WebM's alpha, and VP9 with alpha in WebM for the rest.
-  if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent)) {
+  const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent);
+  if (WEBKIT) {
     beats.forEach((b) => { if (b.visual && b.visual.alt) b.visual.src = b.visual.alt; });
     assets.forEach((a) => { if (a.plate && a.plate.alt) a.plate.src = a.plate.alt; });
   }
@@ -159,6 +160,59 @@
   const visual = $("#visual");
   const footage = $("#footage");
   const person = $("#person");
+
+  /* ---- green screen: him cut out in front of a line's visual ---------------------------------------------------- */
+  // A line with "me": "front" is TikTok's green screen: its visual fills the frame and he stands in front of it at the
+  // bottom, cut out of his background, his body running off the bottom edge, placed by his eyes and chin (R.greenscreen,
+  // from build.py). The stand-in is a seamless loop of him looking into the lens (tools/standin/ in his repository),
+  // shipped as VP9 with alpha for Chrome, Edge and Firefox and HEVC with alpha for Safari and iOS. It runs on the reel's
+  // clock, round and round, so it pauses, seeks and plays at 2x with the reel. Without it, the drawn stand-in stands there.
+  const GS = R.greenscreen || null;
+  const me = h("div", { class: "me", id: "me", hidden: true, "aria-hidden": "true" });
+  visual.after(me);
+  let meVid = null;
+  function drawnMe() {
+    // the blurred drawing of him, moved from its eye line (860, chin 1110) to the green screen's eyes and chin
+    const k = (GS.chin_y - GS.eye_y) / 250;
+    const d = h("div", { class: "me-drawn" }, person.cloneNode(true));
+    d.firstChild.removeAttribute("id");
+    d.firstChild.style.transform = `translate(${GS.x - 540}px, ${(GS.eye_y - (1200 + (860 - 1200) * k)).toFixed(1)}px) scale(${k.toFixed(3)})`;
+    me.replaceChildren(d);
+    Object.assign(me.style, { left: "0px", top: "0px", width: "1080px", height: "1920px", filter: "" });
+  }
+  if (GS && GS.standin) {
+    const S = GS.standin, k = (GS.chin_y - GS.eye_y) / (S.chin_y - S.eye_y);
+    meVid = h("video", { muted: true, playsinline: true, loop: true, preload: "auto" });
+    meVid.muted = true;
+    meVid.src = WEBKIT && S.alt ? S.alt : S.src;
+    if (GS.filter) meVid.style.filter = GS.filter;
+    me.append(meVid);
+    // one placement for the whole loop: his eyes and chin land on the green screen's, his face centred on its x
+    Object.assign(me.style, { left: px(Math.round(GS.x - S.centre_x * k)), top: px(Math.round(GS.eye_y - S.eye_y * k)),
+      width: px(Math.round(S.size[0] * k)), height: px(Math.round(S.size[1] * k)), filter: GS.shadow || "" });
+    meVid.addEventListener("loadedmetadata", () => syncMe(true));
+    meVid.addEventListener("error", () => { meVid = null; drawnMe(); });   // the files aren't there: draw him instead
+  } else if (GS) drawnMe();
+  const meOn = (b) => !!GS && !!b && b.me === "front";
+  function syncMe(force = false) {
+    if (!meVid) return;
+    const run = playing && !buffering && waitingSince == null && !me.hidden;
+    const d = meVid.duration;
+    if (Number.isFinite(d) && d > 0 && !me.hidden) {
+      const want = t % d;                    // the loop on the reel's clock, so a seek or a replay lands on the same frame
+      let off = Math.abs(meVid.currentTime - want);
+      off = Math.min(off, d - off);          // wrapping round the loop's seam isn't drift
+      const now = performance.now();
+      if (meVid.readyState >= 1 && !meVid.seeking && off > (run && !force ? 0.25 : 0.05)
+          && (!run || force || now - (meVid.seekAt || 0) > 1000)) {
+        meVid.seekAt = now;
+        try { meVid.currentTime = want; } catch { /* its metadata isn't in yet */ }
+      }
+    }
+    if (meVid.playbackRate !== rate) { meVid.defaultPlaybackRate = rate; meVid.playbackRate = rate; }
+    if (run && meVid.paused && meVid.readyState >= 3) meVid.play().catch(() => {});
+    if (!run && !meVid.paused) meVid.pause();
+  }
   const cap = $("#cap");
   cap.style.fontSize = px(R.captions.size);
   $("#ig-handle").textContent = ((V.post && V.post.handle) || "").replace(/^@/, "");
@@ -267,7 +321,10 @@
       visual.hidden = true;
     }
     setBackdrop(v);
-    footage.hidden = !!v && v.place === "screen";
+    footage.hidden = (!!v && v.place === "screen") || meOn(b);
+    const wasOn = !me.hidden;
+    me.hidden = !meOn(b);
+    if (me.hidden !== !wasOn) syncMe(true);
     const [dx, dy, s] = jump(i);
     const end = list && i === N - 1 && b.row == null && N > 1; // a list reel's sign-off punches in 6%, as list_reel.py does; nothing else zooms
     const fx = R.face_x || 0;   // how far right of centre he sits (plan.json face_x), so the mockup shows what covers him
@@ -382,6 +439,7 @@
     if (i !== shown) show(i);
     enterFx();
     syncClip();
+    syncMe();
     if (playing) prime(i);
     showCaption(beats[i]);
     // The hook: a list reel's title stays up; a TikTok hook stays for his first sentence, on the seam if it opens on a split.
@@ -644,6 +702,7 @@
     if (on && t >= total) t = 0;       // play at the end starts it over
     syncAudio(true);
     syncClip();                        // a clip stops with the reel (the 3D film ran on under a paused clock)
+    syncMe();
     if (on) requestAnimationFrame(tick);
   }
 

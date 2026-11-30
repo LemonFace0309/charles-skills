@@ -2,7 +2,7 @@
 
 The one file the plan lives in. `kit/build.py` turns it into the page, and the editing session reads it to build the reel. Paths are relative to the video folder. Everything is on the 1080×1920 grid; double it for a 2160×3840 export. The frame's zones, the caption line and the pacing and audio limits come from `<skill>/reel-spec.json`.
 
-Contents: The whole file · A beat · Places · Backdrops · A hook · The list block · Timing · Checks · What the kit writes · Collages
+Contents: The whole file · A beat · Places · Backdrops · Green screen · A hook · The list block · Timing · Checks · What the kit writes · Collages
 
 ## The whole file
 
@@ -19,6 +19,7 @@ Contents: The whole file · A beat · Places · Backdrops · A hook · The list 
 | `caption_y`, `caption_size` | Where captions sit and how big they are | reel-spec.json's `captions.talking_head_centre_y` and `size_px` |
 | `eye_line` | His eyes' height, from the format's last video: where the page draws him, how high captions may go, and the "above" and "below" boxes | 860 |
 | `face_x` | How far right of centre he sits, in px on the 1080 grid: the face checks centre on it, and the page's stand-in moves with it | 0 |
+| `greenscreen` | For green-screen lines (below): `eye_y`, `chin_y`, `x` (where his eyes, chin and face centre land), `shadow` and `filter` (CSS filters that sit him on the content), and `standin`, the cut-out folder the page plays, relative to the video folder | eyes 1245, chin 1475, x 540; the repository's `tools/standin/cutout/` |
 | `assets_dir` | The folder holding one folder per asset group | `assets/beats` |
 | `composites`, `composites_dir` | A list reel's collage spec and its rendered PNGs | none, `assets/collages` |
 | `reading` | One to three sentences on how to read the script, for the README | none |
@@ -51,6 +52,7 @@ Contents: The whole file · A beat · Places · Backdrops · A hook · The list 
 | `pace`, `dur` | This line's pace, or a fixed length in seconds |
 | `sfx` | The sound effect on this line, for the edit ("camera shutter as the screenshot lands"). The page lists it and the checks count it |
 | `note` | One sentence for the edit: what happens on screen, a filming note |
+| `me` | `"front"` makes it a green-screen line: he's cut out and stands in front of the line's visual at the bottom of the frame (Green screen, below) |
 
 ## Places
 
@@ -66,6 +68,17 @@ The boxes `page.js` draws, from charles-claude-editing's layouts and reel-spec.j
 | `screen` | 0, 0, 1080, 1920 | immersive B-roll that replaces him |
 | `under-chin` | the list zone plus 40 px on each side, (10, 1110, 1050, 580) by default | a list reel's collage, rendered by `kit/collages.py` |
 | `rect` | `rect` as given | anything else, with `fit` "contain" or "cover" |
+
+## Green screen
+
+TikTok's green screen, which is what Charles means by "green screen myself": the line's visual fills the frame and he stands in front of it at the bottom, cut out of his background, large (his head about a quarter of the frame's height), his shoulders and chest running off the bottom edge. The frame is the only thing that cuts him. Use it when the content should stay big while he talks over it: a poster or page improved step by step, a screen he walks through, a wall of images. A line asks for it with `"me": "front"` and a visual with `"place": "screen"`.
+
+- **Where he goes:** his eyes at y 1245, his chin at 1475 and his face centred on x 540, so his face stays above Instagram's name and caption (y 1500) while his body runs under them. Content sits in the slot above him, x 60 to 1020 by y 92 to 880 (y 92 to 200 is under the header, so nothing that must be read goes there), ending about 35 px above the captions.
+- **Captions** go between the content and his hair: `caption_y` 949 on each green-screen line (66 px type spans 916 to 982). The build checks that they clear his hair.
+- **The stand-in:** until he has filmed, the page plays a seamless 10 s loop of him looking into the lens, cut out of one of his takes. It's his footage, so it stays in his private repository (`tools/standin/` in claude-editing, with the tool that makes it and its README); the build looks for `tools/standin/cutout/` from the video folder up, or the folder `greenscreen.standin` names, and ships it twice (VP9 with alpha for Chrome, Edge and Firefox, HEVC with alpha for Safari and iOS). It runs on the reel's clock, round and round, so it pauses, seeks and plays at 2× with the reel. On a computer without it, the page draws the blurred stand-in in his place and the build says so.
+- **A shadow and a grade** sit him on the content: `drop-shadow(28px 22px 20px rgba(0,0,0,.26))` (lit from the top left) and `sepia(0.12) saturate(1.04)`, which warms the stand-in's cool daylight. A dark, busy background hides that shadow: give the plan a stronger one in `greenscreen.shadow`.
+- **A format that renders its own frames** (the "this to this" tutorials render poster, wipe, counter and him into one clip per line) bakes him in instead and doesn't set `me`: the page then plays that clip as any `screen` visual.
+- **Filming:** he sits back so both shoulders and both elbows are inside the frame with a hand's width to spare, his head about a quarter of the frame's height, on a fixed camera. Put that in `filming`. In the edit his real take, cut out the same way, replaces the stand-in.
 
 ### Backdrops
 
