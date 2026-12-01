@@ -41,4 +41,4 @@ Chromium. No API keys.
 
 ## Pairs with
 
-[charles-hero-mockups](../../drops/charles-hero-mockups/) to make heroes worth critiquing.
+[charles-unslop](../charles-unslop/) when a screen looks AI-made in more than its colours.

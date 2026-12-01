@@ -8,8 +8,7 @@
 //   outcomes  the outcome-* cases, with a no-plugin baseline arm, so the report shows what the skill adds
 //   all       every case
 //
-// By default the skill competes with every skill on the shelves Charles installs (design, editing, qol), as it does in
-// a real session: a wrapper plugin in a temp folder links them all in, and copies the tested skill. --with-drops adds the drops shelf, and --alone
+// By default the skill competes with every skill on the design, editing and qol shelves: a wrapper plugin in a temp folder links them all in, and copies the tested skill. --with-drops adds the drops shelf, and --alone
 // loads the skill by itself. Each run is a full Claude Code session on your own login, so run this from a terminal
 // that `claude auth status` shows as signed in. Reports stay on this computer (--no-publish).
 import { spawnSync } from 'node:child_process';

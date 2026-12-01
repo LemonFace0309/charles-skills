@@ -97,7 +97,7 @@ charles-ux-animation is the most requested skill I have: people have commented M
 | [charles-color-analysis](skills/design/charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
 | [charles-unreasonable-craft](skills/design/charles-unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
 | [charles-store-screenshots](skills/design/charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
-| [charles-print-design](skills/design/charles-print-design/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, Japanese Swiss or neo-Swiss look, with foil when you ask |
+| [charles-create-graphics](skills/design/charles-create-graphics/) | You want a poster or a postage stamp that looks printed: a real plate or photograph, live type and true words, in a botanical, Japanese Swiss or neo-Swiss look, with foil when you ask |
 
 ### [Drops](skills/drops/): specialist skills, one craft each
 

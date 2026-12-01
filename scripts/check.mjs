@@ -100,7 +100,7 @@ for (const [keyword, name] of Object.entries(readJSON('site/links.json'))) {
   if (byName.has(keyword)) err(`site/links.json: "${keyword}" is already a skill name`);
 }
 
-// The rules below are errors on the shelves Charles installs (design, editing, qol) and a to-do list on drops, whose
+// The rules below are errors on the design, editing and qol shelves and a to-do list on drops, whose
 // launch copy is left as it shipped.
 const STRICT = new Set(['design', 'editing', 'qol']);
 const flag = (s, msg) => (STRICT.has(s.shelf) ? err : warn)(msg);

@@ -4,7 +4,7 @@ Renders print posters and stamps from HTML in headless Chrome. Every word is liv
 and texture are separate layers; paper, ink and grain are generated from seeds, so the same file renders the same
 pixels on any machine.
 
-This folder is the one kit of `charles-print-design`: every look and both formats render with it.
+This folder is the one kit of `charles-create-graphics`: every look and both formats render with it.
 
 **Contents:** Setup · Commands · A piece · Components · Ink · Pictures · Steps and layers · Finishes · Checks
 

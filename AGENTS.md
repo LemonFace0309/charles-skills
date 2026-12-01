@@ -10,7 +10,7 @@ Instagram DM on their phone, looking for one skill, so the READMEs come first an
   `name` in `SKILL.md`.
 - The shelves: `design` (UI craft he uses on his own apps), `editing` (his reel pipeline), `qol` (small everyday
   helpers) and `drops` (specialist skills that each go deep on one craft; each launched with a reel). Each shelf has a
-  README listing its skills by when to use them. Describe drops by what they do for people, never as one-offs.
+  README listing its skills by when to use them. Describe drops by what they do for people.
 - This repo is the only copy of these skills. Charles' computers link the design, editing and qol shelves into
   `~/.claude/skills` and `~/.agents/skills` (`scripts/link-skills.sh design editing qol`), never drops (Charles, 20
   Nov 2026). claude-editing keeps no copies or links of these skills (Charles, 20 Nov 2026), so an edit made from any

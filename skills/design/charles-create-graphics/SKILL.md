@@ -1,6 +1,6 @@
 ---
-name: charles-print-design
-description: "Makes posters and postage stamps that look printed, from real plates and photographs with live type: botanical plates, space age (NASA photos), Japanese Swiss (a red sun) or neo-Swiss (grotesk, grain), with foil, chrome, glass or emboss on request. Use for a botanical, space, Japanese, Swiss or brutalist poster, a stamp, a stamp set or a foil stamp. Witty brand posters are charles-create-posters."
+name: charles-create-graphics
+description: "Makes posters and postage stamps that look printed, from real plates and photographs with live type: botanical plates, space age (NASA photos), Japanese Swiss (a red sun) or neo-Swiss (grotesk, grain), with foil, chrome, glass or emboss on request. Use for a botanical, space, Japanese, Swiss or brutalist poster, a stamp, a stamp set or a foil stamp. Not for a brand poster built on one witty picture, a logo, or anything on a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the Japanese Swiss and space-age tools. Pictures, fonts and study references are fetched from the network on first use."
 ---
 
@@ -20,12 +20,17 @@ has read three looks averages them.
 
 ```
 What do they want?
-├── A poster for a company or product built on ONE clever picture idea, almost no type   → charles-create-posters
-├── A landing page's first screen, a hero image for a site                               → charles-hero-mockups
+├── A poster for a company or product built on ONE clever picture idea, almost no type   → not this skill
+├── A logo, an icon, a chart                                                             → not this skill
 ├── A poster or stamp that looks printed: old plates or paintings, grain, small technical type, perforations
 │                                                                                          → continue
-└── Anything on a screen (app, dashboard, UI)                                              → not this skill: say so
+└── Anything on a screen (a site's hero, an app, a dashboard, UI)                          → not this skill
 ```
+
+**Not this skill:** say in one line that this skill makes posters and stamps that look printed and this request
+isn't one, then stop. Never make a print-look version of it. Why: a one-idea poster lives on its idea and a screen
+on how it's used; pressed into one of these looks, either becomes a costume of the look, the pastiche this skill
+exists to avoid.
 
 ## 2. Format
 

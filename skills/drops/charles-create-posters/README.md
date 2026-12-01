@@ -48,7 +48,6 @@ calls.
 
 ## Pairs with
 
-[charles-hero-mockups](../charles-hero-mockups/) for landing-page heroes in the same poster spirit, and
 [charles-color-analysis](../../design/charles-color-analysis/) to check a palette.
 
 ## Credits

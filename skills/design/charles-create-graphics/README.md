@@ -1,4 +1,4 @@
-# charles-print-design
+# charles-create-graphics
 
 <p align="center">
 <img src="examples/first-sunrise.jpg" width="32%" alt="A Japanese Swiss poster on bone paper: Mount Fuji in black and white with a large red sun behind its summit, 初日の出 set vertically down the right, and a timeline of the first sunrise of 2026 along the bottom">
@@ -10,7 +10,7 @@ Posters and postage stamps that look printed: a real plate or photograph, live t
 you want it.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-print-design
+npx skills add LemonFace0309/charles-skills --skill charles-create-graphics
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or
@@ -65,11 +65,11 @@ skill, and each ranked first of six with a blind judge.
 ## Try it
 
 ```text
-/charles-print-design a poster about the first sunrise of the year on Mount Fuji
-/charles-print-design a poster for our studio's open day, something Swiss and grainy
-/charles-print-design a block of four stamps about the mushrooms of an English wood
-/charles-print-design a holographic foil stamp of a stag beetle from an old engraving
-/charles-print-design which look is this? ./reference.jpg
+/charles-create-graphics a poster about the first sunrise of the year on Mount Fuji
+/charles-create-graphics a poster for our studio's open day, something Swiss and grainy
+/charles-create-graphics a block of four stamps about the mushrooms of an English wood
+/charles-create-graphics a holographic foil stamp of a stag beetle from an old engraving
+/charles-create-graphics which look is this? ./reference.jpg
 ```
 
 ## Needs
@@ -80,9 +80,7 @@ references are free and download as you go; the Japanese checks call Wikipedia's
 
 ## Pairs with
 
-For a poster built on one witty picture for a brand, use
-[charles-create-posters](../../drops/charles-create-posters/). To see a landing page's look before you build it,
-use [charles-hero-mockups](../../drops/charles-hero-mockups/).
+[charles-color-analysis](../charles-color-analysis/) to check a poster's palette.
 
 ## Credits
 
