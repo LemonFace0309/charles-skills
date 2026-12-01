@@ -9,6 +9,8 @@
   "charles-print-stamps": "charles-print-design",
   "color": "charles-color-analysis",
   "colour": "charles-color-analysis",
+  "graphic": "charles-print-design",
+  "graphics": "charles-print-design",
   "headspace": "charles-store-screenshots",
   "laws": "charles-design-laws",
   "motion": "charles-ux-animation",
