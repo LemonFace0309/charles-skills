@@ -5,8 +5,6 @@ description: "Decides how an interface moves and responds, and whether people ca
 
 # UX & Animation
 
-From Charles Liu's reels "20 Principles of UX & Animation" and "20 Practical Animation Tips", merged with Emil Kowalski's rules for interface animation and Josh Puckett's Interface Craft, on top of Disney's 12 principles of animation and Jon Yablonski's Laws of UX.
-
 Every interaction answers six questions, in this order: should it move, does it answer at once, where should the eye go, how should it move, can people find it, hit it, choose it and type into it, and can they finish. A later answer never rescues an earlier one: the best curve on an animation that shouldn't exist is still wrong.
 
 ## Run it

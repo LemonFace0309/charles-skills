@@ -87,8 +87,6 @@ Codex uses `$charles-unslop` instead of the slash.
 
 ### [Design](skills/design/): for the apps I build
 
-charles-ux-animation is the most requested skill I have: people have commented MOTION for it more than 4,000 times.
-
 | Skill | Use it when |
 | --- | --- |
 | [charles-unslop](skills/design/charles-unslop/) | A screen looks AI-generated and you want it to look designed |

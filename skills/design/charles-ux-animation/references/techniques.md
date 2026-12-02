@@ -169,11 +169,11 @@ useEffect(() => {
 
 ## Timelines and live tuning
 
-- Choreography with overlapping tracks (an envelope flips while a letter rises out of it) is tuned on a scrubbable timeline, such as DialKit's Timeline, not with delay sliders and timers.
+- Choreography with overlapping tracks (an envelope flips while a letter rises out of it) is tuned on a scrubbable timeline, not with delay sliders and timers.
 - Plan the big steps first, group the properties by object, then refine each step.
 - Put changes that can't animate (a z-index swap, an element swap, a sound) on the same timeline as events, and scrub to the frame where they land unseen. Too early or too late, and a z-index swap shows as a jump.
 - Scrub for the earliest start that doesn't make anything clip or overlap.
-- While tuning, expose durations, curves and springs as live controls (a DialKit panel), then hard-code what works as named constants and keep the controls out of production. DialKit is a new dependency, so add it only with the person's OK.
+- While tuning, expose durations, curves and springs as live controls (a small fixed panel of sliders bound to the constants), then hard-code what works as named constants and keep the panel out of production.
 
 ## Performance
 

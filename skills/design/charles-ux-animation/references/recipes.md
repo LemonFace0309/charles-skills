@@ -370,7 +370,7 @@ export function RollingNumber({ value, slots = 6, format = (n) => n.toLocaleStri
 
 ## Text morph
 
-A short label that changes in place morphs letter by letter (the technique is Emil Kowalski's):
+A short label that changes in place morphs letter by letter:
 
 - **Keys.** Key each letter by itself and which occurrence of it this is, so the letters both words share keep their identity. "Follow" → "Following" keeps F, o, l, l, o and w and fades in i, n and g. Keys are case-sensitive.
 - **Motion.** Kept letters glide to their new places on a spring of 0.25s with no bounce, and new and leaving letters fade on a 0.35s spring with no bounce. `AnimatePresence mode="popLayout"` takes leaving letters out of the flow at once, and `initial={false}` keeps the first render still.

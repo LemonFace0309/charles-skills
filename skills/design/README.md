@@ -1,7 +1,6 @@
 # Design
 
 The skills I use on the apps I build: first make a screen look designed, then make it feel finished.
-charles-ux-animation is the most requested skill I have: people have commented MOTION for it more than 4,000 times.
 
 | Skill | Use it when |
 | --- | --- |
