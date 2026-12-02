@@ -108,21 +108,23 @@ Rules:
 - **Payoff.** The last explained idea gets the biggest, clearest image of the reel: the running example, transformed,
   at 40 to 70% of the width. Never a thin line, a 30 px dot or a shape cut off by the frame. When the voiceover ends
   mid-sentence, end on that image held 0.6 s instead of looping.
-- **Hook** (pacing.md section 8). Frame 0 is a finished beauty shot: the hero glows from inside or is backlit by a
-  warm horizon (`k.backdrop({ horizon: 0.4 })`), its hottest pixels reach 240, it fills 35 to 60% of the width in the
-  subject band, the headline and the first caption are up. Never an opaque matte object alone in a dark void, never
-  a fade from black. The camera is already moving on frame 0 at 20 to 40 px/s: start the hook's move with
-  `ease: 'linear'` or `'outSine'` (an in- or inOut-ease sits still for the first second). Within 0.5 s something also
-  visibly changes on the hero (a light sweeping across it, a turn of 5 degrees or more, motes streaming at the
-  camera): a 20 to 40 px/s drift alone reads as a still poster at phone size. Something visibly happens
-  on the hero by 1.0 s (a glint sweep with a bloom streak, an ignition, a pulse arriving). Between 1.0 and 2.0 s the
-  camera dives: a 2- or 3-stage scale journey (into the object, through its surface, to the first thing the voice
-  explains), a stage every 0.5 to 0.8 s, joined by 0.4 to 0.6 s `zoom` transitions (copy `examples/hook-dive`).
-  check.mjs's `hook` line reads 4 or more. The headline is 2 to 6 words at 110 px or more (one pill, or
-  `style: 'cond'`), the rest of the sentence in a `((sub-line))`; it states a paradox or a surprising pairing ("How
-  does [[sand]] think?"), never a description of the video, and leaves as the dive starts (1.2 to 2.4 s). The voice
-  opens on the concrete object. Why: in blind tests against premium studio reels, every hook that sat still lost;
+- **Hook** (pacing.md section 8). Why: in blind tests against premium studio reels, every hook that sat still lost;
   four of five studio reels dive between 1 and 2 s.
+  - **Frame 0** is a finished beauty shot: the hero glows from inside or is backlit by a warm horizon
+    (`k.backdrop({ horizon: 0.4 })`), its hottest pixels reach 240, it fills 35 to 60% of the width in the subject
+    band, the headline and the first caption are up. Never an opaque matte object alone in a dark void, never a fade
+    from black. The camera is already moving at 20 to 40 px/s: start the hook's move with `ease: 'linear'` or
+    `'outSine'` (an in- or inOut-ease sits still for the first second).
+  - **Within 0.5 s** something also visibly changes on the hero (a light sweeping across it, a turn of 5 degrees or
+    more, motes streaming at the camera): a 20 to 40 px/s drift alone reads as a still poster at phone size.
+  - **By 1.0 s** something visibly happens on the hero (a glint sweep with a bloom streak, an ignition, a pulse
+    arriving).
+  - **Between 1.0 and 2.0 s** the camera dives: a 2- or 3-stage scale journey (into the object, through its surface,
+    to the first thing the voice explains), a stage every 0.5 to 0.8 s, joined by 0.4 to 0.6 s `zoom` transitions
+    (copy `examples/hook-dive`). check.mjs's `hook` line reads 4 or more.
+  - **The headline** is 2 to 6 words at 110 px or more with one emphasis (one pill, or `style: 'cond'`), the rest of
+    the sentence in a `((sub-line))`. It states a paradox or a surprising pairing ("How does [[sand]] think?"), never
+    a description of the video, and leaves as the dive starts (1.2 to 2.4 s). The voice opens on the concrete object.
 - **Structure** (pacing.md section 10): cold open 5 to 15 s; the question restated over a quiet establishing shot; then
   chapters of 20 to 40 s, one world or one scale each, each opening on its biggest transition and a new hero number
   or section word; the last 5 to 10 s pull back to the big picture and end on the opening image, so the reel loops.
@@ -210,9 +212,9 @@ locked-off camera reads as a slideshow, and a subject behind the caption is unre
 
 Land the move before a hard cut. An eased move (a crane, an orbit, a push to a framing) reaches its end pose by
 `k.out - 0.2`, so the last frames only drift. `k.out` is when the shot is last seen: its end, or a cutaway's out point
-(`cutOut`) when that comes first. Key a move to `k.dur + 0.3` only when a whip or a zoom follows, which carries it,
-or when the next shot keeps moving the same way at least half as fast; in a cutaway the last shot's `k.dur` runs on
-into the 0.5 s handle after the out point. A constant slow orbit (a linear ramp) is ambient and may run through the
+(`cutOut`) when that comes first; in a cutaway the last shot's `k.dur` runs on into the 0.5 s handle after the out
+point. Key a move to `k.dur + 0.3` only when a whip or a zoom follows, which carries it, or when the next shot keeps
+moving the same way at least half as fast. A constant slow orbit (a linear ramp) is ambient and may run through the
 cut. check.mjs warns when a cut or the out point lands while the camera still travels; it measures the camera alone,
 so rings rippling or a popup slamming in at the cut never count. Why: a cut from a drift, or from a move into a move
 that continues it, reads as one flow; a cut in the tail of a move that is still landing reads as a shot cut off
@@ -240,15 +242,18 @@ Enumerated steps ("mix it, heat it, cool it")?  → hard cut on each verb's onse
 Something shown small (a screen, a bubble) becomes the next scene? → portal: push into it, then "zoom"
 ```
 
-Shots start on word onsets (`start` = a word's start). The incoming subject appears within about 300 px of where the
-outgoing one was. Why: the eye should never have to search after a change. A hard cut between two framings of the
-same subject changes its size by 1.5x or more, or its angle by 35 degrees or more; otherwise keep one continuous move
-(check.mjs flags a cut that changes too little). Why: a cut that only moves a ring or a label reads as a glitch.
-The outgoing shot's labels and numbers leave in the first third of a whip, zoom or light and the incoming ones
-arrive in the last third (the kit does this). Never `fade` between two framings of the same subject: the crossfade
-double-exposes it (two cables crossing in a V, ghosted spheres); use a whip, a cut matched on the subject's screen
-position, or one continuous move. Fade thin glow lines out before a whip (its smear turns a bright line into a
-staircase). Never the same transition three times in a row unless the story repeats.
+- Shots start on word onsets (`start` = a word's start).
+- The incoming subject appears within about 300 px of where the outgoing one was. Why: the eye should never have to
+  search after a change.
+- A hard cut between two framings of the same subject changes its size by 1.5x or more, or its angle by 35 degrees
+  or more; otherwise keep one continuous move (check.mjs flags a cut that changes too little). Why: a cut that only
+  moves a ring or a label reads as a glitch.
+- The outgoing shot's labels and numbers leave in the first third of a whip, zoom or light and the incoming ones
+  arrive in the last third (the kit does this).
+- Never `fade` between two framings of the same subject: the crossfade double-exposes it (two cables crossing in a V,
+  ghosted spheres); use a whip, a cut matched on the subject's screen position, or one continuous move.
+- Fade thin glow lines out before a whip (its smear turns a bright line into a staircase).
+- Never the same transition three times in a row unless the story repeats.
 
 # The look (numbers in references/look.md)
 
@@ -261,30 +266,23 @@ staircase). Never the same transition three times in a row unless the story repe
 - **Light like a night product shoot.** A soft, dim key from the top-back; a strong cool rim behind the subject (the
   brightest pixels after the emissives); warm light only from story objects, each with a point light that pools on its
   surroundings. When a floor or terrain fills the frame, keep the directional lights dim (look.md section 4 has the
-  rig numbers). Why: evenly lit big surfaces are what reads as milky and cheap.
-- **Depth of field by shot type.** Object and macro shots: `k.lens = { blur: 0.016 to 0.03, focus: <subject> }`, only
-  the subject sharp. World shots (planet, city, sea floor, grid): `blur` 0.006 or less, deep focus, detail everywhere;
-  never blur a world shot to hide missing detail. Pull focus over 0.3 to 0.6 s when the caption's subject changes.
-  Nothing out of focus passes in front of the in-focus subject (it renders as stepped copies or a hard band): bring
-  it in at the focus distance, or rack to it.
-- **Materials.** A bevel on every hard edge, at least two roughness levels, micro-detail at three scales on anything
-  that fills more than a third of the frame, contact shadows. A product never sits on a seamless colour backdrop: put
-  it in a place (a nightstand at night, a desk, a hand).
-- **Glow is information.** Emissive lines and pulses mean signal, current, path or data; nothing glows for decoration.
-  Lines at intensity 4 to 6, pulse heads 14 to 30.
-- **Air.** 10 to 40 visible motes (`fx.dust`), a lighter region behind the subject, dark corners.
+  rig numbers, and the light a product needs in a night world). Why: evenly lit big surfaces are what reads as milky
+  and cheap.
+- **Depth of field by shot type** (look.md section 6 has the `k.lens` values). Object and macro shots: only the
+  subject sharp. World shots (planet, city, sea floor, grid): deep focus, detail everywhere; never blur one to hide
+  missing detail. Pull focus (`cam.rack`) when the caption's subject changes. Nothing out of focus passes in front of
+  the in-focus subject (it renders as stepped copies or a hard band): bring it in at the focus distance, or rack to it.
+- **Materials** follow look.md section 5, glass and anything molten included. A product never sits on a seamless
+  colour backdrop: put it in a place (a nightstand at night, a desk, a hand).
+- **Glow is information.** Emissive lines and pulses mean signal, current, path or data; nothing glows for decoration
+  (intensities in look.md section 4).
+- **Air** (look.md section 7): visible motes (`fx.dust`), a lighter region behind the subject, dark corners.
 - **Scale cues.** When a size is said, put something of known size beside it (a hair, a fingernail, a phone).
 - **People are never toys.** Hands use `props.hand` (skin by default), lit dim and cool with a rim; the warm light
   falls only from the story object. No clay figures or cartoon characters next to hard-surface renders. A CG hand in
   close-up read as a mannequin in every test reel that used one: keep a hand under 30% of the frame height, rim-lit, the
   thumb pressing on its word (`hand.press`), or show the phone on a surface with no hand.
-- **Glass, crystal and liquid heroes** need something lit behind them (a horizon glow or an inner point light):
-  transmission shows only what is behind, so in a dark void glass reads as an opaque pebble. Anything molten uses
-  `mat.molten`.
-- **Space is never an empty void:** the kit's stars (150 or more visible at phone width), `fx.milkyWay`, blacks at
-  6 to 10.
-- **A product in a night world** gets `k.look.productLight(k.scene, product)`: white plastic reads mid-grey under the
-  night rig without it.
+- **Space is never an empty void** (look.md section 7): the kit's stars and `fx.milkyWay`.
 
 # Type (numbers in references/look.md section 2)
 
@@ -302,11 +300,8 @@ bottom are this skill's own.
 - **Captions** come from the words: the kit breaks them on phrases (never after 'a', 'the', 'of', 'to', 'and' or
   'your'), keeps each up at least 0.7 s and shows the first one from frame 0 (kit defaults are the measured sizes).
   check.mjs's `dangling` line must be empty; its `flicker` line lists only chunks the size caps force: accept them.
-  At most one highlight per chunk and about one chunk in four with one: a number with its unit, the mechanism being
-  named, or the viewer's own object, in the colour that thing has in the world (`{ match, color }`). Never a filler
-  word.
-- **Title**: the hook's headline (see Hook): 2 to 6 words at 110 px or more, one emphasis, an optional sub-line, gone
-  by 2.4 s.
+  Highlights (`{ match, color }`) follow look.md section 2: how many, on which words, in which colour.
+- **Title**: the hook's headline (see Hook).
 - **One statement of a number.** While a hero number is up, its words in the caption get no highlight, and the hero's
   sub-label adds meaning ("light in glass") instead of repeating the caption. Why: judges called the same number in
   the caption, the hero and a label clutter.
@@ -321,11 +316,10 @@ bottom are this skill's own.
 - **HUD**: only for a quantity the story keeps returning to; one corner, never moves; enters when that journey starts,
   never while the title is up; runs in story time (pacing.md section 6 has the code); the voice quotes it once per
   chapter.
-- **Labels**: at most two at once, 1 to 3 words, 30 to 150 px from the anchor, never on the subject or in the caption
-  band, 1.5 to 4 s each; no leader line unless the anchor is ambiguous.
+- **Labels** pinned to 3D points: look.md section 2.
 - **In-world text** (tags, scoreboards, signs) belongs to the scene; set changing text from the frame time `ft`.
 
-# Pacing: fast but not chaotic (numbers in references/pacing.md)
+# Pacing: fast but not chaotic (measured in references/pacing.md)
 
 - Plan one event per 0.7 to 1.2 s of voice, each tied to a word. Never 2.0 s without one; never two within 0.25 s.
   An event is a visible change: something enters, transforms or lights, a number or label lands, the camera reveals or

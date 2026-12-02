@@ -25,7 +25,7 @@ Two of my reels, re-edited with 3D cutaways (click to play): the Instagram one a
 [![I reverse engineered Tinder, with 3D cutaways](examples/reels/tinder-3d.jpg)](../../../.github/assets/3d-explainers-tinder.mp4)
 
 A whole reel made from scratch, on how noise-cancelling headphones work ([`examples/noise-cancel`](examples/noise-cancel),
-a project to copy, with [`examples/hook-dive`](examples/hook-dive) for the 3 s diving hook):
+a project to copy, with [`examples/hook-dive`](examples/hook-dive) for the 3.4 s diving hook):
 
 [![Noise-cancelling headphones, a 37 s 3D explainer](examples/noise-cancel/poster.jpg)](examples/noise-cancel)
 
@@ -38,7 +38,9 @@ a project to copy, with [`examples/hook-dive`](examples/hook-dive) for the 3 s d
 
 ## Needs
 
-Bun, Google Chrome and ffmpeg. The optional AI helpers (3D models, plates, character beats) need a fal.ai key.
+Bun, Google Chrome and ffmpeg, and a fal.ai key (`FAL_KEY`): it transcribes the voiceover for about a cent a minute,
+unless you hand `new.mjs` a transcript with `--words`, and runs the optional AI helpers (3D models, plates, character
+beats).
 
 ## Pairs with
 

@@ -160,8 +160,8 @@ the middle of the frame>.
   than the rest, the young man in the slate-blue hoodie also looks down at his phone. The crowd fades into dark blue
   haze behind him."
 
-**Motion** (`--prompt`). The tool appends "Keep the character, the stylised 3D render look and the lighting exactly as
-in the image; no cuts, no text."
+**Motion** (`--prompt`). The tool appends "Keep the subject, the photoreal look and the lighting exactly as in the
+image; no cuts, no text." (with `--look stylised`, "the stylised 3D render look").
 
 ```
 <One action: the body part that moves, a verb and a speed ("in one quick stroke", "small slow flicks")>. <What stays
@@ -246,7 +246,7 @@ for the clip, so cut from the first 2 s.
 A clip can play on a 3D screen (a phone that shows the passenger; push in, then zoom-cut to the clip full frame) or
 sit as a full-frame plate under the kit's type (a hero number over the wince). Shots must stay pure functions of time,
 so the clip is extracted to frames (`clip.mjs --frames`) and each output frame shows frame `floor((t - at) * fps)`,
-loaded before the frame's sub-renders. With the seq.js change (`k.clip`) and `kit/clips/clip.js`:
+loaded before the frame's sub-renders. With `k.clip` (seq.js) and `kit/clips/clip.js`:
 
 ```js
 const { clipPlane } = await import(k.kit('clips/clip.js'));
@@ -258,11 +258,11 @@ return (t) => { k.lens = { blur: 0 }; };
 ```
 
 For one moment to continue across two shots (the phone, then the same clip full frame), give both the same project
-time: `at: T0 - k.start`. Without seq.js's `k.clip`, `clip(k, rel, o)` from the same module does the same through a
-2 x 2 `k.screen`. Extract frames at 540 px wide for a device screen (`--frames 540`) and at full width for a plate
-(`--frames`). Tested: the plane clip on a 3D phone, a zoom transition, then the same moment as a plate under a hero
-number, at 16 samples (and a 150-frame render at 0.07 s a frame, half size, 4 samples). A frame rendered alone and
-the same frame rendered after two others came out bit-identical, so the clip is time-pure.
+time: `at: T0 - k.start`. Called directly instead of through `k.clip`, `clip(k, rel, o)` from the same module does the
+same through a 2 x 2 `k.screen`. Extract frames at 540 px wide for a device screen (`--frames 540`) and at full width
+for a plate (`--frames`). Tested: the plane clip on a 3D phone, a zoom transition, then the same moment as a plate
+under a hero number, at 16 samples (and a 150-frame render at 0.07 s a frame, half size, 4 samples). A frame rendered
+alone and the same frame rendered after two others came out bit-identical, so the clip is time-pure.
 
 ## 9. What fails
 
