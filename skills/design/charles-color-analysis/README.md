@@ -1,6 +1,6 @@
 # charles-color-analysis
 
-![Before, the recommended fix, and the desaturated version of a coffee roaster's hero](examples/kiln.jpg)
+![Before and after the recommended fix on a made-up soda's hero: a purple-to-pink gradient with a candy-coloured headline, a lime button, a cyan tag and a pink sticker becomes deep violet with cream type, and the button takes the can's orange](examples/halfpeel.jpg)
 
 Critiques colour the way a designer would, with numbers.
 
@@ -20,11 +20,11 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## Examples
 
-The picture at the top is a coffee roaster's hero, critiqued after commenters said its orange clashed with the teal.
-The skill found the pairing was right but one flat orange was doing three jobs (the light on the wall, the light on the
-table and the word CORE). Its fix turns the light on the wall into a deeper amber that falls off and the teal 13°
-warmer, so CORE reads and warm leads. Left to right: before, the recommended fix, and the commenters' desaturated
-version.
+The picture at the top is a hero I made for a made-up soda, Halfpeel, with five loud colours on it. The skill measured
+the can as only the fifth loudest thing on the page: the violet-to-pink gradient was purer than the can itself (chroma
+0.22 against 0.17), and "barely sweet" couldn't be read where it turned pink. Its fix keeps the violet's hue as one
+deep field, turns all the type the can label's cream, and makes the can's own orange the only accent, so the eye lands
+on the can, then on the button.
 
 ## Try it
 
