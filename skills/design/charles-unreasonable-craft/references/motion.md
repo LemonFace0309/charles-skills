@@ -140,7 +140,7 @@ longer for big surfaces.
 
 Feel can't be judged from code. While tuning, put every value that matters on a live control: each `AT` entry,
 each distance and scale, each spring. Add a replay button and a slow-motion switch for reading the in-between frames.
-Use DialKit (Josh Puckett's control-panel library) when the project allows a dev dependency, and otherwise a small
+Use DialKit (the `dialkit` package on npm) when the project allows a dev dependency, and otherwise a small
 fixed panel of range inputs bound to the config objects. Replay at full speed and slowed down, try both extremes of
 each range, then decide. Write the chosen values back into the constants and remove the panel: it never ships.
 
