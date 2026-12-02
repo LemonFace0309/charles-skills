@@ -18,13 +18,15 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look: botanical plates, space age, Japanese Swiss or neo-Swiss. It
-  asks you once when two fit, and never blends them
+- Reads your request, or a reference image, and picks one look: botanical plates, space age, Japanese Swiss,
+  neo-Swiss or sports micrographics. Ask for two styles in one poster and it fuses them at the one thing they share
+  (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
   or a cluster, with real perforations
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
-  Library) and credits it. Nothing is generated
+  Library) and credits it. The one exception is a sports photograph nobody may use: then it generates one and
+  tells you
 - Sets every word as live type, and fills the small type with facts you can check: the species in the crop, the
   hour the sun rises, the negative number
 - Lays a finish through the artwork's own shapes when you ask: holographic, gold, silver or copper foil, liquid
@@ -69,13 +71,16 @@ skill, and each ranked first of six with a blind judge.
 /charles-create-graphics a poster for our studio's open day, something Swiss and grainy
 /charles-create-graphics a block of four stamps about the mushrooms of an English wood
 /charles-create-graphics a holographic foil stamp of a stag beetle from an old engraving
+/charles-create-graphics a sports poster of a track cyclist with micrographics and one big number
+/charles-create-graphics a poster that fuses a Japanese woodblock print with Swiss design
 /charles-create-graphics which look is this? ./reference.jpg
 ```
 
 ## Needs
 
 Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow for
-the contact sheets of search results, and NumPy for the Japanese Swiss tools. Pictures, fonts and the study
+the contact sheets of search results, and NumPy for the Japanese Swiss and sports tools. A fusion's figure cut-out
+and its reveal run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts and the study
 references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs.
 
 ## Pairs with
