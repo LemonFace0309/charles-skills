@@ -6,7 +6,7 @@ compatibility: "Needs Python 3 with Pillow and NumPy, ffmpeg and ffprobe, Google
 
 # Goal
 
-Charles gives you an idea, and usually a reference. You give back everything up to the camera: the script he reads, the caption with its credits, the real assets with their sources, the music, `edit/plan.json`, and a link to the plan page, where the reel plays as a moving mockup over its music, beside the script, the caption options, the assets and the references. He reads the script, films and sends the footage. The one thing you may ask him for is his own angle on the topic, when charles-scripting-voice needs it (step 5).
+Charles gives you an idea, and usually a reference. You give back everything up to the camera: the script he reads, the caption with its credits, the real assets with their sources, the music, `edit/plan.json`, and a link to the plan page, where the reel plays as a moving mockup over its music. He reads the script, films and sends the footage. The one thing you may ask him for is his own angle on the topic, when a line needs it (step 5).
 
 The plan is a skeleton of the reel, not its edit. It predicts what charles-claude-editing will make once his footage exists: which asset goes on which line, where it sits and how long it stays up. That skill decides how a video is edited, so this one sets no editing rule of its own. It mocks the reel up in the style the edit will use (Where the look comes from, below), and wherever the two disagree, the edit is right. After filming, the editing session starts from `edit/plan.json` as its first draft and changes whatever its rules or the real take call for.
 
@@ -18,7 +18,7 @@ In the claude-editing repository, `videos/evolution-of-design/` is a finished li
 
 # What you make
 
-In the video's folder: `videos/<video>/` copied from `templates/video/` when the repository has that template, else the folder he names (or `videos/<video>/`) with these files:
+In the video's folder (step 1):
 
 | File | What it holds | Who reads it |
 | --- | --- | --- |
@@ -45,20 +45,22 @@ What decides how this reel looks?
 └── Neither → charles-claude-editing's defaults
 ```
 
-When the sources disagree, the higher one wins: his notes on this video; then charles-claude-editing, which lets a format's playbook and its last video win wherever they're more specific; then the reference; then this kit's defaults. Read charles-claude-editing in full before planning any line when it's installed. Without it, `<skill>/reel-spec.json` and the closest earlier video are the guide.
+When the sources disagree, the higher one wins: his notes on this video; then charles-claude-editing, which lets a format's playbook and its last video win wherever they're more specific; then the reference; then this kit's defaults. Without charles-claude-editing installed, `<skill>/reel-spec.json` and the closest earlier video are the guide.
 
 Why: a format's look was settled by his notes on its earlier videos, and the edit will follow the same playbook and the same editing skill, so a mockup built from them is the reel he'll get.
 
-`kit/build.py` checks the plan against the numbers both skills share, from `<skill>/reel-spec.json` (an identical copy of charles-claude-editing's), and prints what fails: the safe area and the button column, the caption line and words per line, the hook's length, each asset's sharpness at its size, the blurred backdrop behind anything over his face, pacing (nothing unchanged too long, no still up too long unless it's `long_ok`), the music level and the number of sound effects. A failing check means the mockup disagrees with the edit, so change the plan, never the rule. The rules behind the checks are charles-claude-editing's (Safe area, Captions, Hook Title, Image/Video Overlays, Pacing, Music, Sound Effects, Export). `references/plan.md` maps its layouts to the kit's `place` names and backdrops, and a format's own type and positions (a list reel's title, list and stopwatch) are in its playbook.
+`kit/build.py` checks the plan against the numbers both skills share, from `<skill>/reel-spec.json` (an identical copy of charles-claude-editing's), and prints what fails: the safe area and the button column, the caption line and words per line, the hook's length, each asset's sharpness at its size, the blurred backdrop behind anything over his face, pacing (nothing unchanged too long, no still up too long unless it's `long_ok`), the music level and the number of sound effects. A failing check means the mockup disagrees with the edit, so change the plan, never the rule.
+
+The rules behind the checks are charles-claude-editing's (the safe area under General, then Captions, Hook Title, Image/Video Overlays, Pacing, Music, Sound Effects and Export). `references/plan.md` maps its layouts to the kit's `place` names and backdrops, and a format's own type and positions (a list reel's title, list and stopwatch) are in its playbook.
 
 # Steps
 
-Walk all eleven in order. Each ends in a file.
+Walk all eleven in order.
 
 ## 1. Read the rules, then set up
 
 - Read charles-claude-editing in full when it's installed, and `<skill>/reel-spec.json`. Then walk Where the look comes from and read what it points to: the format's playbook and its last posted video, or the reference. Why: the plan is the edit's first draft, and anything in it the edit won't do is a mockup of a different reel.
-- When the repository has them, read `AGENTS.md`, `formats/README.md` and the playbook of any format the reference matches, then copy `templates/video/` to `videos/<video>/` (lowercase words and hyphens). Otherwise make the video folder with the files in What you make.
+- When the repository has them, read `AGENTS.md`, `formats/README.md` and the playbook of any format the reference matches, then copy `templates/video/` to `videos/<video>/` (lowercase words and hyphens). Otherwise make the folder he names, or `videos/<video>/`, with the files in What you make.
 
 ## 2. Tear the reference down
 
@@ -78,7 +80,7 @@ What is the reference?
     (step 3). Credit a fact source in the caption only when it's one person's work; a Wikipedia article isn't
 ```
 
-Write `research/REFERENCE.md`: each beat with its time, its words and what's on screen, the layout numbers, and who to credit and how. Why: numbers from code are exact where eyeballed ones drift, and a teardown on disk outlives the session. Copy a reference's structure, pacing and kind of B-roll, never its caption style (charles-claude-editing).
+Write `research/REFERENCE.md`: each beat with its time, its words and what's on screen, the layout numbers, and who to credit and how. Why: numbers from code are exact where eyeballed ones drift, and a teardown on disk outlives the session.
 
 List every reference in `edit/plan.json`'s `references` as you find it, not only the one he gave: the post or reel the idea came from, the reel whose structure it borrows, where that format started, and any other tweet, reel, TikTok, video, article or repo that changed a line or a visual. Each gets its `url`, `title`, `by` (name and handle) and `why` (what it gave this video, in a sentence), plus `stats` (the counts and the day you read them) when you have them. A still of it (`image`) is optional: a screenshot or contact sheet already in `research/`, never someone else's video, and never committed when it's someone else's post. Why: the page's References section is built from this list, so he can open everything the video came from on his phone, and the caption's credits (step 8) come from the same list.
 
@@ -111,9 +113,9 @@ Give each line of a talk reel a `place`: the layout charles-claude-editing would
 
 A portrait asset (a phone screen, a tall post) in `below` draws about 85 px wide, so give it `spotlight` or a split.
 
-A green-screen line keeps the content big while he talks over it, so use it for a poster or page improved step by step, a screen he walks through, or a wall of images. Its captions go at `caption_y` 949, between the content and his hair. Until he films, the page plays a loop of him cut out and looking into the lens (`tools/standin/` in his repository, never copied into this skill, since it's his footage), and draws the blurred stand-in when that isn't there. `references/plan.md` (Green screen) has where he stands and what to tell him for filming. Why: he liked the cut-out in the tutorial plans and asked for it in future plans, on 30 Nov 2026.
+A green-screen line keeps the content big while he talks over it, so use it for a poster or page improved step by step, a screen he walks through, or a wall of images. `references/plan.md` (Green screen) has where he stands, where its captions go, the stand-in the page plays until he films, and what to tell him for filming. Why: he liked the cut-out in the tutorial plans and asked for it in future plans, on 30 Nov 2026.
 
-Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's pacing: no still up past `pacing.max_still_s`, and nothing on screen unchanged for `pacing.max_without_new_s`. Each beat's `say` is its phrase, and SCRIPT.md keeps the sentence whole for him to read. Never cut a word to make a beat fit: charles-scripting-voice keeps his small words ("which is", "so") on purpose. Why: his sentences run 15 to 35 words, longer than either limit.
+Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's pacing: no still up past `pacing.max_still_s`, and nothing on screen unchanged for `pacing.max_without_new_s`. Why: his sentences run 15 to 35 words, longer than either limit. Each beat's `say` is its phrase, and SCRIPT.md keeps the sentence whole for him to read. Never cut a word to make a beat fit: charles-scripting-voice keeps his small words ("which is", "so") on purpose.
 
 ## 4. Research the content
 
@@ -122,8 +124,8 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
 
 ## 5. Write the lines and fit them
 
-- Write every spoken line with charles-scripting-voice, which Charles asks for on every line he says. Its fixed format lines win. When a line needs his own angle (what he uses, built or thinks) and you don't have it, ask him in your reply and leave `<his angle>` in that line of SCRIPT.md. Never invent one. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
-- SCRIPT.md is what he reads and nothing else, laid out like his scripts note: the title in bold, `Text hook: <the hook on screen>`, then the lines he says, then the sign-off on its own line. A list reel numbers its lines (`1. Squash and stretch.`), each with a full stop, and starts the last with "And" ("And frequency of use."). A hack or explainer reel opens with its intro line, then gives each item its on-screen label in asterisks (`*Alpha borders*`) with the sentence he says under it. A roundup adds `GitHub:` and `Example:` lines under each label. No years, timings, screen notes, pronunciations or production notes: those go in `edit/plan.json` and the README, which replaces charles-scripting-voice's screen notes in angle brackets. Why: he reads it straight off his phone while filming, and anything that isn't a line he says is in the way.
+- Write every spoken line with charles-scripting-voice, which Charles asks for on every line he says. A format's fixed lines, from its playbook, win word for word. When a line needs his own angle (what he uses, built or thinks) and you don't have it, ask him in your reply and leave `<his angle>` in that line of SCRIPT.md. Never invent one. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
+- SCRIPT.md is what he reads and nothing else, laid out like his scripts note: the title in bold, `Text hook: <the hook on screen>`, then the lines he says, then the sign-off on its own line. A list reel numbers its lines (`1. Squash and stretch.`), each with a full stop, and starts the last with "And" ("And frequency of use."). A hack or explainer reel opens with its intro line, then gives each item its on-screen label in asterisks (`*Alpha borders*`) with the sentence he says under it. A roundup adds `GitHub:` and `Example:` lines under each label. No years, timings, screen notes, pronunciations or production notes: those go in `edit/plan.json` and the README, in place of the screen notes charles-scripting-voice puts in angle brackets. Why: he reads it straight off his phone while filming, and anything that isn't a line he says is in the way.
 - When the reel has a comment ask, make it the last thing he says, as a sentence of its own after a beat: `Comment “SITES” and I'll send you all ten.` The edit cuts it out of the video TikTok, YouTube and Facebook get, since nothing answers the ask there (charles-claude-editing, Export). Why: an ask said in the same breath as the line before it can't come out without clipping that line.
 - A hook title, only when he asked for one, raises the stakes and opens a question the reel answers. A label for the topic doesn't ("Both of these are 50% lightness"), so when nothing does, leave it off or use "<Topic> for dummies".
 - Put on-screen text that isn't his spoken words in the plan: a list label in `label`, the hook in `hook`. When a word is said differently from how it's written, `say` holds the spoken form and `label` the written one ("Glossy web two point oh buttons" and "Glossy Web 2.0 buttons").
@@ -158,7 +160,7 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
   3. One `IB:` line, just above the hashtags, naming everyone whose idea, format or work the reel builds on, joined with "and": `IB: @gigi.yaps and @hormozi`, or `IB: @nuhushaik, @offbrand.studio and @bunqlabs` for three. Use their Instagram @handle when they have one, and otherwise their name (`IB: Emil Kowalski and @joshpuckett`), or a company's website (`IB: appkittie.com`). Search Instagram for an account before falling back. Never a credit sentence ("S/o … for …", "Shoutout … for the format", "all 20 are from …"). Credits for footage or photos shown on screen go in the first comment, not here.
   4. Four or five hashtags.
 
-  No em dashes, and no full stop at the end of a line. Write the caption in his voice (charles-scripting-voice's rules).
+  No em dashes, and no full stop at the end of a line. Write the caption plainly, in his words, not as a spoken line. charles-scripting-voice is for what he says on camera (step 5): its rules are built for speech, and a caption written like a spoken run-on reads badly.
 - Every caption option (`caption` and each of `options`) keeps the `IB:` line. Never write a shorter alternative without it (`caption_alt`). Why: an option without the credit gets posted without it.
 - An optional first comment (`comment`) can credit artists whose work is on screen, in the same handle-or-website form.
 - A caption with a comment ask goes to Instagram as written, and to TikTok, YouTube and Facebook without the ask's line, since nothing answers it there. The page shows that version under each option, with its own Copy. When it needs other words than the caption minus that line (a sign-off that pointed at the ask), write them in `post.caption_no_cta`. The edit puts it in `edit/caption-no-cta.txt`, beside `edit/caption.txt`.
@@ -166,7 +168,7 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
 
 ## 9. Pick the music
 
-- Pick the track by charles-claude-editing's Music rules (a mood folder of `assets/music/` when the repository has one), or keep the format's track when its playbook or last video settles one, plus one alternative: the reference's own track when it's in the library. Without a library, ask him for a track or use the one he gave.
+- Pick the track by charles-claude-editing's Music rules (a mood folder of `assets/music/` when the repository has one), or keep the format's track when its playbook or last video settles one. Add one alternative: the reference's own track when it's in the library. Without a library, ask him for a track or use the one he gave.
 - Find where it starts, after the first build has written `build/times.json` (or pass `--length`):
 
   ```bash
@@ -203,5 +205,5 @@ That writes `build/plan.html` (the page, which opens from disk), `build/music/` 
 - README: the brief, the files, the link, the music pick, and what's checked and what isn't. Timing is always an estimate until there's a cut.
 - When the format has a playbook (`formats/<format>/README.md`), make sure it lists the video as in production. Once it's posted, its row there gets the plays and what it taught.
 - In your reply, give the link first, then the script exactly as SCRIPT.md has it, ready for his notes, and the caption. Then say what he films (how many lines, about how long), the judgement calls he might overrule, and what isn't checked.
-- After filming, charles-claude-editing edits the real take with `edit/plan.json` as its first draft, and may change any layout, timing or asset the plan predicted: where they differ, the edit is right. Rebuilding with its `edit/cuts.json` switches the page to the cut's real times. When he wants the page to match the finished edit, update the plan from the edit's choices and publish again.
+- After filming, rebuilding with the edit's `edit/cuts.json` switches the page to the cut's real times. When he wants the page to match the finished edit, update the plan from the edit's choices and publish again.
 - Nothing reads the script aloud. The page plays the music alone, and lines take their estimated length until there's a cut. Why: he rejected every AI copy of his voice.

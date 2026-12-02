@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'ib:[^\n]*jhey\.dev'
+pattern: 'IB:[^\n]*Jhey Tompkins'
 ---

@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'ib:[^\n]*@offbrand\.studio'
+pattern: 'IB:[^\n]*@offbrand\.studio'
 ---

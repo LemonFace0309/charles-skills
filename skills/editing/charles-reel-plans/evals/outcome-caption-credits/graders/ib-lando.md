@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'ib:[^\n]*@lando\b'
+pattern: 'IB:[^\n]*@lando\b'
 ---

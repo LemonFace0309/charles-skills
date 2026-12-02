@@ -80,7 +80,6 @@ or paywall.
 
 - Wikimedia answers 429 (too many requests) even to one agent now and then, and always to original-size requests from several at once. `commons.py` waits and retries up to four times; ask `get` for a standard width such as 1920, since other widths round up to the next standard one anyway (1600 comes back 1920).
 - A plain Commons search can return only PDFs. `commons.py search` keeps to images unless the query names a `filetype:`.
-- The Wayback Machine served one of four parallel agents a bot-traffic block page. Let only one agent capture from it at a time.
 - The Wayback Machine sometimes mixes eras: the October 2013 iOS page loaded an older iOS 6 badge. Crop to the part that's right.
 - Apple's marketing images bleed off their edges (the iOS 7 close-up cut the phone in half), which breaks "show assets whole". An archived product page captured at 2x usually has the whole device.
 - Some famous artifacts only exist as tiny non-free copies (Doge, The Dress, iBooks' wooden shelf). Swap them for another real artifact from the same time instead of upscaling. A few small ones still read at collage size, like the 530 px Fail Whale.

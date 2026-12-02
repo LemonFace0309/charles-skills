@@ -397,7 +397,7 @@
   // A line's "enter" moves its visual in on the reel's clock (so it scrubs and pauses with it), as the edit will:
   // "push" slides a split's panel down from the top while his frame slides into the half it leaves him, and "grow" opens
   // a full-screen clip out of the split's panel. One ease-out curve and one duration for every moving part, transform and
-  // clip-path only (emil-animations: a page-level move, 300-450 ms, paired elements share timing).
+  // clip-path only (a page-level move: 300-450 ms, and paired elements share their timing).
   const ENTER = 0.42;
   const bez = (() => {   // cubic-bezier(0.32, 0.72, 0, 1)
     const [x1, y1, x2, y2] = [0.32, 0.72, 0, 1];
