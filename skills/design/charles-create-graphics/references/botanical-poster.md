@@ -17,7 +17,7 @@ What was asked for?
 ├── a stamp, a pair, a strip, a block, a sheet of stamps   → not this file: botanical.md with stamp-steps.md
 ├── a poster, a cover, a print, or no object at all         → this file
 ├── a poster with foil, gold, glass or an emboss            → this file for the poster, then finishes.md (written on a stamp; its recipes work through a poster's shapes)
-└── a botanical plate combined with another look            → a fusion (SKILL.md step 3, fusion.md); this file only for the part botanical gives
+└── a botanical plate combined with another look            → a fusion (SKILL.md step 2, fusion.md); this file only for the part botanical gives
 ```
 
 Walk botanical.md's steps 1 to 3 and 5 as written (the idea, the plate, its preparation, the colours). In place of

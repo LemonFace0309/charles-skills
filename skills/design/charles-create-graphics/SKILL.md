@@ -11,28 +11,15 @@ the format and any finish decided before a picture is chosen. The steps below on
 reference that makes the piece; read those and no others. Why: each look is one decision about picture, palette and
 type that took its own study, and a maker who has read three looks averages them.
 
+It makes printed pieces only. For a logo, a screen or a one-idea brand poster, say in one line that it isn't one and
+stop: never offer a print-look version, because pressed into one of these looks it becomes a costume of the look.
+
 `<skill>` is this folder. `<kit>` is `<skill>/kit`, the one renderer every look and format uses
 (`<kit>/README.md` lists every command and component). A look's own style files are in `<skill>/style/<look>/`.
 
 # Steps
 
-## 1. Is it this skill?
-
-```
-What do they want?
-├── A poster for a company or product built on ONE clever picture idea, almost no type   → not this skill
-├── A logo, an icon, a chart                                                             → not this skill
-├── A poster or stamp that looks printed: old plates or paintings, grain, small technical type, perforations
-│                                                                                          → continue
-└── Anything on a screen (a site's hero, an app, a dashboard, UI)                          → not this skill
-```
-
-**Not this skill:** say in one line that this skill makes posters and stamps that look printed and this request
-isn't one, then stop. Never make a print-look version of it. Why: a one-idea poster lives on its idea and a screen
-on how it's used; pressed into one of these looks, either becomes a costume of the look, the pastiche this skill
-exists to avoid.
-
-## 2. Format
+## 1. Format
 
 ```
 What object did they ask for?
@@ -53,7 +40,7 @@ What object did they ask for?
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md).
 
-## 3. Look
+## 2. Look
 
 Match their words and their subject, top to bottom. The first row that fits wins.
 
@@ -93,27 +80,47 @@ a pastiche. A fusion takes one whole thing from each and joins them at the one t
 "The hinge"). "One leads, the other lends its type" gave the leader's poster in the other's letters, which judges
 called "the stock museum poster".
 
-## 4. Finish
+## 3. Finish
 
 Only when they ask: foil, holographic, gold, chrome, liquid metal, glass, frosted, prism, embossed. One finish a
 piece. The recipes are in [references/finishes.md](references/finishes.md); they are written on a stamp and work
 through a poster's shapes too.
 
-## 5. Read, then make
+## 4. Read, then make
 
-Say in one line where the request went and why ("botanical look, as a se-tenant pair, no finish"). Then read
-exactly these, and walk them in this order:
+Say in one line where the request went and why ("botanical look, as a se-tenant pair, no finish"). Then read the
+pages in your row, all in `references/`, and no others:
 
-| The piece | Read | Order |
+| Look | Poster | Stamp |
 | --- | --- | --- |
-| A neo-Swiss poster | neo-swiss.md | its steps, first to last |
-| A botanical poster | botanical.md, botanical-poster.md, poster.md | botanical.md's steps for the idea, the plate, its preparation and its colours; then botanical-poster.md in place of its compose step and its type table, to poster.md's numbers; then render and poster.md's checks |
-| A Japanese Swiss or space age poster | the look's reference, poster.md | the look's steps for subject, picture and its preparation; then the poster's sheet, peak, presence and meeting (poster.md, with the look's poster steps deciding how); then the look's colours, type and words at poster.md's sizes; then render and poster.md's checks |
-| A sports micrographics poster | sports-micrographics.md, sports-micrographics-pictures.md | its steps, first to last; pictures.md at step 2 |
-| A poster of two looks (a fusion) | fusion.md; each look's reference, or its card in fusion-looks.md; poster.md | fusion.md's steps in order. Read each look only for its own part: the look that gives the hero picture for finding and preparing it, the other for the sheet, type and marks. Then render, poster.md's checks and fusion.md's tests |
-| A stamp in a look | the look's reference, stamp-steps.md, stamp.md | the look's steps for subject, picture and its preparation; then stamp-steps.md's form, issue, shape and ground; then compose (the look's tree says what to keep of the picture, stamp-steps.md places it and hangs the type); then the look's colours, type and words; then stamp-steps.md's render, finish and checks |
-| A stamp with no look | stamp-steps.md, stamp.md | its steps, with their artwork as the picture |
-| Any piece with a finish | finishes.md as well | its recipe overrules the look's paper, ink and colour rules for whatever takes the finish |
+| Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
+| Space age | space-age.md, poster.md | none yet: offer the poster |
+| Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
+| Sports micrographics | sports-micrographics.md, sports-micrographics-pictures.md | none: offer the poster |
+| Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
+| Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
+| No look | none: ask (step 2) | stamp-steps.md, stamp.md |
+
+With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
+takes the finish.
+
+Walk them in one of three orders:
+
+- **One page, first step to last:** a neo-Swiss or sports micrographics poster (sports reads its pictures page at
+  its step 2), and a stamp with no look (stamp-steps.md, with their artwork as the picture).
+- **The look, then the format, then the look:** every other poster in one look, and every stamp in a look.
+  1. The look's page: the subject, the picture and its preparation.
+  2. The format's page: for a poster, poster.md's sheet, peak, presence and meeting, with the look's poster steps
+     deciding how; for a stamp, stamp-steps.md's form, issue, shape and ground, then the composition (the look's
+     tree says what to keep of the picture; stamp-steps.md places it and hangs the type).
+  3. The look's page again: its colours, type and words, at the format's sizes.
+  4. Render, then the format's checks: poster.md's, or stamp-steps.md's render, finish and checks.
+
+  A botanical poster takes its colours with the plate in 1, and botanical-poster.md stands in for botanical.md's
+  compose step and type table in 2 and 3.
+- **Two looks fused:** fusion.md's steps in order, reading each look only for its own part: the look that gives
+  the hero picture for finding and preparing it, the other for the sheet, type and marks. Then render, poster.md's
+  checks and fusion.md's tests.
 
 Pass on to those steps: the subject, the format, the finish, every word the person gave, and any reference image.
 

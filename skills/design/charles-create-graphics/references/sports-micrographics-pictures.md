@@ -156,6 +156,15 @@ python3 <style>/photo.py grade pic/blur.jpg --out pic/graded.jpg --hue 58 --keep
   its own and takes any; choose one no other piece in the job uses. Why: a colour laid against the scene's own lost
   every blind pair to the ungraded frame ("magenta water stops reading as a pool", "cobalt turns 250 m of pine into
   ice"); the scene's own colour deepened won.
+- **Matte, quiet, never crushed.** The darks stay a charcoal in the colour (`--black` 0.15: the darkest 2% at a
+  lightness of 0.13 to 0.2), the colour lives in the shadows and middle tones, and the highlights go almost white
+  (chroma under 0.04). Keep it quiet: `--chroma` 0.08 to 0.11 and `--contrast` 0.85 to 0.9, so the median chroma
+  lands at 0.025 to 0.05. The one exception is a frame that is one strong colour by nature, like a clay court: its
+  chroma may go higher, and its highlights still go near white. `photo.py grade` prints all three numbers and a
+  PROBLEM when one is off. Why: Charles called the reference posters' grading "MUCH more tasteful" than ours (2 Dec
+  2026). Measured, their darkest 2% sit at 0.12 to 0.21, the quiet ones' median chroma at 0.026 to 0.037 and their
+  highlights' at 0.01 to 0.04, while ours crushed black to 0, ran the median chroma to 0.07 and tinted the light
+  amber, which reads as a digital filter laid over a photograph.
 - **One colour for everything in the frame, the athlete included.** `--keep` 0.25 to 0.45 is how much of every
   pixel's own colour survives. Skin keeps more (`--skin` 0.8; 0.88 against a cold colour such as a pool's navy, or
   the body goes grey), found by its hue the way a colourist keys it (`--skin-hue 42`, `--skin-width 24`: skin sits
@@ -168,8 +177,8 @@ python3 <style>/photo.py grade pic/blur.jpg --out pic/graded.jpg --hue 58 --keep
   `--spot "x,y,r,amount"` is a soft round burn, or with a negative amount a dodge (-0.9 opens a face under a visor).
   Why: a rectangle's edge shows however soft it is ("a hard-edged bright patch in the boards", "a dark box"), and a
   face the grade crushed to black loses the athlete's body.
-- **White kit stays white.** `--neutral` (0.78) is where the highlights start to lose the colour and `--white-kit`
-  (0.65) how much of it they lose, as film keeps colour in the shadows and middle tones. For white kit in a dark
+- **White kit stays white.** `--neutral` (0.5) is where the highlights start to lose the colour and `--white-kit`
+  (0.95) how much of it they lose, as film keeps colour in the shadows and middle tones. For white kit in a dark
   hall use `--neutral 0.42 --white-kit 0.95 --shadows 0.6`. Why: tinted into the highlights, a fencer's whites
   went "mint and sickly", "dyed rather than lit", and the colour step lost to the ungraded frame; kept white, a
   blind judge called the same grade "a black-and-green duotone on white paper" and ranked the ungraded frame last.
@@ -177,8 +186,8 @@ python3 <style>/photo.py grade pic/blur.jpg --out pic/graded.jpg --hue 58 --keep
   so the fabric keeps its sheen. Why: graded flat, black jammers read as "flat black ... the swimmer looks pasted on".
 - `--white 0.8` to `0.85` and `--gamma 1.25` to `1.35` on a bright scene (pale boards, snow, sand, a sunlit court), so
   the ground comes down to a middle tone and the marks stay the lightest thing on the sheet.
-- `--contrast` 1.1 on bare skin (1.2 turned a swimmer's back "plastic-looking, HDR"). `--halation` stays 0: the
-  grade's own glow round a bright athlete on a dark ground reads as a cut-out.
+- `--contrast` 1.1 at most, even on bare skin (1.2 turned a swimmer's back "plastic-looking, HDR"). `--halation` stays
+  0: the grade's own glow round a bright athlete on a dark ground reads as a cut-out.
 - In a job of several pieces no two share a hue within 60 degrees.
 
 Then the two things the sheet takes from the finished frame:
@@ -203,7 +212,7 @@ Open each file at full size and at 330 px wide.
 | fit | the athlete is cut by an edge or runs corner to corner; no limb is nicked by an edge | a whole figure floats in the middle; a fingertip or a wheel is shaved by 20 px |
 | matte | its edge follows hair, fingers, spokes and the blade | a halo of the old ground, a hole in a wheel, a missing blade: remake it |
 | blur | at 330 px you still name the sport, and the frame looks faster AND like a better photograph than the sharp one | the spray is mud or frozen (`--spray`, `--track-spray`), a rope or line is half held (`--ground`), the shadow streaks or tears under a held body (`--attach`), a lamp is smudged (`--depth`), the athlete looks cut out or waxy (`--track` 0.03), nothing changed (longer `--len`, `--move` the striking part) |
-| grade | one colour through the whole frame, the athlete included; skin, a face and a true dark and clean light | a flat duotone (raise `--keep`), a rim round the athlete (the old matte keep: remove it), a crushed face (`--spot` dodge), a box where a burn was (use `--grad`) |
+| grade | one colour through the whole frame, the athlete included; skin, a face, darks that stay a charcoal in the colour, and near-white light | a flat duotone (raise `--keep`), a rim round the athlete (the old matte keep: remove it), a crushed face (`--spot` dodge), a box where a burn was (use `--grad`) |
 
 ## The plain frame, for a build in steps
 

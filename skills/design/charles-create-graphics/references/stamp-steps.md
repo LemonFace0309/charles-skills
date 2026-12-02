@@ -35,7 +35,7 @@ you do not have one yet.
 ### 2. Take the look from its reference
 
 ```
-Which look did SKILL.md's step 3 choose?
+Which look did SKILL.md's step 2 choose?
 ├── botanical plates, flowers, fungi, insects      → botanical.md
 ├── Japan, a red sun, vertical Japanese            → japanese-swiss.md
 ├── grotesk type, gradients, labels, brutalist     → neo-swiss.md

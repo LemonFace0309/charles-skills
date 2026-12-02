@@ -24,19 +24,22 @@ the one before it (a build can show them as one sheet changing).
         fringe of dark kit does not streak into a scratch. --fade lets go of a part that is IN the ground (legs
         under water). With no matte everything streaks. --frames writes the in-between frames of the shutter
         opening, for a build. POLYS: "x,y x,y x,y;x,y ..." in fractions of the frame.
-  python3 photo.py grade <frame> --out pic/graded.jpg --hue 256 [--keep 0.3] [--chroma 0.17] [--skin 0.6]
-                         [--skin-hue 42] [--skin-width 24] [--contrast 1.15] [--black 0.02] [--white 0.97] [--gamma 1]
+  python3 photo.py grade <frame> --out pic/graded.jpg --hue 256 [--keep 0.3] [--chroma 0.1] [--skin 0.6]
+                         [--skin-hue 42] [--skin-width 24] [--contrast 0.9] [--black 0.15] [--white 0.9] [--gamma 1]
                          [--lift 0] [--vignette 0.2] [--grad "side,reach,amount;..."] [--spot "x,y,r,amount;..."]
-                         [--neutral 0.78] [--white-kit 0.65] [--shadows 0] [--halation 0] [--grain 0.03] [--seed 7]
+                         [--neutral 0.5] [--white-kit 0.95] [--shadows 0] [--halation 0] [--grain 0.03] [--seed 7]
         One colour over the whole frame, the athlete included. --hue is the colour's OKLCH hue: deepen the scene's
         own colour (read it with `print.mjs palette`), never lay a foreign one over it. --keep is how much of each
         pixel's own colour survives (0 a duotone, 1 untouched); --skin keeps more of it on skin, found by its hue
-        (--skin-hue, --skin-width) and never by a matte. --white is the lightest the frame may go: 0.8 to 0.85 on a
-        bright scene, so the marks stay the lightest thing on the sheet; --gamma above 1 deepens the middle tones.
+        (--skin-hue, --skin-width) and never by a matte. --black is the darkest the frame may go: a matte charcoal in the
+        colour (0.15), never black, which reads as a digital filter. --white is the lightest: 0.8 to 0.85 on a bright
+        scene, so the marks stay the lightest thing on the sheet; --gamma above 1 deepens the middle tones.
         --grad darkens from one edge (top, bottom, left, right) like a graduated filter, where marks will sit;
         --spot is a soft round burn, or a dodge with a negative amount (a face under a visor). --neutral is where
         highlights start to lose the colour, --white-kit how much of it they lose (0.45 and 0.95 keep white kit white). --shadows 1 to 1.5 opens the deep shadows
-        (black kit) without lifting black. (--burn, rectangles, is kept for old pieces: its edge shows.)
+        (black kit) without lifting black. (--burn, rectangles, is kept for old pieces: its edge shows.) It then prints
+        the darkest 2%'s lightness, the median chroma and the highlights' chroma, and a PROBLEM when black is crushed,
+        the colour is loud or it sits in the highlights.
   python3 photo.py cut   <frame> --matte pic/matte.png --out pic/subject.png [--angle --len --track] [--shrink 0]
         The athlete alone on transparency, cut from a finished frame with the exposure's own edge, to stand in front
         of the numeral. Give it the blur's numbers.
@@ -402,8 +405,8 @@ def cmd_cut(a):
 
 
 # ---- the grade ----
-def grade(I, hue, keep=0.3, chroma=0.17, matte=None, skin=0.6, contrast=1.15, black=0.02, white=0.97, lift=0.0, gamma=1.0, drift=14.0,
-          vignette=0.2, burns=(), grads=(), spots=(), halation=0.0, grain=0.03, seed=7, amount=1.0, skin_hue=42.0, skin_width=24.0, neutral=0.78, shadows=0.0, white_kit=0.65):
+def grade(I, hue, keep=0.3, chroma=0.1, matte=None, skin=0.6, contrast=0.9, black=0.15, white=0.9, lift=0.0, gamma=1.0, drift=14.0,
+          vignette=0.2, burns=(), grads=(), spots=(), halation=0.0, grain=0.03, seed=7, amount=1.0, skin_hue=42.0, skin_width=24.0, neutral=0.5, shadows=0.0, white_kit=0.95):
     H, W = I.shape[:2]
     lab = lin_to_oklab(to_lin(I))
     L = lab[..., 0]
@@ -519,8 +522,18 @@ def cmd_grade(a):
         d = Path(a.frames_dir or Path(a.out).with_suffix('')); d.mkdir(parents=True, exist_ok=True)
         for i in range(a.frames + 1):
             save(grade(I, amount=i / a.frames, **kw), d / f'{i:02d}.jpg', 93)
-    save(grade(I, **kw), a.out)
+    out = grade(I, **kw)
+    save(out, a.out)
     print(f'grade: {a.out} ({W} x {H}; hue {a.hue:g}, keeping {a.keep:g} of the frame\'s own colour, {a.skin:g} on skin)')
+    # what makes a grade read as a filter: black crushed to nothing, loud colour, and colour pushed into the light
+    lab = lin_to_oklab(to_lin(out[::4, ::4])); L = lab[..., 0]; C = np.hypot(lab[..., 1], lab[..., 2])
+    dark, mid = float(np.percentile(L, 2)), float(np.median(C))
+    light = float(C[L > 0.7].mean()) if (L > 0.7).any() else 0.0
+    print(f'grade: darkest 2% at lightness {dark:.2f} (aim 0.13 to 0.2), median chroma {mid:.3f} (aim 0.025 to 0.05), '
+          f'highlights\' chroma {light:.3f} (aim under 0.04)')
+    if dark < 0.12: print(f'PROBLEM black is crushed ({dark:.2f}): raise --black to 0.15, so the darks stay a charcoal in the colour')
+    if mid > 0.07: print(f'PROBLEM the colour is loud ({mid:.3f}): lower --chroma or --keep, unless the frame is one strong colour by nature (a clay court)')
+    if light > 0.04: print(f'PROBLEM the colour sits in the highlights ({light:.3f}): lower --neutral or raise --white-kit')
 
 
 # ---- fit, clear, ink ----
@@ -601,10 +614,10 @@ def main():
     p = sub.add_parser('blur'); p.add_argument('frame'); p.add_argument('--out', required=True); motion(p); p.add_argument('--frames', type=int, default=0); p.add_argument('--frames-dir'); p.add_argument('--hold-out'); p.set_defaults(fn=cmd_blur)
     p = sub.add_parser('cut'); p.add_argument('frame'); p.add_argument('--out', required=True); motion(p); p.add_argument('--shrink', type=float, default=0.0); p.set_defaults(fn=cmd_cut)
     p = sub.add_parser('grade'); p.add_argument('frame'); p.add_argument('--out', required=True); p.add_argument('--hue', type=float, required=True)
-    p.add_argument('--keep', type=float, default=0.3); p.add_argument('--chroma', type=float, default=0.17); p.add_argument('--matte'); p.add_argument('--skin', type=float, default=0.6)
-    p.add_argument('--contrast', type=float, default=1.15); p.add_argument('--black', type=float, default=0.02); p.add_argument('--white', type=float, default=0.97); p.add_argument('--lift', type=float, default=0.0); p.add_argument('--gamma', type=float, default=1.0)
+    p.add_argument('--keep', type=float, default=0.3); p.add_argument('--chroma', type=float, default=0.1); p.add_argument('--matte'); p.add_argument('--skin', type=float, default=0.6)
+    p.add_argument('--contrast', type=float, default=0.9); p.add_argument('--black', type=float, default=0.15); p.add_argument('--white', type=float, default=0.9); p.add_argument('--lift', type=float, default=0.0); p.add_argument('--gamma', type=float, default=1.0)
     p.add_argument('--drift', type=float, default=14.0); p.add_argument('--vignette', type=float, default=0.2); p.add_argument('--burn'); p.add_argument('--grad'); p.add_argument('--spot'); p.add_argument('--halation', type=float, default=0.0)
-    p.add_argument('--skin-hue', type=float, default=42.0); p.add_argument('--skin-width', type=float, default=24.0); p.add_argument('--neutral', type=float, default=0.78); p.add_argument('--shadows', type=float, default=0.0); p.add_argument('--white-kit', type=float, default=0.65)
+    p.add_argument('--skin-hue', type=float, default=42.0); p.add_argument('--skin-width', type=float, default=24.0); p.add_argument('--neutral', type=float, default=0.5); p.add_argument('--shadows', type=float, default=0.0); p.add_argument('--white-kit', type=float, default=0.95)
     p.add_argument('--grain', type=float, default=0.03); p.add_argument('--seed', type=int, default=7); p.add_argument('--frames', type=int, default=0); p.add_argument('--frames-dir'); p.set_defaults(fn=cmd_grade)
     p = sub.add_parser('clear'); p.add_argument('frame'); p.add_argument('--matte'); p.add_argument('--sheet', default='1080x1350'); p.add_argument('--margin', type=int, default=58)
     p.add_argument('--light', type=float, default=0.5); p.add_argument('--busy', type=float, default=0.07); p.set_defaults(fn=cmd_clear)

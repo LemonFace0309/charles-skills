@@ -36,7 +36,7 @@
      color2  a second red the first falls into through grain, along angle, between mix-from and mix-to (0..1)
      coarse  the size of a grain clump in CSS px (default 1.9)
      The disc multiplies into the paper. Over an ink painting give it style="mix-blend-mode:normal" and lay the
-     painting's strokes back over it (SKILL.md, step 4). */
+     painting's strokes back over it (japanese-swiss.md, step 4). */
   P.sunCanvas = function (w, h, o) {
     const d = P.dpr(), W = Math.round(w * d), H = Math.round(h * d), N = W * H;
     const c = P.makeCanvas(W, H), ctx = c.getContext('2d'), img = ctx.createImageData(W, H), px = img.data;

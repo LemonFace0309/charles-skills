@@ -71,7 +71,7 @@ skill, and each ranked first of six with a blind judge.
 
 Sports micrographics: one giant number from the sport's own rules, and small marks you can check. These two
 photographs are generated, the one picture the skill may make, because free sports photographs are rare; the motion
-blur and the colour are made in code. A blind critic ranked them first and second of seven posters.
+blur and the matte, one-colour grade are made in code.
 
 <p align="center">
 <img src="examples/melk-weg.jpg" width="40%" alt="A fusion of the Dutch Golden Age and space age: Vermeer's milkmaid pours from her jug on a starry black sheet, and the milk falls, turns to stars and becomes NASA's map of the Milky Way, under MELK WEG in heavy capitals">
