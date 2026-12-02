@@ -13,7 +13,7 @@
 // keep 12 (decoded frames kept in memory).
 // Returns { texture, info, frames, duration, aspect, index(t), time(t), render(t) }. render(t) must run once per output
 // frame before the sub-renders: k.clip (seq.js) registers it with the shot's screens, which the editor already awaits
-// per frame; called directly (as here, before seq.js has k.clip) it rides on a 2 x 2 k.screen whose render is replaced.
+// per frame; called directly (as here) it rides on a 2 x 2 k.screen whose render is replaced.
 import * as THREE from 'three';
 
 export async function clip(k, rel, { at = 0, speed = 1, loop = false, from = 0, keep = 12, register = null } = {}) {
@@ -61,7 +61,7 @@ export async function clip(k, rel, { at = 0, speed = 1, loop = false, from = 0, 
   await C.render(0); // a picture from the start, so build-time code (and the GPU compile) sees a real texture
   if (register) register(C); // k.clip in seq.js passes (c) => S.screens.push(c)
   else {
-    // Prototype hook until seq.js has k.clip: seq.js awaits screen.render(t) for every k.screen before each output
+    // Called directly, not through k.clip: seq.js awaits screen.render(t) for every k.screen before each output
     // frame, so a 2 x 2 screen whose render() is this clip's render() loads the right frame at the right time.
     const hook = await k.screen({ w: 2, h: 2 });
     hook.render = (t) => C.render(t);

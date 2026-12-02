@@ -109,10 +109,10 @@ inner `<i>` fill, `<b>` hurt layer) + `.hud-icon`, `.banner` (+ `.center-x`), `.
 `.spark`, `.panel-pixel`, `.num-xl`, `.app` + `.app-bar` + `.dots` + `.chat` + `.msg-user` + `.msg-ai` +
 `.tool-row` + `.composer` + `.chip` + `.send` + `.greeting`, `.sel` (selection sweep), `.mark` (marker),
 `.doubt` + `.squiggle` + `.q`, `.cursor`, `.pill .wait/.ok/.bad`, `.strike`, `.repo` + `.file`, `.badge`,
-`.toast` + `.tick`. Fonts: Silkscreen (`.px`, `.banner`, `.nameplate`) and Press Start 2P (`.px2`, `.num-xl`,
-`.vs`), plus HyperFrames' bundled Inter, JetBrains Mono, Space Mono and EB Garamond. Reach the pixel fonts only
-through those classes: a scene style that names one in `font-family` fails `hf check` (its lint cannot see the
-kit's `@font-face`).
+`.toast` + `.tick`. Fonts: Silkscreen (`.px`, `.banner`, `.nameplate`), Press Start 2P (`.px2`, `.num-xl`, `.vs`)
+and Pixelify Sans (`.pxt`, mixed-case pixel text), plus Inter, JetBrains Mono and Source Serif 4 (`--sans`, `--mono`,
+`--serif`). Reach the pixel fonts only through those classes: a scene style that names one in `font-family` fails
+`hf check` (its lint cannot see the kit's `@font-face`).
 
 `arcade.js` helpers. All take the timeline, a selector, and a scene time in seconds; all are seek-safe.
 
@@ -249,7 +249,7 @@ Run from the project folder; `npx --yes hyperframes@0.8.217 <cmd>` (the pinned v
 | move confirmed words | `python3 <skill>/tools/onsets.py transcript.json <audio> --move paywall,27.68` (takes the suggestion) or `--move moment=29.22` (your own) |
 | look at a hit | `python3 <skill>/tools/words.py transcript.json --strip review/w.png --from 27.3 --to 29.6` (spectrogram, waveform, each word's start) |
 | assets at several sizes | `python3 <skill>/tools/new_project.py <project> --set card:1280x630,tall:1280x1550,full:1080x1920 --duration <s>` (one project per size, one shared assets/; prints each render command) |
-| lint + runtime + layout gate | `hf check --json` (fix every error; layout and craft warnings are advice) |
+| lint + runtime + layout gate | `hf check --json` (which warnings to fix and which are fine: SKILL.md, Workflow step 8) |
 | look at moments | `hf snapshot --at 0.4,1.9,3.2 --no-end -o review/` (writes PNGs and `contact-sheet.jpg`) |
 | one scene's frames | `hf snapshot --composition b05 --frames 6 -o review/b05` |
 | full review set | `hf snapshot --review -o review/` |

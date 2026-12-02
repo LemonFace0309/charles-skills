@@ -308,8 +308,8 @@ bottom are this skill's own.
 - **Legibility.** Text that must be read is 40 px or more at the final framing (label sub-lines 34 px), including
   in-world text and the UI on a device screen; nothing under 44 px rides a moving anchor. A device screen in shot
   keeps its own text and controls above y 1300. While a caption is up, the caption band (y 1320 to 1500) shows only
-  dark, defocused world: no bright line, edge, screen or text crosses it (`--audit` measures it; `post.captionShade`
-  0.3 to 0.5 darkens the band softly when the composition alone cannot).
+  dark, defocused world: no bright line, edge, screen or text crosses it (`--audit` measures it; `post.captionShade`,
+  kit.md section 8, darkens the band softly when the composition alone cannot).
 - **Hero number**: one at a time, lands within 0.2 s of its word (`at: k.word('200,000') - 0.1`), rolls up in 0.25 to
   0.3 s (`count: { dur: 0.3 }`) or grows live with the motion it measures, holds 0.8 to 2.6 s. Always a unit, and a
   sub-label when the unit is not enough. A result is built: inputs land first, the result last, in the accent.

@@ -133,8 +133,8 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
 6. **Art.** Generate every scene plate, character, prop and missing pose (`references/art.md` has the exact
    prompt blocks and commands; check `cast/props` first). Plates with screens get flat green screens so live UI
    can play inside them. Run the independent `fal.py` calls in parallel. Open every image, reject and regenerate
-   the failures, key the sprites, and check them on the review sheet. Generated video only for one or two hero
-   moments.
+   the failures, key the sprites, and check them on the review sheet. Generated video only for hero moments
+   (`references/art.md`, Video).
 7. **Scenes.** Fill `beats.json` (`{"duration": <audio length>, "beats": [{"id": "b01", "start": 0, "dur": 1.0,
    "blueprint": "hook-gag"}, ...]}`), run `python3 <skill>/tools/mount.py <project>`, then edit each
    `compositions/<id>.html`: copy, images, layout, and the `T` times (word time minus beat start). Custom

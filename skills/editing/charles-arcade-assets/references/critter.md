@@ -58,8 +58,8 @@ they fit exactly and stay sharp in a close-up.
   the chest).
 - Drawn in code (wearables): coat suit vest shirt refshirt fedora hardhat hardhat-white cap beret crown visor
   headset earpiece sunglasses goldshades glasses goggles horns.
-- A prop the library lacks: generate one sheet of up to eight in the prop style (art.md), slice it, and register
-  it on the page with `AR.crit.prop()`.
+- A prop the library lacks: generate one sheet in the prop style and slice it (art.md, The cast), and register it
+  on the page with `AR.crit.prop()`.
 
 ## Blueprints (wide, 1280x630)
 
