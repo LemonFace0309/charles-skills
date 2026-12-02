@@ -50,7 +50,7 @@
     },
     {
       "name": "drops",
-      "description": "Specialist skills that go deep on one craft: poster-like landing-page heroes, live hero effects that arrive one at a time and stack, posters for company moments in the Quartr style, and an audit of what could get an app hacked, sued or billed",
+      "description": "Specialist skills that go deep on one craft: poster-like landing-page heroes, live hero effects that arrive one at a time and stack, liquid glass that bends a hero's real photo and headline in four looks, posters for company moments in the Quartr style, and an audit of what could get an app hacked, sued or billed",
       "source": "./",
       "strict": false,
       "skills": [
@@ -59,7 +59,8 @@
         "./skills/drops/charles-design-laws",
         "./skills/drops/charles-create-posters",
         "./skills/drops/charles-app-audit",
-        "./skills/drops/charles-hero-effects"
+        "./skills/drops/charles-hero-effects",
+        "./skills/drops/charles-liquid-glass"
       ]
     }
   ]

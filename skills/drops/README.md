@@ -6,6 +6,7 @@ Specialist skills that each go deep on a single craft.
 | --- | --- |
 | [charles-hero-mockups](charles-hero-mockups/) | You want to see a landing page's look before you build it, or pitch a client three art directions as finished images |
 | [charles-hero-effects](charles-hero-effects/) | Your hero looks flat and you want real effects added one at a time that stack: a grainy gradient, a 3D parallax, clouds and god rays on a photo, or a brush stroke on a sheet of paper |
+| [charles-liquid-glass](charles-liquid-glass/) | You want Apple-style liquid glass on your landing page: a glass tile you can drag that bends your real photo and headline, in prism warp, deep dome, clear crystal or frost veil |
 | [charles-design-tips](charles-design-tips/) | Your screen works but looks thrown together: long text centred, grey greys, one heavy shadow, buttons labelled Submit and empty states with nowhere to go |
 | [charles-design-laws](charles-design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
 | [charles-create-posters](charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
