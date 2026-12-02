@@ -1,6 +1,6 @@
 # charles-liquid-glass
 
-![The four glasses on four landing pages: prism warp folding the word prism into rainbow fringes over a black gallery wall, deep dome blurring deep dome over a jellyfish, clear crystal bending the word crystal over a shadow full of blue light, and frost veil blurring the word frost over frost ferns](examples/four-looks.jpg)
+![The four glasses on four landing pages: prism warp folding the word prism into rainbow fringes over a black gallery wall, deep dome blurring the words deep dome over a jellyfish while its rim bends them, clear crystal bending the word crystal over a shadow full of blue light, and frost veil blurring the word frost over frost ferns](examples/four-looks.jpg)
 
 Puts a glass tile on your landing page that bends your real photo and headline, in the four looks from my reel,
 with the code for all four.
@@ -32,7 +32,7 @@ Pick it when the glass is the show: big bold type on a dark page.
 thick. Pick it for a soft, heavy object when nobody needs to read what's under it, and only over very bold, very big
 type: thinner letters melt into the blur and it turns into a plain block. Otherwise use frost veil or prism warp.
 
-![Deep dome up close: the letter d of deep runs sharp into the glass's right edge and turns into a soft glow that bends along the rim, over dark water](examples/dome.jpg)
+![Deep dome up close: the letter d of deep bends sharply along the glass's right edge and turns into a soft glow in its blurred middle, over dark water](examples/dome.jpg)
 
 **Clear crystal.** The edges bend really hard, but the middle stays clear, so you can still read through it. Pick it
 when people need to read what's under the glass. Give it dark ground behind light type, or it disappears.

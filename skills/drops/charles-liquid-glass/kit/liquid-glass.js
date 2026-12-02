@@ -80,7 +80,10 @@
       insets: [], shadows: [[75.5, 130, 0.163, 0]], edge: 1.3,
     },
     dome: {
+      // rimSharp [t0, t1]: the rim shows the sharp page, bent, so what crosses the edge visibly bends while the middle
+      // keeps the heavy blur. t is 1 at the rim and 0 a bevel in: blurred inside t0, sharp outside t1.
       aim: 'rim', bevel: 116.5, refract: 121.1, curve: 3.53, disperse: [1, 1, 1], smear: 0, frost: 58.5, tint: 0.059,
+      rimSharp: [0.35, 0.65],
       light: LIGHT, rim: RIM, insets: LIP, shadows: [[75.5, 56, 0.15, 0]], edge: 1.4,
     },
     crystal: {
@@ -166,6 +169,7 @@ uniform vec2 uRimSide;
 uniform vec4 uShA, uShB;      // dy, alpha, texture extent, on
 uniform vec4 uInA, uInB;      // dx, dy, alpha, texture extent (alpha 0 = off)
 uniform float uEdge;
+uniform vec2 uRimSharp;       // where the rim band turns from the blurred page to the sharp one, on t (0, 0 = never)
 uniform vec4 uDot;            // centre.xy, radius, opacity (0 = no dot)
 uniform vec4 uDotBody, uDotRing, uDotMore;   // body, ring, then the ring's width and the shadow
 uniform vec3 uDotGlow;
@@ -219,6 +223,12 @@ void main() {
       acc += soft(p - aim * k * m) * w; ws += w;
     }
     col = acc / max(ws, 1e-5);
+  }
+  // A sharp rim round a blurred middle (the dome): the band where the rim bends the page reads the page itself, bent
+  // the same way, so what crosses the edge visibly bends; inside it, the blur. Off for every other look.
+  if (uRimSharp.y > 0.0) {
+    vec3 sharp = vec3(page(p - aim * k * uDisp.r).r, page(p - aim * k * uDisp.g).g, page(p - aim * k * uDisp.b).b);
+    col = mix(col, sharp, smoothstep(uRimSharp.x, uRimSharp.y, t));
   }
 
   // The bevel's light, before the tint, so black stays black on the shaded side.
@@ -1049,6 +1059,7 @@ void main() {
         const ins = (i) => (insets[i] ? [insets[i].dx, insets[i].dy, insets[i].alpha, insets[i].ext] : [0, 0, 0, 1]);
         gl.uniform4f(u.uInA, ...ins(0)); gl.uniform4f(u.uInB, ...ins(1));
         gl.uniform1f(u.uEdge, Math.max(1, (look.edge || 1) * U * s.scale));
+        gl.uniform2f(u.uRimSharp, ...(look.rimSharp || [0, 0]));
         const dot = s.dot || [1, 0];
         gl.uniform4f(u.uDot, DOT.at[0], DOT.at[1], DOT.r * dot[0], dot[1]);
         gl.uniform4f(u.uDotBody, ...(s.lightPaper ? DOT.dark : DOT.light)); gl.uniform4f(u.uDotRing, ...DOT.ring);

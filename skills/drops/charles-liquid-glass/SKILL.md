@@ -18,7 +18,7 @@ Lengths are shares of the tile's side.
 | Look | What it does to the page under it | Pick it when |
 | --- | --- | --- |
 | `prism` (prism warp) | The middle third is true. The outer third on each side bends toward the centre, red most and blue least, so edges fan into a rainbow at the rim | The glass is the showpiece over big type with hard light/dark edges |
-| `dome` (deep dome) | Clear crystal's bent rim plus a heavy blur (9.6 %). It does not magnify: letters only look bigger because they are that blurred | A thick, soft object over a photo, nothing under it needs reading, and the headline's upright strokes are at least 11 % of the tile |
+| `dome` (deep dome) | A heavy blur (9.6 %) in the middle, while the rim shows the page sharp, bent the way clear crystal's rim bends it, so whatever crosses the edge visibly bends. It does not magnify: letters only look bigger because they are that blurred | A thick, soft object over a photo, nothing under it needs reading, and the headline's upright strokes are at least 11 % of the tile |
 | `crystal` (clear crystal) | The middle 62 % is exactly true. The outer 19 % squeezes the page, and its outermost 8 % shows the band just inside it again, mirrored, so letters bend hard at the rim | People must read what is under the glass |
 | `frost` (frost veil) | An even blur (4.1 %) and no bend at all | Text or buttons sit on the glass, or the glass goes over live UI |
 
