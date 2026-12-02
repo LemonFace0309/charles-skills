@@ -5,6 +5,7 @@ The skills I use on the apps I build: first make a screen look designed, then ma
 | Skill | Use it when |
 | --- | --- |
 | [charles-unslop](charles-unslop/) | A screen looks AI-generated and you want it to look designed |
+| [charles-design-principles](charles-design-principles/) | You're designing a screen, component or design system, or one looks off and you can't say why: few alignment lines, one colour temperature, clean layers, every state designed and nothing left waiting |
 | [charles-polish](charles-polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
 | [charles-ux-animation](charles-ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
 | [charles-color-analysis](charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |

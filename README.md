@@ -90,6 +90,7 @@ Codex uses `$charles-unslop` instead of the slash.
 | Skill | Use it when |
 | --- | --- |
 | [charles-unslop](skills/design/charles-unslop/) | A screen looks AI-generated and you want it to look designed |
+| [charles-design-principles](skills/design/charles-design-principles/) | You're designing a screen, component or design system, or one looks off and you can't say why: few alignment lines, one colour temperature, clean layers, every state designed and nothing left waiting |
 | [charles-polish](skills/design/charles-polish/) | The UI works but feels off, and it needs a last pass on states, spacing, contrast and motion |
 | [charles-ux-animation](skills/design/charles-ux-animation/) | Your interface works but doesn't feel good yet: taps, menus, modals and page changes that should move with intent |
 | [charles-color-analysis](skills/design/charles-color-analysis/) | Your colours clash, look muddy or just feel off, and you want exact fixes with before/after previews |
@@ -135,6 +136,9 @@ Each drop goes deep on a single craft.
 - `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
   Kowalski's unslop design skill, Contra Labs' Frontier Design Benchmark, Impeccable, Anthropic's frontend-design
   skill and Nate Parrott. Its README credits each one.
+- `charles-design-principles` puts the twelve lessons of Means & Methods, a collection in Josh Puckett's
+  [Interface Craft](https://www.interfacecraft.dev), together with Emil Kowalski's design skills
+  ([aiforui.dev](https://aiforui.dev)), all in my own words.
 - `charles-polish` is built from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev))
   and Josh Puckett's [Interface Craft](https://www.interfacecraft.dev).
 - `charles-unreasonable-craft` adapts the critique method and the storyboard and live-tuning steps of Josh Puckett's
