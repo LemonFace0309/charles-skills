@@ -106,6 +106,7 @@ Each drop goes deep on a single craft.
 | Skill | Use it when |
 | --- | --- |
 | [charles-hero-mockups](skills/drops/charles-hero-mockups/) | You want to see a landing page's look before you build it, or pitch a client three art directions as finished images |
+| [charles-hero-effects](skills/drops/charles-hero-effects/) | Your hero looks flat and you want real effects added one at a time that stack: a grainy gradient, a 3D parallax, clouds and god rays on a photo, or a brush stroke on a sheet of paper |
 | [charles-design-tips](skills/drops/charles-design-tips/) | Your screen works but looks thrown together: long text centred, grey greys, one heavy shadow, buttons labelled Submit and empty states with nowhere to go |
 | [charles-design-laws](skills/drops/charles-design-laws/) | A screen or flow feels confusing or cluttered: too many choices, groups that don't read as groups, nothing that says what to do next |
 | [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
@@ -148,12 +149,16 @@ Each drop goes deep on a single craft.
 - `charles-design-laws` is built on Jon Yablonski's [Laws of UX](https://lawsofux.com), Jakob Nielsen's
   [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/), Eric Johnson and Daniel
   Goldstein's 2003 study of defaults, and Raphael Salaja's [userinterface.wiki](https://www.userinterface.wiki).
+- `charles-hero-effects` runs [Paper Shaders](https://shaders.paper.design) (Apache-2.0), installs Clouds from
+  [Canvas UI](https://canvasui.dev) by David Haz with Canvas UI's own line, and makes depth maps with
+  [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) Small.
 - `charles-app-audit` merges ideas from the security skills of Anthropic, Cloudflare, OpenAI, Sentry and Trail of
   Bits, raroque's vibe-security-skill and BehiSecc's VibeSec-Skill, with OWASP's Top 10 lists and the platforms' and
   regulators' own rules. Its README links each one.
 
 ## License
 
-MIT, except `charles-unslop`, which is CC BY 4.0 like the unslop it's adapted from. The fonts in the editing kits are
+MIT, except `charles-unslop`, which is CC BY 4.0 like the unslop it's adapted from, and the Paper Shaders inside
+`charles-hero-effects/kit/vendor/`, which keep their Apache-2.0 licence and NOTICE. The fonts in the editing kits are
 under the SIL Open Font License, with each licence beside its font, and the Earth textures and 3D models in
 `charles-3d-explainers/kit` list their sources and licences in a `NOTICE.md` beside them.

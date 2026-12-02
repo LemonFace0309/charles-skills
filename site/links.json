@@ -10,6 +10,8 @@
   "charles-print-stamps": "charles-create-graphics",
   "color": "charles-color-analysis",
   "colour": "charles-color-analysis",
+  "effect": "charles-hero-effects",
+  "effects": "charles-hero-effects",
   "graphic": "charles-create-graphics",
   "graphics": "charles-create-graphics",
   "headspace": "charles-store-screenshots",
