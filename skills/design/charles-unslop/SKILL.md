@@ -99,7 +99,7 @@ The order matters: rhythm changes how everything else reads, and copy length dec
 - Fake proof gets deleted. If a claim can't be checked, ask, then make it specific or cut it. A real number is the strongest copy there is.
 
 ### 5. Type
-- Choose type for the character, by the process in tokens.md, Type: the first family that comes to mind is the default a designer would suspect, so it's ruled out. One interface family plus at most one partner, used for one distinctive decision. A display face appears once.
+- Choose type for the character by the process in tokens.md, Type. A display face appears once.
 - Weights 400–500, 600 for rare emphasis. Hierarchy comes from size and color, never 800–900. The one exception: a display face chosen for its character may use its heavy weights on one display line (a hero headline, a big number), because there the weight is the face's personality, not a way to rank text. Interface text stays at 600 or under.
 - Sentence case. Uppercase with wide tracking becomes sentence case, unless the real object you borrowed is uppercase, like a stamped tag or a boarding pass.
 - `tabular-nums` and one number format across the screen. Negative tracking only on display sizes.
@@ -173,7 +173,7 @@ How to choose and generate scenes and objects is in [references/visuals.md](refe
 
 ### 9. Motion
 - Delete motion by default: looping pulses on things that aren't live, shimmer on headings, breathing glows, parallax, `transition-all`, `hover:scale` on cards, every section fading in on scroll.
-- Keep motion that explains something. Tuning what's left is the polish skill's job.
+- Keep motion that explains something, with the starting values in tokens.md, Motion.
 
 ## Final audit
 

@@ -21,10 +21,11 @@ What was asked for?
 └── three looks or more → two. Ask which two, once
 ```
 
-A look this skill has a reference for (botanical, space age, Japanese Swiss, neo-Swiss) brings its own rules for
-pictures and type. Four more that fusions keep asking for (old masters, colour woodblock prints, 19th-century display
-type, sports photographs with an instrument layer) have a card each in [fusion-looks.md](fusion-looks.md). Read the
-reference or card of BOTH looks: this is the one case where two looks are read for one piece.
+A look this skill has a reference for (botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics) brings
+its own rules for pictures and type. Four more that fusions keep asking for (old masters, colour woodblock prints,
+19th-century display type, sports photographs with an instrument layer) have a card each in
+[fusion-looks.md](fusion-looks.md). Read the reference or card of BOTH looks: this is the one case where two looks
+are read for one piece.
 
 ## 1. The hinge
 

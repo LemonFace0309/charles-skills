@@ -101,7 +101,7 @@ What does the photograph give you?
   paper with its folds). In a job of several posters no two share a stock.
 - A stamp takes PAPER + BOX or SLIT: its type always sits on paper. Its shape follows the subject and its ground
   follows the tree in stamp.md ("Forms and sizes", "Ground and shadow"); a colour photograph may give the ground
-  its own cool colour, deepened to a lightness of 0.30 to 0.40. Take only the object from the stamp skill (form,
+  its own cool colour, deepened to a lightness of 0.30 to 0.40. Take only the object from stamp-steps.md (form,
   teeth, edge, ground): this look's faces replace its period serifs. Start the stamp with this look's `new.mjs`,
   never `print.mjs new --issue`: the press is this look's house, and `<style>/house.mjs` is its check for a job.
 - In PAPER + BOX the type locks to the picture: the facts and the wordmark sit in the column beside a tall box (a
@@ -291,9 +291,9 @@ ran its wordmark up the full height of the box beside the craft, on one margin w
 - The wordmark and the value take the press's finish (`.finish-clean`, `.finish-worn`, `.finish-typed`), with
   `.on-paper` added on paper, and so does every other word in the first ink, at its own scale: LETTERPRESS small type
   `.finish-worn-small`, TELETYPE `.finish-typed-small`, OFFSET `.ink-knock-small` on black and the kit's `.ink` on
-  paper (`new.mjs` writes them). Why: worn texture on the headline alone "says template": one press inks every word. Why: the
-  kit's `.ink-press` starves a solid until it is grey on black and a rubber stamp on paper, and one finish on every
-  piece is half of what judges called the template.
+  paper (`new.mjs` writes them). Why: worn texture on the headline alone "says template", since one press inks every
+  word; the kit's `.ink-press` starves a solid until it is grey on black and a rubber stamp on paper; and one finish
+  on every piece is half of what judges called the template.
 - A wordmark may go behind the subject: put it under the photograph and lay the matte (`plates.py matte`, cut a
   pixel inside the subject) over it, only where a big simple part (a helmet, a hull, a shoulder) crosses a third
   to a half of one letter's height. Why: tucked, the word and the picture are one sheet; a thin pole or a small

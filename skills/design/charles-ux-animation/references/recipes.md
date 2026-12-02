@@ -2,7 +2,7 @@
 
 Contents: [the curves](#the-curves) · [exit timing in CSS](#exit-timing-in-css) · [modal](#modal) · [drawer and sheet](#drawer-and-sheet) · [popover and dropdown](#popover-and-dropdown) · [tooltip](#tooltip) · [toast](#toast) · [entrances](#entrances) · [exits](#exits) · [expanders](#expanders) · [icon swaps](#icon-swaps) · [async buttons](#async-buttons) · [press](#press) · [number roll](#number-roll) · [text morph](#text-morph) · [fluid morphs](#fluid-morphs) · [progress bar](#progress-bar) · [sliders](#sliders) · [carousels](#carousels) · [theme switch](#theme-switch)
 
-Values for the usual components, following SKILL.md: ease-out in and out, ease-in-out for moves on screen, exits 20–30% shorter than entrances, and only `transform`, `opacity` and blur under 20px animate (plus `grid-template-rows` for an expander). Under reduced motion each keeps only its opacity and colour changes (SKILL.md, Verify). Keep the numbers and write them in the project's stack.
+Values for the usual components, following SKILL.md. Keep the numbers and write them in the project's stack. Under reduced motion each keeps only its opacity and colour changes (SKILL.md, Verify).
 
 ## The curves
 
@@ -21,7 +21,7 @@ A transition runs with the timing declared on the state the element is heading t
 
 ## Modal
 
-220ms in, 160ms out, both on `--ease-out`: opacity 0 → 1 and scale 0.97 → 1 from its centre. The overlay fades on the same clock. Don't slide a modal in from off screen, grow it from nothing or bounce it: it interrupts people, so it arrives without fuss.
+220ms in, 160ms out, both on `--ease-out`: opacity 0 → 1 and scale 0.97 → 1 from its centre. Don't slide a modal in from off screen, grow it from nothing or bounce it: it interrupts people, so it arrives without fuss.
 
 ```css
 .overlay, .modal {
@@ -44,7 +44,7 @@ Set `inert` on the modal while it's closed.
 
 ## Drawer and sheet
 
-280ms in, 200ms out, on `--ease-out`, sliding all the way back to its edge, because where it goes is the point. The backdrop fades on the same timings, and the drawer's contents ride in with it as one piece. Use a transition, never keyframes, because people close drawers before they finish opening. A sheet people drag runs on a spring, `{ type: "spring", duration: 0.5, bounce: 0 }`, so it carries on at the speed the finger let go. A quick flick closes it even when it has barely moved: past a release velocity (distance over time) of about 0.1px/ms, dismiss it whatever the distance.
+280ms in, 200ms out, on `--ease-out`, sliding all the way back to its edge, because where it goes is the point. The backdrop fades on the same timings, and the drawer's contents ride in with it as one piece. A sheet people drag runs on a spring, `{ type: "spring", duration: 0.5, bounce: 0 }`, so it carries on at the speed the finger let go. A quick flick closes it even when it has barely moved: past a release velocity (distance over time) of about 0.1px/ms, dismiss it whatever the distance.
 
 ```css
 .drawer { transform: translateX(100%); transition: transform 200ms var(--ease-out); }
@@ -71,7 +71,7 @@ Set `inert` on the drawer while it's closed.
 
 ## Tooltip
 
-125ms in, 90ms out: a fade and a scale from 0.97, from the trigger. The first tooltip waits for the hover delay and animates. While one is open, the next opens with neither: Base UI marks that tooltip `data-instant`, and Radix gives it `data-state="instant-open"`. The open and close selectors below are Base UI's; with Radix, animate on `data-state`.
+125ms in, 90ms out: a fade and a scale from 0.97, from the trigger. While one is open, the next opens with no delay and no transition: Base UI marks that tooltip `data-instant`, and Radix gives it `data-state="instant-open"`. The open and close selectors below are Base UI's; with Radix, animate on `data-state`.
 
 ```css
 .tooltip {
@@ -85,7 +85,7 @@ Set `inert` on the drawer while it's closed.
 .tooltip[data-instant], .tooltip[data-state="instant-open"] { transition: none; }
 ```
 
-Without a library, put the delay on the open state only, so a closing tooltip never lingers, and keep one "warm" flag for the whole group. The group turns warm once a tooltip has shown and cools 300ms after the pointer leaves its triggers; while it's warm, tooltips skip the delay and the transition. Keyboard focus shows a tooltip at once.
+Without a library, put the delay on the open state only, so a closing tooltip never lingers, and keep one "warm" flag for the whole group. The group turns warm once a tooltip has shown and cools 300ms after the pointer leaves its triggers; while it's warm, tooltips skip the delay and the transition.
 
 ```css
 .tooltip {
@@ -160,7 +160,7 @@ const part = {
 
 ## Exits
 
-A fade with a nudge of about 8px toward where it's going, plus a 2px blur if it looks abrupt, in about 150ms on `--ease-out`. A full slide off screen is only for things whose destination is the point (a closing drawer, a swiped-away card). When the leaving item has siblings (a list row, a toast in a stack, a tag), wrap them in `AnimatePresence mode="popLayout"`, so the rest close the gap with transforms while it leaves.
+A fade with a nudge of about 8px toward where it's going, plus a 2px blur if it looks abrupt, in about 150ms on `--ease-out`. When the leaving item has siblings (a list row, a toast in a stack, a tag), wrap them in `AnimatePresence mode="popLayout"`, so the rest close the gap with transforms while it leaves.
 
 ```tsx
 <motion.li exit={{ opacity: 0, y: -8, filter: "blur(2px)", transition: { duration: 0.15, ease: [0.32, 0.72, 0, 1] } }} />
@@ -184,7 +184,7 @@ An icon that changes with state (play and pause, copy and check, like and liked)
 
 - Scale 0.3 → 1. The old icon shrinks far as the new one grows, so one reads as becoming the other; a small change (0.8 or 0.9) looks like a flicker.
 - Opacity 0 → 1, with the scale.
-- Blur 2px → 0, which melts the halfway point into one shape instead of two stacked icons.
+- Blur 2px → 0.
 - A spring with no bounce, `{ type: "spring", duration: 0.35, bounce: 0 }`, because an icon isn't a toy.
 
 ```tsx
@@ -222,7 +222,6 @@ Worth it on state toggles, actions that appear on hover, contextual toolbars and
 States: idle → pending → success or error, plus retry and reset. Design the change between each pair, and build a dev-only page that shows every state, with a switch that forces the failure, so the error gets designed too.
 
 - The button disables on press and keeps its size: the label, the spinner and the check share one grid cell, so a swap never changes its width.
-- The spinner shows only after 300ms and stays at least 500ms once it shows.
 - Each swap cross-fades both layers at once in 150ms, the leaving one shrinking to 0.9 as it fades and the arriving one growing from 0.9.
 - Success swaps to the check. An error swaps back to the label and puts the message beside the button.
 - Hide the inactive layers from screen readers (`aria-hidden`) and announce the result in an `aria-live` region.
@@ -506,7 +505,6 @@ A step progress bar grows from its last value, never from 0: `transform: scaleX(
 ## Sliders
 
 - The whole track is the target. The label and the value sit inside it, the value in `tabular-nums` or a monospace face so its digits hold still.
-- A click snaps to the nearest 10% and springs there. A drag follows the pointer 1:1, with no easing.
 - The thumb shows on hover or drag by growing out along its x axis, not by fading. When it crosses the label or the value, they fade and shrink aside, then spring back once it has passed.
 - Hover or drag raises the track's brightness a little. Ticks every 10% show only on hover.
 - Past 0 or 100%, after a small dead zone, the whole control stretches toward the pull with diminishing returns, and springs back on release ([rubber banding](techniques.md#rubber-banding)).
@@ -516,8 +514,7 @@ A step progress bar grows from its last value, never from 0: `transform: scaleX(
 
 ## Carousels
 
-- A drag is 1:1; on release, a spring carries the velocity to the nearest item.
-- In 3D, leave more room around the centre item than between the items behind it, so turned items never cut through each other, even mid-drag.
+- On release, a spring carries the drag's velocity to the nearest item.
 - Items fade with distance from the centre through their wrapper, never child by child ([cross-fades and groups](techniques.md#cross-fades-and-groups)).
 
 ## Theme switch

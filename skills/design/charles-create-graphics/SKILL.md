@@ -1,15 +1,15 @@
 ---
 name: charles-create-graphics
 description: "Makes posters and stamps that look printed, from real plates and photographs with live type: botanical, space age (NASA photos), Japanese Swiss (a red sun), neo-Swiss (grotesk, grain), sports micrographics (a giant number, tiny technical marks) or two looks fused, with foil or chrome on request. Use for a botanical, space, Japanese, Swiss, brutalist or sports poster, two styles in one poster, or a stamp. Not for a one-idea brand poster, a logo or a screen."
-compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the Japanese Swiss, space-age and sports micrographics tools, and uv for the fusion tools' figure matte and registration. Pictures, fonts and study references are fetched from the network on first use."
+compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the botanical, Japanese Swiss, space-age, sports micrographics and fusion tools, and uv for the fusion tools' figure matte and registration. Pictures, fonts and study references are fetched from the network on first use."
 ---
 
 # Goal
 
-One printed piece, a poster or a stamp, in ONE look (or a poster of two looks fused, which has its own page), with the format and any finish decided before a picture is
-chosen. The steps below only decide. Each decision names the reference that makes the piece; read those and no
-others. Why: each look is one decision about picture, palette and type that took its own study, and a maker who
-has read three looks averages them.
+One printed piece, a poster or a stamp, in ONE look (or a poster of two looks fused, which has its own page), with
+the format and any finish decided before a picture is chosen. The steps below only decide. Each decision names the
+reference that makes the piece; read those and no others. Why: each look is one decision about picture, palette and
+type that took its own study, and a maker who has read three looks averages them.
 
 `<skill>` is this folder. `<kit>` is `<skill>/kit`, the one renderer every look and format uses
 (`<kit>/README.md` lists every command and component). A look's own style files are in `<skill>/style/<look>/`.
@@ -40,13 +40,16 @@ What object did they ask for?
 └── anything else                                                              → POSTER
 ```
 
-- **POSTER:** the look's own reference carries its poster steps. Ask for the size only if they will print it; the
-  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed. A Japanese Swiss,
-  botanical or space age poster is a cover poster as well: its sheet, how large the subject is, where headline and picture
-  meet, its type sizes and what its render must show are in [references/poster.md](references/poster.md), and its
-  default sheet is that page's cover, 1080 x 1440. A botanical poster also has its own compose tree and type
-  table at sheet size: [references/botanical-poster.md](references/botanical-poster.md). A sports micrographics
-  poster's sheet is 1080 x 1350 (4:5) and its steps are all in its own reference; it does not use poster.md.
+- **POSTER:** the look's own reference carries its poster steps. Ask for the size only if they will print it. The
+  default sheet is 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed, except:
+  - A Japanese Swiss, botanical or space age poster is a cover poster: its default sheet is the cover of
+    [references/poster.md](references/poster.md), 1080 x 1440, and that page holds its sheet, how large the subject
+    is, where headline and picture meet, its type sizes and what its render must show. A botanical poster also has
+    its own compose tree and type table at sheet size: [references/botanical-poster.md](references/botanical-poster.md).
+  - A fusion is a cover poster too, 1080 x 1440 by default; its steps are in
+    [references/fusion.md](references/fusion.md).
+  - A sports micrographics poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own reference; it
+    does not use poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md).
 
@@ -103,7 +106,7 @@ exactly these, and walk them in this order:
 
 | The piece | Read | Order |
 | --- | --- | --- |
-| A poster in a look | the look's reference | its steps, first to last |
+| A neo-Swiss poster | neo-swiss.md | its steps, first to last |
 | A botanical poster | botanical.md, botanical-poster.md, poster.md | botanical.md's steps for the idea, the plate, its preparation and its colours; then botanical-poster.md in place of its compose step and its type table, to poster.md's numbers; then render and poster.md's checks |
 | A Japanese Swiss or space age poster | the look's reference, poster.md | the look's steps for subject, picture and its preparation; then the poster's sheet, peak, presence and meeting (poster.md, with the look's poster steps deciding how); then the look's colours, type and words at poster.md's sizes; then render and poster.md's checks |
 | A sports micrographics poster | sports-micrographics.md, sports-micrographics-pictures.md | its steps, first to last; pictures.md at step 2 |

@@ -4,7 +4,7 @@ Contents: [curves](#curves) · [springs](#springs) · [interruptibility](#interr
 
 ## Curves
 
-Start with the two defaults: ease-out `cubic-bezier(0.32, 0.72, 0, 1)` for anything entering or leaving, and ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for anything moving on screen. Reach into the families below only when a default feels too soft or too sharp for one element: quad and cubic are gentler, quart and up are snappier. The CSS keywords are too weak for movement; `ease` is fine for hover and colour.
+Start with the two defaults in SKILL.md's Easing tree. Reach into the families below only when a default feels too soft or too sharp for one element: quad and cubic are gentler, quart and up are snappier.
 
 ```css
 /* ease-out: entering, leaving, answering input */
@@ -24,17 +24,15 @@ Start with the two defaults: ease-out `cubic-bezier(0.32, 0.72, 0, 1)` for anyth
 --ease-in-out-circ:  cubic-bezier(0.785, 0.135, 0.15, 0.86);
 ```
 
-`linear` is only for a constant rate, where the motion is time itself: a marquee, a ticker, a countdown, a hold-to-delete ring.
-
 Tailwind v4 defines `--ease-out` and `--ease-in-out` itself, so putting these values under those names in `@theme` retimes every `ease-*` utility in the app. Do that only when the change is meant for the whole app; for one component, add the curves under new names (`--ease-enter`, `--ease-move`).
 
 ## Springs
 
-Write springs as duration and bounce, `{ type: "spring", duration: 0.5, bounce: 0 }` in Motion. Use stiffness, damping and mass only to match an animation that already uses them; good starting points are 300 and 30 for containers and cards, 350 and 28 for slides and entrances, and 500 and 25 for badges and pop-ins. Bounce stays 0 in product UI, and 0.1–0.3 for something playful and physical. A spring keeps its velocity when it's interrupted, which is why everything that follows a finger runs on one.
+Write springs as duration and bounce, `{ type: "spring", duration: 0.5, bounce: 0 }` in Motion. Use stiffness, damping and mass only to match an animation that already uses them; good starting points are 300 and 30 for containers and cards, 350 and 28 for slides and entrances, and 500 and 25 for badges and pop-ins. A spring keeps its velocity when it's interrupted, which is why everything that follows a finger runs on one.
 
 ## Interruptibility
 
-A transition always heads from wherever the element is now to its newest target, so a second click mid-flight turns it around. Keyframes replay the same fixed sequence from the start every time, so a second click jumps back and plays it again. So every state the person can switch back and forth runs on a transition or a spring.
+A transition always heads from wherever the element is now to its newest target, so a second click mid-flight turns it around. Keyframes replay the same fixed sequence from the start every time, so a second click jumps back and plays it again.
 
 ```css
 /* Turns around: closing halfway through opening heads back from where it is */
@@ -61,7 +59,7 @@ function alongArc(start, end, lift, progress) {
 - **Motion:** recent versions ship an `arc` helper, passed as the transition's `path`: `transition={{ duration: 0.4, path: arc({ strength: 0.35, peak: 0.5, direction: "cw" }) }}`. `strength` sets how far the path bulges, `peak` where along the move the top falls, and `direction` which side it bows to. Check that the installed version exports `arc` before you use it; if it doesn't, drive x and y from `alongArc`.
 - **CSS:** put x and y on two nested wrappers that move over the same duration on different curves, x on `--ease-out` and y on `--ease-in-out`. The axis that gets ahead early decides which way the path bows, so swap the two curves to bow it the other way, and pick a stronger ease-out from the families above to bow it further.
 
-Scale and shadow make the flight read as height: scale 1 → 1.3 → 1 over the move (`scale: [1, 1.3, 1]` in Motion), with the shadow growing from `0 2px 4px rgb(0 0 0 / 0.12)` at rest to `0 24px 32px rgb(0 0 0 / 0.22)` at the peak. Animating `box-shadow` repaints every frame, so draw the big shadow once on a pseudo-element and fade that instead:
+Scale 1 → 1.3 → 1 over the move (`scale: [1, 1.3, 1]` in Motion), with the shadow growing from `0 2px 4px rgb(0 0 0 / 0.12)` at rest to `0 24px 32px rgb(0 0 0 / 0.22)` at the peak. Animating `box-shadow` repaints every frame, so draw the big shadow once on a pseudo-element and fade that instead:
 
 ```css
 .flyer { position: relative; box-shadow: 0 2px 4px rgb(0 0 0 / 0.12); }
@@ -111,11 +109,9 @@ const past = Math.max(0, overshoot - DEAD_ZONE);
 const stretch = CEILING * (past / (past + SOFTNESS));
 ```
 
-On release, spring back to the bound. Why the dead zone: people overshoot on purpose to land on 0 or 100%, and that shouldn't stretch anything.
+On release, spring back to the bound.
 
 ## Loops
-
-Drive loops with a sine wave: it's smooth at every point and repeats with no seam, where a keyframe loop shows a bump at the turn.
 
 ```js
 // seconds: time since start. rate: cycles per second. offset: where in the cycle this item starts (0–1).
@@ -140,7 +136,6 @@ const breathe = mapRange(wave(seconds, 0.8, 0.25), [-1, 1], [0.98, 1.02]);    //
 
 - Two layers cross-fading at partial opacity let the background through, so the midpoint looks washed out. Put both in a group with `isolation: isolate` and give both `mix-blend-mode: plus-lighter`; their opacities (a and 1 − a) then add up to full coverage.
 - Fade a group through its wrapper, never child by child, or overlapping children show through each other.
-- When two states still look disconnected after the curve and duration are right, a 2px blur during the change bridges them.
 
 ## Storyboards
 
@@ -182,11 +177,10 @@ useEffect(() => {
 
 ## Performance
 
-- Animate `transform` and `opacity`. Keep blur under 20px (it's slowest in Safari), and never animate a CSS custom property that's read deep in a tree, because each change restyles everything below it.
+- Never animate a CSS custom property that's read deep in a tree, because each change restyles everything below it.
 - In React, never drive a per-frame animation through state, which re-renders every frame. Write styles straight to the element through a ref, or hand the motion to WAAPI or the library's own frame loop. In Motion, a full transform string (`animate={{ transform: "translateX(100px)" }}`) can run on the compositor where `x: 100` runs on the main thread, so use the string for things that move during heavy work on the page.
 - CSS transitions keep running smoothly through heavy JavaScript. JavaScript engines run on `requestAnimationFrame`, and you need them for springs, gestures and values worked out live. Use the simplest one that does the job.
 - Motion's `layout` and `layoutId` animations run on `requestAnimationFrame` too. A shared element that moves while the page does heavy work (a tab highlight sliding as the next page loads, a panel opening as a long list mounts) moves with a CSS transition or WAAPI on `transform` instead, or it drops frames exactly when people are watching.
-- `will-change: transform` goes only on an element that shifts by a pixel at the start or end of its move. Each element it promotes to its own layer costs memory, so never set it on everything.
 
 ## Symptoms
 

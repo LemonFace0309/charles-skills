@@ -19,6 +19,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Checks that people can find, hit and choose what you built, and get to the end of the task
 - Scrubs each animation slowly, interrupts it halfway and turns motion off before it calls it done
 
+## Example
+
+![An add-to-bag moment made with it: the button presses, a copy of the shoe arcs into the bag and the count lands](examples/add-to-bag.webp)
+
 ## Try it
 
 ```text

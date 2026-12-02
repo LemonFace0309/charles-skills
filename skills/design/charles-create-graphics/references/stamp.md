@@ -164,8 +164,9 @@ run `--k 9` before deciding it has none.
 ## Edges
 
 Every edge of the frame does one of two things to the art: it CLEARS it, with paper of 5% of the frame's width or more
-between them (26 px on a 530 px frame), or it CUTS THROUGH ITS MASS, so that what is hidden is plainly most of a
-form. Nothing in between. Why 5%: at 14 px a blind judge still saw "a near-tangent that pinches".
+between them (26 px on a 530 px frame; the render refuses a nearer miss), or it CUTS THROUGH ITS MASS, so that what
+is hidden is plainly most of a form. Nothing in between. Why 5%: at 14 px a blind judge still saw "a near-tangent that
+pinches".
 
 - A tip is never cut. A leaf, a wing or a petal that loses under 5% of the frame's width looks like art that did
   not fit. Move the picture until the tip clears the edge, or zoom in until the edge passes through the body.
@@ -176,7 +177,6 @@ form. Nothing in between. Why 5%: at 14 px a blind judge still saw "a near-tange
   carry the frame whole: crop close on its densest part (a bloom, a head), so the frame cuts through the mass.
 - A cut made when the picture was prepared is the same fault: if a cap or a wing runs off the picture's own edge,
   prepare the plate again with a wider `--box`.
-- Art that stops short of an edge stops 5% of the frame's width short or more (the render refuses a nearer miss).
 - The render measures this. It prints `PROBLEM ... the frame's right edge clips the art at 254, 373 px down the
   frame, with only 40 px of the clipped form hidden` and how far to move the picture. Fix every one. If two renders
   in a row ask you to move the same picture in opposite directions, it does not fit that frame: erase the neighbour

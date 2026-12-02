@@ -69,7 +69,7 @@ Apps and dashboards take graphite, or a ramp just as grey, for every surface: pe
 
 ## Status colours
 
-Success, warning and error come from the page's own palette, never from a framework's stock green and red. A stock green check on an ink page reads as borrowed. Keep the meaning people already know, and fit the rest:
+Fit success, warning and error to the page's palette:
 
 1. **Hue:** stay in the band people read without thinking: success H 140 to 160, warning H 70 to 90, error H 20 to 35. Within the band, turn toward the palette's own hue by up to 15° when that keeps the meaning (a moss world's success sits at the green end, a coral world's error at the warm end). Real-world meanings win over the palette: a delay can be amber on a blue page, and an error never turns blue to match a blue brand.
 2. **Lightness and chroma:** take the accent's L and C, or start from L 0.55, C 0.13 on light pages and L 0.74, C 0.12 on dark ones. Lower C toward 0.10 in calm worlds.
@@ -125,8 +125,6 @@ A display face belongs to large headlines only, never to labels or buttons.
 | Card | 12 to 16 |
 | Panel or window | 14 to 20 |
 
-Nested radius: inner = outer − padding, never below 4. A 16px card with 8px padding holds items with an 8px radius.
-
 ## Icons
 
 One set, at one size (16 or 18px) and one stroke that matches the text beside it (about 1.5px next to 400 to 500 weights), in the muted or secondary text color, 8 to 10px from its label. Pick the set by the character: rounded ends for soft products, square ends and sharp corners for exact ones. The set every generated screen ships with is a tell, so choose one on purpose.
@@ -138,8 +136,8 @@ One set, at one size (16 or 18px) and one stroke that matches the text beside it
 
 ## Motion
 
-Unslop's job for motion is deletion (pass 9). For the curves, durations and press scale of what stays, use charles-polish's motion section. Without it: ease-out for anything entering or leaving, 150ms for hover and press, under 300ms for menus and modals, and a press scale of 0.96.
+Unslop's job for motion is deletion (pass 9). Give what stays ease-out for anything entering or leaving, 150ms for hover and press, under 300ms for menus and modals, and a press scale of 0.96. A full motion pass goes to charles-polish.
 
 ---
 
-Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, the type families replaced by a process, and the motion values handed to charles-polish. Keep this credit in copies and adaptations.
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, the type families replaced by a process, the icon set chosen by character, new tracking values, and the motion table replaced by four starting values. Keep this credit in copies and adaptations.

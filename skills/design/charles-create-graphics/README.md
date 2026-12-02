@@ -64,6 +64,24 @@ A botanical cover poster, made by an agent that had only the skill. A blind judg
 Space age: NASA's own photographs, one second ink taken from the subject. Both were made by agents that had only the
 skill, and each ranked first of six with a blind judge.
 
+<p align="center">
+<img src="examples/banking.jpg" width="40%" alt="A sports micrographics poster: a track cyclist leaning into the boards under amber light, 42° in giant type behind his helmet, and small marks for the velodrome's coordinates on a globe, the banking on a protractor and the 250 m lap">
+<img src="examples/epee.jpg" width="40%" alt="A sports micrographics poster: an épée fencer lunging in a dark green hall, 750 in giant type for the grams of force that score a touch, with the weapon's figures, the piste to scale and a barcode in small marks">
+</p>
+
+Sports micrographics: one giant number from the sport's own rules, and small marks you can check. These two
+photographs are generated, the one picture the skill may make, because free sports photographs are rare; the motion
+blur and the colour are made in code. A blind critic ranked them first and second of seven posters.
+
+<p align="center">
+<img src="examples/melk-weg.jpg" width="40%" alt="A fusion of the Dutch Golden Age and space age: Vermeer's milkmaid pours from her jug on a starry black sheet, and the milk falls, turns to stars and becomes NASA's map of the Milky Way, under MELK WEG in heavy capitals">
+<img src="examples/kirifuri.jpg" width="40%" alt="A fusion of a Japanese print and Swiss design: Hokusai's Kirifuri waterfall, whose strands run straight down into a field of Prussian blue columns onto the name Kirifuri, with きりふりの滝 in red">
+</p>
+
+Fusions: two looks joined at the one thing they share. The Dutch call the galaxy the Melkweg, the milk way, so the
+milkmaid's milk becomes NASA's map of it. Hokusai's falls already drop in columns, so they become a Swiss column
+field. A blind critic ranked them first and second of eight posters and stamps.
+
 ## Try it
 
 ```text
@@ -79,8 +97,9 @@ skill, and each ranked first of six with a blind judge.
 ## Needs
 
 Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow for
-the contact sheets of search results, and NumPy for the Japanese Swiss and sports tools. A fusion's figure cut-out
-and its reveal run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts and the study
+the contact sheets of search results, and NumPy for the botanical, space age, Japanese Swiss, sports and fusion
+tools. A fusion's figure cut-out and the registration for its reveal run with [uv](https://docs.astral.sh/uv/), which
+fetches what they need. Pictures, fonts and the study
 references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs.
 
 ## Pairs with
@@ -100,7 +119,11 @@ Commons). J. L. Prévost, *Collection des fleurs et des fruits*, Paris 1805, and
 1690 (both Cleveland Museum of Art, CC0), with a hoverfly from Jacob Hoefnagel's *Diversae insectarum volatilium
 icones*, 1630 (Rijksmuseum, public domain). *Lilium tigrinum splendens* from *Flore des serres et des jardins de
 l'Europe*, vol. 19, Ghent 1873 (Missouri Botanical Garden, via the Biodiversity Heritage Library; public domain).
-The Kind of Blue poster uses no picture: its timings are those printed on Columbia CL 1355, 1959. The quince is
-P. J. Redouté's *Cydonia communis* from the *Nouveau Duhamel*, vol. 4, Paris 1809 (New York Public Library, via
+The Kind of Blue poster uses no picture: its timings are those printed on Columbia CL 1355, 1959. The quince is P.
+J. Redouté's *Cydonia communis* from the *Nouveau Duhamel*, vol. 4, Paris 1809 (New York Public Library, via
 Wikimedia Commons; public domain). The Saturn V is NASA S69-38661, the Apollo 11 countdown demonstration test, 1969;
-the astronaut is NASA S84-27017, Bruce McCandless II on STS-41B, 7 February 1984 (both public domain).
+the astronaut is NASA S84-27017, Bruce McCandless II on STS-41B, 7 February 1984 (both public domain). Melk Weg uses
+Vermeer's *The Milkmaid*, about 1660 (Rijksmuseum, SK-A-2344, public domain), Don Pettit's photograph of the Milky
+Way from the ISS, 2025 (NASA, iss072e574663), and NASA's *Deep Star Maps 2020* (Goddard Scientific Visualization
+Studio, SVS 4851). Kirifuri is Katsushika Hokusai's *Kirifuri Waterfall at Kurokami Mountain in Shimotsuke*, about
+1832 (the Met, JP2924, public domain). The cyclist and the fencer were generated with fal.

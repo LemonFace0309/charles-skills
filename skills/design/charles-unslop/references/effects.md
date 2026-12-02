@@ -113,4 +113,4 @@ These effects broke on weak laptops before, so keep to these rules.
 
 ---
 
-Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
+Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0: changed the glyphs' default font. Keep this credit in copies and adaptations.

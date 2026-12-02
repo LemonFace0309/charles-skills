@@ -45,7 +45,6 @@ what changed, what caused it)?
 
 - **Don't animate keyboard actions.** People repeat them all day long and press faster than any transition can finish, so a highlight that glides falls behind the keys and the interface feels delayed.
 - **Don't animate things used very often.** A fade informs the first time and only makes people wait by the hundredth; the charm wears off and the delay stays. When you can't tell how often something gets used, ask; if nobody can say, treat the controls of the app's main working view (its toolbar, sidebar, lists and command palette) as used all day.
-- Product UI stays inside the timing table. Marketing pages can run longer and showier, because people see them once.
 
 ### Tooltips after the first
 
@@ -57,7 +56,7 @@ On first load, nothing plays an entrance just for being there: motion is for the
 
 ## 2. Does it answer at once?
 
-People stay in flow when the interface answers within 400ms (the Doherty threshold), and a press has to show on the very next frame.
+People stay in flow when the interface answers within 400ms (the Doherty threshold).
 
 - The pressed state shows on the same frame as the input, never after a network round trip.
 - Update optimistically when an action almost never fails: like, favourite, toggle, reorder, mark as read, send a message, remove an item. The change starts on the same frame and rolls back with a message if the server refuses.
@@ -145,7 +144,6 @@ Constant rate, where the motion is time itself (spinner, marquee, countdown, hol
 - **Ease-in-out for things moving on screen.** It pulls away and brakes the way a car does between two stops, so a move from one place to another looks physical rather than mechanical.
 - **Custom curves, never the CSS keywords.** The built-in `ease-out` and `ease-in-out` are too gentle to read as a decision for anything that moves or scales, and a stronger custom curve feels more energetic ([curves](references/techniques.md#curves) has softer and stronger ones). The `ease` keyword is fine for colour and hover.
 - **Never `transition: all`.** Name each property. Why: `all` also animates whatever else changes, like a theme's colours or a position a script sets every frame.
-- Anything that can be toggled or interrupted uses a CSS transition or a spring, which turns around from where it is ([interruptibility](references/techniques.md#interruptibility)). Keyframes are only for one-shots nothing interrupts: an entrance on first paint, a loader, a celebration.
 
 ### Origin and starting scale
 
@@ -180,13 +178,13 @@ Define the states (closed and open; idle, pressed and done) or keyframes at expl
 
 ### Solid drawing
 
-Anything that flips, tilts or turns gets real depth: `perspective` of 600–1000px on its parent (lower exaggerates the depth), `transform-style: preserve-3d`, and `backface-visibility: hidden` on each face. Never fake a flip with `scaleX`. Light it: darken the face turning away, up to 30% black at 90°, and shrink the shadow as it lifts. Press feedback goes on the parent, so it never overwrites the rotation. In a 3D carousel, leave more room around the centre item than between the items behind it, so turned items never cut through each other. Why: without perspective, a rotation renders as a flat squeeze.
+Anything that flips, tilts or turns gets real depth: `perspective` of 600–1000px on its parent (lower exaggerates the depth), `transform-style: preserve-3d`, and `backface-visibility: hidden` on each face. Never fake a flip with `scaleX`. Light it: darken the face turning away, up to 30% black at 90°, and shrink the shadow as it lifts. Press feedback goes on the parent, so it never overwrites the rotation. In a 3D carousel, leave more room around the centre item than between the items behind it, so turned items never cut through each other, even mid-drag. Why: without perspective, a rotation renders as a flat squeeze.
 
 ### Make it mean something
 
 Borrow a real object's behaviour, so the motion carries the meaning, and never animate for its own sake:
 
-- **Roll numbers per digit.** A changing number rolls only the digits that change, through a blur, rising when it grows and falling when it shrinks ("Text and numbers that change", below). A number tied to a slider ticks as the thumb moves. Why: a rolling digit says "counting" without a word, where a swapped number only flashes.
+- **Roll numbers per digit.** A changing number rolls only the digits that change, through a blur ("Text and numbers that change", below), and one tied to a slider ticks as the thumb moves. Why: a rolling digit says "counting" without a word, where a swapped number only flashes.
 - An item leaves toward where it went: a deleted row collapses, an archived one slides toward the archive, a sent message rises.
 - Something drawn as a physical object (a card, a letter, a ticket) moves like one: it never fades in or out while in view, never passes through another object, and clears its container's edges before it moves toward the viewer.
 - Finished things recede: a completed task collapses, fades back or stacks away, so what's left stands out.
@@ -244,13 +242,18 @@ Why: a cut makes people find everything again. An element that becomes the next 
 When one element replaces another in the same spot (a label becomes a spinner, a copy icon becomes a check, one card replaces the next):
 
 - **Swap elements in place, both at once.** Never wait for the old one to finish leaving. Stack the two in one spot (one grid cell, or both absolutely positioned in the same box) so nothing around them moves. In Motion, use `AnimatePresence mode="popLayout"`: the default `sync` mode keeps the leaving element in the layout, so the two sit side by side and the new one jumps into place when the old is removed. Why: a swap in sequence doubles the wait for nothing new, and a swap that shifts the layout makes the icon jump.
-- **Blur between icons.** Cross-fade them through a 2px blur, with a deep scale (0.3 → 1) on a spring with no bounce ([icon swaps](references/recipes.md#icon-swaps)). Why: halfway through a plain cross-fade the eye sees two sharp icons stacked; the blur melts them into one shape that changes. When the curve and duration are right and two states still look disconnected, the same 2px blur bridges them.
-- **Blur anything two states share for a moment.** Text cross-fading in place and content arriving inside a morphing shape blur 4px; a rolling digit about 0.1em of its size. Never more than 20px. Why: blur reads as motion and hides the frames where two shapes overlap, and past 20px it drops frames, worst in Safari.
+- **Blur between icons.** Cross-fade them through a 2px blur, with a deep scale (0.3 → 1) on a spring with no bounce ([icon swaps](references/recipes.md#icon-swaps)). Why: halfway through a plain cross-fade the eye sees two sharp icons stacked; the blur melts them into one shape that changes.
+- **Blur anything two states share for a moment.** Text cross-fading in place and content arriving inside a morphing shape blur 4px; a rolling digit about 0.1em of its size. When the curve and duration are right and two states still look disconnected, a 2px blur bridges them. Never more than 20px. Why: blur reads as motion and hides the frames where two shapes overlap, and past 20px it drops frames, worst in Safari.
 - Something that's traveling or changing shape stays one element for the whole move. Why: a swap mid-move twitches.
 
 ### Interruptible
 
-Never block input while something animates. When the person changes their mind halfway (taps a menu again before it has finished opening), the motion turns around from where it is, at the speed it has. Clicks assist: snap to the likely value (a slider click lands on the nearest 10%) and spring there. Drags are direct: the element stays 1:1 under the finger with no easing, and a spring takes over on release, carrying the release velocity. At a bound, rubber-band with diminishing returns after a small dead zone, never a hard stop ([rubber banding](references/techniques.md#rubber-banding)). Why: an interface that makes you wait for its animation is slower than one with none, and people overshoot on purpose to reach an end.
+Never block input while something animates. Why: an interface that makes you wait for its animation is slower than one with none.
+
+- When the person changes their mind halfway (taps a menu again before it has finished opening), the motion turns around from where it is, at the speed it has. So anything that can be toggled or interrupted runs on a CSS transition or a spring ([interruptibility](references/techniques.md#interruptibility)). Keyframes are only for one-shots nothing interrupts: an entrance on first paint, a loader, a celebration.
+- Clicks assist: snap to the likely value (a slider click lands on the nearest 10%) and spring there.
+- Drags are direct: the element stays 1:1 under the finger with no easing, and a spring takes over on release, carrying the release velocity.
+- At a bound, rubber-band with diminishing returns after a small dead zone, never a hard stop ([rubber banding](references/techniques.md#rubber-banding)). Why: people overshoot on purpose to reach an end.
 
 ### Loops
 
@@ -268,7 +271,7 @@ Space is the first grouping signal people read. Things that belong together sit 
 
 ### Law of similarity
 
-Elements that look alike are read as working alike. Give each role one look and keep it everywhere: every link styled the same, every destructive action in one style, every card of a type with the same anatomy. Things that work differently look different. Motion follows the same rule: elements that behave alike share duration and curve tokens. Why: a pattern learned once works everywhere, and an odd one out reads as a bug.
+Elements that look alike are read as working alike. Give each role one look and keep it everywhere: every link styled the same, every destructive action in one style, every card of a type with the same anatomy. Things that work differently look different. Why: a pattern learned once works everywhere, and an odd one out reads as a bug.
 
 ### Uniform connectedness
 

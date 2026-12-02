@@ -1,10 +1,11 @@
 # Five looks a fusion borrows
 
-The four looks with a reference of their own (botanical, space age, Japanese Swiss, neo-Swiss) are read from those
-pages. These five are asked for in fusions and have no page yet. Each card is what a fusion needs from the look and
-nothing more: what makes it readable in half a second, where its pictures are, how it sits on a sheet, its faces,
-and what failed. Read the card for each side of your fusion, then go back to [fusion.md](fusion.md). A look that has
-since gained a reference of its own in this folder outranks its card here: read that page instead.
+The five looks with a reference of their own (botanical, space age, Japanese Swiss, neo-Swiss, sports
+micrographics) are read from those pages. The five below are asked for in fusions and have no page yet. Each card is
+what a fusion needs from the look and nothing more: what makes it readable in half a second, where its pictures
+are, how it sits on a sheet, its faces, and what failed. Read the card for each side of your fusion, then go back to
+[fusion.md](fusion.md). A look that has since gained a reference of its own in this folder outranks its card here:
+read that page instead.
 
 **Contents:** Old masters · Colour woodblock prints · 19th-century display type · Sports photographs · The instrument
 layer · Recording a picture the kit cannot fetch
