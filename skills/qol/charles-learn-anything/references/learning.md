@@ -4,7 +4,7 @@ Every rule in SKILL.md comes from the research below. Effect sizes are Cohen's d
 
 ## How the page is laid out (Mayer's multimedia principles)
 
-From [Mayer's 2023 summary](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf) of his research, as tests that favoured the principle out of those run, and the median effect:
+From [Mayer's 2023 summary](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf) of his research. Evidence is the number of tests that favoured the principle out of those run, then the median effect:
 
 | Principle | Evidence | What the kit does with it |
 | --- | --- | --- |

@@ -43,7 +43,7 @@ What is this step's idea?
 └── A definition, a list or some history → no visual (the step is text only)
 ```
 
-- At most 2 controls per demo, and its starting state already shows the point before anyone touches it. Why: most readers never touch a control, so the demo has to teach as a picture first, and open-ended exploration fails beginners.
+- At most 2 controls per demo, and its starting state already shows the point before anyone touches it. Why: most readers never touch a control, so the demo has to teach as a picture first. Every extra control is one more thing to understand before the idea, and open-ended exploration fails beginners.
 - At most 3 demos per lesson. Reuse one demo across steps with `widgetOptions` (the anti-aliasing example uses one demo for four steps). Why: demos are the slowest part to build and the likeliest to break.
 - Put `[[name]]` in the narration right before the word where the picture should change, and make the demo's `cue(name)` do that change. Why: changing the picture on the word that describes it is the strongest effect in the research (temporal contiguity, d 1.31).
 - Labels go on the parts, never in a legend (spatial contiguity, d 0.82).
@@ -72,7 +72,8 @@ Why: an idea tied to something the learner already knows has somewhere to attach
 The `say` text is both read aloud and shown with each word lit as it's spoken.
 
 - The step's point is its first sentence.
-- Bold a technical word the first time it's used (`**coverage**`), at most 3 a step, and define it in the same sentence. The 2 to 4 the whole lesson depends on also go in `terms`, which shows their definitions when someone taps them. Never point at anything the learner hasn't seen. Why: bold marks what's new, and when everything is bold nothing is.
+- Bold a technical word the first time it's used (`**coverage**`), at most 3 a step, and define it in the same sentence. The 2 to 4 the whole lesson depends on also go in `terms`, which shows their definitions when someone taps them. Why: bold marks what's new, and when everything is bold nothing is.
+- Never point at anything the learner hasn't seen.
 - At most one analogy in the lesson, two only if two ideas are genuinely abstract. Map it, say where it breaks, then go back to the real thing.
 - Write for the ear: no symbols ("→", "≥", "e.g.", "vs."), no code, no parentheses doing real work, and every abbreviation spelled out the first time, unless the full name explains nothing (for ISO, say what it does instead). Leave out names the voice will likely mispronounce. Why: whatever only works on the page sounds broken when the voice reads it.
 - "You", short sentences, no "simply", "just" or "obviously".

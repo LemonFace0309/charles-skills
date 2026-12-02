@@ -1,12 +1,12 @@
 # Thorough storage discovery
 
-Use this checklist for broad cleanup, rarely used applications, or requests for more opportunities. The locations are discovery leads, not deletion rules. Resolve the current user's configured paths and measure what actually exists; historical sizes and app names are not evidence of present garbage. Read the relevant [macOS procedures](macos.md) before acting.
+The locations are discovery leads, not deletion rules. Resolve the current user's configured paths and measure what actually exists; historical sizes and app names are not evidence of present garbage. Read the relevant [macOS procedures](macos.md) before acting.
 
 ## Map and cover
 
-Start with filesystem-bounded summaries of the home directory, `/Applications`, `/Library`, `/Users/Shared`, and the current user's Library. Include hidden home directories. Check mounts before traversing `/private/var` or developer device directories. Expand large branches with targeted, time-bounded probes rather than repeating a recursive scan of the entire machine.
+Start with filesystem-bounded summaries of the home directory, `/Applications`, `/Library`, `/Users/Shared`, and the current user's Library, hidden home directories included. Check mounts before traversing `/private/var` or developer device directories. Expand large branches with targeted, time-bounded probes rather than repeating a recursive scan of the entire machine.
 
-Record a compact coverage table: family, roots checked, completion/errors, exclusions, and follow-up. Permission failures and timeouts mean uninspected, not empty. Pair large-directory measurements with a largest-files view: many separate 200 MB–2 GB stores can add up even when no single file dominates. After large removals, inspect these smaller contributors.
+Record a compact coverage table: family, roots checked, completion/errors, exclusions, and follow-up. Permission failures and timeouts mean uninspected, not empty. Pair large-directory measurements with a largest-files view: many separate 200 MB–2 GB stores can add up even when no single file dominates.
 
 For every finding, record exact paths/subsets, allocated size, data type, purpose, evidence of recent use, reconstruction/dependency requirements, and deletion method. Rank by likely recovery and confidence. Keep unique data and optional uninstalls visible as decisions without calling them junk.
 
@@ -60,7 +60,7 @@ For a huge project, provide a decomposition whose categories reconcile with its 
 
 ## Downloads, history, cloud storage, and OS-managed space
 
-- **Downloads/Desktop/Movies and Trash:** inspect large archives/installers and duplicate exports outside Developer. Apply the user's age and last-opened conditions separately. Filesystem atime/mtime can reflect indexing or background work; missing reliable last-use evidence is not proof a file was unopened. Keep current source-media ZIPs unless their removal is authorized and their contents are safely retained. Emptying Trash also deletes its unique contents and needs appropriate scope.
+- **Downloads/Desktop/Movies and Trash:** inspect large archives/installers and duplicate exports outside Developer. Apply the user's age and last-opened conditions separately. Filesystem atime/mtime can reflect indexing or background work; missing reliable last-use evidence is not proof a file was unopened. Keep current source-media ZIPs unless their removal is authorized and their contents are safely retained. Emptying Trash also deletes its unique contents and needs a request that covers it.
 - **Application logs:** inspect selected app log roots and DiagnosticReports by file age, current handles and investigation relevance. Keep recent logs and cleanup/recovery backups. Old diagnostic cleanup does not authorize deleting conversation records or whole Logs directories.
 - **Chat/history and SQLite:** classify transcripts, attachments, scratch workspaces and app databases separately from web/code caches. History age limits apply only when authorized; use the format's meaningful conversation/last-activity timestamps. Recent modification or a large database alone says little about disposability. Check actual reusable/free-page space before suggesting compaction; never vacuum a live database casually.
 - **Cloud offline copies:** inspect allocated local copies in CloudStorage and provider-specific locations. Use the provider's online-only/eviction action after confirming sync and exclusions. Removing a synced path can delete the cloud copy; a general storage cleanup is not authorization to erase remote data. Desktop and Documents may sync too: a large file there can already be cloud-only (`dataless`), taking no local space, and opening it downloads it again.

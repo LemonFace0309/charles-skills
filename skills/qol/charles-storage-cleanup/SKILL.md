@@ -33,8 +33,12 @@ Free real space on the Mac's data volume without losing anything someone still n
 1. **Baseline.** Record the local time, the data volume's free bytes (`df -k /System/Volumes/Data`), earlier cleanup receipts, mounts and what's running. Keep the audit private and outside every Git repository, in `~/Library/Logs/storage-cleanup/<date-time>/`. Start with directory sizes that stay on one filesystem (`du -x`), hidden folders and shared app data included, then go deeper only into the large branches, with time limits on each probe.
 2. **Cover every family** (broad audits). Mark each one measured, absent, excluded or not fully inspected. Follow configured cache and SDK locations, sibling projects and agent workspaces. After a big removal, look again at the smaller stores it was hiding. A path already deleted, or an old measurement, isn't a new opportunity.
 3. **Prove each candidate is disposable and idle.** Walk "Safe to delete?" below. Check processes, their arguments and working folders, open files and running devices, and check again right before deleting.
-4. **Delete in measured batches.** Log each exact path, its size, the reason, what rebuilds it and how it was removed. Prefer the tool's own command (`xcrun simctl delete`, `avdmanager delete avd`, `npm cache clean --force`, `conda clean`). For a direct removal, check the exact path, never follow a symlink to its target, and keep any custom data or local patches inside it. Write every target as a literal absolute path: agent safety checks refuse recursive removals built from shell variables, because an empty variable widens the target to its parent. Never clean a whole repository. Finish everything a normal user can delete first, then put whatever needs an administrator into one reviewable batch, and check the result of the job itself, not only that authorization succeeded.
-5. **If free space falls again,** compare snapshots and find the writer. Temporary Git packs that keep coming back usually mean a background `git add` is ingesting generated files: follow [the Git procedure](references/macos.md#git-temporary-pack-recurrence). Exclude only confirmed generated material, in that repository's own local exclude file rather than a shared `.gitignore`, back the file up first, and check that tracked files and useful new reports stay visible. Never copy another project's ignore patterns.
+4. **Delete in measured batches.** Log each exact path, its size, the reason, what rebuilds it and how it was removed.
+   - Prefer the tool's own command (`xcrun simctl delete`, `avdmanager delete avd`, `npm cache clean --force`, `conda clean`).
+   - For a direct removal, check the exact path, never follow a symlink to its target, and keep any custom data or local patches inside it. Write every target as a literal absolute path: agent safety checks refuse recursive removals built from shell variables, because an empty variable widens the target to its parent.
+   - Never clean a whole repository.
+   - Finish everything a normal user can delete first, then put whatever needs an administrator into one reviewable batch, and check the result of the job itself, not only that authorization succeeded.
+5. **If free space falls again,** compare earlier inventories and free-space readings, then find the writer. Temporary Git packs that keep coming back usually mean a background `git add` is ingesting generated files: follow [the Git procedure](references/macos.md#git-temporary-pack-recurrence). Exclude only confirmed generated material, in that repository's own local exclude file rather than a shared `.gitignore`, back the file up first, and check that tracked files and useful new reports stay visible. Never copy another project's ignore patterns.
 6. **Verify and report** (below).
 
 ## Safe to delete?
@@ -78,7 +82,7 @@ On top of being idle, each kind needs its evidence:
 
 **A cache that rebuilds.** `~/Library/Caches/ms-playwright` is 2.4 GB and holds two Chromium builds. The project's lockfile pins the newer Playwright, and `ps -axo pid=,args=` shows nothing running from that folder. Delete the older build's exact folder, keep the newer one, and log that Playwright downloads the old one again if an old project asks for it. Then run `df` again: the change it shows is the result, not the folder's size on paper.
 
-**An old simulator runtime.** The person asked to remove simulators they haven't used in a month. `xcrun simctl list devices --json` shows four devices on iOS 18.2, none booted, each with a `lastBootedAt` from August, and no project's deployment target or test plan needs 18.2. Delete the four with `xcrun simctl delete <UDID>`, then the runtime with `xcrun simctl runtime delete <id>`. If the runtime only exists under `/System/Library/AssetsV2` with the `restricted` flag, the tool can't remove it: point the person to Xcode Settings › Components, or leave it and report it. Never turn off SIP.
+**An old simulator runtime.** The person asked to remove simulators they haven't used in a month. `xcrun simctl list devices --json` shows four devices on iOS 18.2, none booted, each with a `lastBootedAt` from August, and no project's deployment target or test plan needs 18.2. Delete the four with `xcrun simctl delete <UDID>`, then the runtime with `xcrun simctl runtime delete <id>`. If the runtime only exists under `/System/Library/AssetsV2` with the `restricted` flag, the tool can't remove it: point the person to Xcode Settings › Components if it's listed there, or leave it and report it. Never turn off SIP.
 
 ## Report
 
@@ -93,7 +97,7 @@ On top of being idle, each kind needs its evidence:
 
 - [The discovery checklist](references/discovery.md) for broad audits.
 - [The macOS notes](references/macos.md). Read the section for what you're about to touch before an app or runtime uninstall, an administrator batch, Git objects, devices and SDKs, or compression. They also cover use probes, APFS block sharing and the DeviceFS virtual view.
-- `<skill>/scripts/inventory.py` reads metadata only. It never decides what to delete and never removes anything. It skips symlinks and other filesystems, counts a hardlinked file once per root, and compares with an earlier snapshot.
+- `<skill>/scripts/inventory.py`, where `<skill>` is this skill's folder, reads metadata only. It never decides what to delete and never removes anything. It skips symlinks and other filesystems, counts a hardlinked file once per root, and compares with an earlier snapshot.
 
 ```bash
 cleanup_audit="$HOME/Library/Logs/storage-cleanup/$(date +%Y%m%d-%H%M%S)"

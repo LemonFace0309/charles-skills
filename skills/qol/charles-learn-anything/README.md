@@ -26,7 +26,8 @@ feedback, changing the picture on the word). `references/learning.md` has the nu
 ## Examples
 
 The lesson in the picture is `examples/anti-aliasing`: six steps and about four minutes at 1x, with one pixel demo
-that four steps set up differently, an animation of jagged edges crawling as they turn, two stand-out facts and a memory aid for the three shortcuts games use. Its voice cost $0.07.
+that four steps set up differently, an animation of jagged edges crawling as they turn, two stand-out facts and a
+memory aid for the three shortcuts games use. Its voice cost $0.07.
 
 ## Try it
 

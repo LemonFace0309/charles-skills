@@ -13,11 +13,12 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Answers the question in its first sentence, then builds the detail in order, never pointing at something you
-  haven't seen
+- Answers the question in its first sentence or two, then builds the detail in order, never pointing at something
+  you haven't seen
 - Keeps the real words (bold the first time, defined in the same sentence) instead of swapping in baby words, and
   spells out every abbreviation
-- Uses one analogy at most, says where it breaks, and never talks down or announces what it's about to do
+- Saves analogies for the genuinely hard ideas (one per answer, two at most), says where each breaks, and never
+  talks down or announces what it's about to do
 
 ## Example
 
@@ -47,7 +48,7 @@ passing notes, a padlock and an ID card.
 ```text
 /charles-eli14 how does HTTPS keep my data private?
 /charles-eli14 what is an interest rate, really?
-/charles-eli14 explain this error message: TypeError: cannot read properties of undefined
+/charles-eli14 what does a CDN actually do?
 ```
 
 ## Pairs with

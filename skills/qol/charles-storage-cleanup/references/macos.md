@@ -1,6 +1,6 @@
 # macOS cleanup notes
 
-Contents: Space accounting and audit records, Active-use checks, Applications and complete uninstalls, Package stores and runtime retirement, Administrator batches and reliable completion, Generated dependencies, builds, and caches, Android, iOS, and downloaded builds, Git temporary pack recurrence, Optional transparent compression.
+Contents: Space accounting and audit records · Active-use checks · Applications and complete uninstalls · Package stores and runtime retirement · Administrator batches and reliable completion · Generated dependencies, builds, and caches · Android, iOS, and downloaded builds · Git temporary pack recurrence · Optional transparent compression
 
 Read only the sections relevant to the candidates under consideration. Commands below are inspection examples, not authorization to mutate their targets.
 
@@ -26,7 +26,7 @@ A timeout, truncation, or failed query is not evidence of zero use. Re-query an 
 
 For a broader per-user probe, a bounded `lsof -nP -u <uid> -Fpcfatn` can capture process, descriptor, access mode, file type and path. Capture the complete result privately and filter exact candidate roots before presenting matches; truncating displayed raw output must not become the only evidence. Include executable/cwd use and configured paths found in worker arguments.
 
-Distinguish use from verified metadata readers. A system application catalog can map a localized `InfoPlist.strings` label or hold a read-only descriptor to the top-level installation directory without running the target app. Verify the actual reader executable, descriptor/access/type and exact path; confirm that no target executable, descendant data file, writer or matching worker is active. Record the narrow exception. Never treat all read-only handles, all `txt` mappings, or an unfamiliar process as harmless.
+A handle held by a verified metadata reader isn't use. A system application catalog can map an app's localized `InfoPlist.strings` label, or hold a read-only descriptor on its top-level installation directory, without the app running. Before treating a handle that way, verify the reader's actual executable, the descriptor with its access mode and type, and the exact path. Confirm that no target executable, descendant data file, writer or matching worker is active. Record the narrow exception. Never treat all read-only handles, all `txt` mappings, or an unfamiliar process as harmless.
 
 ## Applications and complete uninstalls
 
@@ -36,7 +36,7 @@ Distinguish use from verified metadata readers. A system application catalog can
 - Prefer the installed vendor uninstaller or native management path after confirming product identity and supported arguments. An uninstaller failure does not prove removal; log it, inspect the resulting state, and complete only documented, authorized leftovers. Do not stop active jobs to enable an uninstall.
 - Remove only the selected product's services. Shared Microsoft updater components, another Logitech camera service, Blackmagic components for a retained tool, and similar sibling services need their own dependency review. A whole vendor directory is not an exact product target.
 - Preserve unique mail/notebooks, project databases, LUTs, presets, licenses and account state unless their deletion is selected. Back up small settings/macros/configuration privately when useful. Native preference-domain removal can clear cached preference values before deleting exact leftover stubs; do not kill the global preferences daemon.
-- Inspect permissions/ACLs/flags before a large removal. Even a user-owned cached `.app` can reject deletion. If deletion becomes partial, record what remains and stop that item for a permitted native/administrator path; do not repeatedly strip flags or permissions across the enclosing Library tree. Check remaining signed apps for damage when applicable.
+- Inspect permissions/ACLs/flags before a large removal. Even a user-owned cached `.app` can reject deletion. If a deletion is only partial, record what remains and stop deleting that item directly: leave it for a permitted native tool or the administrator batch. Do not repeatedly strip flags or permissions across the enclosing Library tree. Check remaining signed apps for damage when applicable.
 - Verify the main app and selected helpers are absent, own startup services are not loaded, and retained sibling products/data still exist. Distinguish full uninstall, cache-only cleanup, and retained user data in the receipt.
 
 ## Package stores and runtime retirement
