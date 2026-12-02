@@ -65,6 +65,8 @@ skill writes the prompt for you and leaves the slot empty.
   [Graphite's study](https://graphite.io/research/ai-tells-opus-5-5-update) of the words Claude overuses.
 - Layout before style, familiar layouts, and options you then remix, from Nate Parrott on
   [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE).
+- One temperature for every neutral and shadows built from faint layers, from the Means & Methods lessons in Josh
+  Puckett's [Interface Craft](https://www.interfacecraft.dev), in my own words.
 - My own ideas.
 
 I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

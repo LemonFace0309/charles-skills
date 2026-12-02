@@ -74,6 +74,7 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 - Neon or high-contrast coloured borders → a hairline at 6 to 10% opacity
 - A coloured bar down the left edge of cards and callouts → remove; the words or one icon say what kind it is
 - Many near-identical tints of one hue for text, like five lavenders → three text roles from one neutral ramp
+- Neutrals from two families on one screen, like slate text, a zinc border or a blue-grey button on a warm stone or cream card → every neutral from the one ramp, all tinted the same way
 - Every element highlighted, so nothing stands out → one accent used once or twice per screen
 - Glass cards with a white inner highlight and a coloured shadow, or frosted glass over a flat background → a plain raised surface, unless something worth seeing sits behind it
 

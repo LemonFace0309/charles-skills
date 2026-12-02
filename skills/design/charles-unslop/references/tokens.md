@@ -135,7 +135,7 @@ One set, at one size (16 or 18px) and one stroke that matches the text beside it
 ## Depth
 
 - Dark: surface steps plus a hairline, not shadows. An active row or a dark button can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight, which gives depth without a glow. A window or object floating over an image may keep a soft neutral shadow.
-- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things, `0 8px 24px rgba(0,0,0,0.06)` for floating ones, tinted toward the ramp's H, or toward the field's colour when a surface floats over one.
+- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things. Floating ones stack faint layers whose offset and blur double, `0 2px 2px rgba(0,0,0,0.04), 0 4px 4px rgba(0,0,0,0.04), 0 8px 8px rgba(0,0,0,0.04), 0 16px 16px rgba(0,0,0,0.04)`, because one big blur reads as a smudge. Tint them toward the ramp's H, or toward the field's colour when a surface floats over one.
 
 ## Motion
 

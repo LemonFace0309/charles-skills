@@ -83,12 +83,18 @@ Absence is what gets noticed, so run all of these. If you're short on time, star
 | Focus | Never remove it. A 2px ring at 3:1 or more against the surface it sits on and against the unfocused state; neutral (a text-role color) when that passes, otherwise the color that reaches 3:1 | Keyboard users lose their place without it (WCAG 1.4.11 and 2.4.13 ask for 3:1). Brand-colored rings often clash, so neutral comes first, but a grey ring on grey is invisible |
 | Hit area | ≥44×44pt on iOS, ≥48×48dp on Android, ≥40×40px on desktop, via a pseudo-element; never overlapping; make whole surfaces the target | Small targets miss (Fitts's law), and each platform sets its own minimum |
 | Stacking | `isolation: isolate` or a fixed z-index scale | `9999` means nobody knows |
+| Fades | Fade overlapping things as one group (opacity on the parent, the children at 1), or give each an opaque, dimmed colour | Siblings faded one by one show through each other where they overlap |
+| Cross-fades | Two layers swapping in place: only the top one fades over an opaque bottom, or both sit on `plus-lighter` at a and 1 − a inside a parent with `isolation: isolate` and no background | Two plain fades at 50% cover only 75%, so the background shows through mid-swap |
+| Blends | `mix-blend-mode` only inside a parent with `isolation: isolate` | Otherwise it blends with whatever happens to be behind the component |
+| Shared edges | Where translucent cells meet, one cell owns the edge (`border-bottom` only, or `* + *` with a top border) | Two 8% lines on top of each other read as one 16% line |
+| Images | A 1px inner outline at 10%: `outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px`, white in dark mode | A light photo has no edge without it |
+| Scrims | Ease an overlay's stops (a smoothstep sampled into about 15 stops); fade content into the page with `mask-image`, not a coloured overlay | Straight stops leave a horizon line, and an overlay matches only one background |
 | Decoration | `pointer-events: none`, `user-select: none` | It can't steal clicks |
 | First paint | The first frame shows the real state, never a default that flips once storage or data loads | Prevents flashes |
 | Forms | 16px inputs, real labels, `autocomplete`, Enter submits, errors keep what was typed | Don't punish; prevent |
 | Overlap | When one element grows into another, fade the neighbor out and back | Collisions look like bugs |
 
-Shadows, on light surfaces, are layered and tinted toward the light. On dark surfaces depth comes from lighter raised surfaces, softer text and calmer accents; pure black with neon is inversion, not design.
+Shadows, on light surfaces, are layered (several faint layers whose offset and blur double) and tinted toward the light. On dark surfaces depth comes from lighter raised surfaces, softer text and calmer accents; pure black with neon is inversion, not design.
 
 ## Motion
 
