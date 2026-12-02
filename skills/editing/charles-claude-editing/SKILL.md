@@ -1,7 +1,7 @@
 ---
 name: charles-claude-editing
 description: "Edits Charles' raw talking-head footage into a finished Instagram Reel or TikTok: cuts dead space tight without clipping a word, keeps his last clean take, adds 2-3 word captions, overlays, splits, sound effects, music and a hook title when asked. Use when he shares a talking-head .MOV or .mp4 to edit, cut, caption or \"minoify\", or asks to fix any of that in a reel already cut this way."
-compatibility: "Needs ffmpeg and ffprobe, Python 3 with numpy (scipy for level_voice.py, Pillow for the check sheets and captions.py), and uv to run faster-whisper for the voice map. On a Mac, avconvert converts iPhone HDR takes and Photos receives the finished reel. Uses the claude-editing repository's tools/reelkit, assets/music and assets/sound-effects when it runs there, and works in any folder without them."
+compatibility: "Needs ffmpeg and ffprobe, Python 3 with numpy (scipy for level_voice.py, Pillow for the check sheets and captions.py), and uv to run faster-whisper for the voice map. On a Mac, avconvert converts iPhone HDR takes and Photos receives the finished reel. Uses the claude-editing repository's tools/reelkit, formats/, assets/music and assets/sound-effects when it runs there, and works in any folder without them."
 ---
 
 # Goal
@@ -15,17 +15,50 @@ This skill runs long. After a context summary or a restart, re-read this file an
 `<skill>` is this skill's folder. Its scripts run from the video's edit folder with the take at `../footage/raw.mov`, the layout Charles' repositories use; pass `--raw`, `--cuts` and `--work` when yours differs. The frame's numbers (safe area, caption band, slot sizes, pacing, loudness) are in `<skill>/reel-spec.json`, which the other editing skills read too.
 
 
+# Principles
+
+These decide every edit, whatever the format, including one you haven't seen before. The sections after them say how each is done. When a case isn't covered, decide it with these.
+
+1. **The word is the clock.** Every change on screen (an asset, a step, a label, a highlight, a number) is visible within 2 frames after the start of the word that names it, and never before it. For a name of several words, that's its first word. Why: a change before its word goes unnoticed, and one after it looks like the reel catching up
+2. **The reel follows what I said.** I go off script when I film. Captions, labels, cards and their timing follow my words on the take, never the script or the plan's estimate. Why: a caption or card that disagrees with my voice reads as a mistake, and a visual timed to the script lands on the wrong word
+3. **A change nobody can see didn't happen.** Look at every change on a phone-size frame (about 300 px wide) in the second after its word, and name what changed. If you can't, make it bigger, make it the only thing moving, mark it (a circle, a highlight, a cursor moving it) or cut it. Why: I watch on my phone, and a change that only shows at full size costs a round
+4. **Every new idea gets a new picture, and the picture explains the line.** When I move to a new item, step or idea, something new comes on screen, and it shows what the line means in the reel's own topic, with the real thing. A picture of the line's literal words fails (a calendar for a law about time, in a design reel). Why: the viewer needs re-engaging at each new idea, and a picture that explains the line keeps a viewer with no context following
+5. **The payoff gets the time; everything else moves on.** The thing the viewer is waiting for (the result, the reveal, the finished page) stays up while I talk about it, still and whole, with the parts that made it still in view. Everything else follows Pacing. Why: a payoff cut short or zoomed into is the moment they came for, gone
+6. **My face is the anchor.** Nothing sits on my eyes or mouth unless the whole frame behind an asset is blurred, an asset I point at appears on the side I point to, and my face is never punched in on or warped. Why: my face keeps people watching, and a covered or warped face reads as a mistake
+7. **Tight to my sound and my picture, never a clipped word.** Every breath, stumble, glance and pause goes, apart from a beat I hold looking at the lens; the end of a word never does (Cuts). Why: dead air and a glance at my notes look sloppy, and a clipped word sounds broken
+8. **The change is the wow.** One move per asset, nothing decorated on top, nothing flat, and ambient motion is a slow float. Why: added moves read as tacky and pull the eye off the change
+9. **The sound tells the same story.** The music's mood follows what the reel is for, and every sound effect has something visible causing it on its frame. Why: a reel scored against its purpose, or a sound with nothing causing it, reads as a mistake
+10. **A platform's native effect stays native.** When the edit uses something people know from the app itself (TikTok's green screen, its text with a background), make it the way the app makes it, flaws included, and never "improve" it: no fade, feather, vignette, gradient, soft edge or glow the app wouldn't add. Why: the native look reads as organic and made on my phone, and a polished copy reads as edited by AI
+
+
 # Decide these first
 
 ```
 Is it in one of my formats (a playbook in the repository's formats/)?
 ├── Yes → read the playbook, look at the last posted video in that format (its edit and its export), and edit in
-│   that style. The playbook wins wherever it's more specific than this file
+│   that style. The playbook wins wherever it's more specific than this file, except over a "never" here: no playbook,
+│   plan or older reel brings back what this file rules out (a rounded card, a push-in on a payoff, captions on my
+│   face), because a format's older recipe can predate the rule
 └── No → the defaults here
+
+What does each line give the viewer? Read that kind's notes in <skill>/references/formats.md before laying anything out
+├── One item of many, said fast (names, or orders of a few words) → Fast list
+├── An item named like a headline, then a sentence or two on it → List with explanations
+├── One change to one thing that gets better line by line → Step by step
+├── Two things named, then what they make together → Setup and payoff
+├── A fact, turn or reveal in a story that builds to an answer → Story explainer
+├── A claim and its receipt (news, findings, a teardown) → Claim and proof
+├── A thing shown working, with my take on it → Showcase
+├── A question the viewer answers before I do → Quiz
+├── Moments from several clips of people doing something → Multi-clip story
+├── The same sentence each round with a new ending → Repeated line
+└── None of these → "A format you haven't seen" in the same file. When two kinds fit, follow the one whose beat
+    matches what each line gives, and borrow the other's notes where they fit
 
 Is there a plan for it (edit/plan.json, from charles-reel-plans)?
 ├── Yes → start from it: its script, assets, layout per line, music and caption are the first draft. This file and
-│   the format win wherever the plan disagrees, so change what they call for and tell me what changed
+│   the format's playbook win wherever the plan disagrees, so change what they call for and tell me what changed.
+│   The kind's notes in formats.md don't: they fill in what the plan leaves open
 └── No → choose the layouts as you edit (Choosing the Layout)
 
 Is it news (layoffs, announcements, someone else's findings)?
@@ -44,27 +77,32 @@ Walk these in order. Each step leaves a file, so a run that stops can pick up fr
 
 1. **Check the take.** `ffprobe -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 <take>`. `arib-std-b67` is iPhone HLG HDR: convert it to SDR before anything else (`avconvert -p Preset1920x1080 -s <take> -o ../footage/raw.mov` on a Mac, ffmpeg's `zscale` and `tonemap` elsewhere). Why: cut next to my SDR takes, an HDR take looks washed out or blown out.
 2. **Map my voice.** `uv run --with faster-whisper --with numpy python <skill>/scripts/voice_map.py --prompt "<the script>"` writes `work/voice_map.json`: every stretch of sound in the take, each transcribed on its own. Why: a transcript of the whole file merges my repeated takes into one or drops them.
-3. **Pick the takes.** Write `cuts.json`: one phrase per line I say, in reel order, each the last clean take (General), as `{"text", "in", "out"}` from the stretches.
-4. **Tighten.** `python3 <skill>/scripts/tighten.py --split`, read what it proposes, then run it again with `--write`. It moves every in and out onto my sound, never past anything that could be my word, keeps breaths and clicks next to a line out of the joins (`avoid`), and cuts every pause of 0.35 s or more inside a line. Put a pause back only when I'm holding a beat looking at the lens. Listen to every line it marks LISTEN.
+3. **Pick the takes.** Write `cuts.json`: one phrase per line I say, in reel order, each the last clean take (General), as `{"text", "in", "out"}` from the stretches. Write each line's text as I said it, not as the script has it, and list every place I left the script in the video's README: those words are what the captions, labels and timings follow (Principles 2). Settle every doubtful word by transcribing its stretch again with no prompt, since the script prompt writes script words over breaths and mumbles, and where a caption, keyword or number hangs on it, by forced alignment of each reading against the sound.
+4. **Tighten.** `python3 <skill>/scripts/tighten.py --split`, read what it proposes, then run it again with `--write`. It moves every in and out onto my sound, never past anything that could be my word, keeps breaths and clicks next to a line out of the joins (`avoid`), and cuts every pause of 0.35 s or more inside a line. Put a pause back only when I'm holding a beat looking at the lens. Listen to every line it marks LISTEN, and look for the breaths it can't see (Cuts).
 5. **Cut.** `python3 <skill>/scripts/cut_take.py` writes `work/cut.mov` (ProRes, local only), `work/cut_voice.wav` and `work/cut.cuts.json`.
 6. **Prove the sound.** `python3 <skill>/scripts/check_cut.py --sheet work/joins_sound.png` must end "every word whole, every join tight". Fix each FAIL the way it says, cut again, check again. Before you show me the cut, run it once more with `--hear` (under `uv run --with faster-whisper --with numpy`) and read what it heard.
 7. **Prove the picture.** `python3 <skill>/scripts/check_joins.py`, then look at every row of `work/joins_picture.jpg` (Cuts).
 8. **Level my voice.** `uv run --with numpy --with scipy python <skill>/scripts/level_voice.py`: gain only, every line to -16 LUFS while I speak.
-9. **Lay out each line** (Choosing the Layout, Image/Video Overlays, Pacing).
-10. **Captions and the hook** (Captions, Hook Title).
-11. **Music, then sound effects** (Music, Sound Effects).
-12. **Mix**: my levelled voice, the music 8-9 dB under it with no sidechain ducking, the effects at or under my voice, then one gain to -14 LUFS integrated through a look-ahead peak limiter.
-13. **Export** (Export), then walk the checklist below.
+9. **Map the beats.** Write `edit/beats.json`: for every line, the word that names its change and that word's start on the cut, what appears on it, and which beat is the payoff. Take the times from a forced alignment of the cut's voice (the repository's `tools/reelkit/align.py` when present), or else from a word-timed transcript of `work/cut_voice.wav`, checking each change word's start on the sound, since transcribers misplace soft first sounds. Why: every change hangs on these times (Principles 1), and a plan's estimates miss my real pace.
+10. **Lay out each line** (Choosing the Layout, Image/Video Overlays, Pacing), each change on its beat.
+11. **Captions and the hook** (Captions, Hook Title).
+12. **Music, then sound effects** (Music, Sound Effects).
+13. **Mix**: my levelled voice, the music 8-9 dB under it with no sidechain ducking, the effects at or under my voice, then one gain to -14 LUFS integrated through a look-ahead peak limiter.
+14. **Export** (Export), then walk the checklist below.
 
-When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit.py` renders steps 9-13 (captions, hook, overlays, splits, sound effects, the encode) and `mix_reel.py` makes the mix. Anywhere else, ffmpeg does the rest (`overlay` with `enable='between(t,a,b)'` for each asset, `gblur` for the blurred backdrop, and the mix with `loudnorm` and `alimiter`), then `<skill>/scripts/captions.py` burns the captions and the hook over it and encodes the export.
+When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit.py` renders steps 10-14 (captions, hook, overlays, splits, sound effects, the encode) and `mix_reel.py` makes the mix. Anywhere else, ffmpeg does the rest (`overlay` with `enable='between(t,a,b)'` for each asset, `gblur` for the blurred backdrop, and the mix with `loudnorm` and `alimiter`), then `<skill>/scripts/captions.py` burns the captions and the hook over it and encodes the export.
 
 
 # Before you show me a cut
 
 * `check_cut.py` ends "every word whole, every join tight", and `--hear` heard every line's first and last word
-* Every row of `check_joins.py`'s sheet: nothing kept of me relaxing, glancing at my notes or reaching for the phone
-* Every caption checked against what I said: names, numbers, the comment keyword (caps, quotes, yellow), blocked words censored
-* No caption under the platform's header, the username and caption zone, or the button column. A graphic or overlay that overflows into them still has a good chunk of itself (half or more) in the safe area. And no caption over my face unless it's blurred
+* Every row of `check_joins.py`'s sheet: nothing kept of me relaxing, glancing at my notes or reaching for the phone, and the first frame isn't a blink
+* A transcript of the export, made with no prompt, against `beats.json`: every change visible within 2 frames after its word starts, none before it
+* Phone-size frames of the whole export (about 300 px wide, one every 0.5 s or closer) and a full-size frame after every change: each change named at a glance, nothing cut off, nothing flat, no frame that jumps, flashes black or loads half-drawn
+* The payoff still and whole while I talk about it, with the parts that made it in view
+* Green screen: my matte's edge as it comes, no fade, feather, vignette or darkening anywhere, and the take's sides at the screen's sides
+* Every caption checked against what I said: names, numbers, the comment keyword (caps, quotes, yellow), blocked words censored. Labels and cards say what I said, not the script
+* No caption under the platform's header, the username and caption zone, or the button column. A graphic or overlay that overflows into them still has a good chunk of itself (half or more) in the safe area, with the part that carries its point in that half. And no caption over my face unless it's blurred
 * Something new on screen every 2-3 s, and nothing still for more than 3 s unless I'm reading it out or it's the payoff
 * Every sound effect lands on the frame its event happens
 * The mix: my voice at -16 LUFS while I speak, the music 8-9 dB under it, -14 LUFS integrated
@@ -80,12 +118,17 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
    * Keep text at least 60 px inside both sides, and left of x 940 below y 840. Captions never go in those areas
    * Graphics and basic overlays (a card, a poster, a screenshot, a clip) can overflow into them, as long as a good chunk of the graphic (half of it or more) is still in the safe area. So make a graphic big enough to read instead of shrinking it to fit, and keep the part that carries its point in the safe part
    * Don't cut off or shift videos and pictures in a weird way because of those areas either: footage and images can still run into them
-* No gimmicks: no pop-ins, rounded corners (except for the hook title), black-background splits, emoji tiles, glow rims, lens ripples, card bounces or sparkly shimmers. The change itself is the wow, so nothing gets decorated on top of it
+* No gimmicks: no pop-ins, rounded corners (except for the hook title), black-background splits, emoji tiles, glow rims, lens ripples, card bounces, sparkly shimmers, glitch effects, or fake app chrome laid over the reel (a story progress bar, a loading strip). The change itself is the wow, so nothing gets decorated on top of it
+* Nothing flat: a backdrop, panel or field the edit draws gets a texture or a blur of something real that still shows at phone size, never a plain fill. Why: a flat field reads as corporate and unfinished
+* Anything that moves while nothing is changing (a mascot, a floating card) moves as a slow, smooth rise and fall. No bounce, hop, wiggle or shake: they read as tacky
 * My framing is usually close, with my face filling the middle of the frame. In that case never zoom or punch in on my face. Only add slow zooms between cuts when my face is smaller than the middle third of the frame. Cover jump cuts with B-roll instead
 * Never stretch my footage to fill a frame: run it as filmed, or zoom it evenly by at most 6% and shift it. Why: a warped face looks wrong at once
+* When I sit higher, lower or further back than the plan's layout assumed, move me (that even zoom and shift), or move the layout's captions and cards with my chin, before you shrink an asset. Measure my eyes and chin on the cut, not on the plan's stand-in
 * Never isolate or denoise my voice. It struggles to do that well, and it makes my voice sound processed. Level it with gain only (level_voice.py)
-* Keep B-roll or a visual I've already approved. Don't remake it to fit a later change: keep it, or ask
+* Only speed me up when I ask or the format's playbook says so (1.05x to 1.2x so far, most often 1.1x). Speed up my take alone, pitch kept, and cut it again from the sped-up take, so the checks prove the joins at that speed; the assets, music and effects run at normal speed. Why: a speed-up shortens every join, and a fade that passed at 1x can end inside the next word
+* Keep B-roll or a visual I've already approved. Don't remake it to fit a later change: keep it, or ask. Where my words changed what it says, re-render only its words from its own source. Re-timing it to my words isn't a remake: its look stays and its moments move onto my words
 * If I give you a reference reel, copy its structure, pacing and B-roll, but never its caption style. Captions always follow this file
+* A note I give on one reel holds for its siblings, the reels of the same format or batch: apply it to each one it fits, and say where. Why: I review them together, and having to ask twice costs a round
 
 
 # Cuts
@@ -96,32 +139,37 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * End each clip within 2 frames at 30 fps (0.07 s) of my voice stopping, with the whole last word kept, trailing "s" or "t" included
 * If I start to relax before then, end on the frame before it starts. If it starts before the word is over, cut the picture there and start the next clip's picture that many frames early, so the rest of the word plays over it (an L-cut, `"lcut"` in cuts.json, up to 4 frames). If it starts any earlier, or during the reel's last word (there's no next clip for it to play over), use an earlier clean take of the line or cover it with B-roll. Never clip a word to hide a movement
 * Never a J-cut (holding frames of me after my sound, or starting my picture late): held frames read as me pausing. When my hand swings into the frame at a line's edge, paint it out of those frames instead
-* Never keep a frame of me glancing at my notes: end the clip before the glance, or cover it. In a list reel, leave 0.27 s after each item
+* Never keep a frame of me glancing at my notes: end the clip before the glance, or cover it. In a list reel, leave 0.27 s after each item (0.4 s was too long), while I'm still on the lens: I glance at my notes 0.2-0.6 s after an item, so the beat ends before the glance starts. It's the one join allowed more than 0.1 s, so check_cut.py flags it; say so when you show me
 * Start each clip 1 frame before I speak. If I'm still settling into place there, use an earlier clean take of the line or cover those frames with B-roll
 * So a join keeps at most 0.1 s of silence, measured from my sound, with no breaths, clicks or lip smacks: a breath or a pause before my first word shows me getting ready. A beat I hold mid-line while still looking at the lens (ex: before a punchline) is delivery, not dead space, so keep it
+* My delivery is breathy, and breaths hide where the tools don't look: merged into a line's stretch of sound, at a line's start where the transcriber put my first word on the breath, and between two sentences inside one line. Read every line's start, and every pause inside a line, on the sound: a breath is a broadband hiss with no harmonics. One at a line's start goes into `avoid` with the in moved onto my word. A line with a breath between two sentences becomes two phrases, the breath in `avoid`, and that join keeps the same 0.1 s. Why: check_cut.py only counts a breath at a join, so one inside a line passes it
 * The reel's last clip can run up to 0.15 s after my last word, as long as I haven't started to relax
 * These limits are tight enough to clip a word, which is what check_cut.py is for. It reads every band against my own line, because a final "s", "t" or "f" is quiet below 3 kHz and a broadband loudness test calls it silence
-* Before you show me a cut, look at the frames on both sides of every join and the reel's last frames (check_joins.py draws them). Redo any join where I visibly start to relax
+* Before you show me a cut, look at the frames on both sides of every join and the reel's last frames (check_joins.py draws them). Redo any join where I visibly start to relax, and never open the reel on a blink: hold the first open-eyed frame over those frames, the sound untouched
 
 
 # Hook Title (the text caption at the top)
 
 * No hook title unless I explicitly ask for one
 * When I do: Helvetica Neue Bold near the top of the video, black text on a white background with rounded borders, inside the 60 px side margins and below the platform's header. Make it look like TikTok's native text with a background: each line is wrapped individually, so the background bends where a shorter line meets a longer one (reelkit's `make_hook`, or `captions.py --hook`)
+* Where two lines meet, their backgrounds join into one shape. Only the outside corners are rounded, never a corner poking into the join: that reads as boxes that didn't merge
 * Two lines max. Three is fine when the hook won't fit in two at full size, or when a CAPS word gets its own line
 * Usually keep it up for 3-5 s (my first sentence). It can stay longer as long as there's no overlay or B-roll that should replace it
 
 
 # Captions
 
-* Helvetica Neue Bold, 66 px, white with a 3 px black outline and a soft shadow. Sentence case, apart from the comment keyword (below)
-* Centred at y 1380, inside the caption band (y 1320-1500). If an asset sits there, move the captions above or below it, never over it. While a split screen is up, they go on the seam
+* Helvetica Neue Bold, 66 px, white with a 3 px black outline and a soft shadow. Sentence case, apart from the comment keyword (below) and names, which keep their own styling (ICONS, iPhone, teenage engineering). Amounts and numbers are figures, however I say them ($70 for "seventy bucks", 16x16)
+* Centred at y 1380, inside the caption band (y 1320-1500). If an asset sits there, move the captions above or below it, never over it. While a split screen is up, they go on the seam. In green screen (Choosing the Layout), they sit above my head, clear of my hair at its highest in the take
 * Never over my face unless everything behind them is blurred. When an asset pushes them up, just under my chin is as high as they go: their top under my chin at its lowest in the take. Placed right under my mouth, they still sat on my chin, and the previews kept showing them on my mouth
+* Never on text inside the picture behind them (a page's headline, a document's lines). Over a run of pictures, find one height that's clear on all of them and keep it, rather than jumping between heights
 * 2-3 words each line
 * No animations/transitions
 * Go over the captions yourself to make sure the ones coming back from a transcription service are accurate to the context of what I'm saying. Sometimes transcription services suffer with names too, so fix those
+* Captions are my words as I said them, not the script's, with a small word I swallowed put back when the sentence needs it ("But it wasn't originally", where I said "But wasn't originally")
 * Censor any words that TikTok may block the video for, in the captions and the hook (ex: say s*****e instead of suicide)
 * Caption the comment keyword (the word I ask viewers to comment) in caps, inside quotes, with the word and its quotes in yellow (#FFD60A) and the usual black outline: Comment “SCREENSHOTS”. It's the one word viewers have to type, so it shouldn't blend in with the words around it. In the hook, write it in caps and quotes in the hook's own black (reelkit's `keywords`, or `captions.py --keyword`)
+* Words on screen that aren't captions (a label, a tab, a chip, a subtitle) are clear to someone who's never heard the term, fit on one line, and add something my words don't: why it matters, where to use it, or what happens otherwise. Never a definition of what I just said. A chip names what the viewer sees (a brush moving is a "Brush stroke", not "Motion blur"), and never the library or tool behind it
 
 
 # Image/Video Overlays
@@ -130,13 +178,18 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Make sure every asset is relevant to the video. Don't add assets for the sake of adding assets. Loosely related photos/videos are okay in education/entertainment
 * Placement, for overlays that don't take over the whole screen with a blurred background:
    * Where my face sits decides it. If my face is closer to the top, put them below my face and move the captions lower with them. If it's closer to the bottom, put them above my eyes
+   * When I point at where something appears, it goes on the side I point to (up, left or right), and when I point up across a row, it's one row in the order I point. Read my pointing off the take for every line that has it. Then centre it on that side: my hand sets the side, not the exact spot
    * Never cover my eyes or the captions
    * They can overflow the safe area (General): long screenshots can run off the bottom as long as the highlighted lines stay above y 1500, and so can a card that the captions push down under my chin, or any graphic that reads better bigger, as long as a good chunk of it (half or more) stays in the safe area. The captions that go with it stay inside
+* Centre an asset on its axis (a poster, a pair, a row) by measuring it, not by eye. A few pixels off reads as a mistake
+* When assets overlap, none covers what another is there to show (a face, the product, the words)
 * Don't blur anything more than it needs, and show assets whole. Don't crop one so part of it gets cut off (ex: the side of a phone screen)
 * Never leave black bars around an asset. If it doesn't fill its space (ex: a web page with side margins, a screenshot on a black background), fill the edges with a blur of that same page or asset, or something else related. It's more aesthetic
+* Show a capture in the frame people know it from, at its real shape: a website clip in a plain browser window at 16:9 (a laptop's screen), an app in a phone. Why: a bare clip of a page reads as a random pasted-on photo
 * You can also place me in front of an image, with an AI cutout of my body in the foreground covering part of it. It adds depth. Only do it when nothing relevant gets covered
-* Size images like Instagram stickers rather than full-width slides, so I stay on screen. Tweets, screen recordings and code are the exception, they need to be big enough to read
+* Size images like Instagram stickers rather than full-width slides, so I stay on screen. Tweets, screen recordings and code are the exception, they need to be big enough to read, and so is anything whose detail is the point (a demo, an effect, a before/after): as big as it needs to read on a phone
 * If given assets, crop/highlight/adjust them to keep only the relevant parts. Feel free to chop them up to make them more engaging
+* Use the best copy of an asset you can find: the highest resolution, with clean contrast. Text the viewer should read (a repo, a post) is cropped until it reads on a phone, or the asset is replaced
 * If you're finding assets yourself via the web:
    * No stock images. Prioritize images that feel like they were taken by a regular person on their iPhone. Obviously there are exceptions like logos, etc
    * Anchor on pop culture and trends that the viewer would recognize. We want to invoke a familiarity bias
@@ -150,6 +203,9 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * For big claims, show the source (official release, headline) with the words I'm saying highlighted
 * Make your own motion graphics and recordings instead of using templates. When I explain a concept, build a visual for it (text, diagrams, graphs, beautiful animations). This is especially potent in educational videos
 * When I explain a term, a fix, a technique, a number or a mechanism, ask charles-explainers-assets for the visual at the slot's size, with its text area, my word times and the change words. Place what it returns, and put clicks on its cues. Without that skill, build the visual yourself to the same brief: the real thing changing on my word, readable in the seconds it's up
+* If a line says what something does or how it looks ("the edges bend like a lens"), the visual shows exactly that, at phone size. Build it so the line is true, or tell me it can't be
+* A before and after that don't differ at a glance on a phone get the change marked (a circle, a highlight, a cursor moving it), or tell me the before needs to be worse in the same way
+* When I say a number that's on screen, it cuts in on the frame I start saying it, read from the sound (number words are where aligners slip). No count-up unless the plan has one, and a count that rolls changes each digit only when that digit changes
 * When you show a list or sequence as a row of pictures, don't use icons. Use organic-looking images you find online, cropped into squares/rectangles
 * Graphs and charts are okay. Screenshots of real ones from other sources are great. If you make one yourself, it has to look professional and clean, and be accurate and detailed, w/ well timed animations. A sloppy one comes across as AI slop
 * If I read out a list, put it up as an overlay with blur, each item revealed as I say it (plain caption-style text, not a screenshot). If I read it slowly (more than ~4 s between items), take the overlay down between items and bring it back for the next one, so it stays engaging
@@ -158,14 +214,16 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 # Pacing
 
 * The reel should feel brisk. While I'm talking, something on screen changes or moves every 2-3 s (a new asset, a cut, a move inside an asset, a highlight moving to the next line), and it never goes more than ~4 s without something new. Captions changing don't count
-* Brisk isn't frantic. One new thing at a time, landing on the word it belongs to, with at least ~0.5 s between changes, except a run of quick cuts (below). A viewer who can't tell what they're looking at swipes away as fast as a bored one
+* Brisk isn't frantic. One new thing at a time, landing on the word it belongs to, with at least ~0.5 s between changes, except a run of quick cuts (below). A viewer who can't tell what they're looking at swipes away as fast as a bored one. When I name things closer together than that ("YouTube, Google Maps, Wikipedia"), they're a run of quick cuts, each on its own word
 * Anything back to back (images, tweets, clips) is a hard cut with no gap in between. Even a brief stutter isn't back to back
 * How long an asset stays up depends on what the viewer gets from it:
 
 ```
 What does the viewer get from this asset?
 ├── Words I'm reading out (a tweet, a quote, code) → as long as I'm reading them, with a highlight moving on the words
-├── The payoff they're watching for (a demo, a before/after, the result) → as long as I'm talking about it
+├── The payoff they're watching for (a demo, a before/after, the result) → as long as I'm talking about it, held
+│   still and whole, with the parts that made it still in view. It stays up until the next line's first change lands,
+│   never cut away on my last word
 ├── Proof that something exists or is big (a long list, a page of docs, a pile of examples) → 1-2 s, with a fast scroll or pan
 │   across it so it reads as "there's a lot here". The reel never waits for anyone to read or screenshot it: whoever wants
 │   it pauses. Put the full thing in the caption or the comment ask
@@ -184,17 +242,18 @@ What does the viewer get from this asset?
    * From the whole thing to the detail I name (the whole window, then the images pasted into it)
    * A busy asset cut into 2-4 crops instead of one long hold: four pages as four 0.6 s cuts, not a 2x2 grid for 2.4 s
 * Each asset gets one move with one destination, eased in and out. A push-in stays under ~15%, or it turns into a gimmick; a move from the whole to a detail can go further, because it lands on something
-* Leave these still: words I'm reading out, since moving text is harder to read, anything up for under ~1 s, and anything the viewer needs whole (ex: a full web page), since a push-in ruins its framing
+* Leave these still: words I'm reading out, since moving text is harder to read, anything up for under ~1 s, anything the viewer needs whole (ex: a full web page), since a push-in ruins its framing, and the payoff (a finished poster, the final page), since a zoom crops the thing they waited for
 
 
 # Choosing the Layout
 
-* Every asset goes on screen one of five ways. Pick by what the asset is and what the moment is going for:
+* Every asset goes on screen one of six ways. Pick by what the asset is and what the moment is going for:
    * Regular overlay, no blur: images I just want on screen, which is most of them. Sticker-sized, above or below my face (see Image/Video Overlays)
    * Overlay with blur: an image that takes up a lot of space and has to be seen whole, or a list I'm reading out (each item revealed as I say it). Blur everything behind it, me and any title, list or hook on screen, so only it and the captions stay sharp, and centre it. It takes my face off screen, so it follows the limits in Pacing. An overlay without the blur stays off my face
    * Split screen 50/50: another video that's taller (ex: footage from somewhere else, a phone screen recording). It gets half the frame (1080x960) and my face gets the other half, at the top or bottom
-   * Split screen 40/60: another video that's landscape (ex: a desktop screen recording, a 16:9 clip). It gets the top 40% at full width (1080x768) and my face gets the bottom 60%, like @opusjake's splits
+   * Split screen 40/60: another video that's landscape (ex: a desktop screen recording, a 16:9 clip). It gets the top 40% at full width (1080x768) and my face gets the bottom 60%
    * A new screen: B-roll or a new vertical video we generate that should be completely immersive. It takes the whole frame (1080x1920) and cuts away from me
+   * Green screen: TikTok's own green screen effect, the way the app makes it (Principles 10). The background is removed and I'm put in front of the content, which fills the whole frame. My take sits the way the app shows a camera: its edges are the screen's edges, never scaled down so its sides come inside the frame, so when I filmed close I'm big, my shoulders run off the bottom edge, and a limb that leaves the frame just leaves it. Shift me down within General's even zoom and shift when the content needs the room. My eyes and mouth stay above y 1500 and clear of the button column; the captions go above my head. Use it when I ask to green screen myself, or when the format puts me over the content. Cut me out with a matting model, never a quick person mask (it leaves a fringe of the room on my hair), and check every cut-out frame against the cut's own. Then leave the matte's edge as it comes: no fade, feather, vignette, gradient, soft edge or darkening on my sides or anywhere behind me, even where a hand or shoulder ends in a hard line or drops out. Why: that's the organic look of the real effect, and smoothing it makes it look edited by AI. A reviewer who calls the hard edge a flaw is wrong here
 * In a split, fill the video's panel with real footage, never a black panel with a card in it
 * Only make the whole video a split screen when I ask
 * Add a transition into and out of a split (ex: a push)
@@ -205,9 +264,12 @@ What does the viewer get from this asset?
 # Music
 
 * Pick the mood folder that fits the video (chill, emotional storytelling, funny, motivational, suspenseful, upbeat, wholesome) from the repository's `assets/music/` when it has one. Without it, ask me for a track or a folder: never pick a song from memory, because its licence and mood are unknown
+* The mood follows what the reel is for, not how light its topic is: an educational reel never gets the funny folder
+* Of the tracks that fit, prefer the ones I've used least: the same song on reel after reel makes them blur together
 * Exposés and serious news always get suspenseful (conspiracy/suspense-building)
 * Move the music around to fit the video better. It doesn't need to begin from the start, so skip quiet intros
 * Keep the music 8-9 dB under my voice while I'm talking, with no sidechain ducking. My pauses are too short to duck in and out of, and ducking it harder makes my voice sound isolated
+* End it with the reel: on a beat or the song's own stop, or faded over about a second, never chopped
 
 
 # Sound Effects
@@ -222,6 +284,7 @@ What does the viewer get from this asset?
 # Fixing a Word
 
 * When I misspeak one word and there's no clean take, a clone of my voice can say that one word (ElevenLabs, my voice). One word fits in: a long phrase, sped up to fit, sounds generated. For more than a word, keep my take and correct the caption with an asterisk
+* Only swap a word when what I said breaks the reel's logic or a fact (a number the maths on screen depends on). A number a point off, or a word that only differs from the script, stays as I said it. Keep the unswapped mix too, and tell me, so I can choose
 * When I record a pickup myself (audio only, from a voice memo), splice in the whole phrase, not single words, with my lips hidden under an overlay, and paste it raw: loudness matched only, no stretching, pitch shifting or EQ. Check the read sounds as lively as the take around it first
 * A line that's voice-over keeps me on screen: a blurred replay of me, or a B-roll card over my face
 
@@ -235,10 +298,12 @@ What does the viewer get from this asset?
 * A talking head with only captions and the hook can stay 1080x1920
 * On a Mac, save every finished reel to my Apple Photos. I post from my phone, so that's where I check it. Replace an old version rather than leaving both. Elsewhere, put the export where I asked and say where it is
 * When the reel ends on a comment ask ("Comment “SITES” and I'll send you all ten"), export a second cut without it, for TikTok, YouTube and Facebook: `exports/<name>-v<N>-no-cta.mp4` beside `exports/<name>-v<N>.mp4`. Why: the ask only works where a DM automation answers it, which for me is Instagram. Everywhere else it promises a DM that never comes
+   * The ask starts at the last silence before it: when I run another clause into it with no gap to cut on ("This is not sponsored, but comment ..."), that clause goes with it
    * Cut the edit again without the ask's phrase and render it, rather than trimming the export: the reel then ends the way Cuts says (within 0.15 s of my last word, before I relax), any "Comment" caption, keyword or graphic goes with the line, and the music ends well, on a beat or its own stop, or faded over about a second, never chopped. When the edit can't be rendered again, cut the export itself: in the gap between my last word and "Comment" (judge a final "s" or "t" by its hiss, not by loudness below 3 kHz), on the frame before the picture cuts to the ask, with the sound faded over the last two frames. The repository's `tools/reelkit/no_cta.py` does this when it's there
    * Everything before the ask stays frame for frame the same, so both cuts are one reel
-   * Write the caption without the ask's line to `edit/caption-no-cta.txt`, beside `edit/caption.txt`. Every other line stays word for word
-   * Only the Instagram cut goes to Photos. A reel with no comment ask has one cut and one caption
+   * Write the caption without the ask's line to `edit/caption-no-cta.txt`, beside `edit/caption.txt`. Every other line stays word for word, apart from a credit's @ (below)
+   * Only the Instagram cut goes to Photos. A reel with no comment ask has one cut and one caption, unless a credit's @ changes between platforms: then `edit/caption-no-cta.txt` is the same caption with that change
+* In every caption, a credit keeps its @ only where that handle exists on the platform the caption goes to; anywhere else it's the person's name. `edit/caption-no-cta.txt` goes to TikTok, YouTube and Facebook alike, so an @ stays in it only when the handle is on all three. Why: an @ that isn't on the platform reads as an account there
 
 
 # News Videos

@@ -2,7 +2,8 @@
 
 ![Frames from two of my reels edited with it: the Day 4 title, short captions, screens over the shot, and a popup over a blurred background](examples/reels.jpg)
 
-Edits raw talking-head footage into Reels and TikToks, for news and education videos.
+Edits raw talking-head footage into Reels and TikToks, whether you're reading a list, teaching a fix step by step or
+telling a story.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-claude-editing
@@ -13,8 +14,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Cuts dead space and stumbles, and keeps the last clean take of each line
-- Adds 2-3 word captions, overlays, split screens, sound effects and music
+- Cuts dead space, breaths and stumbles, and keeps the last clean take of each line
+- Puts each picture on screen on the word that names it, big enough to see on a phone
+- Adds 2-3 word captions, overlays, split screens, green screen, sound effects and music
 - Writes a hook title when you ask for one
 
 ## Try it
@@ -36,3 +38,8 @@ sources. On a Mac it saves each finished reel to Apple Photos.
 [charles-reel-plans](../charles-reel-plans/) and [charles-scripting-voice](../charles-scripting-voice/) before you
 film, and [charles-explainers-assets](../charles-explainers-assets/), [charles-3d-explainers](../charles-3d-explainers/)
 and [charles-arcade-assets](../charles-arcade-assets/) for the visuals it asks for.
+
+## Credits
+
+My own rules, from editing my reels. The 40/60 split for landscape footage comes from
+@opusjake's reels.
