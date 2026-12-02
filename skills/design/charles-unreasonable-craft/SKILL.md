@@ -6,17 +6,16 @@ effort: max
 
 # Unreasonable Craft
 
-Go above and beyond with the design. Don't settle for the first idea, or for what you think counts as "good" design. That's AI slop. Push past what you think is creatively possible. Hold an uncommon, excessively high bar for craft and attention to detail, with unreasonable standards. Violating the letter of this skill is violating its spirit.
+Don't settle for the first idea, or for what you think counts as "good" design: that's AI slop. Push past what you think is creatively possible, and hold an excessively high bar for craft and detail. Violating the letter of this skill is violating its spirit.
 
 **The bar:** good enough to win Site of the Day on awwwards.com (for websites) *and* an Apple Design Award (for apps). It really needs to be that good. Anything less falls short, and you say so.
 
 Paths here are relative to this skill's folder. The scripts need Node 18+, ffmpeg, and Google Chrome; their packages are in `scripts/node_modules` (if that's missing, run `npm install --prefix <this skill's folder>/scripts`).
 
-## Load first
+## Motion, from the start
 
-- **`interface-craft`** (Josh Puckett's Interface Craft), every time. In Claude Code, load it with the Skill tool. Elsewhere, read `../interface-craft/SKILL.md`, then the references it points to for the task.
-- **Disney's 12 principles of animation**: squash and stretch, anticipation, staging, straight-ahead vs. pose-to-pose, follow-through and overlapping action, slow in / slow out, arcs, secondary action, timing, exaggeration, solid drawing, appeal. Apply them to UI motion on purpose, and be able to name which principle each animation uses.
-- When they fit: `apple-design` (physical, interruptible motion and materials), `animate` / `animate-expo` (building motion), `emil-design-eng` (component polish). They sit next to this skill (`../<name>/SKILL.md`).
+- **Disney's 12 principles of animation**, always: squash and stretch, anticipation, staging, straight-ahead vs. pose-to-pose, follow-through and overlapping action, slow in / slow out, arcs, secondary action, timing, exaggeration, solid drawing, appeal. Apply them to UI motion on purpose, and be able to name which principle each animation uses.
+- **`references/motion.md`** before you design or build any motion: whether it should move, which curve or spring, how it stays physical and interruptible, how to write it as a storyboard and tune it live, and the rules for native apps.
 
 ## Design from a system
 
@@ -74,7 +73,7 @@ Once the direction is set, go extremely deep on polish. This covers **everything
 
 - Every value should be chosen on purpose. No framework defaults left in by accident.
 - Every animation should have a purpose, a named principle, a tuned curve and duration, and a clean interruption path.
-- Design the transitions with the screens. Before laying out a second state, decide which element of the first becomes which in it (the card becomes its detail, the search icon becomes the field), then place and shape both so it can. A fluid interface is decided in the layout; charles-polish has the motion rules.
+- Design the transitions with the screens. Before laying out a second state, decide which element of the first becomes which in it (the card becomes its detail, the search icon becomes the field), then place and shape both so it can. A fluid interface is decided in the layout; `references/motion.md` has how to build it.
 - Consistency is the biggest sign of care. Anything that's the odd one out reads as a bug.
 
 **Copy: say less.** Cut redundancy. Every heading, label, and line of body text has to earn its place. If the design already says it, the text shouldn't repeat it. No subtitle that restates the title, no description that paraphrases the button, and no "feature" text that a visual already shows.

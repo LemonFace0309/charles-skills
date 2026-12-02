@@ -49,6 +49,11 @@ Instagram DM on their phone, looking for one skill, so the READMEs come first an
   from a terminal signed in to Claude Code. Known answers live only in `graders/`, never where the skill reads.
 - A skill works in any folder. A path into claude-editing (tools/reelkit, formats/, videos/, assets/music/) is "when
   present", with a fallback, and `compatibility:` in the frontmatter says what the skill needs beyond the agent.
+- A skill stands alone, because whoever installs it gets only its folder (Charles, 2 Dec 2026). Never point it at a
+  skill from outside this repo, like Emil Kowalski's or Interface Craft, which Charles' computers carry and visitors'
+  don't: adapt what it needs into its own `references/`, in its own words, and credit the source in its README. A
+  sibling here can be a hand-off or an optional extra with a working fallback, never the only source of a rule or value
+  the skill needs. `scripts/check.mjs` fails a skill that names one of those outside skills.
 - `scripts/copies.json` lists files that are copies of one source: the editing skills' `reel-spec.json`, which
   charles-claude-editing owns, and charles-polish's capture scripts, which come from charles-unreasonable-craft.
   Change the source, copy it across, and the check confirms they match.

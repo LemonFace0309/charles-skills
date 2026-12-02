@@ -118,7 +118,7 @@ for (const group of readJSON('scripts/copies.json')) {
 
 const mdFiles = (s) => {
   const out = ['SKILL.md'];
-  for (const sub of ['references', 'reference']) {
+  for (const sub of ['references', 'reference', 'looks']) {
     const dir = path.join(s.dir, sub);
     if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith('.md')) out.push(`${sub}/${f}`);
   }
@@ -140,6 +140,11 @@ for (const s of skills) {
     // reached from its folder (<skill>/...), another skill's from its shelf (skills/<shelf>/<name>/...).
     lines.forEach((line, i) => {
       for (const m of line.matchAll(/(?<![\w/.-])skills\/(charles-[a-z0-9-]+)\//g)) err(`${s.rel}/${rel}:${i + 1}: skills/${m[1]}/ has no shelf; write <skill>/... for this skill's own files`);
+      // A skill never leans on a skill from outside this repo: whoever installs it gets only its own folder. These are
+      // the outside skills that crept in before (Charles' computers carry them). Adapt what's needed into the skill's
+      // own references and credit the source in its README instead.
+      for (const m of line.matchAll(/(?<![\w/.-])(emil-[a-z][a-z-]*|interface-craft|apple-design|animate-expo)(?![\w-])/g)) err(`${s.rel}/${rel}:${i + 1}: names ${m[1]}, a skill outside this repo; put what the skill needs from it in its own references`);
+      for (const m of line.matchAll(/\.\.\/([a-z0-9-]+)\/SKILL\.md/g)) if (!byName.has(m[1])) err(`${s.rel}/${rel}:${i + 1}: reads ../${m[1]}/SKILL.md, which isn't a skill in this repo`);
     });
     // Every relative markdown link in what the agent reads resolves.
     for (const { target, line } of relativeTargets(text)) {

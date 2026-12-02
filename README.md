@@ -137,6 +137,9 @@ Each drop goes deep on a single craft.
 - `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
   Kowalski's unslop design skill.
 - `charles-polish` is built from Emil Kowalski's UI polish and animation skills and Josh Puckett's Interface Craft.
+- `charles-unreasonable-craft` adapts the critique method and the storyboard and live-tuning steps of Josh Puckett's
+  [Interface Craft](https://www.interfacecraft.dev), and the physical-motion rules of Apple's
+  [Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/) (WWDC 2018).
 - `charles-ux-animation` is built on Disney's 12 principles of animation (Frank Thomas and Ollie Johnston, *The
   Illusion of Life*), Raphael Salaja's [userinterface.wiki](https://www.userinterface.wiki), Jon Yablonski's
   [Laws of UX](https://lawsofux.com), Emil Kowalski's animation skill and his
