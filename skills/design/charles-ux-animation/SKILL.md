@@ -1,6 +1,6 @@
 ---
 name: charles-ux-animation
-description: "Decides how an interface moves and responds, and whether people can find, choose and finish things: easing, duration, origin, springs, stagger, arcs, icon swaps, number rolls, text morphs, fluid morphs, press and hover states, tap targets, response time and the laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, reviewing an app's motion or a flow, or when it feels slow, janky or off. A final detail pass goes to charles-polish."
+description: "Decides how an interface moves and responds, and whether people can find, choose and finish things: easing, timing, springs, stagger, arcs, number rolls, text morphs, press and hover states, tap targets and the laws of UX. Use when animating a modal, menu, tooltip, button, list or page change, or reviewing an app's motion or a flow. Frame-by-frame checks and jank fixes go to charles-polish."
 ---
 
 # UX & Animation

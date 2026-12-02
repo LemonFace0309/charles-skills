@@ -6,22 +6,20 @@ compatibility: "The rules need nothing beyond the agent. The capture and measuri
 
 # Polish
 
-Built from Emil Kowalski's UI polish and animation skills, Josh Puckett's Interface Craft, and feedback from Charles Liu's "Removing AI Slop" series.
-
 Most work stops at level 3 of 10, because it works and it's easy to stop. The difference between fine and great is rarely the idea; it's how far the idea gets pushed. Most "something feels off" problems are one wrong note, so look, measure and name it before changing anything.
 
 ## Run it
 
 1. **Render it,** at its real size and at the smallest size it will be seen. Capture each state and each motion as frames (Verify, below, has the scripts). Measure in the pixels people see: on a scaled stage, a 42 px button may be 37 px on screen.
-2. **Score it** against the anchors below and name the weakest thing on screen in one sentence.
+2. **Score it:** walk the lenses in [critique.md](references/critique.md) over the captures, score against the anchors below, and name the weakest thing on screen in one sentence.
 3. **Structure:** fix hierarchy and containers before details. Polishing the wrong structure is wasted work.
-4. **States:** map every state, including empty, loading, error and success, and design the unhappy ones.
+4. **States:** map every state, including empty, loading, error and success, and design the unhappy ones. An empty state names what will appear and offers the one action that adds it, at the filled state's size. Loading answers the press at once, shows a spinner only after 300ms and then for at least 500ms, and past 1s a skeleton the size of the result. An error says what happened and how to fix it, beside what failed. Success says what happened and what comes next.
 5. **Details:** run the details table.
-6. **Motion:** walk the three decision trees, then storyboard.
+6. **Motion:** answer the three questions under Motion (should it animate, which curve, how long) for every animation, then storyboard anything with three or more stages and tune it live ([storyboard.md](references/storyboard.md)).
 7. **Verify** frame by frame (below). Nothing is done until you've looked at the frames.
-8. **Climb:** run the loop until two passes in a row find nothing that changes the score.
+8. **Climb:** repeat steps 2–7, one level per pass (The climb, below), until two passes in a row find nothing that changes the score.
 
-If you were asked to review and not to change anything, stop before step 8 and report each finding as severity, what's wrong, the evidence (frame, number or file and line) and the fix. High means a state is broken or a promise the screen makes isn't kept. Medium means people notice. Low means only a designer does.
+If you were asked to review and not to change anything, stop before step 8 and report the score, the weakest thing, and each finding as [critique.md](references/critique.md#write-each-finding) writes it. High means a state is broken or a promise the screen makes isn't kept. Medium means people notice. Low means only a designer does.
 
 ### Score anchors
 
@@ -45,7 +43,7 @@ Think in levels. Early levels fix what's broken, and you can see what to do. Lat
 | It feels off | **Name it** in one sentence, even before you know the fix |
 | It's fine but plain | **Reference the best.** Find the world-class version and list what it does that yours doesn't |
 | You keep tweaking one idea | **Generate more.** Make three genuinely different versions, compare at real size, keep one |
-| You can't see it anymore | **Critique.** Get a fresh reader with no context, or re-read your own work as a rival would |
+| You can't see it anymore | **Critique.** Hand the captures to a fresh critic ([the critic](references/critique.md#the-critic)), or re-read your own work as a rival would |
 
 Rules for climbing:
 
@@ -80,13 +78,13 @@ Absence is what gets noticed, so run all of these. If you're short on time, star
 | Style | One icon style, one material, one neutral temperature | The odd one out reads as a bug |
 | Color fit | Success and error marks are hues from the page's palette, or adjusted toward it. Real-world meanings stay (a delayed flight may be amber) | A stock green check on an ink page reads as borrowed |
 | Contrast | Body and labels ≥4.5:1, large text and icons ≥3:1, measured over the real background. Nothing people must read under 12 px at the viewing size | "Legible" isn't a judgment call |
-| Press | `scale(0.96)`, never below 0.95 | Tactile without exaggeration |
-| Hover | Named properties, ~150ms; gate to `(hover: hover)`; no layout change | `transition: all` animates things you didn't choose |
+| Press | `scale(0.97)` on `:active`, never below 0.95, on a 150ms ease-out transition. Surfaces wider than 200px (cards, rows) change their background instead, and dense controls used all day (toolbars, editor chrome) darken with no transition | Tactile without exaggeration, and letting go halfway returns smoothly; 3% of a wide surface is a jump |
+| Hover | A color or surface step on named properties, 150ms on `ease`, only inside `@media (hover: hover) and (pointer: fine)`, with no layout change. Anything that lifts or scales is a child under a parent that holds still | `transition: all` animates things you didn't choose; a tap fires hover and can leave it stuck; an element that moves itself slides off the cursor and flickers |
 | Focus | Never remove it. A 2px ring at 3:1 or more against the surface it sits on and against the unfocused state; neutral (a text-role color) when that passes, otherwise the color that reaches 3:1 | Keyboard users lose their place without it (WCAG 1.4.11 and 2.4.13 ask for 3:1). Brand-colored rings often clash, so neutral comes first, but a grey ring on grey is invisible |
 | Hit area | ≥44×44pt on iOS, ≥48×48dp on Android, ≥40×40px on desktop, via a pseudo-element; never overlapping; make whole surfaces the target | Small targets miss (Fitts's law), and each platform sets its own minimum |
 | Stacking | `isolation: isolate` or a fixed z-index scale | `9999` means nobody knows |
 | Decoration | `pointer-events: none`, `user-select: none` | It can't steal clicks |
-| First paint | Resolve state before render: never default-then-correct | Prevents flashes |
+| First paint | The first frame shows the real state, never a default that flips once storage or data loads | Prevents flashes |
 | Forms | 16px inputs, real labels, `autocomplete`, Enter submits, errors keep what was typed | Don't punish; prevent |
 | Overlap | When one element grows into another, fade the neighbor out and back | Collisions look like bugs |
 
@@ -97,11 +95,12 @@ Shadows, on light surfaces, are layered and tinted toward the light. On dark sur
 ### Should it animate?
 
 ```
-How often will this be triggered?
-├── 100+ times a day, or an action fired from a keyboard shortcut → no animation. Speed beats smoothness.
-│   (Feedback while typing is allowed if it never delays a character.)
-├── Occasionally (modal, menu, drawer)     → standard: under 300ms.
-└── Rare or once (success, reveal, onboarding) → may be choreographed, up to ~2.5s.
+What starts it, and how often?
+├── The keyboard (arrow keys, shortcuts, Tab, focus moving), or 100+ times a day
+│     → no animation, hover highlights included. Speed beats smoothness.
+│       (Feedback while typing is allowed if it never delays a character.)
+├── A few times a session (menu, popover, modal, drawer, toast) → animate, inside the How long? table.
+└── Rare or once (success, reveal, onboarding) → may be choreographed: up to 500ms a move, 2.5s in all.
 Then: does it answer a question (where did this come from? did that register? what caused this?)
 ├── No  → cut it.
 └── Yes → continue.
@@ -110,69 +109,71 @@ Then: does it answer a question (where did this come from? did that register? wh
 ### Which curve?
 
 ```
-Follows a finger, or could be interrupted?  → spring. Default: duration 0.5, bounce 0.
-                                              Bounce 0.1–0.3 only for physical, playful things.
-Entering or exiting the screen?             → ease-out, e.g. cubic-bezier(0.32, 0.72, 0, 1).
-                                              The fast start reads as an instant response.
-Already on screen, moving or resizing?      → ease-in-out.
-Hover or color change?                      → ease, ~150ms.
-Constant (spinner, marquee)?                → linear.
-ease-in alone                               → never for an entrance; the slow start reads as lag.
+Follows a finger, or can be thrown or       → spring: duration 0.5, bounce 0.
+redirected mid-gesture (drag, swipe,          Bounce 0.1–0.3 only for physical, playful things; never more.
+sheet, slider, carousel)?
+Entering or leaving the screen?             → ease-out: cubic-bezier(0.32, 0.72, 0, 1), in and out.
+                                              It covers most of the distance in the first
+                                              frames, so it reads as an instant answer.
+Staying on screen while it moves            → ease-in-out: cubic-bezier(0.77, 0, 0.175, 1).
+or resizes?
+Hover or color?                             → ease, 150ms.
+Constant, where the motion is time itself   → linear.
+(spinner, marquee, hold-to-confirm ring)?
+ease-in                                     → never in product UI; the slow start reads as lag.
 ```
+
+Use these two curves, never the `ease-out` and `ease-in-out` keywords, which are too gentle to read as a decision.
 
 ### How long?
 
 | What | Duration |
 | --- | --- |
 | Hover, press, color | 100–150ms |
-| Tooltip, dropdown, popover | 150–250ms |
-| Modal, drawer, toast | 200–300ms |
-| Page transition | 300–400ms |
-| Choreographed one-off | up to ~2.5s of motion, with no stretch standing still |
+| Tooltip | 125ms; once one is open, its neighbors show at once |
+| Dropdown, popover, select | 150–250ms |
+| Modal, drawer, sheet, toast | 200–300ms |
+| Moving or resizing in place (a progress fill, a reorder, an expander) | 200–300ms |
+| Page transition, shared-element move, something flying to a new place | 300–400ms |
+| Rare, choreographed moment | up to 500ms a move and 2.5s in all, with no stretch standing still |
 | Holding on words to be read | 250ms per word, at least 1.5s; never counts as dead time |
 
-Exits run 20–30% faster and quieter than enters. If it feels slow, cut duration before anything else.
+Within a range, bigger elements and longer distances take the longer end. Exits are 20–30% shorter than their entrance and quieter: a fade with at most an 8–16px nudge toward where it's going, except a drawer or a swiped card, which leaves the way it came. If it feels slow, shorten it before touching the curve.
 
 ### Rules
 
-- Animate `transform` and `opacity`. Keep blur under 20px, and never animate layout properties.
+- Animate `transform` and `opacity` (color and `stroke-dashoffset` are fine too), and keep blur under 20px. Never animate width, height, top, left or margin: collapse a removed row with FLIP (measure, then animate the transform), and open an expander with grid rows (`0fr` → `1fr`). An element that jumps a pixel at the start or end of a move gets `will-change: transform`, and nothing else does.
 - Interactive state uses transitions or springs, which retarget mid-flight. Keyframes restart, so use them for one-shots.
 - **Interruptible by default:** never lock input during motion, and start the next motion from where it is on screen. Check where it ends too: a reversal aims at what's selected now, and has no long tail. An action that can't physically undo (a tear, a takeoff) may run to its end, as long as it's short and says so.
-- Clicks assist (snap, spring); drags are direct (no easing under the finger). If a level promises something follows the finger, plot the value against drag position: it should change across the whole travel, not jump at the end. At bounds, rubber-band with a dead zone.
-- Enter at `scale(0.95)` and `opacity: 0`, never at `scale(0)`, because real objects always have a shape.
+- Clicks assist (snap, spring); drags are direct (no easing under the finger). If a level promises something follows the finger, plot the value against drag position: it should change across the whole travel, not jump at the end. At bounds, rubber-band: the first 12px of overshoot hold at the bound, then a pull `d` px further moves it `64 × d / (d + 150)` px, nearing 64px without reaching it, and it springs back on release.
+- Enter popovers and menus at `scale(0.95)`, tooltips and modals at `scale(0.97)`, always from `opacity: 0`; never from `scale(0)`, because real objects always have a shape.
 - Cap how fast a thrown object can spin when it carries words.
-- Scale from the trigger. Paired elements share duration and easing.
+- Scale from the trigger: point `transform-origin` at it (Radix and Base UI hand you that point in a CSS variable). A modal has no trigger beside it, so it scales from its center. Paired elements (modal and overlay, drawer and backdrop) share duration and easing.
 - Disable color transitions during theme swaps, so each part doesn't fade at its own speed.
 - Nothing repaints when a value's effective state doesn't change, such as switching between two settings that resolve to the same look.
 - **Numbers roll per digit, through a blur.** Only the changed digits roll, all rising when the value grows and falling when it shrinks, in fixed `tabular-nums` cells with no overflow clip (a hard edge cuts the blurred digit in half). Typed values, and counts that change with every keystroke, update at once. Each changed digit travels 0.6em over 340ms on `cubic-bezier(0.33, 1, 0.68, 1)`, the leaving one blurring to 0.1em and gone by 70% of the roll, the arriving one sharpening from 0.1em; a gained or lost digit rolls in from or out to empty while the other cells glide to their places over 220ms on the same curve. Under reduced motion the changed digits cross-fade in place over 150ms.
-- **Short labels morph when their meaning changes:** letters both words share glide to their new places, the rest fade, and the container resizes with them. Why: people notice the control now does something else.
-- **Fluid, never cut.** Inside one region, the element people touched becomes its counterpart in the next state (a shared `layoutId` or `view-transition-name`). Its content moves with it instead of stretching, and both states have real radii: 999px balloons into an oval mid-morph. Decide what becomes what before laying out the second state.
-- Blur where two states overlap: 2px on icons, 4px on text and content, about 0.1em on large figures.
+- **Short labels morph when their meaning changes:** letters both words share glide to their new places on a 0.25s spring with no bounce, the rest fade on a 0.35s one, and the container resizes on the 0.25s spring with them. Key each letter by itself and its occurrence (the second "l" stays the second "l"), so shared letters keep their identity. Why: people notice the control now does something else.
+- **Fluid, never cut.** Inside one region, the element people touched becomes its counterpart in the next state (a shared `layoutId` or `view-transition-name`) on a 0.35s spring with no bounce. Its content moves with it instead of stretching, arriving through a 4px blur over 200ms from 100ms into the morph, and both states have real radii: 999px balloons into an oval mid-morph. Decide what becomes what before laying out the second state.
 - **No hand-offs between elements mid-morph.** Swapping a pill for a separate element mid-slide twitches. One shape continuously becomes the next (a button's fill narrows to a dot, the dot draws the check).
-- Icon morphs interpolate real paths on a spring, and must land on a readable icon.
+- Blur where two states overlap: 2px on icons, 4px on text and content, about 0.1em on large figures.
+- An icon that changes with state swaps in place, both icons in one cell: scale 0.3 → 1 through the 2px blur, on a 0.35s spring with no bounce. A morph between two icons interpolates real paths on a spring, and must land on a readable icon.
 - Loading is worth watching or invisible: no bouncing dots or generic waves. Use a calm shimmer, timed steps, or optimistic state.
-- Respect `prefers-reduced-motion`: same information, no movement. Fades and color changes stay (a roll or a morph becomes a cross-fade in place), loops stop on their best frame, nothing autoplays, and in Motion `<MotionConfig reducedMotion="user">` wraps the app, because its default is `"never"`.
+- Respect `prefers-reduced-motion`: same information, no movement. Fades and color changes stay (a roll or a morph becomes a cross-fade in place), loops stop on their best frame, nothing autoplays, and only an indicator of work in progress (a spinner, a progress bar) keeps moving, because a frozen one looks like a hang. In Motion, `<MotionConfig reducedMotion="user">` wraps the app, because its default is `"never"`.
 - Don't play entrances on things already at rest at page load.
 
 ### Physical motion and choreography
 
 Honor the metaphor: if it's paper, it doesn't fade and doesn't pass through things. Then layer:
 
-- **Anticipation:** a small counter-move before the big one.
-- **Arcs:** travel curves, because nothing real moves in a straight line.
-- **Squash and stretch, follow-through, overlapping action:** parts arrive at different times, and small parts react to big ones.
+- **Anticipation,** only before a rare launch (a throw, a flip, a send-off): move 5–10% of the travel the opposite way, or dip to `scale(0.95)`, over 80–120ms. Never before anything people do often, because the wind-up adds latency.
+- **Arcs:** a move whose ends differ by more than 40px on both axes bows 10–20% of its length off the straight line, because nothing thrown travels straight. It scales to at most 1.3 at the peak while its shadow grows, so it rises off the page. One-axis moves stay straight.
+- **Follow-through and overlapping action:** when a container stops, its non-text parts settle a beat later, on a softer spring (damping ratio 0.7–0.85) or 20–40ms behind, overshooting under 4% of the travel. Text never lags, and nothing used many times a day gets it.
+- **Squash and stretch,** only on things that bounce, land or are flung: stretch along the travel in step with speed and squash on impact, with scaleX × scaleY near 1 (a thumb of 64px or less may reach 1.3 × 0.85; anything larger stays within 15%), settled within 250ms. Never on text, inputs or layout containers.
 - **Clear before coming forward:** an object leaves its container before it scales past it.
-- **Compound motion:** a small loop on top of the main motion.
+- **Compound motion,** on ambient objects and rare moments only: a small loop on top of the main motion, a drift within ±10px and a 1–3% scale on sine waves out of step, paused off screen. Never on anything people read or aim at.
 - **A target at all times:** the eye always has somewhere to go. Empty sky between two beats is a dead stretch; cut it or give it a destination.
 
-Write multi-stage motion as a storyboard with named timing constants at the top of the file:
-
-```js
-/* 0ms lifts · 120ms flips on an arc · 460ms lands, squashes · 570ms flap opens */
-const TIMING = { lift: 0, flip: 120, land: 460, flap: 570 };
-```
-
-Tune live, then hard-code. Layer simple parts rather than one clever effect: a value mapped to a range and eased, a wave with a phase offset, a gradient + noise + mask.
+Layer simple parts rather than one clever effect: a value mapped to a range and eased, a wave with a phase offset, a gradient + noise + mask ([simple parts](references/storyboard.md#simple-parts)).
 
 ### Sound and haptics
 
