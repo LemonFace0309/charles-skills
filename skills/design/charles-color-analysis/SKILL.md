@@ -23,7 +23,8 @@ What does this visual have to do?
 ├── Be used again and again to read, find and act: app screens, dashboards, settings, tools, feeds, forms → APP
 └── Only colours: a palette, tokens, a brand sheet → PALETTE. Judge it for each route it will live in.
       With no areas given, assume 60/30/10 shares by role and say so, but never judge proportion from your own
-      assumption: lay the palette onto a stand-in screen (HTML, rendered with `shot`) and measure that.
+      assumption, because a split of assumed shares only repeats it: lay the palette onto a stand-in screen
+      (HTML, rendered with `shot`) and measure that.
 ```
 
 Route first, because the same colour is right in one place and wrong in another. A 25% neon accent makes a poster; on a settings screen it is noise. A rule taken from the wrong route produces a confident, wrong critique.
@@ -38,7 +39,11 @@ Route first, because the same colour is right in one place and wrong in another.
 | Freedom | clashes, glow, gradients, neon, when the subject motivates them | colour blocking by section, duotone photos, a colour per onboarding step (same L and C, so the steps read as one set) | none beyond the primary and status colours: consistency beats expression |
 | Usual failures | accent small, pale or off the subject; two loud colours; flat digital field; everything mid-grey in value | hero palette that stops at the fold; CTA colour spent on decoration; unrelated section colours; ungraded photos | brand colour on large surfaces; several accent hues; neutrals of two temperatures; pale grey text; meaning carried by colour alone |
 
-Then write one line of intent: "A <route> for <what, for whom>, meant to feel <two or three mood words>; the eye should land on <the subject, offer or CTA>." Take the mood words from the brief, the brand or the category. If there are none, infer them from the content and say they are inferred. When the brief and the design's evident intent disagree (a craft brand drawn as a blockbuster poster), name both, judge against the brief, and give a direction for each. The mood words set the targets ([Mood targets](references/principles.md#mood-targets)) and decide between pop and harmony. In an APP only the table's hue and temperature columns apply: the words choose the primary's hue and the neutrals' tint, and the route's budgets hold.
+Then write one line of intent: "A <route> for <what, for whom>, meant to feel <two or three mood words>; the eye should land on <the subject, offer or CTA>."
+
+- Take the mood words from the brief, the brand or the category. If there are none, infer them from the content and say they are inferred.
+- When the brief and the design's evident intent disagree (a craft brand drawn as a blockbuster poster), name both, judge against the brief, and give a direction for each.
+- The mood words set the targets ([Mood targets](references/principles.md#mood-targets)) and decide between pop and harmony. In an APP only that table's hue and temperature column applies: the words choose the primary's hue and the neutrals' tint, and the route's budgets hold.
 
 ## 2. Measure
 
@@ -82,20 +87,19 @@ python3 <skill>/scripts/color.py shot <page.html> --size 1440x900 [--dom --root 
 
 ## 3. Look before judging
 
-Write these three down before applying any rule:
+The intent line already says where the eye should land. Before applying any rule, also write these two down:
 
-1. **Where the eye should land**: the subject, the offer or the CTA.
-2. **Content or designed.** Content colours (photo, product, skin, food, sky) are facts unless they can be graded or reshot. Designed colours (fields, type, UI, overlays) are the levers. Emoji and icon glyphs are designed in where they go but fixed in colour, and their colour changes by platform. Count content as its own family in the 60/30/10 split.
-3. **What each designed colour claims to be**: a material (paper, wood, coffee, stone), a light (sun, neon, glow), print ink, or UI paint. That claim sets how vivid it may be ([Material and light](references/principles.md#6-material-and-light)).
+1. **Content or designed.** Content colours (photo, product, skin, food, sky) are facts unless they can be graded or reshot. Designed colours (fields, type, UI, overlays) are the levers. Emoji and icon glyphs are designed in where they go but fixed in colour, and their colour changes by platform.
+2. **What each designed colour claims to be**: a material (paper, wood, coffee, stone), a light (sun, neon, glow), print ink, or UI paint. That claim sets how vivid it may be ([Material and light](references/principles.md#6-material-and-light)).
 
 ## 4. Walk the checks in order
 
 Note each finding with its numbers. The order is deliberate: a value problem makes hue fixes pointless, and contrast failures outrank taste.
 
 1. **Value.** The greyscale panel must still show the subject, the headline and the CTA. The focal element carries the biggest lightness step in its neighbourhood. In GRAPHIC and LANDING, the designed colours span ≥0.3 in L; text against its surface is judged by contrast, not by this span.
-2. **One loudest thing.** Compare the loud spots, and the `--focus` rank of the CTA or subject, with where the eye should land. Two loud spots of different hues (≥45° apart) with similar weight compete, and both lose.
-3. **60/30/10.** One family holds 50–70%, the next 20–35%, and the accent 5–15% (the route table gives the exceptions). Two families near equal, or nothing above 45%, means nothing leads. Light accents (L ≥0.85) weigh as much on half the area of dark ones. The accent's own light or haze counts with the accent.
-4. **Hue relations.** Measure gaps in OKLCH degrees. Colours ≥90° apart that touch need a second difference: ΔL ≥0.2, or the weaker at ≤60% of the stronger's vividness. Compare vividness rather than raw chroma, so greens and teals aren't let off. Two vivid, far-apart colours at the same lightness vibrate.
+2. **One loudest thing.** Compare the loud spots, and the `--focus` rank of the CTA or subject, with where the eye should land. Two spots ≥45° apart in hue, the second at ≥70% of the first's weight, compete, and both lose. A loud spot on something unimportant (a decorative shape, a badge, the edge of the frame) is a conflict too.
+3. **60/30/10.** One family holds 50–70%, the next 20–35%, and the accent 5–15% (the route table gives the exceptions). Two families near equal, or nothing above 45%, means nothing leads. Light accents (L ≥0.85) weigh as much on half the area of dark ones.
+4. **Hue relations.** Measure gaps in OKLCH degrees. Colours ≥90° apart that touch need a second difference: ΔL ≥0.2, or the weaker at ≤60% of the stronger's vividness.
 5. **Pop or harmony.** The chroma flag says which the palette is: the accent ≥1.8× the next hue family is pop, under 1.5× is harmony, and in between is undecided, which is itself the problem. The flag's band level (quiet, medium, loud) decides calm against playful. A pop accent needs a reason (it is the subject, its light, or the action) and an echo (something nearby in its hue family).
 6. **Material and light.** Each colour is no more vivid than what it claims to be. A glow needs a source and a falloff; a coloured shadow is a glow. Surfaces lit by a coloured light take the light's chroma.
 7. **Temperature.** The largest designed area sets the temperature, and it matches the promise. Every neutral leans the same way: warm or cool, never both.
@@ -105,11 +109,7 @@ Note each finding with its numbers. The order is deliberate: a value problem mak
    - Peers (tags, chart series, categories, titles of equal rank) share one L and one C.
    - A ramp holds its hue, or moves it one way as it darkens while gaining chroma: warm toward red, cool toward violet, ≤8° a step. It never zigzags.
    - Near-duplicates merge: ΔE <0.035, or <0.02 in an APP, where steps of 0.02–0.07 are normal surface layering.
-10. **Text and UI contrast.**
-    - Apply the route's floors, plus 15 for text rendered under 12 px.
-    - Controls that only their shape identifies (switches, checkboxes, fields, icon-only buttons) need Lc 30 on their boundary.
-    - Under APCA, white text passes 60 only on surfaces up to L 0.68, and near-black only from L 0.75. Between those, move the surface. `contrast` prints the move for both the text and the surface.
-    - When a move raises the printed vividness by 0.1 or more, lower C with it. A darkened colour gains vividness against its lower ceiling, and a lifted full-chroma colour turns neon.
+10. **Text and UI contrast.** Apply the route's floors, plus 15 for text rendered under 12 px. Controls that only their shape identifies (switches, checkboxes, fields, icon-only buttons) need Lc 30 on their boundary.
 11. **Colour-blind safety and meaning.** The accent survives deuteranopia (ΔE ≥0.07 against its field). In an APP, nothing is signalled by colour alone.
 
 ## 5. Fix

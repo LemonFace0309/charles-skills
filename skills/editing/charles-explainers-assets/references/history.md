@@ -72,7 +72,7 @@ Closeness to the reference, out of 10, each from a fresh critic:
 - Round 3 (d6 with its critic's fixes, on all 20): 4.5.
 - Round 4 (lit objects, four layouts, cream grounds, three-word Afters): 4. Its sub-scores rose (instant read 5 → 6, principle clarity 6 → 6.5, system 6 → 7), while craft held at 4 and the moves fell from 5 to 4.
 - Round 5 (objects instead of UI widgets, thin, dot-matrix and mono type for numbers, plain Befores): 4. Craft rose from 4 to 5 and the instant read from 6 to 7, while closeness held.
-- Round 6 came from Charles' notes instead of a critic: no Before in a fast list, real app and game moments instead of object metaphors, well-known principle names, no generic names, and a pass of charles-unslop, emil-animations and charles-polish. "This is much better" was round 4; round 6 is what he asked for next. Round 6b fixed back-to-back colours.
+- Round 6 came from Charles' notes instead of a critic: no Before in a fast list, real app and game moments instead of object metaphors, well-known principle names, no generic names, and a pass of charles-unslop, Emil Kowalski's animation rules and charles-polish. "This is much better" was round 4; round 6 is what he asked for next. Round 6b fixed back-to-back colours.
 
 What each round's critic named as the single most wrong note, in order: game icons (they "read as a mobile-game ad"); a pool of light sliding onto the After that bleached the numbers it pointed at; "nothing sits in light" (photos set on a gradient with no light, shadow or grain); a default UI loader; an After that was only a louder version of its Before (an alarm clock answering "Daily reminder" with a louder reminder).
 
@@ -80,7 +80,7 @@ Other findings that became rules: 20-30 words a card, and five cards with an obj
 
 After round 6, Charles called "You're a runner" weird spacing: "You're a" floated 88 px above the word, -0.045em left its letters all but touching, and half the shoe hung past the last r. And, 23 Nov 2026: "don't have back to back same colours". Round 6 had put a lime Wrapped card before the lime runner, and four pairs of white or pale cards in a row.
 
-The step that ran charles-unslop, emil-animations and charles-polish over every card (Charles asked for that pass on 23 Nov 2026) became the six checks in `looks/playful.md`, Steps: those skills' app-screen rules (body weights of 400-500, no gloss, sentence case) fought the recreated game screens and big display type, and the faults the pass actually caught were the six it now names.
+The step that ran charles-unslop, Emil Kowalski's animation rules and charles-polish over every card (Charles asked for that pass on 23 Nov 2026) became the six checks in `looks/playful.md`, Steps: those skills' app-screen rules (body weights of 400-500, no gloss, sentence case) fought the recreated game screens and big display type, and the faults the pass actually caught were the six it now names.
 
 ## Two skills become one (25 Nov 2026)
 

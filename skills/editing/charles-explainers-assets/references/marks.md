@@ -2,7 +2,7 @@
 
 Contents: Which mark · The timeline · Rules for every mark · Gold
 
-A flip in place shows the before and then the after in the same spot, so nothing on screen compares them. Every flip whose difference is a still property (a colour, a size, a gap, a word, an alignment) marks the part that changes: red on the flaw in the before, then moving with the fix on my word as it turns green. A flip whose flaw is something the viewer watches happen needs no mark. Why: without a mark, anyone looking at the wrong part sees nothing change; the first blind read of the 20 practical design tips cards missed four changes.
+A flip in place shows the before and then the after in the same spot, so nothing on screen compares them: the first blind read of the 20 practical design tips cards missed four changes. SKILL.md (Mark the change) says which flips get a mark; this file picks it, times it and sets its rules.
 
 ## Which mark
 

@@ -120,7 +120,15 @@ What is the line doing?
     └── NONE: hand back "no explainer"; the editor decides what, if anything, replaces the card
 ```
 
-Why: most of my lines are fixes, and a fix lands on my word, so the change itself is the event (a flip) and the subject stays full size. A fast list leaves no time for a contrast: a Before takes a third of the card for a comparison nobody can read in 1.4 s, so every item is the After alone (my note of 23 Nov 2026, which overruled a side by side there). In a slower reel a principle is taught by its contrast: next to the same card without it, the principle is the only difference. A way of working (pose to pose) has no wrong version, so it gets one demo. In the hack-reel card the frame's Before/After tag flips, so a pair under one tag would be mislabelled. A side by side suits a fix only when the difference is in the feel, because nobody can compare two curves from memory. A term has no wrong version, so one move. Real beats a recreation, and a reveal shows the strange effect first because it's the question. A redline on top of code that already carries the numbers is a second label. And a visual on a joke steals the punchline.
+Why:
+- Most of my lines are fixes, and a fix lands on my word, so the change itself is the event (a flip) and the subject stays full size.
+- A fast list leaves no time for a contrast: a Before takes a third of the card for a comparison nobody can read in 1.4 s, so every item is the After alone (my note of 23 Nov 2026, which overruled a side by side there).
+- In a slower reel a principle is taught by its contrast: next to the same card without it, the principle is the only difference. A way of working (pose to pose) has no wrong version, so it gets one demo. In the hack-reel card the frame's Before/After tag flips, so a pair under one tag would be mislabelled.
+- A side by side suits a fix only when the difference is in the feel, because nobody can compare two curves from memory.
+- A term has no wrong version, so one move.
+- Real beats a recreation, and a reveal shows the strange effect first because it's the question.
+- A redline on top of code that already carries the numbers is a second label.
+- A visual on a joke steals the punchline.
 
 # One asset per item, more for long lines
 

@@ -18,7 +18,7 @@ Two sets of real palettes anchor the numbers below, measured in Nov 2026.
 - The two regular colours are one dark and one light, at least 0.4 apart in L (median 0.48). Usually one is a real colour and the other near-neutral (17 of 21).
 - The accent is the most vivid colour on the page, at ≥80% of its hue's ceiling: about 0.2 for most hues, about 0.15 for greens and teals.
 - The accent sits 120–180° from every regular colour that has real chroma (C ≥0.04); 75° is the minimum. It lives on the subject.
-- The same recipe, run on autopilot, gives two of the commonest generated looks: a near-black field with one acid-green or vermilion accent, and a cream field with a terracotta accent. What separates the heroes is that their accent is the subject's own colour or its light. SKILL.md (Fix) says how to calibrate against those looks.
+- The same recipe, run on autopilot, gives two of the commonest generated looks; SKILL.md (Fix) names them and says how to calibrate against them. What separates the heroes is that their accent is the subject's own colour or its light.
 
 ## 1. Value carries the design
 
@@ -32,11 +32,11 @@ Two sets of real palettes anchor the numbers below, measured in Nov 2026.
 
 ## 2. One loudest thing
 
-**Rule.** Each view has one loudest element: the subject (GRAPHIC), the hero subject and then the CTA (LANDING), or the primary action or the thing that changed (APP).
+**Rule.** Each view has one loudest element: the one SKILL.md's route table names for its route.
 
 **Why.** Attention is serial. The eye jumps first to the most colourful, highest-contrast spot, and two equal spots split it. Viewers call that "busy" or "confusing" without knowing why.
 
-**Measure.** The three loud spots and their weights. A conflict is a second spot at ≥70% of the first's weight and ≥45° away in hue, or a loud spot on something unimportant (a decorative shape, a badge, the edge of the frame). A dark subject carried by value never ranks; then check that nothing unimportant outranks it.
+**Measure.** The three loud spots and their weights.
 
 **Fix.** Quiet the competitor: multiply its C by 0.6, or move its L toward its surround. Or strengthen the real focus. Keep the accent colour for what it marks: once the CTA colour also decorates headings and icons, it stops meaning "act here".
 
@@ -54,7 +54,7 @@ Two sets of real palettes anchor the numbers below, measured in Nov 2026.
 - other hues in 30° families, split into light and dark when a family spans more than 0.35 in L;
 - neutrals (C <0.025), as light or dark.
 
-Count content (the product photo) as its own family and judge the designed families among themselves. The accent's own light or haze (a glow on the paper around a flower) counts with the accent. With shares you assumed yourself, the split only repeats the assumption, so measure a stand-in screen instead.
+Count content (the product photo) as its own family and judge the designed families among themselves. The accent's own light or haze (a glow on the paper around a flower) counts with the accent.
 
 **Fix.** Change areas before colours: crop, scale, change which elements carry a colour, or merge two near-equal families by moving one toward the other.
 
@@ -127,7 +127,7 @@ A scene under one light shares an undertone, so an element lit by another light 
 
 A hot accent on a cold field is classic drama. A cold field under a warm promise (roasting, baking, hospitality) feels off unless the drama is the point.
 
-**Measure.** The temperature split (it counts content too, so judge the field by the largest designed family), the neutral-temperature flag, and photo hues against designed hues.
+**Measure.** The temperature split, the neutral-temperature flag, and photo hues against designed hues.
 
 **Fix.**
 - Rotate the field 10–25° toward the promised temperature, or lower its C.
@@ -198,7 +198,7 @@ Between L 0.68 and 0.75, no text reaches 60, so move the surface instead. These 
 - The ceiling shrinks toward black, so a darkened colour becomes more vivid.
 - A full-chroma colour lifted toward white can read as neon.
 
-`contrast` prints the vividness change. When it jumps, lower C along with L.
+`contrast` prints the vividness change. When it rises by 0.1 or more, lower C along with L.
 
 ## 11. Colour-blind safety and meaning
 

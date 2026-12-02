@@ -1,6 +1,6 @@
 # Words on screen
 
-Every kind of text a clip can carry. Sizes are in the final 1080×1920 frame, after the slot's scale. The reading-time rule (SKILL.md, Words on screen) applies to every glance text: aim for 15 characters per second it's fully on screen, never over 20. Paths under `videos/` and `tools/` are in the claude-editing repository, for when it's present.
+Every kind of text a clip can carry. Sizes are in the final 1080×1920 frame, after the slot's scale. The reading-time rule (SKILL.md, Words on screen) applies to every glance text. Paths under `videos/` and `tools/` are in the claude-editing repository, for when it's present.
 
 ## Definition tab
 
@@ -10,15 +10,13 @@ Every kind of text a clip can carry. Sizes are in the final 1080×1920 frame, af
   - **A list of advice** (tips, fixes): why it matters or what goes wrong without it ("Scaling makes it feel alive", "Otherwise it flashes first"), or the number my line leaves out ("44px tap targets").
 
   Never the name itself or a synonym for it, never a guess at what something is "great for" ("Great for 404s" on a shatter), never a clipped slogan ("One font file, any weight", "Choppy on purpose"), and on an advice card never the demo described back ("Lifts off the page" over a card that lifts). Why: explain it the way you would to a sharp 14-year-old, which is my rule for every explanation. A tab that only renames what's on screen teaches nothing (my note of 26 Nov 2026: a label doesn't have to be a definition, it has to add value), and where-to-use guesses and fragments read as AI copy (27 Nov 2026: "Your diagnosis for what these effects are great for is a stretch", "Stop with these ai sounding remarks", "Make the graphic labels actually useful").
-- **Length:** inside the reading time for the line. A 1.2 s item has about 1.1 s fully on screen, so aim for 16 characters. When the plain line needs more, let it run to about 30 and ask the editor for more time on that item. Never squeeze it into a fragment to fit:
+- **Length:** inside the line's reading time (SKILL.md, Words on screen, which also says what to do when nothing true fits). When the meaning seems to need more words, find the shortest true gloss, and never squeeze it into a fragment to fit:
 
 | Term | Too long (characters, a second) | Fits (characters, a second) |
 |---|---|---|
 | Kerning | Spacing between a pair of letters (33, 30) | Letter-pair spacing (19, 17) |
 | Leading | The space between lines of text (31, 28) | Space between lines (19, 17) |
 | Touch target | The tappable area, not just the icon (36, 33) | The tappable area (17, 15) |
-
-- **Every term keeps its tab.** If the meaning seems to need more words, find the shortest true gloss. If nothing true fits, ask the editor for more time on that item. If the cut is fixed, use the shortest true gloss and flag its rate in `explain.json`. The full definition goes to the editor for the post caption.
 
 ## State tag
 

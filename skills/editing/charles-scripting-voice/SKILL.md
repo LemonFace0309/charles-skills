@@ -7,7 +7,7 @@ description: "Writes or rewrites the words Charles says on camera (hooks, item l
 
 Charles reads a script once, to his phone, and it has to sound like him telling a friend about something he found: plain words, his own reactions and facts, sentences that keep going with "and then", "so" and "which". Every AI draft he has filmed, he rewrote while filming. He cut the jokes, softened the punchy claims and put his own angle in (`references/edits.md` has 22 of those rewrites, line by line). Write the version he would have said, so he can read it straight.
 
-This skill covers spoken words only. On-screen text and editing belong to charles-claude-editing. Written prose (READMEs, post captions) goes to emil-unslop-writing when it's installed, and otherwise gets plain writing without these rules: they're built for speech, and a caption written like a spoken run-on reads badly.
+This skill covers spoken words only. On-screen text and editing belong to charles-claude-editing. Written prose (READMEs, post captions) is out of scope and gets plain writing without these rules: they're built for speech, and a caption written like a spoken run-on reads badly.
 
 # Steps
 
@@ -16,7 +16,7 @@ Walk all six for every script, even a single hook.
 ## 1. Load the format and the facts
 
 - When the repository has format playbooks (claude-editing's `formats/README.md` lists them) and the video is in one of those formats, read its playbook. Keep a format's fixed lines word for word, such as the Day N opener "This is the ___ AI gives you." with its "Now it feels ___." payoffs, and the accent reels' "___ and ___. <verdict>. Add a little ___. Now ___." Without playbooks, keep word for word any fixed line Charles gives you. Steps 2 to 6 apply to every other line.
-- Before writing a line, list the facts each item needs: the name, a number, who made it, what it does on screen, and what Charles himself uses, built or found. If you have no angle of his for the video, ask him for one ("Do you use any of these?") rather than inventing it. Skip this for a fast list of hacks or terms (step 4).
+- Before writing a line, list the facts each item needs: the name, a number, who made it, what it does on screen, and what Charles himself uses, built or found. If you have no angle of his for the video, ask him for one ("Do you use any of these?") rather than inventing it. A fast list of hacks or terms carries no angle, so don't ask (step 4).
 
 Why: a line sounds like him when it carries a fact only he has ("I personally have two of these at home", "it was actually created by my co-founder"). An AI fills that gap with a joke, and the joke is the first thing he cuts.
 
@@ -79,7 +79,7 @@ Why: these six are what he took out of every AI draft he filmed. Wit he didn't c
 
 ## 5. Fit it to the clock
 
-- He speaks about 3.3 words a second in a cut with demos on screen (Parts 1 to 3 of the GitHub libraries series: 192, 185 and 173 words in 57.6, 56.3 and 52.6 s) and about 3.7 in a talking monologue (the median of 40 of his reels; most fall between 3.3 and 4.1). Words = target seconds × that rate, so a 30 s demo reel is about 100 words and a 75 s story about 275.
+- He speaks about 3.3 words a second in a cut with demos on screen (Parts 1 and 2 of the GitHub libraries series: 192 and 185 words in 57.6 and 56.3 s) and about 3.7 in a talking monologue (the median of 40 of his reels; most fall between 3.3 and 4.1). Words = target seconds × that rate, so a 30 s demo reel is about 100 words and a 75 s story about 275.
 - In list reels, each item is a name or a short order of 2 to 7 words ("Delete filler badges."). In hack reels, each line (the problem, then the fix) runs 7 to 19 words, about 16 on average (the design, animation and mobile reels). In explainers and roundups, most sentences run 15 to 35 words; his reverse-engineered scripts average 21. Stories, news and advice reels mix long run-ons with short reactions and average about 17 (41 of his monologues, 2025 to 2026).
 - To shorten, cut a whole item or a whole clause. Never cut the small words from step 4 to save time.
 

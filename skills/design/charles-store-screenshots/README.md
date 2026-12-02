@@ -14,9 +14,11 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## What it does
 
 - A two-frame hook, and frames that run into each other like one picture
-- Your real app UI at its best moment, with the app's real ratings and awards where people decide
+- Your real app UI at its best moment, with the app's real ratings and awards where people decide (App Store only:
+  Google Play asks for none in the frames)
 - Builds each set in HTML from your captures and photos, renders it at Apple's exact iPhone, iPad and iPhone Duo
-  sizes, and checks it at search-result size and seam by seam, so nothing looks cut off by accident
+  sizes and Google Play's 1080 x 1920, and checks it at search-result size and seam by seam, so nothing looks cut
+  off by accident
 
 ## Examples
 

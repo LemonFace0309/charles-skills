@@ -37,5 +37,5 @@ The accent format's lines are fixed fragments ("Glacier blue and navy. Clean."),
 
 - `videos/unslop-repos/kit/script.md` against `videos/unslop-repos/part-1/` and `part-2/edit/transcript.json`
 - `videos/higgsfield-black-friday/SCRIPT.md` at commit 5d57c0d against `edit/take/scribe.json`
-- `videos/design-hacks/design/design/`, `motion/` and `mobile/`: `SCRIPT.md` at commit 4ec1af8 against `edit/work/cut/transcript.json`
+- `videos/design-hacks/design/`, `motion/` and `mobile/`: `SCRIPT.md` at commit 4ec1af8 against `edit/work/cut/transcript.json`
 - `videos/accent-heroes/SCRIPT.md` ("Filmed Nov 9" notes)

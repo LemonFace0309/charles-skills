@@ -72,12 +72,12 @@ daily prize wheel.
 - [charles-claude-editing](../charles-claude-editing/), which asks for these at the size its layout needs
 - [charles-reel-plans](../charles-reel-plans/), which puts the finished cards into the plan page's mockup of the reel
 - [charles-3d-explainers](../charles-3d-explainers/) when an idea needs depth
-- [charles-unreasonable-craft](../../design/charles-unreasonable-craft/): the critique rubric and the "render the
-  directions" habit the playful look borrows
 
 ## Credits
 
 The playful look's bar came from Tobi Donadon's [Construct Design](https://www.tobiadonadon.com/projects/construct/design)
 and his article [How to Make Claude Design Like a Real Studio](https://x.com/tobiadonadon_/status/2124269680122638822),
 which is why it was first called the studio look. It was its own skill, charles-studio-explainers, until
-25 Nov 2026.
+25 Nov 2026. Its habit of rendering three directions side by side and having a fresh critic score them
+comes from [charles-unreasonable-craft](../../design/charles-unreasonable-craft/); the steps it needs are in its own
+`references/playful-hill-climb.md`.

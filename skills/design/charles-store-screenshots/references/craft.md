@@ -37,19 +37,19 @@ Pick one per set, and use a different one for each version.
 | --- | --- | --- |
 | One photo across both | You have a strong real photo of the person or scene | The subject sits in frame 1, and the scene runs on behind frame 2's headline or phone. Never put a face on the seam. (Claude, Perplexity) |
 | Giant headline across the seam | The promise is two to four punchy words | The type is at least 30% of the frame height. Split it between words, never inside a word, so each frame still reads when they sit apart. (TripBFF, Bump concept) |
-| An object crossing the seam | The product has a signature object (a bar, search field, hand or plane) | The object's centre sits within 60 px of the seam. Frame 1 holds the headline and frame 2 holds the UI. (Cosmos alt, Picky AI) |
+| An object crossing the seam | The product has a signature object (a bar, search field, hand or plane) | The object's centre sits within 60 px of the seam. Frame 1 holds the headline and frame 2 holds the UI. (the second Cosmos set, Picky AI) |
 | A continuous world | The lane is fun / gen z or aesthetic | A sky, meadow, map or texture runs through the whole set. The hook places the subject, the logo and the promise in it. (Flooz, Peer) |
 | A sentence that carries on | The pitch works as two beats | Beat one ends frame 1, and beat two opens frame 2 or 3, in the same face and size. (TripBFF) |
 
 ## Seams
 
-- **A continuous background** is the simplest crossing: one image, gradient or texture spanning the strip (`.span`), never a fresh background per frame that happens to match. Alternating colours (light, dark, light) need an object across each change instead.
+- **A continuous background** is the simplest crossing: one image, gradient or texture spanning the strip (`.span`), never a fresh background per frame that happens to match.
 - **Objects on a seam** split no more unevenly than 40/60. Keep a shape that crosses a seam simple, because any detail on the seam line is cut in half when the frames sit apart in the store.
 - **A phone straddling a seam** tilts 12° at most, and its screen stays readable in one frame.
-- **Type on a seam** is cut only between words.
 - **A recurring line** (a path, graph, route or thread) passing through every seam is the strongest continuity device. It also makes a good signature move.
 - **Light** comes from one direction across the whole strip, and every shadow agrees with it.
-- **A seam never crosses a face.** The store leaves a gap between screenshots that cuts a strip out of anything on the seam. A photo of a person can straddle a seam, and their body or the bar can take the cut, but their face can't. Note where each face sits across its photo and keep the seam at least 10% of the photo's width away from it. Face detectors miss profiles and fire on hands and shoes, so mark faces by eye. Seam photos sit in the gutter between screens, never over the UI. Two prints stacked on one seam make a good accent.
+- **A seam never crosses a face.** The store leaves a gap between screenshots that cuts a strip out of anything on the seam. A photo of a person can straddle a seam, and their body or what they hold (a barbell) can take the cut, but their face can't. Note where each face sits across its photo and keep the seam at least 10% of the photo's width away from it. Face detectors miss profiles and fire on hands and shoes, so mark faces by eye.
+- **Seam photos** sit in the gutter between screens, never over the UI. Two prints stacked on one seam make a good accent.
 
 ## Type
 
@@ -59,7 +59,7 @@ Pick one per set, and use a different one for each version.
   3. Rule out the first family that comes to mind and any family you'd use on every set. Those are the faces generated sets share, and they make a set read as a template.
   4. Two faces at most (bar 7); the second gets one job.
   5. Check it at search size: the headline still reads at bar 4's sizes, and every glyph the copy needs exists, in every language you ship.
-- **Emphasis:** at most one word per headline, by a single method for the whole set: accent colour, italic serif, weight, a highlight bar, or the app's own UI (a chat bubble, a tag). It's optional in the clean/editorial and aesthetic lanes (bar 7).
+- **Emphasis** (bar 7): at most one word per headline, by a single method for the whole set: accent colour, italic serif, weight, a highlight bar, or the app's own UI (a chat bubble, a tag).
 - **Sizes:** see the bar. Hook lettering can be any size above that. Line height is 0.9–1.0 for caps and condensed faces, and 1.0–1.1 for sentence case.
 - **Line breaks:** break by meaning ("Know what / to lift next"). No orphan word, and no line more than twice as long as another.
 - **Space:** at least 32 px between the headline and the frame edge, and 24 px to the UI below it. Overlapping a headline onto a photo or object is deliberate, and the headline stays readable.
@@ -84,7 +84,7 @@ Hook patterns:
 
 ## Psychology
 
-Pick each set's levers from this table and write them in the plan comment as `levers:`, each with the frame that pulls it. Rows marked "Always" apply to every set. Use the others only when their condition holds, because a lever pulled without its condition reads as a trick.
+Rows marked "Always" apply to every set. Use the others only when their condition holds, because a lever pulled without its condition reads as a trick.
 
 | Lever | When | In the set | Why it works |
 | --- | --- | --- | --- |
@@ -106,20 +106,20 @@ Pick each set's levers from this table and write them in the plan comment as `le
 
 ## UI
 
-- **Crop to the payoff.** Find the moment in the capture where the feature pays off, and show that part large: the target line, the rank, the answer. A whole screen is context; the crop is the proof.
+- **Crop to the payoff** (bar 5). A whole screen is context; the crop is the proof.
 - **Lift one line out.** When the payoff is a sentence or a number, show it again outside the screen as a larger crop of the same capture (never retyped), overlapping the phone's edge. One lifted piece per frame at most.
 - **Echo it in the headline.** The strongest frames repeat something from the screen in the headline or art: "Go for 7" above the tracker's 7, a chalk ring on the real number, a crest beside the rank it shows.
 - **Nothing covers what must be read.** A phone or card in front of giant type can turn "?" into "2". Check every giant word and number at full size against whatever overlaps it.
 
 ## Colour
 
-- At most three colours plus one accent. The accent marks one thing per frame: the emphasised word, the proof number, or the moment in the UI.
+- The accent (bar 7) marks one thing per frame: the emphasised word, the proof number, or the moment in the UI.
 - UI captures carry their own colours. Pick backgrounds that let the capture's accent read: dark UI on a light set needs a phone or card edge, and light UI on a dark set needs a soft shadow.
 - Every frame keeps an edge against both the white and the black App Store: no pure #FFFFFF or #000000 background reaching the frame edge unless something else defines it.
 
 ## Art
 
-Generate only objects, materials, skies, worlds and lettering. Prompt formula:
+Prompt formula:
 
 > [subject, exact], [material and finish], [palette hexes], [light: direction, quality, colour], [camera: lens, angle, framing], [background: transparent / plain / the world], no text, no people, no logos.
 

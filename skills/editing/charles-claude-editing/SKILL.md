@@ -75,7 +75,10 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 
 * Cut any dead space that exists in the video. Stumbles, false starts and the moments after I finish a line all count (see Cuts)
 * When I say a line more than once, keep the last take I get through without a stumble or a mixed-up word, and cut the takes before it. I redo a line when I mess it up, so the last clean take is the one I meant
-* Safe area (1080x1920): the platform's header covers the top 200 px, the username, caption and audio sit below y 1500, and the like, comment and share buttons run down the right side, right of x 940 from y 840 down. Keep text at least 60 px inside both sides, and left of x 940 below y 840. Captions never go in those areas. Graphics and basic overlays (a card, a poster, a screenshot, a clip) can overflow into them, as long as a good chunk of the graphic (half of it or more) is still in the safe area. So make a graphic big enough to read instead of shrinking it to fit, and keep the part that carries its point in the safe part. Don't cut off or shift videos and pictures in a weird way because of those areas either: footage and images can still run into them
+* Safe area (1080x1920): the platform's header covers the top 200 px, the username, caption and audio sit below y 1500, and the like, comment and share buttons run down the right side, right of x 940 from y 840 down
+   * Keep text at least 60 px inside both sides, and left of x 940 below y 840. Captions never go in those areas
+   * Graphics and basic overlays (a card, a poster, a screenshot, a clip) can overflow into them, as long as a good chunk of the graphic (half of it or more) is still in the safe area. So make a graphic big enough to read instead of shrinking it to fit, and keep the part that carries its point in the safe part
+   * Don't cut off or shift videos and pictures in a weird way because of those areas either: footage and images can still run into them
 * No gimmicks: no pop-ins, rounded corners (except for the hook title), black-background splits, emoji tiles, glow rims, lens ripples, card bounces or sparkly shimmers. The change itself is the wow, so nothing gets decorated on top of it
 * My framing is usually close, with my face filling the middle of the frame. In that case never zoom or punch in on my face. Only add slow zooms between cuts when my face is smaller than the middle third of the frame. Cover jump cuts with B-roll instead
 * Never stretch my footage to fill a frame: run it as filmed, or zoom it evenly by at most 6% and shift it. Why: a warped face looks wrong at once
@@ -90,7 +93,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Cut the sound only in the silence between phrases, never inside one, and never set an in or out by eye or from a transcript's word times. Transcribers end words early on a final "s", "t" or "sh". tighten.py sets them from the sound and check_cut.py proves them
 * Cut on the picture as well as the sound. The moment I finish a line I start to relax (ex: looking down at my script, dropping a hand, reaching to stop the recording), and even 0.3 s of that makes a cut look sloppy
 * End each clip within 2 frames at 30 fps (0.07 s) of my voice stopping, with the whole last word kept, trailing "s" or "t" included
-* If I start to relax before then, end on the frame before it starts. If it starts before the word is over, cut the picture there and start the next clip's picture that many frames early, so the rest of the word plays over it (an L-cut, `"lcut"` in cuts.json, up to 4 frames). If it starts any earlier, or during my last word, use an earlier clean take of the line or cover it with B-roll. Never clip a word to hide a movement
+* If I start to relax before then, end on the frame before it starts. If it starts before the word is over, cut the picture there and start the next clip's picture that many frames early, so the rest of the word plays over it (an L-cut, `"lcut"` in cuts.json, up to 4 frames). If it starts any earlier, or during the reel's last word (there's no next clip for it to play over), use an earlier clean take of the line or cover it with B-roll. Never clip a word to hide a movement
 * Never a J-cut (holding frames of me after my sound, or starting my picture late): held frames read as me pausing. When my hand swings into the frame at a line's edge, paint it out of those frames instead
 * Never keep a frame of me glancing at my notes: end the clip before the glance, or cover it. In a list reel, leave 0.27 s after each item
 * Start each clip 1 frame before I speak. If I'm still settling into place there, use an earlier clean take of the line or cover those frames with B-roll
@@ -112,7 +115,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 
 * Helvetica Neue Bold, 66 px, white with a 3 px black outline and a soft shadow. Sentence case, apart from the comment keyword (below)
 * Centred at y 1380, inside the caption band (y 1320-1500). If an asset sits there, move the captions above or below it, never over it. While a split screen is up, they go on the seam
-* Never over my face unless everything behind them is blurred. When an asset pushes them up, just under my chin is as high as they go: their top under my chin at its lowest in the take. Right under my mouth still sat on my chin, and the previews kept showing them on my mouth
+* Never over my face unless everything behind them is blurred. When an asset pushes them up, just under my chin is as high as they go: their top under my chin at its lowest in the take. Placed right under my mouth, they still sat on my chin, and the previews kept showing them on my mouth
 * 2-3 words each line
 * No animations/transitions
 * Go over the captions yourself to make sure the ones coming back from a transcription service are accurate to the context of what I'm saying. Sometimes transcription services suffer with names too, so fix those
@@ -179,7 +182,8 @@ What does the viewer get from this asset?
    * A pan across anything wider or taller than its slot (a canvas, a grid, a long page), ending on the part I'm naming
    * From the whole thing to the detail I name (the whole window, then the images pasted into it)
    * A busy asset cut into 2-4 crops instead of one long hold: four pages as four 0.6 s cuts, not a 2x2 grid for 2.4 s
-* Leave these still: words I'm reading out, since moving text is harder to read, anything up for under ~1 s, and anything the viewer needs whole (ex: a full web page), since a push-in ruins its framing. Each asset gets one move with one destination, eased in and out. A push-in stays under ~15%, or it turns into a gimmick; a move from the whole to a detail can go further, because it lands on something
+* Each asset gets one move with one destination, eased in and out. A push-in stays under ~15%, or it turns into a gimmick; a move from the whole to a detail can go further, because it lands on something
+* Leave these still: words I'm reading out, since moving text is harder to read, anything up for under ~1 s, and anything the viewer needs whole (ex: a full web page), since a push-in ruins its framing
 
 
 # Choosing the Layout
@@ -194,9 +198,7 @@ What does the viewer get from this asset?
 * Only make the whole video a split screen when I ask
 * Add a transition into and out of a split (ex: a push)
 * When I ask you to open on a split (ex: me reading a Reddit post, a video demo showing something cool, tech news with a demo), put my first sentence on the seam as hook text, then the 2-3 word captions on the seam while the split is up
-* Motion graphics from the charles-arcade-assets skill fit any of these. Pick the layout first, then ask charles-arcade-assets for the asset at that size, with the area its text has to stay inside. You place what it renders
-* Teaching visuals from charles-explainers-assets fit the same way: pick the layout and slot first, then ask for the visual at that size
-* The slot sizes those skills render to are in reel-spec.json, with the 1280x630 card above my face and the 1280x1550 tall card
+* Motion graphics from charles-arcade-assets, teaching visuals from charles-explainers-assets and 3D cutaways from charles-3d-explainers fit any of these. Pick the layout and slot first, then ask that skill for the asset at that size, with the area its text has to stay inside, and place what it renders. The slot sizes they render to are in reel-spec.json, with the 1280x630 card above my face and the 1280x1550 tall card. Without the skill, build the asset yourself at that size and inside that text area
 
 
 # Music

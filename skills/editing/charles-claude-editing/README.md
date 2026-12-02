@@ -26,8 +26,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## Needs
 
-A music library in `assets/music/<mood>/` and sound effects in `assets/sound-effects/`. It's written for my own
-workflow, so change those paths, and the step that saves each reel to Apple Photos, to fit yours.
+ffmpeg and ffprobe, Python 3 with NumPy (SciPy to level the voice, Pillow for the captions and check sheets), and
+[uv](https://docs.astral.sh/uv/) to run faster-whisper. It works in any folder. In my own repository it also uses my
+music library and sound effects; anywhere else it asks you for a track and takes sound effects from free online
+sources. On a Mac it saves each finished reel to Apple Photos.
 
 ## Pairs with
 

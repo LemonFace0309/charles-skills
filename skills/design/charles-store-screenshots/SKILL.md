@@ -6,22 +6,22 @@ compatibility: "Needs Python 3 with Playwright, Pillow and requests, and Google 
 
 # Store screenshots
 
-A screenshot set is one strip of frames designed as one picture. Frames 1–2 are the hook: one composition that makes people want the rest. Every seam is crossed, so the set feels like a single world you scroll through, and each later frame shows one real moment of the app. Sets are built in HTML, so type and real UI stay crisp, with generated objects and real photos composited in, and rendered to the store's exact size.
+A screenshot set is one strip of frames designed as one picture. Sets are built in HTML, so type and real UI stay crisp, with generated objects and real photos composited in, and rendered to the store's exact size.
 
-Before planning, read [references/craft.md](references/craft.md): the lane tree, hook techniques, seam recipes, type, copy and the tells. For reference sets, read [references/swipe.md](references/swipe.md).
+Before planning, read [references/craft.md](references/craft.md). For reference sets, read [references/swipe.md](references/swipe.md).
 
 ## The bar
 
 Every set passes all ten. Each exists because breaking it made sets look templated, generated, unreadable or unconvincing.
 
 1. **Frames 1–2 are one hook.** One photo, scene, object, headline or sentence crosses the seam between them, and together they say what the app is and why it's worth it. Frame 1 alone still shows the app's name or face and its promise. Why: the opening spread is what nearly everyone sees. One image across it reads as a poster, and the half that continues pulls the swipe. Ads and some search layouts show frame 1 alone, so it can't lean on frame 2.
-2. **Every seam is crossed, and nothing is cut by one by accident.** Each seam is crossed by a continuous background, or by an object, person, phone or type. At least half the seams are crossed by a distinct shape (an object, a person, a phone, type, a drawn line or a shaft of light), not only by a flat ground. Alternating frame colours are fine when something crosses the colour change.
+2. **Every seam is crossed, and nothing is cut by one by accident.** Each seam is crossed by a continuous background or by a distinct shape (an object, a person, a phone, type, a drawn line or a shaft of light), and at least half the seams by a shape, not only by a flat ground. Alternating frame colours are fine when something crosses the colour change.
    - A shape that crosses shows a recognisable piece on both sides: at least 60 px (180 in the export) on the smaller side.
    - Anything that doesn't cross stays at least 12 px from the seam, and from the strip's two ends unless it bleeds off them by 60 px or more.
    - Type crosses only between words, never through one.
 
    Why: continuity makes the set one world, and a row of separate cards reads as a template. But the store sets every frame apart with a gap beside it, so a 20 px sliver of a shoe, a sun or a cover at a frame's edge reads as a cropping mistake, not a crossing. `render` prints a CHECK line for each sliver or near-miss.
-3. **One idea per frame after the hook, six words or fewer.** One headline of at most six words, plus an optional eyebrow of at most four. In the chaotic lane, one lead line obeys this; bubbles and stickers are texture and must read as part of the picture, never as a second headline. Why: Hick's law. A set is glanced at, not read, so every extra phrase competes with the one that sells.
+3. **One idea per frame after the hook, six words or fewer.** One headline, plus an optional eyebrow of at most four words. In the chaotic lane, one lead line obeys this; bubbles and stickers are texture and must read as part of the picture, never as a second headline. Why: Hick's law. A set is glanced at, not read, so every extra phrase competes with the one that sells.
 4. **Readable at search size.** Headlines are at least 40 px on the 440 px frame in a bold sans, and at least 46 px for serifs or light weights. Anything the user must read is at least 16 px. Text contrast against what's directly behind it is 4.5:1 or more. Why: in search a frame shrinks to about 115 pt wide, and below these sizes text drops under iOS's 11 pt minimum and becomes texture.
 5. **Real UI at its best moment.** Every frame after the hook, and usually frame 2, shows a real capture from the app, never redrawn UI. Crop it or size it to the moment the feature pays off (the PR, the rank, the answer). The screen is at least 300 px wide, or the crop fills at least 70% of the frame width. Why: the real screen is the proof. Mock UI reads as fake, and a whole screen shrunk into a phone can't be read.
 6. **A named signature move in every frame.** Name the move in five words or fewer before designing, e.g. "the number is the hero", and show it in every frame. After rendering, run the logo-swap test: if a competitor's logo would fit the set unchanged, the move isn't strong enough. Why: the move is what makes the set recognisable without its logo. Without one, sets slide back to the category template.
@@ -71,11 +71,11 @@ Why: every later choice traces back to this, and assets the app already owns are
 
 ### 2. Choose the lane, the hook and the move
 
-Walk craft.md's lane tree, choose one hook technique, name the signature move, and pick the levers from craft.md's Psychology table. Write all four in the comment at the top of the set's `set.html` (`lane:`, `hook:`, `move:`, `levers:`), as in `assets/template.html`. Why: a lever chosen up front gets designed in; one noticed afterwards gets bolted on.
+Walk craft.md's lane tree, choose one hook technique, name the signature move, and pick the levers from craft.md's Psychology table. Copy `assets/template.html` into the set's folder as `set.html`, and write all four in the comment at its top as the template shows (`lane:`, `hook:`, `move:`, `levers:`, each lever with the frame that pulls it). Why: a lever chosen up front gets designed in; one noticed afterwards gets bolted on.
 
 ### 3. Write the frames
 
-In that same comment, give one line per frame: the headline (six words or fewer, with the emphasised word marked), the capture and its crop, and what crosses the seam to the next frame. The default story for eight frames:
+In that same comment, give one line per frame: the headline (with the emphasised word marked), the capture and its crop, and what crosses the seam to the next frame. The default story for eight frames:
 
 | Frame | Shows |
 | --- | --- |
@@ -97,7 +97,7 @@ Reorder it by the brief's ranking. Write every headline as a result or an experi
 
 ### 5. Build the strip
 
-Copy `assets/base.css` and `assets/template.html` into the set's folder.
+Copy `assets/base.css` into the set's folder, beside `set.html`.
 - **Structure:** one `.strip` holding N `.frame` sections of 440 × 956 CSS px.
 - **Placement:** put everything in strip coordinates with `.at` (`--f`, `--x`, `--y`), so an element that crosses a seam is a single element. Use `.span` for backgrounds that run through several frames.
 - **UI:** `.phone` and `.phone.matte` for devices, `.card` for frameless captures, and `.crop` for magnifying part of a capture.
@@ -111,7 +111,7 @@ Run `render`. Then look, in this order:
 2. **`search.png`:** can every headline be read? Does each frame keep an edge on both the white and the black rows?
 3. **Two frames at full size:** type crispness, cutout edges, UI legibility.
 
-Write `review.md` with a pass or fail for each of the ten bar items and every tell, the frame where each named lever shows, plus the logo-swap test.
+Write `review.md`: a pass or fail for each of the ten bar items and every tell, then your answers to craft.md's Review questions.
 
 ### 7. Fix
 
@@ -141,10 +141,11 @@ Checked 24 Nov 2026 against [Apple's screenshot specifications](https://develope
 
 Set `--fw` and `--fh` on `:root` to the frame size. `render` flags any size the store doesn't take.
 
-A Google Play set differs in three ways:
-- **Sizes:** each side between 320 and 3,840 px, the long side at most twice the short one, JPEG or a 24-bit PNG with no transparency (`render` writes RGB PNGs), and up to 8 per device type.
-- **Words:** no rank, award, rating, price or call-to-action text (bar 10).
-- **Captures:** from the Android build, with Android's status and navigation bars. Why: people holding an Android phone spot an iPhone screen at once, and it reads as an app that wasn't made for them.
 - Use each device's own captures: the iPad layout, or the Duo's outer display with its status rail. Never put an iPhone capture in a bigger frame. Why: each device's set is shown to people holding that device, and a scaled phone screen reads as an app that wasn't made for it.
 - Recompose for the canvas. The headline size, the screen's width, the hero's scale and where seam objects sit all change with the frame's shape.
 - Generate every device from one script with per-device numbers, so the copy and art stay identical and one edit reaches all of them.
+
+A Google Play set differs in three ways:
+- **Sizes:** each side between 320 and 3,840 px, the long side at most twice the short one, JPEG or a 24-bit PNG with no transparency (`render` writes RGB PNGs), and up to 8 per device type.
+- **Words:** bar 10 turns around; the Google Play note under the bar says what stays out of the frames.
+- **Captures:** from the Android build, with Android's status and navigation bars. Why: people holding an Android phone spot an iPhone screen at once, and it reads as an app that wasn't made for them.
