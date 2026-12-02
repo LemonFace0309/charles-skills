@@ -1,6 +1,6 @@
 # charles-store-screenshots
 
-![Duolingo: what AI gives you on top, the skill's set below](examples/duolingo.jpg)
+![Neap, a made-up sea-swimming app: what AI gives you on top. Below, the skill's set: one dawn sea that rises with the app's tide through every frame, and "Know when to get" split from a giant "in." across the first gap](examples/neap.jpg)
 
 Designs App Store and Play Store screenshot sets that look like the best ones on the store.
 
@@ -22,21 +22,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## Examples
 
-Concept sets for apps everyone knows, each built from the app's real App Store captures and its own captions. In each
-image, the top row is what AI gives you and the bottom row is the skill's set. These are concepts, not the brands' own.
-
-Duolingo, at the top: headlines spelled in their word buttons, Duo bursting across the first gap, the real 4.7 stars
-from 5.6M ratings under the logo, and the mascots in new poses.
-
-![Strava: what AI gives you, then the skill's set](examples/strava.jpg)
-Strava: one dusk coastline and one orange route through every frame, their own saying split across the hook, and Apple's
-award on top.
-
-![Spotify: what AI gives you, then the skill's set](examples/spotify.jpg)
-Spotify: their lyric colours, headlines set like their lyrics screen, a record under the hook, and covers across the gaps.
-
-![Headspace: what AI gives you, then the skill's set](examples/headspace.jpg)
-Headspace: one sky from sunrise to night, a giant sun face across the hook, and each payoff lifted out of its phone.
+Neap isn't real: I made up the app, its coves and its screens, so no brand's work is in here. I built the screens
+first, then gave a fresh model those screens and a plain prompt with no skill: that's the top row. The bottom row is
+the skill run on the same screens: one dawn sea that rises with the app's own tide in every frame, "Know when to get"
+split from "in." across the first gap, and each real screen a little deeper in the water.
 
 ## Try it
 
