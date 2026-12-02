@@ -54,7 +54,7 @@ Each tip links to the part of the skill that has it, with the reason behind it.
 16. [Swap elements in place](SKILL.md#swap-in-place)
 17. [Move things along arcs](SKILL.md#arcs)
 18. [Add scale and shadow mid-air](SKILL.md#arcs)
-19. [Roll numbers like an odometer](SKILL.md#make-it-mean-something)
+19. [Roll numbers like an odometer](SKILL.md#text-and-numbers-that-change)
 20. [Fix shaky animations](SKILL.md#shaky-animations)
 
 **20 Principles of UX & Animation** (you commented "motion")
