@@ -530,6 +530,47 @@ def write_sources(plan, vd, groups):
     (vd / adir / "SOURCES.md").write_text("\n".join(out))
 
 
+# A comment ask ("Comment “SITES” for all ten links", "Comment POSTER and I'll send you the skill") only gets an answer
+# where a DM automation answers it, which is Instagram for Charles. TikTok, YouTube and Facebook get the caption
+# without the ask's line, and the edit cuts the ask out of their video (charles-claude-editing, Export).
+ASK_KEYWORD = r"""["“”'‘’]?([^\s"“”'‘’]+)["“”'‘’]?"""
+ASK_SHAPES = [re.compile(rf"^(\s*)comment\s+{ASK_KEYWORD}\s+for\s+(.+)$", re.I),
+              re.compile(rf"^(\s*)comment\s+{ASK_KEYWORD}\s+and\s+i(?:'|’|\s+wi)ll\s+(?:send|dm|give)\s+you\s+(.+)$", re.I)]
+
+
+def is_ask(line):
+    return any(shape.match(line.rstrip("\r")) for shape in ASK_SHAPES)
+
+
+def without_asks(caption):
+    """The caption without its comment-ask lines, taking a blank line with each so the spacing stays its own."""
+    lines, kept, drop_blank = caption.split("\n"), [], False
+    for line in lines:
+        if is_ask(line):
+            if not kept or not kept[-1].strip():
+                drop_blank = True
+        elif drop_blank and not line.strip():
+            drop_blank = False
+        else:
+            drop_blank = False
+            kept.append(line)
+    if lines and is_ask(lines[-1]):
+        while kept and not kept[-1].strip():
+            kept.pop()
+    return "\n".join(kept)
+
+
+def no_cta_captions(post):
+    """Each caption option's version for TikTok, YouTube and Facebook, by its label on the page, when it has a comment
+    ask: `caption_no_cta` for the main caption when the plan words it differently, else the caption without the ask."""
+    named = [("Caption", post.get("caption"))] + [(o.get("label"), o.get("text")) for o in post.get("options") or []]
+    out = {}
+    for label, text in named:
+        if text and any(is_ask(line) for line in text.split("\n")):
+            out[label] = (label == "Caption" and post.get("caption_no_cta")) or without_asks(text)
+    return out
+
+
 def norm(text):
     """A line cut down to its letters and digits, to match SCRIPT.md's lines to the plan's: no list number, case, quotes or
     punctuation."""
@@ -857,6 +898,7 @@ def build(vd):
     write_sources(plan, vd, groups)
     player = {k: data[k] for k in ("title", "total", "timed", "beats", "reel", "music", "fonts")}
     player["post"] = {k: data["post"][k] for k in ("handle", "caption", "caption_alt", "options", "comment") if data["post"].get(k)}
+    player["post"]["no_cta"] = no_cta_captions(data["post"])
     player["script"] = script_for(plan, vd, beats, hook)
     player["assets"] = assets_for(plan, vd, beats, groups, data["reel"]["under_chin"])
     player["references"] = refs_for(plan, vd)

@@ -872,10 +872,13 @@
   if (S.length) $("#copy-script").addEventListener("click", (e) => copy(e.currentTarget, scriptBox, plain.join("\n"), rich.join("")));
   else hideSection("script");
 
-  // The caption options, each ready to paste.
+  // The caption options, each ready to paste. One with a comment ask is followed by its version for TikTok, YouTube and
+  // Facebook, which leaves the ask out (build.py's no_cta_captions).
   const P = V.post || {};
+  const theirs = P.no_cta || {};
   const options = [["Caption", P.caption], ["Shorter alternative", P.caption_alt],
-    ...(P.options || []).map((o) => [o.label, o.text]), ["First comment", P.comment]].filter(([, text]) => text);
+    ...(P.options || []).map((o) => [o.label, o.text]), ["First comment", P.comment]].filter(([, text]) => text)
+    .flatMap(([label, text]) => (theirs[label] ? [[label, text], [`${label} · TikTok, YouTube, Facebook`, theirs[label]]] : [[label, text]]));
   options.forEach(([label, text]) => {
     const pre = h("pre", { text });
     const btn = h("button", { class: "copy", type: "button", text: "Copy" });

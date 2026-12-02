@@ -69,6 +69,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Every sound effect lands on the frame its event happens
 * The mix: my voice at -16 LUFS while I speak, the music 8-9 dB under it, -14 LUFS integrated
 * The export's size, codec and bitrate (Export)
+* A reel with a comment ask has its cut without it too (Export): it ends on my last other line, whole, with no frame or caption of the ask, and the music ends cleanly
 
 
 # General
@@ -233,6 +234,11 @@ What does the viewer get from this asset?
 * H.264, CRF 16 at 2160x3840 (about 25 Mbps), AAC 256k. Less smears fine text and grain
 * A talking head with only captions and the hook can stay 1080x1920
 * On a Mac, save every finished reel to my Apple Photos. I post from my phone, so that's where I check it. Replace an old version rather than leaving both. Elsewhere, put the export where I asked and say where it is
+* When the reel ends on a comment ask ("Comment “SITES” and I'll send you all ten"), export a second cut without it, for TikTok, YouTube and Facebook: `exports/<name>-v<N>-no-cta.mp4` beside `exports/<name>-v<N>.mp4`. Why: the ask only works where a DM automation answers it, which for me is Instagram. Everywhere else it promises a DM that never comes
+   * Cut the edit again without the ask's phrase and render it, rather than trimming the export: the reel then ends the way Cuts says (within 0.15 s of my last word, before I relax), any "Comment" caption, keyword or graphic goes with the line, and the music ends well, on a beat or its own stop, or faded over about a second, never chopped. When the edit can't be rendered again, cut the export itself: in the gap between my last word and "Comment" (judge a final "s" or "t" by its hiss, not by loudness below 3 kHz), on the frame before the picture cuts to the ask, with the sound faded over the last two frames. The repository's `tools/reelkit/no_cta.py` does this when it's there
+   * Everything before the ask stays frame for frame the same, so both cuts are one reel
+   * Write the caption without the ask's line to `edit/caption-no-cta.txt`, beside `edit/caption.txt`. Every other line stays word for word
+   * Only the Instagram cut goes to Photos. A reel with no comment ask has one cut and one caption
 
 
 # News Videos
