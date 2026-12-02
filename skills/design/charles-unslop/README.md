@@ -1,6 +1,6 @@
 # charles-unslop
 
-![Show the actual product: a glossy sphere becomes a cited answer](examples/show-the-product.jpg)
+![A made-up sleeper-train site, before and after. On top, what AI gives you: a purple glow, a sparkle pill, "Travel Smarter. Sleep Better." in gradient text and emoji feature cards. Below, with charles-unslop: a night-blue page that says "Sleeper trains across Europe, booked down to the bunk", beside an amber departure board that draws the 19:58 to Vienna as one night, with lights out marked](examples/sleeper-trains.jpg)
 
 Turns a screen that looks AI-made into one with its own point of view.
 
@@ -13,37 +13,58 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Finds the tells: glows, emoji icons, pill badges, generic headlines
-- Deletes what doesn't earn its place, then fixes spacing, colour, icons, copy and type, in that order
-- Gives the screen one moment only that product could have
+- Lists every tell on the screen: glows, gradient text, sparkle pills, emoji icons, slogan headlines, made-up proof
+- Writes a direction from what the product is, deletes what doesn't earn its place, then fixes the words, layout,
+  spacing, type, colour and icons, in that order
+- Gives the screen one moment only that product could have, like a departure board on a sleeper-train site
 
 ## Examples
 
-Fixes from my "20 Ways to Unslop AI Designs" reel, on pages that AI models built. The one at the top is "show the
-actual product".
+Both products are made up. I built each "before" the way a model builds a page when nobody steers it, then ran the
+skill on it. At the top, the headline now says what the site sells, and tonight's trains replace the glow.
 
-![Keep icons consistent: emoji become one set of line icons](examples/consistent-icons.jpg)
+![A made-up beekeeping dashboard, before and after. On top: dark purple glass, "Welcome back, Sarah! 👋", four stat cards with sparklines and a glowing rainbow honey chart. Below: a light record book for December, with each colony's winter stores against the 18 kg line that lasts to March, the two light colonies in honey, and the jobs for the next visit](examples/hive-log.jpg)
 
-![Add specificity to your headline: "Curiosity, meet clarity." becomes "Cited answers from papers."](examples/specific-headline.jpg)
+The dashboard loses the glow, the sparklines and a health score nobody could check. What's left answers the question
+a beekeeper has in December: which colonies need feeding to make it to spring?
 
 ## Try it
 
 ```text
-/charles-unslop this login page
+/charles-unslop this landing page
 /charles-unslop review the dashboard an agent just built
+/charles-unslop give me three directions for this login page
 ```
+
+## Needs
+
+A way for your agent to look at the page, like any browser tool. An image generator is optional: without one, the
+skill writes the prompt for you and leaves the slot empty.
 
 ## Pairs with
 
-[charles-polish](../charles-polish/) once the screen looks designed and you want it to feel finished.
+- [charles-polish](../charles-polish/) once the screen looks designed and you want it to feel finished
+- [charles-ux-animation](../charles-ux-animation/) for the motion this skill clears out and doesn't rebuild
 
 ## Credits
 
-Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky
-([@heydamir](https://x.com/heydamir)), and draws on Emil Kowalski's unslop design skill and the feedback on my
-"Removing AI Slop" series. What I changed: the passes are reordered around deleting first; the rules on backgrounds,
-brand icons and materials are rewritten; the colour tokens are rebuilt in OKLCH with status colours that come from the
-page's palette; the font list became a way to choose type; the icon set and tracking values are my own; and the motion table became
-four starting values, with a full motion pass left to [charles-polish](../charles-polish/). Like the original, this
-skill is under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)).
+  What I changed: it deletes before it restyles; it fixes the words first, then the layout, then the style; the signs
+  are grouped by the step that fixes them, with newer ones added; the colours are rebuilt in OKLCH, with status colours
+  from the page's palette; the font list became a way to choose type; motion uses charles-ux-animation's values, with
+  nothing playing on page load; the right-to-left rules are shorter; and I added the concept checks, the moment tree
+  and the fields. I left out the story video and its scripts. Like the original, this skill is under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Emil Kowalski's unslop design skill ([aiforui.dev](https://aiforui.dev)), in my own words: delete first, one
+  gradient at most, one type decision, let the content set the layout, and fix the foreground when the background
+  feels empty.
+- Newer tells from Contra Labs' [Frontier Design Benchmark](https://contralabs.com/frontierdesign), Ayush Soni's
+  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898),
+  [Impeccable](https://impeccable.style), Anthropic's
+  [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and
+  [Graphite's study](https://graphite.io/research/ai-tells-opus-5-5-update) of the words Claude overuses.
+- Layout before style, familiar layouts, and options you then remix, from Nate Parrott on
+  [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE).
+- My own ideas.
+
+I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

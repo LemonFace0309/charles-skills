@@ -1,6 +1,6 @@
 # Tokens
 
-Contents: Spacing scale · App layout · Neutral ramps · Status colours · Accent · Buttons · Type · Radius · Icons · Depth · Motion
+Contents: Spacing scale · App layout · Neutral ramps · Status colours · Accent · Several hues · Buttons · Type · Radius · Icons · Depth · Motion
 
 Starting values for each pass. When the project already has a good system, keep its values and only fix how they are used. These are starting points, not a house style, so let the direction move them.
 
@@ -12,7 +12,8 @@ Starting values for each pass. When the project already has a good system, keep 
 - Between related items, like rows in a list: 2 to 8
 - Between groups, like a label and its list or two cards: 12 to 24
 - Between sections: 32 to 64, landing sections 80 to 128
-- Row heights: 32 compact, 36 default, 40 to 44 touch
+- Padding by density: compact panels and sidebars 16, cards 20 to 24, page edges 24 to 32
+- Row heights: 32 compact, 36 default, 44 or more on touch, the size a finger hits without aiming
 - Hero: 96 to 128 from the navigation to the headline on desktop, 48 to 64 on mobile
 
 ## App layout
@@ -77,17 +78,19 @@ Fit success, warning and error to the page's palette:
 
 ## Accent
 
-- Keep a real brand color. A violet to blue or any other hue to hue glow gradient is slop, not a brand color, unless the user says otherwise.
-- Without a brand color, take its hue from the world. Warm worlds suit amber, coral or ember (H 30 to 70). Cool worlds suit cobalt, teal or a clear sky blue (H 200 to 260). Natural worlds suit moss or sage (H 120 to 150). Avoid the purple to blue family unless the brand really is purple.
-- Text on the accent reaches 4.5 to 1 contrast. Darken the accent (lower L, keep H and C) or use dark text when it does not.
-- The accent covers a few percent of the screen, like the primary action, the selection and one key figure.
+- A real brand colour becomes the accent and leaves the surfaces.
+- Without one, take the hue from the world. Warm worlds suit amber, coral or ember (H 30 to 70). Cool worlds suit cobalt, teal or a clear sky blue (H 200 to 260). Natural worlds suit moss or sage (H 120 to 150).
+- Text on the accent reaches 4.5:1. Darken the accent (lower L, keep H and C) or use dark text when it doesn't. The accent set as text on a light page needs the same 4.5:1, so use a darker shade of it there.
+
+## Several hues
+
+When a chart, a set of tags or a map needs several hues, give them one L and one C and change only H, so none looks heavier than another. Shades of one hue change L and keep H, with C eased off near white and black, where it can't be shown. A second theme of the same palette changes H and keeps L and C.
 
 ## Buttons
 
 - Hero buttons 44 to 48 tall, navigation buttons 32 to 36, padding 16 to 20 on the sides.
-- Primary on dark: an off white from the ramp with dark text, or the accent. Primary on light: the primary text color as a fill with white text, or the accent.
+- Primary on dark: an off-white from the ramp with dark text, or the accent. Primary on light: the primary text colour as a fill with white text, or the accent.
 - Secondary: the raised surface with a hairline, primary text.
-- A soft top highlight like `inset 0 1px 0 rgba(255,255,255,0.12)` on dark buttons gives depth without a glow.
 
 ## Type
 
@@ -99,7 +102,7 @@ Fit success, warning and error to the page's palette:
 4. Use one family, or two that are clearly distinct (a serif with a sans, a wide display with a plain text face). A second family gets one job, like headlines or figures.
 5. Check it at the real size: figures need tabular numbers, the interface face needs a 400 and a 500 weight, and every glyph the copy uses has to exist.
 
-A display face belongs to large headlines only, never to labels or buttons.
+A display face belongs to large headlines only, never to labels or buttons. For Arabic, Persian, Urdu and Hebrew, [rtl.md](rtl.md) sets the type; the sizes and tracking here are for Latin.
 
 **Scale.** A screen uses at most five of these sizes.
 
@@ -109,12 +112,12 @@ A display face belongs to large headlines only, never to labels or buttons.
 | Secondary text, captions | 13 to 14 | 20 | 400 |
 | Body, nav items | 14 to 15 | 20 to 22 | 400 to 500 |
 | Logo wordmark | 16 to 18 | 1 | 500 to 600 |
-| Hero subhead | 18 to 20 | 28 to 30 | 400, secondary color, at most 36rem wide |
+| Hero subhead | 18 to 20 | 28 to 30 | 400, secondary colour, at most 36rem wide |
 | Card figures | 28 to 32 | 1 | 500, tabular |
 | Page title | 28 to 36 | 1.15 | 400 to 500 |
 | Hero headline | 56 to 72 desktop, 36 to 44 mobile | 1.05 to 1.1 | 400 to 500, or the display face's heavy weight (SKILL.md, Type) |
 
-**Tracking**, as charles-polish sets it: none below 28px, −0.01em from 28 to 47px, −0.022em from 48px, and +0.08em on capitals at any size.
+**Tracking:** none below 28px, −0.01em from 28 to 47px, −0.022em from 48px, and +0.08em on capitals at any size.
 
 ## Radius
 
@@ -127,17 +130,23 @@ A display face belongs to large headlines only, never to labels or buttons.
 
 ## Icons
 
-One set, at one size (16 or 18px) and one stroke that matches the text beside it (about 1.5px next to 400 to 500 weights), in the muted or secondary text color, 8 to 10px from its label. Pick the set by the character: rounded ends for soft products, square ends and sharp corners for exact ones. The set every generated screen ships with is a tell, so choose one on purpose.
+One set, at one size (16 or 18px) and one stroke that matches the text beside it (about 1.5px next to 400 to 500 weights), in the muted or secondary text colour, in an icon box of one width, 8 to 10px from its label. Pick the set by the character: rounded ends for soft products, square ends and sharp corners for exact ones. The set every generated screen ships with is a tell, so choose one on purpose.
 
 ## Depth
 
-- Dark: surface steps plus a hairline. An active row can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight.
-- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things, `0 8px 24px rgba(0,0,0,0.06)` for floating ones, tinted toward the ramp's H.
+- Dark: surface steps plus a hairline, not shadows. An active row or a dark button can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight, which gives depth without a glow. A window or object floating over an image may keep a soft neutral shadow.
+- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things, `0 8px 24px rgba(0,0,0,0.06)` for floating ones, tinted toward the ramp's H, or toward the field's colour when a surface floats over one.
 
 ## Motion
 
-Unslop's job for motion is deletion (pass 9). Give what stays ease-out for anything entering or leaving, 150ms for hover and press, under 300ms for menus and modals, and a press scale of 0.96. A full motion pass goes to charles-polish.
+What stays after pass 9 uses these:
+
+- **Curves:** ease-out `cubic-bezier(0.32, 0.72, 0, 1)` for anything entering or leaving, ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for anything moving across the screen, and the `ease` keyword for hover and colour. Never ease-in, because a slow start reads as lag, and no bounce on everyday UI.
+- **Hover and colour:** 150ms, on named properties, only where a real pointer hovers (`@media (hover: hover) and (pointer: fine)`).
+- **Press:** scale to 0.97 over 150ms on the ease-out curve, never below 0.95. Surfaces wider than 200px, like cards and rows, change background instead, because 3% of a wide surface is a jump.
+- **Durations:** tooltips 125ms; menus, popovers and selects 150 to 250ms, from scale 0.95 and growing out of their trigger; modals, drawers, sheets and toasts 200 to 300ms. Exits are 20 to 30% shorter than their entrance.
+- **Load:** nothing plays an entrance on first load or on scroll.
 
 ---
 
-Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, the type families replaced by a process, the icon set chosen by character, new tracking values, and the motion table replaced by four starting values. Keep this credit in copies and adaptations.
+Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, a rule for several hues, the type families replaced by a process, the icon set chosen by character, new tracking values, touch rows at 44, and the motion table replaced by new curves and durations with no entrance on load. Keep this credit in copies and adaptations.

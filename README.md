@@ -133,8 +133,10 @@ Each drop goes deep on a single craft.
 ## Credits
 
 - `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
-  Kowalski's unslop design skill.
-- `charles-polish` is built from Emil Kowalski's UI polish and animation skills and Josh Puckett's Interface Craft.
+  Kowalski's unslop design skill, Contra Labs' Frontier Design Benchmark, Impeccable, Anthropic's frontend-design
+  skill and Nate Parrott. Its README credits each one.
+- `charles-polish` is built from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev))
+  and Josh Puckett's [Interface Craft](https://www.interfacecraft.dev).
 - `charles-unreasonable-craft` adapts the critique method and the storyboard and live-tuning steps of Josh Puckett's
   [Interface Craft](https://www.interfacecraft.dev), and the physical-motion rules of Apple's
   [Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/) (WWDC 2018).

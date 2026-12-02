@@ -4,7 +4,7 @@ How to replace decorative filler with a visual that belongs to this product, and
 
 ## Decide what the visual is
 
-1. **Does the screen need one?** Dashboards, settings and most app screens do not. Landing heroes and empty states usually do.
+1. **Does the screen need one?** Dashboards, settings and most app screens do not. Landing heroes and empty states usually do. In an app, generate images only for empty states, onboarding and marketing moments; a physical thing the product handles, like a payment card, is usually better built in code with real materials.
 2. **Is there an image tool?** For a landing hero, generate a scene from the world as the background of the whole hero, with the subject on one side and calm space for the headline on the other. Then show the product rising from the bottom edge. This is the strongest hero.
 3. **Show the product.** Below the scene, or as the visual when there is no tool, build a preview in code of what the page already promises. Pick the one moment that proves the headline, not the whole app. A scheduling tool shows one week with a booked slot, a code review tool shows one diff with a comment, a habit app shows a streak on one card. Use the project's own components when they exist, otherwise careful HTML in the new palette, with plausible data and real looking names. Frame it like a window or a device only if that helps it read.
 4. **Write the scene as one sentence.** Use the world and character from the direction and write the subject as one plain sentence before generating anything. If you cannot say it in one sentence, it is not clear yet.
@@ -44,20 +44,33 @@ Besides whole scenes, generate single objects to place into the interface, like 
 - Ask for one object, studio lit, on a plain background in the exact page color, with soft contact shadow and nothing else in frame.
 - Ask for the angle you need in the layout, like "tilted 20 degrees, seen slightly from above".
 - If the tool can remove backgrounds, cut the object out. Otherwise blend it with a mask into the page color.
-- Place it overlapping the edge of a card or window, a little rotated, with a soft shadow in the ramp's darkest color, so it sits in the same space as the UI.
+- Place it overlapping the edge of a card or window, with a soft shadow in the ramp's darkest color, so it sits in the same space as the UI. Rotate it only as far as a real one would lie, like a card dropped on a desk, never for energy.
 - Background removal deletes dark areas that are close to the background color, like a switched off black screen. Ask for the screen in a contrasting flat color, or rebuild the alpha from the outer edge of the cutout.
 - To show real UI on a generated device, generate it straight on with no perspective, measure the screen rectangle, lay HTML over it and rotate both together. The text stays sharp and real.
 - Everything inside one visual tells the same story. If the list shows invoice INV-0142 for a client, the phone shows the same client, number and amount.
+
+## Fields
+
+A field is the surface a doorway screen (a login, a hero, an empty state) may stand on once it passes the moment tree in SKILL.md. Start from something real in the product's world, then pick one family:
+
+- **Materials:** paper; felt, in a saturated colour with fine fibre noise and a soft nap; grass, as short strokes in a few greens with darker clumps; speckled graphite, near-black with a light speckle and one soft band of light.
+- **Light:** a thermal gradient, soft shapes run through a stepped heat-camera ramp; water ripples, kept subtle, because strong ones turn a photo to marble; lens distortion over strong shapes; iridescent thin-film forms on an otherwise calm page.
+- **Places:** a photographic sky, seen from below or above the clouds; a misty landscape in one hue with panels fading into it; a photo blurred until only its colour is left, with light grain so it doesn't band; a public-domain painting full bleed, with the interface over its calmest area.
+- **Lines:** a blueprint grid under translucent surfaces, so the lines run through them; a square-dot grid that changes in patches. Contour lines are in the texture table in SKILL.md.
+- **Dots:** a dithered photo; a pixel mosaic made of the product's own headlines or photos; ASCII with its dark areas left empty.
+
+Paper Shaders (`@paper-design/shaders`, Apache-2.0) has ready-made versions of several, including heatmap, water, lens distortion, image dithering, halftone, fluted glass, grain gradient and paper texture.
 
 ## Generate it
 
 Look for an image generation tool among the tools you have, for example an MCP server for fal, Replicate, OpenAI images, Higgsfield or a design tool. If there is one:
 
 - Show the user the prompt, the model and the size, and ask before running, since generation can cost money.
+- Start it right after the direction is confirmed, and keep working through the passes while it runs.
 - Run once. Judge the result against the one sentence and the palette before trying again, and change the prompt rather than rerolling the same one.
 - Save the result into the project's assets, not a temporary URL.
 
-If there is no tool and the screen needs a scene or an object, say so before the Visuals pass and offer to connect one, like an MCP server for fal, Replicate, OpenAI images or Higgsfield, then go on once it is connected. If the user skips it, leave the slot empty and put the prompt in your report, not on the page. The empty slot is a plain surface step of the exact size with the radius of the layout and no text inside, so nothing unfinished can ship by accident. Tell the user which kind of service can generate it and the file name to save it under.
+If there is no tool and the screen needs a scene or an object, say so before pass 8 and offer to connect one, like an MCP server for fal, Replicate, OpenAI images or Higgsfield, then go on once it is connected. If the user skips it, leave the slot empty and put the prompt in your report, not on the page. The empty slot is a plain surface step of the exact size with the radius of the layout and no text inside, so nothing unfinished can ship by accident. Tell the user which kind of service can generate it and the file name to save it under.
 
 ## Prompt recipe
 
@@ -81,4 +94,4 @@ Build the prompt from these parts, in this order:
 
 ---
 
-Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0: changed the line on AI defaults. Keep this credit in copies and adaptations.
+Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0: changed the lines on AI defaults and on placing objects, and added Fields. Keep this credit in copies and adaptations.
