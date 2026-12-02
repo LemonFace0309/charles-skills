@@ -6,8 +6,8 @@ All art comes from `tools/fal.py` (Nano Banana Pro for images, MiniMax / Kling /
 cleaned with `tools/sprites.py`. Code draws everything that must be exact: text, numbers, health bars, UI.
 Generated images never carry text that matters.
 
-Commands are written out in full (zsh does not split a command stored in a variable): `fal.py` runs on the
-system `python3`, `sprites.py` on the Python that has Pillow and numpy (SKILL.md, Setup).
+Commands are written out in full (SKILL.md, Goal): `fal.py` runs on the system `python3`, `sprites.py` on the
+Python that has Pillow and numpy (SKILL.md, Setup).
 
 ## One look, every time
 

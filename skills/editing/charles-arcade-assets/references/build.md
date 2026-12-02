@@ -118,7 +118,7 @@ kit's `@font-face`).
 
 | Helper | Does |
 |---|---|
-| `AR.settle(tl, sel, t, {from, dy, dur})` | a beat's main surface on the cut: visible from its first frame, settles into place |
+| `AR.settle(tl, sel, t, {from, dy, dur})` | a beat's main surface on the cut: visible and still from its first frame; `from` or `dy` settles it into place |
 | `AR.pop(tl, sel, t, {from, dur, ease, fade})` | scale-up entrance with overshoot (`fade: false` keeps it opaque) |
 | `AR.drop(tl, sel, t, {dy, dur})` | falls in and bounces |
 | `AR.slide(tl, sel, t, {from: "left/right/top/bottom", dist, dur})` | fast slide-in |
@@ -201,11 +201,6 @@ line in `names.js` and a re-render.
   `visibility`; use opacity.
 - Camera moves tween a wrapper (`#id-cam`), never the scene root or a timed clip. A push and a shake never
   share an element: push `#id-cam`, shake `#id-shake` inside it (the arena and prop blueprints show it).
-- The cut lands on a complete, locked frame: a beat's world (plate, card, app window) is visible and still on
-  its first frame (`AR.settle` at 0); only the things inside it enter. A pop or fade-in from nothing at time 0
-  flashes an empty stage between beats, and a settle or slow drift on every cut reads like a slideshow. Camera
-  moves are events with a reason: `AR.zoomCut` cut-ins on the same plate, `AR.frame` pushes onto what fills or
-  matters, pull-backs that reveal the whole app (the cast on its own unscaled layer), shakes on hits.
 - Decorative full-frame layers (backgrounds, flashes, split shapes, connector arrows) get `data-layout-ignore`;
   camera wrappers that scale past the frame get `data-layout-allow-overflow`. Otherwise `check` reports them
   as covering the content.
@@ -216,11 +211,8 @@ line in `names.js` and a re-render.
   line the voice says), is 30 px or more on the phone (43 px or more in a 1280x630 card). Supporting UI text
   that should look real (a chat reply, table rows, file names) can be 18-22 px on the phone (26-30 px in the
   card); texture text (timestamps, sizes, chrome) down to about 12 px on the phone (18 px in the card). When the
-  viewer must read something small, push the camera onto it (`AR.frame`). On 1080x1920 keep text between the
-  platform's header and the caption band (y 200 to 1320), 60 px from the sides, and left of the button column below
-  y 840 (x 940): the platform's UI covers the rest, and the captions sit in the band (`<skill>/reel-spec.json`). In any
-  other frame, keep it inside the text area charles-claude-editing gives, or 60 px inside every edge. Footage and art
-  can fill the whole frame.
+  viewer must read something small, push the camera onto it (`AR.frame`). Where text may sit in each frame is in
+  SKILL.md, "Text area".
 - Emoji render (Apple Color Emoji on this Mac). Use them when the emoji is the subject (the "rocket, sparkles,
   lightning" of an emoji feature grid); draw UI icons as inline SVG.
 - An element that starts hidden is hidden in its CSS (`opacity: 0`) or by `fromTo`, not by

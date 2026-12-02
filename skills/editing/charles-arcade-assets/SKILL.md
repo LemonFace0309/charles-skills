@@ -31,9 +31,8 @@ going on.
 Captions and music are not yours: charles-claude-editing adds them. Never burn the voiceover's words in as captions; short
 labels, titles, UI text and HUD text are part of the visuals.
 
-**Sizes.** Make the asset at the size you are asked for. Where it goes on screen is charles-claude-editing's call, not yours;
-make the best asset for that frame. The slot sizes, the platform's safe area and the caption band are
-charles-claude-editing's, in `<skill>/reel-spec.json` (an identical copy ships here). Common sizes:
+**Sizes.** Make the asset at the size you are asked for. The slot sizes, the platform's safe area and the caption band
+are charles-claude-editing's, in `<skill>/reel-spec.json` (an identical copy ships here). Common sizes:
 - a 2:1 card above Charles' face, like @opusjake's: render 1280x630. charles-claude-editing shows it about 900x442 and adds
   the rounded corners, the shadow and the cream band, so fill the frame edge to edge and keep key content inside
   the text inset (60 px from every edge), clear of the rounded corners.
@@ -45,13 +44,11 @@ charles-claude-editing puts its captions on top of your asset: in the caption ba
 full screen free of anything the viewer must see: no labels, faces or key props under it, because a caption
 sitting on them hides both.
 
-Blueprints come in four layouts: wide (laid out at 1280x630), tall card (1280x1550), short (1080x960) and tall
-(1080x1920); `mount.py` copies the one that fits the project's shape and says when a scene needs re-laying out.
-Keep text inside the area you are given. On a full 1080x1920 screen that is below the platform's header and above
-the caption band (y 200 to 1320), 60 px from the sides, and left of the button column below y 840 (x 940): the
-platform draws its own UI over the rest. In any other slot it is 60 px inside every edge, unless
-charles-claude-editing gives you a text area. Art and backgrounds fill the whole frame. Text size is about what
-the phone shows; `references/build.md` has the rule.
+**Text area.** Keep text inside the area you are given. On a full 1080x1920 screen that is below the platform's
+header and above the caption band (y 200 to 1320), 60 px from the sides, and left of the button column below
+y 840 (x 940): the platform draws its own UI over the rest. In any other slot it is 60 px inside every edge, unless
+charles-claude-editing gives you a text area. Footage, art and backgrounds fill the whole frame. Text size is about
+what the phone shows; `references/build.md` has the rule.
 
 # Setup (once per machine)
 
@@ -62,11 +59,12 @@ the phone shows; `references/build.md` has the rule.
   `python3` below means whichever interpreter has them.
 - `FAL_KEY` in the environment or in a `.env` in or above the folder you run from (`tools/fal.py` finds it).
 - The sprite library (the `claude` and `gpt` characters and `props/`) isn't part of the public skill. Charles' lives
-  in his claude-editing repository at `assets/arcade-cast/`; `tools/new_project.py` finds it from any folder inside
-  that repository, or wherever `ARCADE_CAST` points. Below, `cast/` means that library. Without it everything
-  else works: the Claude critter and the pal are drawn in code (`critter.js`), `tools/cast.py new` makes a host or
-  any other character from a description or a photo (`references/art.md`), and props are generated the same way.
-  new_project.py then copies no sprites.
+  in his claude-editing repository at `assets/arcade-cast/`; `tools/new_project.py` finds it wherever `ARCADE_CAST`
+  points, in a `cast/` folder inside this skill, or from any folder inside that repository. Below, `cast/` means
+  that library. Without it, the Claude critter and the pal are drawn in code (`critter.js`), `tools/cast.py new`
+  makes a host or any other character from a description or a photo (`references/art.md`), and props are generated
+  the same way. But new_project.py then copies no sprites, and 36 of the 57 blueprints load `cast/` poses or props:
+  make that character or prop first, or swap in the critter, or the scene shows a gap where it should be.
 
 # Workflow
 
@@ -141,10 +139,12 @@ stamps, counters, charts). Start every scene from the included `blueprints/` and
    "blueprint": "hook-gag"}, ...]}`), run `python3 <skill>/tools/mount.py <project>`, then edit each
    `compositions/<id>.html`: copy, images, layout, and the `T` times (word time minus beat start). Custom
    scenes follow the skeleton in `references/build.md`. Use the kit's helpers rather than raw tweens. A beat's
-   first frame is its finished world, locked: no settle, no drift, never popping or fading in from an empty
-   stage (`AR.settle` at 0 just makes it visible). The camera moves only when the story moves it: cut-ins on the
-   same plate to escalate (1.0, 1.25, 2.0x), a push onto what fills or matters, a pull-back to reveal the whole
-   app, a shake on a hit.
+   first frame is its finished world (plate, card, app window), locked: no settle, no drift, never popping or
+   fading in from an empty stage (`AR.settle` at 0 just makes it visible); only the things inside it enter. Why: a
+   pop or fade-in from nothing at time 0 flashes an empty stage between beats, and a settle or slow drift on every
+   cut reads like a slideshow. The camera moves only when the story moves it: cut-ins on the same plate to
+   escalate (1.0, 1.25, 2.0x), a push onto what fills or matters, a pull-back to reveal the whole app, a shake on
+   a hit.
 8. **Check.** In the project: `hf check --json`. Fix every error and every runtime warning ("GSAP target not
    found" means a broken selector). Fix layout warnings (overlaps, key text too small). These are fine:
    `duplicate_media_discovery_risk` (a reused image), `film_silent` (an asset without audio), `dead_stretch`,
@@ -187,7 +187,7 @@ For every beat:
 - **Cut:** its first frame already shows its finished world, locked; nothing builds up from an empty stage and
   nothing drifts; every camera move has a reason.
 - **Exact text:** spelled right, matches the voiceover's numbers and names, the key text big enough on the phone
-  (build.md), inside the frame's text zone, nothing overlapping or cut off. A number the video shows twice shows
+  (build.md), inside the frame's text area, nothing overlapping or cut off. A number the video shows twice shows
   the same value both times (take it from `FACTS`); a grid of labels stays readable on a phone (fewer, bigger
   tiles beat many tiny ones). A real page, table or document the voice points at is cropped and zoomed to the
   rows that matter, never a whole page shrunk into the card with most of the frame blank. What the beat is about
@@ -212,21 +212,23 @@ UI and real things alternate; one running example ties it together; it feels lik
 
 charles-claude-editing gives you the video, the part's time range (or several ranges), the asset's size, the area its text has
 to stay inside, and sometimes what to show. It has already chosen the layout (a card, a split panel, an overlay,
-a new screen).
+a new screen): where the asset goes on screen is its call, not yours, so make the best asset for that frame.
 
 1. Make the project at that size, without `--audio`, with the part's length: `python3 <skill>/tools/new_project.py
-   <project> --size <W>x<H> --duration <end - start>`. When the video needs assets at more than one size (a card,
-   a tall card and a full screen), make them one set: `python3 <skill>/tools/new_project.py <project> --set
-   card:1280x630,tall:1280x1550,full:1080x1920 --duration <span> --start <start>`. Each size is its own project
-   (`<project>/card`, ...) with its own `beats.json` and scenes on the same clock, and all of them share
-   `<project>/assets`: names.js, the cast, art, logos and real things, plus `video.css` and `video.js` for this
-   video's own styles and helpers. Fetch and generate into that shared folder once, so one cast and one look run
-   through every size; it prints each size's mount and render commands. Generate plates in each frame's shape
-   (`references/art.md`). For an asset set, cover the whole span from the first range's start to the last range's
-   end, and put one plain hold beat in each gap: only the ranges are shown. A set that starts at 0 runs on the
-   reel's own clock: transcribe the whole voiceover and keep every beat in reel seconds. Pad every range with its
-   own frames: hold the range's first frame for 0.1 s before it starts and its last frame for 0.1 s after it ends,
-   so a frame of rounding at charles-claude-editing's cut shows the right picture and never flashes a neighbouring beat.
+   <project> --size <W>x<H> --duration <end - start>`.
+   - When the video needs assets at more than one size (a card, a tall card and a full screen), make them one set:
+     `python3 <skill>/tools/new_project.py <project> --set card:1280x630,tall:1280x1550,full:1080x1920 --duration
+     <span> --start <start>`. Each size is its own project (`<project>/card`, ...) with its own `beats.json` and
+     scenes on the same clock, and all of them share `<project>/assets`: names.js, the cast, art, logos and real
+     things, plus `video.css` and `video.js` for this video's own styles and helpers. Fetch and generate into that
+     shared folder once, so one cast and one look run through every size; it prints each size's mount and render
+     commands. Generate plates in each frame's shape (`references/art.md`).
+   - For an asset set, cover the whole span from the first range's start to the last range's end, and put one
+     plain hold beat in each gap: only the ranges are shown. A set that starts at 0 runs on the reel's own clock:
+     transcribe the whole voiceover and keep every beat in reel seconds.
+   - Pad every range with its own frames: hold the range's first frame for 0.1 s before it starts and its last
+     frame for 0.1 s after it ends, so a frame of rounding at charles-claude-editing's cut shows the right picture
+     and never flashes a neighbouring beat.
 2. Cut the part's audio into it (for a set of sizes, once, in the set's folder): `ffmpeg -ss <start> -to <end> -i
    <video> -vn -c:a aac <project>/part.m4a`, then run the words pass on it, `python3 <skill>/tools/words_pass.py
    <project>`, and work through what it prints (Workflow step 2). Its times start at 0.

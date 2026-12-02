@@ -28,9 +28,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## Needs
 
 Node 22+, Python 3 with Pillow and numpy, ffmpeg, Google Chrome, and a fal.ai key (`FAL_KEY`) for the art. It renders
-with HyperFrames, which runs through npx. My sprite library isn't included: the Claude critter and its neutral
-cousin are drawn in code, `tools/cast.py new` makes any other character from a description or a photo, and
-`ARCADE_CAST` points the skill at a library of your own.
+with HyperFrames, which runs through npx. My sprite library isn't included, and 36 of the 57 starting scenes load
+its poses or props: make those with `tools/cast.py new` (any character or prop from a description or a photo), or
+swap in the Claude critter and its neutral cousin, which are drawn in code. `ARCADE_CAST`, or a `cast/` folder inside
+the skill, points it at a library of your own.
 
 ## Pairs with
 
