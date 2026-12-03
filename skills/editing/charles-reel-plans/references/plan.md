@@ -60,7 +60,7 @@ The boxes `page.js` draws, from charles-claude-editing's layouts and reel-spec.j
 
 | `place` | Box (x, y, w, h) | Use |
 | --- | --- | --- |
-| `above` | 780 wide, at most 430 tall, centred between the platform's top zone and `eye_line`: (150, 315, 780, 430) by default | sticker-sized, over his head |
+| `above` | 900 wide, at most 442 tall, centred between the platform's top zone and `eye_line`: (90, 309, 900, 442) by default, the size reel-spec's 1280x630 card over his face shows at in the edit | over his head |
 | `below` | 780 wide, centred between his chin (`eye_line` + 250) and `caption_y` − 40: (150, 1140, 780, 170) by default | sticker-sized and wider than tall, between his chin and the captions. With his eyes at 860 that leaves 170 px, so a wide asset; when it needs more, set `caption_y` lower in the caption band |
 | `bottom` | 780 wide, centred between `caption_y` + 45 and the platform's bottom zone. It needs 160 px there, so a low `caption_y` leaves no room; the build says how high to set it | under the captions (a big tweet) |
 | `spotlight` | 840 wide, from 30 px under the platform's top zone to 90 px above `caption_y`: (120, 230, 840, 1060) by default | centred and seen whole, with him blurred behind. Portrait assets go here |

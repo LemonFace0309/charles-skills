@@ -103,7 +103,7 @@ Give each line of a talk reel a `place`: the layout charles-claude-editing would
 | --- | --- |
 | No new asset: the last one went up less than `pacing.max_without_new_s` ago | none, captions only |
 | Regular overlay between his chin and the captions | `below` (780×170) |
-| Regular overlay over his head, when his face sits low | `above` (780×430) |
+| Regular overlay over his head, when his face sits low | `above` (900×442) |
 | Overlay with blur: something big seen whole, or a list he reads out | `spotlight` |
 | Split 50/50: a tall video or a phone recording | `split`, seam 936 |
 | Split 40/60: a landscape video or a desktop recording | `split`, seam 768 |
@@ -124,7 +124,7 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
 
 ## 5. Write the lines and fit them
 
-- Write every spoken line with charles-scripting-voice, which Charles asks for on every line he says. A format's fixed lines, from its playbook, win word for word. When a line needs his own angle (what he uses, built or thinks) and you don't have it, ask him in your reply and leave `<his angle>` in that line of SCRIPT.md. Never invent one. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
+- Write every spoken line with charles-scripting-voice, which Charles asks for on every line he says. A format's fixed lines, from its playbook, win word for word. When a line needs his own angle (what he uses, built or thinks) and you don't have it, write a draft he could say, in his voice, as a plain line of SCRIPT.md, and name it in the README and in your reply as his to change. Never leave a placeholder, and never present the draft as his. Why: he can't film `<his angle>` ("idk what you mean by <his angle>"), and he kept the draft written for him. Without that skill, write plainly, the way his earlier SCRIPT.md files read, and say so in the README.
 - SCRIPT.md is what he reads and nothing else, laid out like his scripts note: the title in bold, `Text hook: <the hook on screen>`, then the lines he says, then the sign-off on its own line. A list reel numbers its lines (`1. Squash and stretch.`), each with a full stop, and starts the last with "And" ("And frequency of use."). A hack or explainer reel opens with its intro line, then gives each item its on-screen label in asterisks (`*Alpha borders*`) with the sentence he says under it. A roundup adds `GitHub:` and `Example:` lines under each label. No years, timings, screen notes, pronunciations or production notes: those go in `edit/plan.json` and the README, in place of the screen notes charles-scripting-voice puts in angle brackets. Why: he reads it straight off his phone while filming, and anything that isn't a line he says is in the way.
 - When the reel has a comment ask, make it the last thing he says, as a sentence of its own after a beat: `Comment “SITES” and I'll send you all ten.` The edit cuts it out of the video TikTok, YouTube and Facebook get, since nothing answers the ask there (charles-claude-editing, Export). Why: an ask said in the same breath as the line before it can't come out without clipping that line.
 - A hook title, only when he asked for one, raises the stakes and opens a question the reel answers. A label for the topic doesn't ("Both of these are 50% lightness"), so when nothing does, leave it off or use "<Topic> for dummies".

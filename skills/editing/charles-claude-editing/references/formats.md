@@ -18,8 +18,8 @@ Many short items said fast, with no intro: names, or orders of two to seven word
 
 - **The beat is the item.** When the list is on screen, it is the captions: each entry appears on the first frame of
   its first word, never on its last word, which looks like the list catching up. The newest entry is highlighted.
-- **The cut:** items run into each other on the tight joins, with the beat after each item that SKILL.md's Cuts
-  allows, unless the format's playbook says otherwise. My pace is the pace: never pad an item to the plan's estimate.
+- **The cut:** tight joins inside an item, and after each item the short beat SKILL.md's Cuts asks for (about
+  0.27 s), so the viewer takes it in before the next. My pace is the pace: never pad an item to the plan's estimate.
 - **Claims on screen are measured on the cut:** a title that says "in under N seconds" uses the items' real length,
   rounded up, measured again after any speed change.
 - **Keep entries short on screen.** Context goes in my words or the post caption, not the list.

@@ -237,12 +237,12 @@
   /* ---- layouts: the five ways charles-claude-editing puts an asset on screen, plus the list reel's collage ---------- */
   function box(v) {
     const capY = R.captions.y, eye = R.eye_line;
-    const zone = (z0, z1) => { const hh = Math.min(430, z1 - z0 - 60); return { x: 150, y: Math.round((z0 + z1) / 2 - hh / 2), w: 780, h: hh, fit: "contain", sticker: true }; };
+    const zone = (z0, z1, w = 780, most = 430) => { const hh = Math.min(most, z1 - z0 - 60); return { x: (1080 - w) / 2, y: Math.round((z0 + z1) / 2 - hh / 2), w, h: hh, fit: "contain", sticker: true }; };
     switch (v.place) {
       case "screen": return { x: 0, y: 0, w: 1080, h: 1920, fit: "cover" };
       case "split": { const seam = v.seam || 936; return v.side === "bottom" ? { x: 0, y: seam, w: 1080, h: 1920 - seam, fit: "cover", panel: true } : { x: 0, y: 0, w: 1080, h: seam, fit: "cover", panel: true }; }
       case "spotlight": return { x: 120, y: SAFE_TOP + 30, w: 840, h: capY - 90 - SAFE_TOP - 30, fit: "contain" };
-      case "above": return zone(SAFE_TOP, eye);
+      case "above": return zone(SAFE_TOP, eye, 900, 442);   // the edit's card over his face (reel-spec's card_above_face shows 900x442)
       case "below": return zone(eye + (R.chin || 250), capY - 40);   // between his chin and the captions
       case "bottom": return zone(capY + 45, SAFE_BOTTOM);
       case "under-chin": { const [x, y, w, hh] = R.under_chin; return { x, y, w, h: hh, fit: "fill" }; }   // the collage canvas

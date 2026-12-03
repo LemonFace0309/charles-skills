@@ -236,9 +236,9 @@ def hook_block(plan, beats, until_default, length_for_sub):
 
 def box(v, caption_y, eye, under_chin):
     """The box page.js draws a visual in, on the 1080x1920 grid (x, y, w, h)."""
-    def zone(z0, z1):
-        hh = min(430, z1 - z0 - 60)
-        return (150, round((z0 + z1) / 2 - hh / 2), 780, hh)
+    def zone(z0, z1, w=780, most=430):
+        hh = min(most, z1 - z0 - 60)
+        return ((1080 - w) // 2, round((z0 + z1) / 2 - hh / 2), w, hh)
     place = v["place"]
     if place == "screen":
         return (0, 0, 1080, 1920)
@@ -247,8 +247,8 @@ def box(v, caption_y, eye, under_chin):
         return (0, seam, 1080, 1920 - seam) if v.get("side") == "bottom" else (0, 0, 1080, seam)
     if place == "spotlight":
         return (120, SAFE_TOP + 30, 840, caption_y - 90 - SAFE_TOP - 30)
-    if place == "above":
-        return zone(SAFE_TOP, eye)
+    if place == "above":                # the edit's card over his face: reel-spec's 1280x630 card_above_face shows 900x442
+        return zone(SAFE_TOP, eye, 900, 442)
     if place == "below":                # between his chin and the captions
         return zone(eye + CHIN, caption_y - 40)
     if place == "bottom":
