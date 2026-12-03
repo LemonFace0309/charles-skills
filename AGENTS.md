@@ -44,9 +44,11 @@ Instagram DM on their phone, looking for one skill, so the READMEs come first an
   person and under 400 characters: what it makes or fixes, when to use it in the words people type, and the sibling
   it hands off to. `scripts/check.mjs` fails one over 500 characters or written with "I" or "my".
 - Every skill on design, editing and qol has `evals/`: two `trigger-*` cases that must load it, a `no-trigger-*` near
-  miss that must not, and an `outcome-*` case with a known answer (`templates/skill/evals/` shows the shapes). After
-  changing a description or a rule, run `node scripts/eval.mjs <skill>` and `node scripts/eval.mjs <skill> outcomes`
-  from a terminal signed in to Claude Code. Known answers live only in `graders/`, never where the skill reads.
+  miss that must not, and an `outcome-*` case with a known answer (`templates/skill/evals/` shows the shapes). Run
+  them only when Charles asks, because every case is a paid Claude Code session, and the same goes for any other paid
+  test run of a skill, like `claude -p` builds (Charles, 3 Dec 2026). When he asks: `node scripts/eval.mjs <skill>`
+  and `node scripts/eval.mjs <skill> outcomes`, from a terminal signed in to Claude Code. Known answers live only in
+  `graders/`, never where the skill reads.
 - A skill works in any folder. A path into claude-editing (tools/reelkit, formats/, videos/, assets/music/) is "when
   present", with a fallback, and `compatibility:` in the frontmatter says what the skill needs beyond the agent.
 - A skill stands alone, because whoever installs it gets only its folder (Charles, 2 Dec 2026). Never point it at a

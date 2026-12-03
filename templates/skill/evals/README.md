@@ -1,6 +1,7 @@
 # Evals
 
-Rename these three cases for the new skill, then run them from the repository root:
+Rename these three cases for the new skill. Run them from the repository root only when asked, because every case is a
+paid Claude Code session:
 
 ```bash
 node scripts/eval.mjs charles-NAME             # the trigger cases
