@@ -91,6 +91,7 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 
 - Glowing pills for counts, plans, shortcuts or status → quiet text or a keycap
 - Every element a full pill, or one radius like `rounded-2xl` on everything → radius by size, nested radius maths
+- A button, image or panel inside a card with the card's radius, so the gap swells at the corner → nested radius maths
 - Square-cornered buttons among rounded controls → the control radius
 - Dotted lines, dotted dividers and dotted chart paths used as decoration → one thin solid line, or nothing. Keep dots only for a real perforation
 - Charts with rainbow bars, glowing bars, pill-shaped bars or uppercase day labels → one or two series, a muted grid and labels, one highlight colour

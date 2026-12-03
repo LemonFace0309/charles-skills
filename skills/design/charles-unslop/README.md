@@ -62,7 +62,8 @@ skill writes the prompt for you and leaves the slot empty.
   Puckett's [Interface Craft](https://www.interfacecraft.dev), Nate Parrott on
   [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE), Contra Labs'
   [Frontier Design Benchmark](https://contralabs.com/frontierdesign), Ayush Soni's
-  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898), [Impeccable](https://impeccable.style),
+  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898), Diego Haz's
+  [nested corners](https://x.com/diegohaz/status/2127073853612462480) video, [Impeccable](https://impeccable.style),
   Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and
   [Graphite's study](https://graphite.io/research/ai-tells-opus-5-5-update) of the words Claude overuses.
 

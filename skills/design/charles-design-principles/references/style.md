@@ -39,8 +39,12 @@ elevation system with a few named levels.
 
 - One roundness family across the product: if buttons are fully round and the add control is generously rounded,
   checkboxes and row highlights follow, not square corners beside pills.
-- Nested corners: inner radius = outer radius − the padding between them (16 − 6 = 10). Past about 24px of padding,
-  pick each radius on its own.
+- Nested corners are concentric: inner radius = outer radius − border − padding (12 − 1 − 4 = 7), so both arcs share
+  one centre and the gap is even all the way round. The border counts because `border-radius` is measured on the
+  outside edge.
+- With a big gap that sum reaches 0, a square corner inside a round one, so never go below half the outer radius (or
+  the inner element's own radius, if smaller). As the gap keeps growing, ease back to its own radius, fully back once
+  border + padding is twice the outer radius.
 - Take radii from a short scale (4–6 for tags, 8–10 for rows, inputs and buttons, 12–16 for cards, 14–20 for panels).
 
 ## Controls

@@ -37,7 +37,8 @@ Google Chrome and, for recordings, ffmpeg (Xcode for the iOS Simulator). Install
 
 ## Credits
 
-My own ideas, with inspiration from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev))
-and Josh Puckett's [Interface Craft](https://www.interfacecraft.dev), rewritten in my own words.
+My own ideas, with inspiration from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev)),
+Josh Puckett's [Interface Craft](https://www.interfacecraft.dev) and Diego Haz's
+[nested corners](https://x.com/diegohaz/status/2127073853612462480) video, rewritten in my own words.
 
 I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

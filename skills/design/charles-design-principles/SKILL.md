@@ -57,8 +57,8 @@ screen too.
 3. **One primary action per view; quiet the rest.** Emphasis comes from turning everything else down. Delete
    before arranging. Why: equal weight leaves no next step.
 4. **One style language.** One icon library and stroke, one control-shape rule, one roundness family (nested radius =
-   outer − padding), one material per layer, fills that agree, strokes all or none. Why: inconsistency is the
-   clearest sign nothing was decided.
+   outer − border − padding, never below half the outer), one material per layer, fills that agree, strokes all or
+   none. Why: inconsistency is the clearest sign nothing was decided.
 5. **Edges are translucent.** Borders and rings in black or white at 6–10%, images outlined at 10% with
    `outline-offset: -1px`; one depth cue per surface. Why: solid grey goes muddy over shadows, photos and colour.
 6. **One temperature.** Every neutral (text, surfaces, borders, the button behind the CTA) from one tinted family,

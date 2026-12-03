@@ -127,7 +127,8 @@ Words come first, because their length decides type size and layout. Layout come
 - An icon's end state must read on its own at 20–24 px. If it needs its animation to make sense, redraw it.
 
 ### 7. Details
-- Inner radius = outer radius − padding − border width, never below 4.
+- Nested corners are concentric: inner radius = outer radius − border − padding (12 − 1 − 4 = 7), so both arcs share one centre and the gap is even all the way round. The border counts because `border-radius` is measured on the outside edge.
+- With a big gap that sum reaches 0, a square corner inside a round one, so never go below half the outer radius (or the inner element's own radius, if smaller). As the gap keeps growing, ease back to its own radius, fully back once border + padding is twice the outer radius.
 - Control shape comes from the character, not the token table. Exact and technical: 2–6 px, thin fields. Soft and human: larger radii or full pills. Editorial: underlined fields, text buttons. Justify the shape in one sentence; a 12 px radius "because it's standard" fails.
 - Each surface gets one way of showing depth: a border, a shadow or a lighter step. Stacking two makes a card heavier, not clearer.
 - Stat cards are numbers: a label, the figure and its change. An object belongs in one only when it's the thing the number counts, like a receipt beside paid revenue.

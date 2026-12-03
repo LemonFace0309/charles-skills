@@ -53,7 +53,8 @@ last pass on the details, [charles-ux-animation](../charles-ux-animation/) for h
 
 ## Credits
 
-Inspiration from the Means & Methods lessons in Josh Puckett's [Interface Craft](https://www.interfacecraft.dev) and
-Emil Kowalski's design skills ([aiforui.dev](https://aiforui.dev)), rewritten in my own words.
+Inspiration from the Means & Methods lessons in Josh Puckett's [Interface Craft](https://www.interfacecraft.dev),
+Emil Kowalski's design skills ([aiforui.dev](https://aiforui.dev)) and Diego Haz's
+[nested corners](https://x.com/diegohaz/status/2127073853612462480) video, rewritten in my own words.
 
 I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

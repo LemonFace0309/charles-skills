@@ -73,7 +73,7 @@ Absence is what gets noticed, so run all of these. If you're short on time, star
 | Sizes | At most 5 type sizes, one vertical grid | Fewer things |
 | Alignment | At most 2–3 dominant vertical lines; icons on a center spine, text on a left edge | Stray lines are what "off" usually is |
 | Optical | Icon side of a button −2 to −3 px padding; play triangles 2 px toward the point; fix asymmetric icons in the SVG | Equal numbers often look unequal, so eyes win |
-| Radius | Inner = outer − padding; one radius family | Mismatched nesting is visible |
+| Radius | Inner = outer − border − padding, never below half the outer, back to its own radius once the gap is twice the outer; one radius family | Mismatched nesting is visible |
 | Borders | Transparent rings: `box-shadow: 0 0 0 1px rgb(0 0 0/.08)`; where translucent cells touch, one cell draws the shared edge | They adapt to any surface, and two 8% lines on one edge read as one 16% line |
 | Images | A 1px inner outline at 10%: `outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px`, white in dark mode | A light photo has no edge without it |
 | Style | One icon style, one material, one neutral temperature | The odd one out reads as a bug |
