@@ -16,7 +16,7 @@ Walk all six for every script, even a single hook.
 ## 1. Load the format and the facts
 
 - When the repository has format playbooks (claude-editing's `formats/README.md` lists them) and the video is in one of those formats, read its playbook. Keep a format's fixed lines word for word, such as the Day N opener "This is the ___ AI gives you." with its "Now it feels ___." payoffs, and the accent reels' "___ and ___. <verdict>. Add a little ___. Now ___." Without playbooks, keep word for word any fixed line Charles gives you. Steps 2 to 6 apply to every other line.
-- Before writing a line, list the facts each item needs: the name, a number, who made it, what it does on screen, and what Charles himself uses, built or found. If you have no angle of his for the video, ask him for one ("Do you use any of these?") rather than inventing it. A fast list of hacks or terms carries no angle, so don't ask (step 4).
+- Before writing a line, list the facts each item needs: the name, a number, who made it, what it does on screen, and what Charles himself uses, built or found. If you have no angle of his for the video, ask him for one ("Do you use any of these?") rather than inventing it. When charles-reel-plans runs you, write the draft line its step 5 asks for instead, and name it as his to change. A fast list of hacks or terms carries no angle, so don't ask (step 4).
 
 Why: a line sounds like him when it carries a fact only he has ("I personally have two of these at home", "it was actually created by my co-founder"). An AI fills that gap with a joke, and the joke is the first thing he cuts.
 

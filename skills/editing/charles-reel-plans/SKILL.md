@@ -59,7 +59,7 @@ Walk all eleven in order.
 
 ## 1. Read the rules, then set up
 
-- Read charles-claude-editing in full when it's installed, and `<skill>/reel-spec.json`. Then walk Where the look comes from and read what it points to: the format's playbook and its last posted video, or the reference. Why: the plan is the edit's first draft, and anything in it the edit won't do is a mockup of a different reel.
+- Read charles-claude-editing's Principles when it's installed, plus Captions, Image/Video Overlays, Pacing and Choosing the Layout when you build the plan page, and `<skill>/reel-spec.json`. Then walk Where the look comes from and read what it points to: the format's playbook and its last posted video, or the reference. Why: the plan is the edit's first draft, and anything in it the edit won't do is a mockup of a different reel.
 - When the repository has them, read `AGENTS.md`, `formats/README.md` and the playbook of any format the reference matches, then copy `templates/video/` to `videos/<video>/` (lowercase words and hyphens). Otherwise make the folder he names, or `videos/<video>/`, with the files in What you make.
 
 ## 2. Tear the reference down
@@ -163,7 +163,7 @@ Split a sentence into beats at its phrase breaks, so the mockup keeps the edit's
   No em dashes, and no full stop at the end of a line. Write the caption plainly, in his words, not as a spoken line. charles-scripting-voice is for what he says on camera (step 5): its rules are built for speech, and a caption written like a spoken run-on reads badly.
 - Every caption option (`caption` and each of `options`) keeps the `IB:` line. Never write a shorter alternative without it (`caption_alt`). Why: an option without the credit gets posted without it.
 - An optional first comment (`comment`) can credit artists whose work is on screen, in the same handle-or-website form.
-- A caption with a comment ask goes to Instagram as written, and to TikTok, YouTube and Facebook without the ask's line, since nothing answers it there. The page shows that version under each option, with its own Copy. When it needs other words than the caption minus that line (a sign-off that pointed at the ask), write them in `post.caption_no_cta`. The edit puts it in `edit/caption-no-cta.txt`, beside `edit/caption.txt`.
+- A caption with a comment ask goes to Instagram as written, and to TikTok, YouTube and Facebook without the ask's line, since nothing answers it there. On each platform, a credit's @ is that person's handle there; where they have none, write their name. The page shows that version under each option, with its own Copy. When it needs other words than the caption minus that line (a sign-off that pointed at the ask), write them in `post.caption_no_cta`. The edit puts it in `edit/caption-no-cta.txt`, beside `edit/caption.txt`.
 - Never reuse a caption line or a hashtag set he's already posted: check his posted captions when the repository keeps them (claude-editing's `repost/reels.json`). Without them, skip the check and say so in the README.
 
 ## 9. Pick the music
