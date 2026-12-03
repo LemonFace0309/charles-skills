@@ -37,11 +37,7 @@ Google Chrome and, for recordings, ffmpeg (Xcode for the iOS Simulator). Install
 
 ## Credits
 
-My own ideas, plus what I learned from these, rewritten in my own words:
-
-- Emil Kowalski's UI polish and animation skills, from [aiforui.dev](https://aiforui.dev): most of the details
-  table, and the rules for when and how things move.
-- Josh Puckett's [Interface Craft](https://www.interfacecraft.dev): storyboards, tuning values live, the critique
-  method, and from its Means & Methods lessons the rows on fades, cross-fades, blends, shared edges and scrims.
+My own ideas, with inspiration from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev))
+and Josh Puckett's [Interface Craft](https://www.interfacecraft.dev), rewritten in my own words.
 
 I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

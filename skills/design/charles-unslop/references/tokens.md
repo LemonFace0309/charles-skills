@@ -135,7 +135,7 @@ One set, at one size (16 or 18px) and one stroke that matches the text beside it
 ## Depth
 
 - Dark: surface steps plus a hairline, not shadows. An active row or a dark button can carry `inset 0 1px 0 rgba(255,255,255,0.12)` as a top highlight, which gives depth without a glow. A window or object floating over an image may keep a soft neutral shadow.
-- Light: `0 1px 2px rgba(0,0,0,0.05)` for small things. Floating ones stack faint layers whose offset and blur double, `0 2px 2px rgba(0,0,0,0.04), 0 4px 4px rgba(0,0,0,0.04), 0 8px 8px rgba(0,0,0,0.04), 0 16px 16px rgba(0,0,0,0.04)`, because one big blur reads as a smudge. Tint them toward the ramp's H, or toward the field's colour when a surface floats over one.
+- Light: two sizes, each a stack of black layers at 5% whose offset equals their blur, doubling, because one big blur reads as a smudge. Raised (a card or control): `0 1px 1px rgba(0,0,0,0.05), 0 2px 2px rgba(0,0,0,0.05), 0 4px 4px rgba(0,0,0,0.05), 0 8px 8px rgba(0,0,0,0.05)`. Floating (a menu, popover or dialog): `0 2px 2px rgba(0,0,0,0.05), 0 4px 4px rgba(0,0,0,0.05), 0 8px 8px rgba(0,0,0,0.05), 0 16px 16px rgba(0,0,0,0.05), 0 32px 32px rgba(0,0,0,0.05)`. Tint them toward the ramp's H, or toward the field's colour when a surface floats over one.
 
 ## Motion
 
@@ -149,4 +149,4 @@ What stays after pass 9 uses these:
 
 ---
 
-Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, a rule for several hues, the type families replaced by a process, the icon set chosen by character, new tracking values, touch rows at 44, and the motion table replaced by new curves and durations with no entrance on load. Keep this credit in copies and adaptations.
+Adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Changed here: the ramps rebuilt in OKLCH, status colours fitted to the palette, a rule for several hues, the type families replaced by a process, the icon set chosen by character, new tracking values, touch rows at 44, layered shadows, and the motion table replaced by new curves and durations with no entrance on load. Keep this credit in copies and adaptations.

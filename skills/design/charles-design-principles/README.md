@@ -53,15 +53,7 @@ last pass on the details, [charles-ux-animation](../charles-ux-animation/) for h
 
 ## Credits
 
-My own ideas, plus what I learned from these, all rewritten in my own words:
+Inspiration from the Means & Methods lessons in Josh Puckett's [Interface Craft](https://www.interfacecraft.dev) and
+Emil Kowalski's design skills ([aiforui.dev](https://aiforui.dev)), rewritten in my own words.
 
-- **Josh Puckett** ([@joshpuckett](https://x.com/joshpuckett)): Means & Methods, the twelve lessons on craft in his
-  course [Interface Craft](https://www.interfacecraft.dev): layout and alignment, style, colour and typography
-  details, interpolation and map range, compositing, wave functions, masks, animations, compound motion, state
-  machines and perceived performance.
-- **Emil Kowalski** ([@emilkowalski](https://x.com/emilkowalski)): his design skills from
-  [aiforui.dev](https://aiforui.dev): hierarchy, spacing, type, colour in OKLCH, surfaces, states, forms, touch and
-  accessibility, and how to write a review.
-
-Interface Craft is a paid course, so I took the ideas only and copied nothing. I talk about these in my reels on
-[Instagram](https://www.instagram.com/charles.unemployed/).
+I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).

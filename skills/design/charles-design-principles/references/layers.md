@@ -68,7 +68,8 @@ it fails 4.5:1, raise the fill's opacity until it passes, or make the bar solid.
 
 A real shadow has two parts: a tight, dark edge where the object meets the surface, and a wide, soft falloff. One
 `box-shadow` can only draw one blur, so stack several. A recipe that works on light surfaces: every layer black at
-5%, offset equal to blur, doubling.
+5%, offset equal to blur, doubling; the small one for a raised card or control, the large one for a menu, popover or
+dialog.
 
 ```css
 --shadow-sm: 0 1px 1px rgb(0 0 0 / .05), 0 2px 2px rgb(0 0 0 / .05), 0 4px 4px rgb(0 0 0 / .05),
@@ -115,6 +116,7 @@ shadows and a single hue variable: `oklch(0.62 0.19 var(--hue))`.
 - [ ] Every component with a blend mode inside is isolated.
 - [ ] No overlapping siblings fade separately.
 - [ ] No shared edge is drawn twice.
-- [ ] Every cross-fade uses plus-lighter inside an isolated parent.
+- [ ] Every cross-fade keeps 100% coverage: the top fades over an opaque bottom, or both fade on plus-lighter alone in
+  an isolated wrapper.
 - [ ] Shadows come from the defined sizes, and each is layered.
 - [ ] Content fades into the page with a mask, so both themes work.

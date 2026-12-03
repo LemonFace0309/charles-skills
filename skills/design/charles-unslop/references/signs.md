@@ -69,12 +69,12 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 - Purple to blue or violet to pink gradients on backgrounds, cards, buttons or the active nav item → one neutral surface, accent only where it means something
 - Gradient or shimmering text in headings, numbers or the logo → solid primary text
 - Coloured glows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]`, `drop-shadow` on emoji or glowing pills → remove, depth from surface steps and hairlines
+- One big, dark blur under a dialog, panel or product shot, like `0 10px 40px rgba(0,0,0,0.33)` or `0 30px 80px rgba(0,0,0,0.5)` → on light, the layered shadow in tokens.md, Depth; on dark, a lighter surface and a hairline
 - Radial washes, blurred blobs, orbs, grids and glowing lines behind content, with no reason in the product's world → remove. Whether a field may stay is decided by the moment tree in SKILL.md
 - Dark with neon accents, picked to look premium → light or dark by where the product is used
 - Neon or high-contrast coloured borders → a hairline at 6 to 10% opacity
 - A coloured bar down the left edge of cards and callouts → remove; the words or one icon say what kind it is
 - Many near-identical tints of one hue for text, like five lavenders → three text roles from one neutral ramp
-- Neutrals from two families on one screen, like slate text, a zinc border or a blue-grey button on a warm stone or cream card → every neutral from the one ramp, all tinted the same way
 - Every element highlighted, so nothing stands out → one accent used once or twice per screen
 - Glass cards with a white inner highlight and a coloured shadow, or frosted glass over a flat background → a plain raised surface, unless something worth seeing sits behind it
 

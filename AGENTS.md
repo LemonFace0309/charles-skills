@@ -54,10 +54,15 @@ Instagram DM on their phone, looking for one skill, so the READMEs come first an
   don't: adapt what it needs into its own `references/`, in its own words, and credit the source in its README. A
   sibling here can be a hand-off or an optional extra with a working fallback, never the only source of a rule or value
   the skill needs. `scripts/check.mjs` fails a skill that names one of those outside skills.
-- Credit lives only in a README's Credits: who each idea came from, "my own ideas" for Charles' own, and at most one
-  line saying he talks about them in his reels. `SKILL.md` and `references/` never mention his reels or where a rule
+- Credit lives only in a README's Credits, as one line naming where the inspiration came from ("Inspiration from X
+  and Y"), never idea by idea (Charles, 3 Dec 2026), plus "my own ideas" for Charles' own and at most one line saying
+  he talks about them in his reels. `SKILL.md` and `references/` never mention his reels or where a rule
   came from, beyond a notice a licence requires, and a design skill's README shows the skill's own output, never
   pictures reused from his reels (Charles, 2 Dec 2026).
+- On the design shelf a rule goes in the skill whose job it is: charles-unslop removes what AI-built UI gets wrong (a
+  new sign must show up in what a current model builds from a one-line prompt), charles-polish finishes a screen
+  that's already designed, and charles-design-principles holds the principles. A rule two of them need carries the
+  same values in both (Charles, 3 Dec 2026).
 - `scripts/copies.json` lists files that are copies of one source: the editing skills' `reel-spec.json`, which
   charles-claude-editing owns, and charles-polish's capture scripts, which come from charles-unreasonable-craft.
   Change the source, copy it across, and the check confirms they match.

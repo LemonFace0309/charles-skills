@@ -74,7 +74,8 @@ Absence is what gets noticed, so run all of these. If you're short on time, star
 | Alignment | At most 2–3 dominant vertical lines; icons on a center spine, text on a left edge | Stray lines are what "off" usually is |
 | Optical | Icon side of a button −2 to −3 px padding; play triangles 2 px toward the point; fix asymmetric icons in the SVG | Equal numbers often look unequal, so eyes win |
 | Radius | Inner = outer − padding; one radius family | Mismatched nesting is visible |
-| Borders | Transparent rings: `box-shadow: 0 0 0 1px rgb(0 0 0/.08)` | They adapt to any surface |
+| Borders | Transparent rings: `box-shadow: 0 0 0 1px rgb(0 0 0/.08)`; where translucent cells touch, one cell draws the shared edge | They adapt to any surface, and two 8% lines on one edge read as one 16% line |
+| Images | A 1px inner outline at 10%: `outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px`, white in dark mode | A light photo has no edge without it |
 | Style | One icon style, one material, one neutral temperature | The odd one out reads as a bug |
 | Color fit | Success and error marks are hues from the page's palette, or adjusted toward it. Real-world meanings stay (a delayed flight may be amber) | A stock green check on an ink page reads as borrowed |
 | Contrast | Body and labels ≥4.5:1, large text and icons ≥3:1, measured over the real background. Nothing people must read under 12 px at the viewing size | "Legible" isn't a judgment call |
@@ -82,19 +83,15 @@ Absence is what gets noticed, so run all of these. If you're short on time, star
 | Hover | A color or surface step on named properties, 150ms on `ease`, only inside `@media (hover: hover) and (pointer: fine)`, with no layout change. Anything that lifts or scales is a child under a parent that holds still | `transition: all` animates things you didn't choose; a tap fires hover and can leave it stuck; an element that moves itself slides off the cursor and flickers |
 | Focus | Never remove it. A 2px ring at 3:1 or more against the surface it sits on and against the unfocused state; neutral (a text-role color) when that passes, otherwise the color that reaches 3:1 | Keyboard users lose their place without it (WCAG 1.4.11 and 2.4.13 ask for 3:1). Brand-colored rings often clash, so neutral comes first, but a grey ring on grey is invisible |
 | Hit area | ≥44×44pt on iOS, ≥48×48dp on Android, ≥40×40px on desktop, via a pseudo-element; never overlapping; make whole surfaces the target | Small targets miss (Fitts's law), and each platform sets its own minimum |
-| Stacking | `isolation: isolate` or a fixed z-index scale | `9999` means nobody knows |
-| Fades | Fade overlapping things as one group (opacity on the parent, the children at 1), or give each an opaque, dimmed colour | Siblings faded one by one show through each other where they overlap |
-| Cross-fades | Two layers swapping in place: only the top one fades over an opaque bottom, or both sit on `plus-lighter` at a and 1 − a inside a parent with `isolation: isolate` and no background | Two plain fades at 50% cover only 75%, so the background shows through mid-swap |
-| Blends | `mix-blend-mode` only inside a parent with `isolation: isolate` | Otherwise it blends with whatever happens to be behind the component |
-| Shared edges | Where translucent cells meet, one cell owns the edge (`border-bottom` only, or `* + *` with a top border) | Two 8% lines on top of each other read as one 16% line |
-| Images | A 1px inner outline at 10%: `outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px`, white in dark mode | A light photo has no edge without it |
-| Scrims | Ease an overlay's stops (a smoothstep sampled into about 15 stops); fade content into the page with `mask-image`, not a coloured overlay | Straight stops leave a horizon line, and an overlay matches only one background |
+| Stacking | `isolation: isolate` (always, on a component that uses `mix-blend-mode`) or a fixed z-index scale | `9999` means nobody knows, and an unisolated blend mixes with whatever sits behind the component |
+| Fades | Overlapping things fade as one group (opacity on the parent) or each gets an opaque, dimmed colour. A swap in place fades only the top layer over an opaque bottom; if the bottom has see-through parts (an icon, a cut-out), both fade on `plus-lighter` at a and 1 − a, alone in an isolated wrapper with no background | Faded siblings show through each other, and two 50% fades cover only 75%, so the background shows mid-swap |
+| Scrims | Ease the stops (a smoothstep sampled into about 15); fade content into the page with `mask-image`, not a coloured overlay | Straight stops leave a horizon line, and an overlay matches only one background |
 | Decoration | `pointer-events: none`, `user-select: none` | It can't steal clicks |
 | First paint | The first frame shows the real state, never a default that flips once storage or data loads | Prevents flashes |
 | Forms | 16px inputs, real labels, `autocomplete`, Enter submits, errors keep what was typed | Don't punish; prevent |
 | Overlap | When one element grows into another, fade the neighbor out and back | Collisions look like bugs |
 
-Shadows, on light surfaces, are layered (several faint layers whose offset and blur double) and tinted toward the light. On dark surfaces depth comes from lighter raised surfaces, softer text and calmer accents; pure black with neon is inversion, not design.
+Shadows on light surfaces are stacks of black layers at 5%, each offset equal to its blur and double the last: `0 1px 1px` to `0 8px 8px` for a raised card or control, `0 2px 2px` to `0 32px 32px` for anything floating. One big blur reads as a smudge. On a coloured ground, tint them toward its hue. On dark surfaces depth comes from lighter raised surfaces, softer text and calmer accents; pure black with neon is inversion, not design.
 
 ## Motion
 

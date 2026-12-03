@@ -55,18 +55,12 @@ skill writes the prompt for you and leaves the slot empty.
   nothing playing on page load; the right-to-left rules are shorter; and I added the concept checks, the moment tree
   and the fields. I left out the story video and its scripts. Like the original, this skill is under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Emil Kowalski's unslop design skill ([aiforui.dev](https://aiforui.dev)), in my own words: delete first, one
-  gradient at most, one type decision, let the content set the layout, and fix the foreground when the background
-  feels empty.
-- Newer tells from Contra Labs' [Frontier Design Benchmark](https://contralabs.com/frontierdesign), Ayush Soni's
-  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898),
-  [Impeccable](https://impeccable.style), Anthropic's
-  [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and
+- My own ideas, with inspiration from Emil Kowalski's unslop design skill ([aiforui.dev](https://aiforui.dev)), Josh
+  Puckett's [Interface Craft](https://www.interfacecraft.dev), Nate Parrott on
+  [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE), Contra Labs'
+  [Frontier Design Benchmark](https://contralabs.com/frontierdesign), Ayush Soni's
+  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898), [Impeccable](https://impeccable.style),
+  Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and
   [Graphite's study](https://graphite.io/research/ai-tells-opus-5-5-update) of the words Claude overuses.
-- Layout before style, familiar layouts, and options you then remix, from Nate Parrott on
-  [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE).
-- One temperature for every neutral and shadows built from faint layers, from the Means & Methods lessons in Josh
-  Puckett's [Interface Craft](https://www.interfacecraft.dev), in my own words.
-- My own ideas.
 
 I talk about these in my reels on [Instagram](https://www.instagram.com/charles.unemployed/).
