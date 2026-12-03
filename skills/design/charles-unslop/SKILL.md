@@ -35,6 +35,7 @@ Removing the tells is half the job. A clean screen that could belong to any prod
 4. **Write the direction** (below). Show the audit and the direction and wait for an answer, because a wrong direction redoes everything. Skip the wait only if told to just do it.
 5. **Subtract** (below).
 6. **Run the passes in order.** Each one first fixes its signs from the audit, then applies its rules across the whole screen before the next starts. When nearly every line will change, plan every pass, then write the new screen in one go with all of them applied.
+   - In a codebase, write each change where the project defines it: a colour, size or radius in its tokens or theme, a fix to a control in its shared component. Never on this screen alone: every other screen built from the theme, now or later, would keep the stock value. Then render each screen the change reaches and name them in the report.
 7. **Run the final audit** on a fresh render. Anything that fails goes back to its pass.
 
 Keep the product. Features, real content and section order stay, and the product keeps its name, even one with AI in it. Never invent capabilities, or claims and facts about a real product; a new way of presenting something the product already does is design, not an invented feature. Placeholder content in a demo or mock may be replaced with specifics. Filler like "Powered by AI" or "Follow us for deals" isn't a feature, so it can go.
@@ -129,7 +130,7 @@ Words come first, because their length decides type size and layout. Layout come
 ### 7. Details
 - Nested corners are concentric: inner radius = outer radius − border − padding (12 − 1 − 4 = 7), so both arcs share one centre and the gap is even all the way round. The border counts because `border-radius` is measured on the outside edge.
 - With a big gap that sum reaches 0, a square corner inside a round one, so never go below half the outer radius (or the inner element's own radius, if smaller). As the gap keeps growing, ease back to its own radius, fully back once border + padding is twice the outer radius.
-- Control shape comes from the character, not the token table. Exact and technical: 2–6 px, thin fields. Soft and human: larger radii or full pills. Editorial: underlined fields, text buttons. Justify the shape in one sentence; a 12 px radius "because it's standard" fails.
+- Control shape comes from the character, not from the Radius table in tokens.md. Exact and technical: 2–6 px, thin fields. Soft and human: larger radii or full pills. Editorial: underlined fields, text buttons. Justify the shape in one sentence; a 12 px radius "because it's standard" fails.
 - Each surface gets one way of showing depth: a border, a shadow or a lighter step. Stacking two makes a card heavier, not clearer.
 - Stat cards are numbers: a label, the figure and its change. An object belongs in one only when it's the thing the number counts, like a receipt beside paid revenue.
 - One main chart, the biggest thing on its screen, on a muted grid with muted labels and one accent. The type fits the data: a trend is a line, a comparison is bars, a share is one stacked bar, a single goal is a progress bar. A chart of placeholder noise gets data that says something.
