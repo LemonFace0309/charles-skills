@@ -29,7 +29,7 @@ move it off an asset, and run again with --captions work/captions.json.
 
 usage (from a video's edit folder):
   python3 <skill>/scripts/captions.py <video> <out.mp4> [--work work] [--words FILE | --captions FILE]
-      [--keyword WORD] [--censor word=replacement ...] [--hook "text" [--hook-until S] [--hook-y Y]] [--y 1380]
+      [--keyword WORD] [--censor word=replacement ...] [--hook "text" [--hook-until S] [--hook-y Y] [--hook-size 80]] [--y 1380]
       [--size 1080x1920|2160x3840] [--font PATH] [--preview]
 <video> is the edit with everything else on it (the cut, or the reel with its overlays and mix); its sound is kept, as
 AAC 256k (AAC is copied). The export is H.264, CRF 20 at 1080x1920 and CRF 16 at 2160x3840, where the footage is scaled
@@ -476,7 +476,7 @@ def fit_hook(lines, face, max_w, say):
         caps_alone = any(len(ln.split()) == 1 and sum(c.isalpha() for c in ln) >= 2 and ln == ln.upper() for ln in lines)
         if not caps_alone and wrap_hook(" ".join(lines), face, max_w, 2)[0]:
             say("  note: three hook lines with no CAPS word on a line of its own; SKILL.md keeps a hook to two")
-    size = 72
+    size = HOOK_SIZES[0]
     while size > 48 and any(face(size).getlength(ln) + 2 * HOOK_PAD > max_w for ln in lines):
         size -= 2
     return lines, size
@@ -595,11 +595,15 @@ def main():
     ap.add_argument("--hook", help='the hook title; "|" breaks a line by hand')
     ap.add_argument("--hook-until", type=float, help="when the hook goes (s); default the end of his first sentence")
     ap.add_argument("--hook-y", type=float, help="centre the hook on this y (a split screen's seam); default its top at y 240")
+    ap.add_argument("--hook-size", type=int, default=72,
+                    help="the hook's largest size in px (default 72; 80 when no list sits under it: SKILL.md, Hook Title)")
     ap.add_argument("--y", type=float, default=CAPTION_Y, help=f"the captions' centre y (default {CAPTION_Y})")
     ap.add_argument("--size", default="1080x1920", choices=["1080x1920", "2160x3840"])
     ap.add_argument("--font", help="a bold font file to use instead of Helvetica Neue")
     ap.add_argument("--preview", action="store_true", help="write the captions and overlay stills, skip the encode")
     a = ap.parse_args()
+    global HOOK_SIZES
+    HOOK_SIZES = (a.hook_size,) + tuple(v for v in HOOK_SIZES if v < a.hook_size)
 
     say = print
     extra = []

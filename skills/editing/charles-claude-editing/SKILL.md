@@ -104,7 +104,8 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Every caption checked against what I said: names, numbers, the comment keyword (caps, quotes, yellow), blocked words censored. Labels and cards say what I said, not the script
 * No caption under the platform's header, the username and caption zone, or the button column. A graphic or overlay that overflows into them still has a good chunk of itself (half or more) in the safe area, with the part that carries its point in that half. And no caption over my face unless it's blurred
 * Something new on screen every 2-3 s, and nothing still for more than 3 s unless I'm reading it out or it's the payoff
-* Every sound effect lands on the frame its event happens
+* The reel has sound effects, and every one lands on the frame its event happens
+* No credit on screen; the sign-off and each next-item intro on my face; the export ends on my last word's tail, with nothing muted or frozen after it
 * The mix: my voice at -16 LUFS while I speak, the music 8-9 dB under it, -14 LUFS integrated
 * The export's size, codec and bitrate (Export)
 * A reel with a comment ask has its cut without it too (Export): it ends on my last other line, whole, with no frame or caption of the ask, and the music ends cleanly
@@ -139,11 +140,11 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * End each clip within 2 frames at 30 fps (0.07 s) of my voice stopping, with the whole last word kept, trailing "s" or "t" included
 * If I start to relax before then, end on the frame before it starts. If it starts before the word is over, cut the picture there and start the next clip's picture that many frames early, so the rest of the word plays over it (an L-cut, `"lcut"` in cuts.json, up to 4 frames). If it starts any earlier, or during the reel's last word (there's no next clip for it to play over), use an earlier clean take of the line or cover it with B-roll. Never clip a word to hide a movement
 * Never a J-cut (holding frames of me after my sound, or starting my picture late): held frames read as me pausing. When my hand swings into the frame at a line's edge, paint it out of those frames instead
-* Never keep a frame of me glancing at my notes: end the clip before the glance, or cover it. In a list reel, leave a short beat of about 0.27 s after each item, while I'm still on the lens, so viewers can take in what I just said (0.4 s was too long). I glance at my notes 0.2-0.6 s after an item, so the beat ends before the glance starts, even when that makes it shorter. It's the one join allowed more than 0.1 s, so check_cut.py flags it; say so when you show me
+* Never keep a frame of me glancing at my notes: end the clip before the glance, or cover it. In a list of bare names (each item said with nothing explaining it after), leave a short beat of about 0.27 s after each item, while I'm still on the lens, so viewers can take in what I just said (0.4 s was too long). Where a line explains its item, it gets no beat: the join keeps the 0.1 s below. Why: "The 0.27 gap is mostly for lists where I'm not doing an explanation afterwards". I glance at my notes 0.2-0.6 s after an item, so the beat ends before the glance starts, even when that makes it shorter. It's the one join allowed more than 0.1 s, so check_cut.py flags it; say so when you show me
 * Start each clip 1 frame before I speak. If I'm still settling into place there, use an earlier clean take of the line or cover those frames with B-roll
 * So a join keeps at most 0.1 s of silence, measured from my sound, with no breaths, clicks or lip smacks: a breath or a pause before my first word shows me getting ready. A beat I hold mid-line while still looking at the lens (ex: before a punchline) is delivery, not dead space, so keep it
 * My delivery is breathy, and breaths hide where the tools don't look: merged into a line's stretch of sound, at a line's start where the transcriber put my first word on the breath, and between two sentences inside one line. Read every line's start, and every pause inside a line, on the sound: a breath is a broadband hiss with no harmonics. One at a line's start goes into `avoid` with the in moved onto my word. A line with a breath between two sentences becomes two phrases, the breath in `avoid`, and that join keeps the same 0.1 s. Why: check_cut.py only counts a breath at a join, so one inside a line passes it
-* The reel's last clip can run up to 0.15 s after my last word, as long as I haven't started to relax
+* The reel's last clip can run up to 0.15 s after my last word, as long as I haven't started to relax, and the export ends there, on my last word's tail: no footage past the cut, no frozen or muted frames, the music ending with it. Prove it on the export: its duration against my last word's end, and its last second's frames. Why: "I start mouthing some words without audio": footage past my last word shows me talking with no sound
 * These limits are tight enough to clip a word, which is what check_cut.py is for. It reads every band against my own line, because a final "s", "t" or "f" is quiet below 3 kHz and a broadband loudness test calls it silence
 * Before you show me a cut, look at the frames on both sides of every join and the reel's last frames (check_joins.py draws them). Redo any join where I visibly start to relax, and never open the reel on a blink: hold the first open-eyed frame over those frames, the sound untouched
 
@@ -152,6 +153,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 
 * No hook title unless I explicitly ask for one
 * When I do: Helvetica Neue Bold near the top of the video, black text on a white background with rounded borders, inside the 60 px side margins and below the platform's header. Make it look like TikTok's native text with a background: each line is wrapped individually, so the background bends where a shorter line meets a longer one (reelkit's `make_hook`, or `captions.py --hook`)
+* Its size: 72 px when a list sits on screen under it, so the two don't compete. With no list under it, a step bigger and bolder: 80 px (`captions.py --hook-size 80`, or reelkit's `hook_size` with the lines given), and a title the plan or playbook sets in Medium (a list format's 56 px) becomes Bold at 62 px. It stays native: the same font and white boxes, never an outline, shadow, gradient or a heavier face. Why: "make the text hook slightly bigger and bolder (if I don't have a list beneath them). But keep the native "I edited this on tiktok/ig" kind of feel"
 * Where two lines meet, their backgrounds join into one shape. Only the outside corners are rounded, never a corner poking into the join: that reads as boxes that didn't merge
 * Two lines max. Three is fine when the hook won't fit in two at full size, or when a CAPS word gets its own line
 * Usually keep it up for 3-5 s (my first sentence). It can stay longer as long as there's no overlay or B-roll that should replace it
@@ -170,6 +172,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * Censor any words that TikTok may block the video for, in the captions and the hook (ex: say s*****e instead of suicide)
 * Caption the comment keyword (the word I ask viewers to comment) in caps, inside quotes, with the word and its quotes in yellow (#FFD60A) and the usual black outline: Comment “SCREENSHOTS”. It's the one word viewers have to type, so it shouldn't blend in with the words around it. In the hook, write it in caps and quotes in the hook's own black (reelkit's `keywords`, or `captions.py --keyword`)
 * Words on screen that aren't captions (a label, a tab, a chip, a subtitle) are clear to someone who's never heard the term, fit on one line, and add something my words don't: why it matters, where to use it, or what happens otherwise. Never a definition of what I just said. A chip names what the viewer sees (a brush moving is a "Brush stroke", not "Motion blur"), and never the library or tool behind it
+* No credit on screen: never "IB", "via", "by @…" or a source line on a page, card, chip or overlay. Credits go in the caption. Why: "remove the IB in the motion blur overlay (never show that)"
 
 
 # Image/Video Overlays
@@ -185,7 +188,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * When assets overlap, none covers what another is there to show (a face, the product, the words)
 * Don't blur anything more than it needs, and show assets whole. Don't crop one so part of it gets cut off (ex: the side of a phone screen)
 * Never leave black bars around an asset. If it doesn't fill its space (ex: a web page with side margins, a screenshot on a black background), fill the edges with a blur of that same page or asset, or something else related. It's more aesthetic
-* Show a capture in the frame people know it from, at its real shape: a website clip in a plain browser window at 16:9 (a laptop's screen), an app in a phone. Why: a bare clip of a page reads as a random pasted-on photo
+* Show a capture in the frame people know it from, at its real shape: a landing page or website clip in a desktop browser window at 16:9 (a laptop's screen) with its tabs, a portrait page recording in a phone browser's frame, an app in a phone. The browser top is the real kind: the site's favicon and name on the active tab, one or two quiet tabs beside it, a new-tab plus, window controls and a slim address bar with its domain, tab titles at least 20 px tall, square outer corners, nothing glossy (the repository's browser-frame script when it has one). An app may be a web mock of its screen in a phone frame when that's easier than a simulator. Why: a bare clip of a page reads as a random pasted-on photo ("please show fake browser tabs at the top of these landing pages so it looks like it's on a browser")
 * You can also place me in front of an image, with an AI cutout of my body in the foreground covering part of it. It adds depth. Only do it when nothing relevant gets covered
 * Size images like Instagram stickers rather than full-width slides, so I stay on screen. Tweets, screen recordings and code are the exception, they need to be big enough to read, and so is anything whose detail is the point (a demo, an effect, a before/after): as big as it needs to read on a phone
 * If given assets, crop/highlight/adjust them to keep only the relevant parts. Feel free to chop them up to make them more engaging
@@ -198,6 +201,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
    * Make sure it's accurate to what I'm talking about (ex: the current Mac mini, not an older model)
 * Web pages: dark mode, starting at the visual part, not the intro text. Keep the content inside the 60 px side margins. Light mode pages w/ text running into the screen edge look ugly
 * A screen recording of a tutorial is motion design over real captures of the UI: one continuous camera move, typing rebuilt so it reads, a cursor with rings on its clicks, menus opened from what was tapped. A raw low-frame-rate capture looks broken on a phone
+* Record every page or app demo frame-stepped at 60 fps: the page's clock (its animations, video and timers) advanced exactly 1/60 s per captured frame, never a real-time screen grab. Prove it: log the page's clock at each capture (every step 1/60 s, none repeated or skipped) and check the file's frame count is its length x 60. Why: "The screen recording is also really laggy"; a real-time grab repeats and drops frames whenever the page is slow to draw. An effect its site already publishes as a video is that video, downloaded, never a recording of our own copy
 * A flashed example clip (a generated video, a demo) opens on its peak, the impact or the leap, never the run-up. Generated clips climax late, so play the slice that holds the peak, at 1x-2x
 * A mini gameplay clip (Subway Surfers style) sits small in open background at my face's height, beside the list, never under the captions. Check every frame against my face, and shrink it rather than move it from line to line
 * For big claims, show the source (official release, headline) with the words I'm saying highlighted
@@ -234,6 +238,7 @@ What does the viewer get from this asset?
 
 * My face is what keeps people watching, so a layout that takes it away (an overlay with blur, a new screen) has to earn the time:
    * Cut back to me within ~2 s, unless it's words I'm reading out or the payoff itself
+   * The sign-off and every line that introduces the next item ("Next up", "This one", "And last") are on my face, unblurred: the last item's demo, its blurred backdrop or a still of it comes off as that line starts, and the next item comes in on its name. A payoff gets at most ~1 s of silence after I finish talking about it. Why: "When I say "Next up", etc ... cut to my face. Don't linger on the product demo bg motion blur", and "When I say happy designing, it should be my face too (not the blurred overlay)"
    * Never hold text over my face that isn't interesting to read. A long list gets 1-2 s with a scroll, or goes in a regular overlay that leaves my face on screen, zoomed in to the 3-6 lines that matter
    * A regular overlay that leaves my face on screen follows the tree above
 * Keep most stills moving. A still that sits dead for 2-3 s is where people swipe, and a move gives the eye somewhere to go:
@@ -274,10 +279,11 @@ What does the viewer get from this asset?
 
 # Sound Effects
 
-* Only on moments that earn one, and only on something you can see happen on that frame: a camera shutter when a screenshot appears, a pointer click on a highlight or tap, a soft whoosh on a big transition. A sound with nothing visible causing it reads as a mistake. Bias towards premium and clean sounds like these. Get them from free online sources or the clean ones in my folder (`assets/sound-effects/` in the repository: ding, discord ping, apple pay, metallic riser)
+* Every edit gets them: a reel with none is unfinished. Put them on its biggest visible changes, and only on something you can see happen on that frame: a camera shutter when a screenshot appears, a pointer click on a highlight or tap, a soft pop as a card lands, a soft whoosh on a big transition. A sound with nothing visible causing it reads as a mistake. Premium and clean, never tacky: soft, short and mid-range, with a high shimmer used rarely. Why: "Continue to add high craft/non tacky sfx to these videos. I feel like we kind of stopped doing that. I like the sfx"
+* Take them from the repository's UI kit first, `assets/sound-effects/ui/` (whooshes, a swoosh, a click, a tap, a pop, a tick, a riser, a shimmer, a shutter, each with its hit time in its README), then the clean ones in `assets/sound-effects/` (ding, discord ping, apple pay, metallic riser). Without the repository, use free sources whose licence allows it
 * Check that each sound's hit lands on its frame. A sound file that opens with silence lands late by that much: trim the silence, or place the file by its hit, not its start
 * Meme sounds from my folder (ex: vine boom, Cinema Sins dun) at most once per video, and only on a punchline
-* No more than ~6 per minute. Too much and it gets annoying, but adding them in a timely and tasteful way improves the quality of the video
+* No more than ~6 per minute: more gets annoying
 * Keep them at or under my voice level
 
 
@@ -303,6 +309,7 @@ What does the viewer get from this asset?
    * Everything before the ask stays frame for frame the same, so both cuts are one reel
    * Write the caption without the ask's line to `edit/caption-no-cta.txt`, beside `edit/caption.txt`. Every other line stays word for word, apart from a credit's @ (below)
    * Only the Instagram cut goes to Photos. A reel with no comment ask has one cut and one caption, unless a credit's @ changes between platforms: then `edit/caption-no-cta.txt` is the same caption with that change
+* When I leave the ask out of my take, the reel has none, even when the plan had one: no ask card, no keyword line in the caption, and it ends on the last item's beat with no held stare. Why: "I purposely left out the cta. Just end after checkbox check and cut immediately (no awkward paused stare)"
 * In every caption, a credit keeps its @ only where that handle exists on the platform the caption goes to; anywhere else it's the person's name. `edit/caption-no-cta.txt` goes to TikTok, YouTube and Facebook alike, so an @ stays in it only when the handle is on all three. Why: an @ that isn't on the platform reads as an account there
 
 
