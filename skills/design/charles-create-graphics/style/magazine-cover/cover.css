@@ -1,0 +1,64 @@
+/* Magazine cover: the parts every cover shares. Sizes are CSS px on a 1080 x 1440 sheet with 54 px margins.
+   Faces come from the kit: <html data-fonts="archivo bodoni-moda jetbrains-mono">. The masthead is fitted by
+   /kit/lib/fit.js. The portrait and its backdrop mask are prepared at the sheet's own shape (portrait.py), so both
+   fill the sheet and line up with no offsets. */
+:root {
+  --hot: #ff2a8d;                 /* the cover's one colour: hot magenta. Violet is #7a45ff, for a whole issue of its own */
+  --ink: #0c0c0d;
+  --paper: #f3f2ef;
+  --m: 54px;                      /* the one margin */
+}
+print-canvas { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-synthesis: none; }
+print-canvas * { box-sizing: border-box; }
+
+/* ---- the photograph and what goes behind the head ---- */
+.portrait { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* Anything BEHIND the head sits in a .behind, which shows only where the backdrop is (--backdrop: the mask portrait.py
+   writes from the matte). Plain .behind multiplies, so the backdrop's shading and the flash's shadow stay on a wall
+   or under a black masthead. */
+.behind { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask: var(--backdrop) 0 0 / 100% 100% no-repeat; mask: var(--backdrop) 0 0 / 100% 100% no-repeat; }
+/* .over lays flat colour: a masthead in the colour or in white. Multiplied, a shadow that crosses the word darkens
+   single letters, and one maroon letter in a magenta word reads as a mistake. */
+.behind.over { mix-blend-mode: normal; }
+/* .lift screens the colour back over a wall it was multiplied onto, so the wall is the same colour as a flat masthead
+   and not a darker one where the backdrop is grey */
+.behind.lift { mix-blend-mode: screen; opacity: 0.42; }
+/* .paper lights a pale paper backdrop to white and keeps the flash's shadow: colour-dodge with a grey .fill
+   (--c:#333 multiplies the wall's values by 1.25) */
+.behind.paper { mix-blend-mode: color-dodge; }
+/* the colour over the whole backdrop, inside a .behind: <div class="behind"><div class="fill"></div></div> */
+.fill { position: absolute; inset: 0; background: var(--c, var(--hot)); }
+/* a split tone: a band of the colour over the photograph itself, multiplied for the lights; follow it with the same
+   box as .lift, screened a little for the darks. Its edge runs sheet edge to sheet edge and never through an eye. */
+.tint { position: absolute; background: var(--c, var(--hot)); mix-blend-mode: multiply; }
+.tint + .lift { position: absolute; background: var(--c, var(--hot)); mix-blend-mode: screen; opacity: 0.42; }
+/* a dark veil down from the top edge, for a white masthead where hair gives way to a pale backdrop */
+.scrim { position: absolute; left: 0; top: 0; width: 100%; height: 340px; background: linear-gradient(to bottom, rgba(12, 12, 13, 0.78), rgba(12, 12, 13, 0.5) 55%, rgba(12, 12, 13, 0)); }
+/* a dark wash up from the foot, over dark cloth only, so white fine print stays clear of its shine. Set its width and
+   height where it is used. */
+.wash { position: absolute; left: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); -webkit-mask-image: linear-gradient(to right, #000 70%, transparent); mask-image: linear-gradient(to right, #000 70%, transparent); }
+
+/* ---- type ---- */
+/* the masthead: the heaviest, narrowest grotesk, fitted to both margins:
+   <span class="fit mast" data-x="54" data-w="972" data-y="54" data-track="-0.01">Title</span> */
+.mast { font-family: "Archivo"; font-stretch: 62.5%; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+/* the cover star's name: a didone in italics. An italic capital hangs a few px left of its box: start a J, T or V
+   6 px left of the margin so its stem sits on it */
+.star { position: absolute; font-family: "Bodoni Moda"; font-weight: 500; font-style: italic; font-size: 120px; line-height: 1; white-space: nowrap; letter-spacing: -0.01em; }
+/* the name in the masthead's family instead, for the alternate whose cover line is a quote */
+.star.grot { font-family: "Archivo"; font-stretch: 62.5%; font-weight: 900; font-style: normal; font-size: 150px; text-transform: uppercase; line-height: 0.86; letter-spacing: 0.005em; }
+/* a cover line: bold caps, 38 px. Smaller lines are grey texture on a phone */
+.line { position: absolute; font-family: "Archivo"; font-stretch: 100%; font-weight: 800; font-size: 38px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.08; white-space: nowrap; }
+.line .hang { position: absolute; left: 100%; }    /* a closing quotation mark hangs outside the measure */
+/* the issue line: its number in caps, then the season and the price in mono under it */
+.issue { position: absolute; font-family: "Archivo"; font-stretch: 100%; font-weight: 800; font-size: 34px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+.fine { position: absolute; font-family: "JetBrains Mono"; font-weight: 500; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.6; white-space: nowrap; }
+.r { text-align: right; }
+/* tracking adds a space after the last letter too: pull right-set lines out by it, so their ink ends on the margin */
+.line.r { margin-right: -0.02em; } .issue.r { margin-right: -0.04em; } .fine.r { margin-right: -0.08em; } .star.grot.r { margin-right: -0.005em; }
+.wh { color: #fff; }
+.hot { color: var(--hot); }
+
+/* ---- the barcode: a white box on the margin, with the kit's EAN-13 in it:
+   <div class="barbox"><print-barcode kind="ean13" value="977..." addon="07" h="58" bar="1.25"></print-barcode></div> */
+.barbox { position: absolute; width: 196px; height: 96px; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; }

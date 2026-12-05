@@ -1,7 +1,8 @@
 # Five looks a fusion borrows
 
-The five looks with a reference of their own (botanical, space age, Japanese Swiss, neo-Swiss, sports
-micrographics) are read from those pages. The five below are asked for in fusions and have no page yet. Each card is
+The looks with a reference of their own (every row of SKILL.md's Look table) are read from those pages; fusion.md,
+"What each look gives", says which part a fusion takes from each. The five below are asked for in fusions and have
+no page yet. Each card is
 what a fusion needs from the look and nothing more: what makes it readable in half a second, where its pictures
 are, how it sits on a sheet, its faces, and what failed. Read the card for each side of your fusion, then go back to
 [fusion.md](fusion.md). A look that has since gained a reference of its own in this folder outranks its card here:
@@ -94,6 +95,9 @@ Reticles, brackets, tick scales and small capitals: what people call HUD graphic
 
 Failed: the stock set (barcode, hazard stripes, wireframe globe, weather icons, "SYSTEMS INTEGRATION PROTOCOL"):
 "a techwear overlay kit". A bracket round something that is not what its label says ("HELD SHARP" on a soft head).
+
+This card is the layer of marks alone, laid on another look's picture. When the machine itself is the picture, the
+look is hard tech and its own page is read instead.
 
 ## Recording a picture the kit cannot fetch
 

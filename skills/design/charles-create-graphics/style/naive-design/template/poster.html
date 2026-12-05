@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-fonts="bricolage" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="naive.css">
+<style>
+  /* The sheet is 1240 x 1754. The drawing, title included, is pic/art.png (art.py, run through hand.py); this page
+     only lays it on the sheet and sets the printed facts over it, ONE way (naive-design.md, step 7): a corner block,
+     a head row, or a label whose box is the paper label's in art.py, halved. */
+</style>
+</head>
+<body>
+<print-canvas w="1240" h="1754" ground="#f2e8d2" ground-texture="flat">
+  <img class="art" src="pic/art.png" alt="">
+
+  <!-- THE FACTS, set ONE way. A corner block: -->
+  <div class="print block tl ink-clean">
+    <div class="mark">Who<br>it is</div>
+    <p class="act">When</p>
+    <p>What happens, in one line.<br>Where. What it costs.</p>
+  </div>
+
+  <!-- or a head row:
+  <div class="print head ink-clean">
+    <div class="mark">Who<br>it is</div>
+    <p class="act">When</p>
+    <p>What happens.<br>Where. What it costs.</p>
+  </div> -->
+
+  <!-- or a label, on the paper label cut in art.py (its box halved, its turn):
+  <div class="print label ink-clean" style="left:240px;top:1550px;width:760px;height:150px;transform:rotate(-1.6deg)">
+    <div class="mark">Who<br>it is</div>
+    <p><span class="act">When</span><br>Where. What it costs.</p>
+  </div> -->
+</print-canvas>
+</body>
+</html>

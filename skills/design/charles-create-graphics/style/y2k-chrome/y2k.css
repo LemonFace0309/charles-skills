@@ -1,0 +1,53 @@
+/* Y2K chrome: grounds, the chrome picture's shadows, and the look's small type. Load after /kit/lib/print.css.
+   The sheet is 1240 x 1754. Nothing here is paper or ink: the look is glossy, so type is plain colour, never .ink. */
+:root {
+  --ice: #eaf6ff;        /* type on electric blue */
+  --ice-dim: #9fd2ff;    /* a kicker on blue */
+  --indigo: #2b1a73;     /* type on holographic foil */
+  --lime: #c6f526;       /* type on black; the lime ground's middle */
+  --y2k-black: #0d0f0c;  /* type on lime; the black band */
+  --margin: 76px;
+}
+
+/* ---- grounds: one a sheet, as the first child of the canvas (class="fill ...") ---- */
+.ground-blue { background: radial-gradient(ellipse 80% 56% at 50% 47%, #3b7bff 0%, #1f4fe6 34%, #1233b8 60%, #0a1d78 84%, #06103f 100%); }
+.ground-lime { background: radial-gradient(ellipse 90% 60% at 46% 34%, #dcff5c 0%, #c6f526 45%, #a9da12 100%); }
+.ground-holo { background: #dcd6ee; }                       /* under <img class="fill" src="pic/holo.jpg"> from holo.py */
+.band-black { left: 0; right: 0; bottom: 0; background: var(--y2k-black); }   /* the lime sheet's foot: give it a top */
+.sheen { background: linear-gradient(176deg, rgba(255,255,255,0) 50%, rgba(190,230,255,0.16) 63%, rgba(255,255,255,0) 72%); }   /* blue only */
+
+/* ---- the chrome picture (kit/chrome.py), shown at half its pixel size ---- */
+img.chrome { filter: drop-shadow(0 24px 26px rgba(3, 10, 60, 0.55)); }                 /* on blue: a soft dark-blue shadow */
+img.chrome.on-holo { filter: drop-shadow(0 14px 16px rgba(60, 30, 120, 0.35)); }       /* on foil: a violet one */
+img.chrome.on-lime { filter: drop-shadow(14px 20px 0 rgba(13, 15, 12, 0.92)); }        /* on lime: a hard black offset */
+img.object { filter: drop-shadow(0 34px 40px rgba(70, 30, 140, 0.38)) drop-shadow(0 6px 8px rgba(70, 30, 140, 0.25)); }
+
+/* ---- type ---- */
+/* Tracking is --track on the element (never letter-spacing): .centre takes the same amount back off the right, so a
+   tracked line centres on its ink and not on the space after its last letter. */
+.label { --track: 0.2em; font-family: 'Michroma', sans-serif; text-transform: uppercase; letter-spacing: var(--track); line-height: 1.9; white-space: nowrap; }
+.kicker { --track: 0.26em; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: var(--track); white-space: nowrap; }
+.label.centre, .kicker.centre { left: 0; right: 0; text-align: center; margin-right: calc(-1 * var(--track)); }
+.techno { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; line-height: 1; white-space: nowrap; }
+.techno.centre { left: 0; right: 0; text-align: center; }
+.jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
+.on-blue { color: var(--ice); }
+.on-blue.glow { text-shadow: 0 0 18px rgba(170, 220, 255, 0.5); }                /* a glow only on light type on blue */
+.on-blue.dim { color: var(--ice-dim); }
+.on-holo { color: var(--indigo); }
+.on-lime { color: var(--y2k-black); }
+.on-black { color: var(--lime); }
+
+/* a hairline that fades out at both ends (under a date on blue) */
+.fade-rule { height: 2px; background: linear-gradient(90deg, rgba(255,255,255,0), #d8efff, rgba(255,255,255,0)); }
+
+/* ---- pictograms: a 100-unit square drawn for one feature of the subject, with its one-word label under it ----
+   <svg class="picto" viewBox="0 0 100 100"><path d="..."/></svg>            an outlined box, the drawing in the line colour
+   <svg class="picto solid" viewBox="0 0 100 100"><path d="..."/></svg>      a filled box, the drawing knocked out of it */
+svg.picto { width: 118px; height: 118px; color: var(--lime); background: none; box-shadow: inset 0 0 0 6px currentColor; }
+svg.picto path, svg.picto circle, svg.picto rect { fill: none; stroke: currentColor; stroke-width: 8; }
+svg.picto .f { fill: currentColor; stroke: none; }
+svg.picto.solid { background: currentColor; box-shadow: none; }
+svg.picto.solid path, svg.picto.solid circle, svg.picto.solid rect { stroke: var(--y2k-black); }
+svg.picto.solid .f { fill: var(--y2k-black); }
+.picto-label { width: 118px; text-align: center; font-family: 'Michroma', sans-serif; font-size: 21px; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }   /* the furniture floor: 1.7% of the sheet's width */

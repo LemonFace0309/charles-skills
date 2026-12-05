@@ -77,7 +77,7 @@ async function browser() {
 
 /* ---- fonts ---- */
 const FONTS = readJSON(path.join(KIT, 'fonts.json'));
-const LATIN = Object.keys(FONTS.faces).filter((k) => !/jp|mincho/.test(k));
+const LATIN = Object.keys(FONTS.faces).filter((k) => !/jp|mincho/.test(k) && !FONTS.faces[k].ask);   // a face marked "ask" loads only when data-fonts names it
 async function fetchTo(url, dest) {
   const r = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
@@ -196,7 +196,7 @@ function cmdNew(a) {
       });
   }
   fs.writeFileSync(dest, html);
-  console.log(`made ${dest}\nnext: candidates into ${path.join(dir, 'work')}/, the plate you keep into ${path.join(dir, 'pic')}/ (source get writes pic/sources.json beside it), edit piece.html, then: node ${path.relative(process.cwd(), path.join(KIT, 'print.mjs'))} render ${dir}`);
+  console.log(`made ${dest}\nnext: a found picture's candidates go into ${path.join(dir, 'work')}/ and the one you keep into ${path.join(dir, 'pic')}/ (source get writes pic/sources.json beside it); a look with its own template copies it over piece.html. Edit piece.html, then: node ${path.relative(process.cwd(), path.join(KIT, 'print.mjs'))} render ${dir}`);
 }
 
 /* ---- render ---- */

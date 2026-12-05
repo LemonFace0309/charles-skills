@@ -6,8 +6,8 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps that look printed: a real plate or photograph, live type, true words, and foil when
-you want it.
+Posters and postage stamps in fifteen looks, from a botanical plate to Y2K chrome: real pictures, live type, true
+words, and foil when you want it.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-create-graphics
@@ -18,20 +18,42 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look: botanical plates, space age, Japanese Swiss,
-  neo-Swiss or sports micrographics. Ask for two styles in one poster and it fuses them at the one thing they share
+- Reads your request, or a reference image, and picks one look of the fifteen below. Name a look and you get that
+  look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
-  or a cluster, with real perforations
+  or a cluster, with real perforations, in the botanical, Japanese Swiss and neo-Swiss looks
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
-  Library) and credits it. The one exception is a sports photograph nobody may use: then it generates one and
-  tells you
+  Library) and credits it, or uses yours. It generates a picture only where nothing real can be used (a sports
+  photograph, a machine nobody has photographed, a face for a cover when you have no portrait), and tells you
+- Puts your own facts on the sheet and never invents a date, a place or a price. With no subject of yours, it says
+  the piece is fiction
 - Sets every word as live type, and fills the small type with facts you can check: the species in the crop, the
   hour the sun rises, the negative number
 - Lays a finish through the artwork's own shapes when you ask: holographic, gold, silver or copper foil, liquid
   chrome, frosted glass, a prism, a blind emboss
 - Renders at 2x with a phone-size copy, and can write a poster's build step by step for a tutorial
+
+## The looks
+
+| Look | What you get |
+| --- | --- |
+| Botanical | A real 16th- to 19th-century plate, cropped hard, with true words in the plate's own period face |
+| Space age | One of NASA's own photographs in grain on black or bone paper, with one second ink taken from the subject |
+| Japanese Swiss | A red sun behind a real black-and-white photograph or ink painting, with true vertical Japanese |
+| Neo-Swiss | A real monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
+| Sports micrographics | An athlete on a slow shutter, one giant number, and small technical marks you can check |
+| Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
+| American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
+| Magazine cover | A black-and-white portrait with one hot colour, the masthead behind the head, and a barcode that scans |
+| Y2K chrome | Liquid or bevelled chrome type on electric blue, lime and black, or holographic foil |
+| Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
+| Naive design | A child's felt-pen, crayon and torn-paper drawing with a handwritten title, beside a few crisp facts |
+| Polka dots | Flat round dots over a face, packed into a number, or ringed round tilted type |
+| Cross-stitch | A motif from a real old pattern book and a stitched title, every mark an X of thread |
+| Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass |
+| Airbrush | A painted object or glow, a hard edge against soft spray, over a tidy grid of small type |
 
 ## Examples
 
@@ -91,16 +113,21 @@ field. A blind critic ranked them first and second of eight posters and stamps.
 /charles-create-graphics a holographic foil stamp of a stag beetle from an old engraving
 /charles-create-graphics a sports poster of a track cyclist with micrographics and one big number
 /charles-create-graphics a poster that fuses a Japanese woodblock print with Swiss design
+/charles-create-graphics a Y2K chrome poster for our New Year's Eve party at the boathouse, doors at 9
+/charles-create-graphics a naive design poster for the school dog show on 14 June
+/charles-create-graphics a magazine cover of my friend Mira for her birthday, here's her photo ./mira.jpg
+/charles-create-graphics an American dynamism poster for our machine shop's open house
 /charles-create-graphics which look is this? ./reference.jpg
 ```
 
 ## Needs
 
-Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow for
-the contact sheets of search results, and NumPy for the botanical, space age, Japanese Swiss, sports and fusion
-tools. A fusion's figure cut-out and the registration for its reveal run with [uv](https://docs.astral.sh/uv/), which
-fetches what they need. Pictures, fonts and the study
-references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs.
+Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow and
+NumPy for the looks' picture tools. The tools that need more (a cut-out, chrome type, the naive design hand, the
+stitches, the airbrush) run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts
+and the study references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public
+APIs. A machine, a face or a cover portrait you have no picture of needs an image model in your agent, or a picture
+from you.
 
 ## Pairs with
 
@@ -108,8 +135,9 @@ references are free and download as you go; the Japanese checks call Wikipedia's
 
 ## Credits
 
-The bar it's held to is Alex Socoloff's posters and stamps ([produx.design](https://produx.design)). It takes the
-art direction, never his pictures or words.
+Inspiration from Alex Socoloff ([produx.design](https://produx.design)), whose posters and stamps are the bar it's
+held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso and Nick Vinny, plus my own ideas. It takes
+the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's
 photograph of Sakurajima, 2026 (both CC0, Wikimedia Commons). Jet Lowe's "View looking E at Manhattan Tower with

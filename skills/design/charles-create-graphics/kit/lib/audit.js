@@ -218,7 +218,7 @@
       const st = texts.find((t) => Math.round(t.size * 2) / 2 === small), mc = document.createElement('canvas').getContext('2d');
       mc.font = `${st.cs.fontStyle} ${st.cs.fontWeight} 100px ${st.cs.fontFamily}`;
       const capRatio = (mc.measureText('H').actualBoundingBoxAscent || 68) / 100, cap = small * capRatio;
-      out.push(`check: type: ${sizes.length} sizes from ${small}px to ${big}px (largest is ${(big / small).toFixed(1)}x the smallest; the smallest has a cap height of ${cap.toFixed(1)}px = ${((100 * cap) / W).toFixed(2)}% of the canvas width), ${fams.length} families (${fams.join(', ')}), ${words} words`);
+      out.push(`check: type: ${sizes.length} sizes from ${small}px to ${big}px (largest is ${(big / small).toFixed(1)}x the smallest; the smallest is ${((100 * small) / W).toFixed(2)}% of the canvas width as a font size, and its cap height is ${cap.toFixed(1)}px = ${((100 * cap) / W).toFixed(2)}%), ${fams.length} families (${fams.join(', ')}), ${words} words`);
       const floor = stamps.some(isSheet) ? 0.0066 : 0.0075;
       if (stamps.length && cap < W * floor) out.push(`PROBLEM the smallest type has a cap height of ${cap.toFixed(1)}px (${((100 * cap) / W).toFixed(2)}% of the canvas width). On a single stamp nothing goes under 0.75% (12 to 13 px, by face); in a set's cell under 0.66% (11 px). Judges called smaller type unreadable on a phone in four rounds: cut the line rather than shrink it.`);
       if (poster && cap < W * 0.012) out.push(`PROBLEM on a poster the smallest type has a cap height of ${cap.toFixed(1)}px (${((100 * cap) / W).toFixed(2)}% of the width): under 1.2% a phone shows it as a grey bar. Facts and credits sit at 1.3 to 2.2% (poster.md, "Type sizes").`);
@@ -226,20 +226,35 @@
       if (sizes.length > 6) out.push(poster ? `PROBLEM ${sizes.length} type sizes. Three or four on a poster, never more than five (poster.md, "Type sizes"); merge the near-duplicates.` : `PROBLEM ${sizes.length} type sizes. Six at most on a stamp (title, value, its raised mark, small capitals, imprint, one italic); merge the near-duplicates.`);
       for (const f of fams) {
         if (/^(inter|instrument serif)$/i.test(f)) out.push(`PROBLEM "${f}" is banned in this family of skills. Use a face from fonts.json.`);
-        if (!document.fonts.check(`16px "${f}"`)) out.push(`PROBLEM the face "${f}" is not loaded: the text is falling back to a system font. Add it to data-fonts on <html>, or fix the family name.`);
+        // a family set only in its italic has no upright face loaded: either style counts
+        if (!document.fonts.check(`16px "${f}"`) && !document.fonts.check(`italic 16px "${f}"`)) out.push(`PROBLEM the face "${f}" is not loaded: the text is falling back to a system font. Add it to data-fonts on <html>, or fix the family name.`);
       }
       // text that leaves its paper or the canvas
       for (const t of texts) {
         const host = t.el.closest('print-cell') || t.el.closest('print-stamp') || canvas, hb = host.getBoundingClientRect();
         const inset = host === canvas ? 0 : 6;
+        // a fitted line (lib/fit.js) is placed by its ink, and its line box is taller than that ink: only its sides are judged
+        const fitted = !!t.el.closest('.fit, .stack[data-w]');
         for (const r of t.rects) {
-          if (r.left < hb.left + inset - 0.5 || r.top < hb.top + inset - 0.5 || r.right > hb.right - inset + 0.5 || r.bottom > hb.bottom - inset + 0.5) { out.push(`PROBLEM text runs off its ${host === canvas ? 'canvas' : 'stamp'}: "${t.text.slice(0, 40)}"`); break; }
+          if (r.left < hb.left + inset - 0.5 || r.right > hb.right - inset + 0.5 || (!fitted && (r.top < hb.top + inset - 0.5 || r.bottom > hb.bottom - inset + 0.5))) { out.push(`PROBLEM text runs off its ${host === canvas ? 'canvas' : 'stamp'}: "${t.text.slice(0, 40)}"`); break; }
         }
         const col = t.cs.color.replace(/\s/g, '');
         if (col === 'rgb(0,0,0)' && !t.el.closest('[data-finish]')) out.push(`PROBLEM pure black type ("${t.text.slice(0, 30)}"): printed black is warm and a little grey. Use var(--ink).`);
       }
-      // overlapping text blocks
-      const boxes = texts.map((t) => { const x0 = Math.min(...t.rects.map((r) => r.left)), y0 = Math.min(...t.rects.map((r) => r.top)), x1 = Math.max(...t.rects.map((r) => r.right)), y1 = Math.max(...t.rects.map((r) => r.bottom)); return { t, x0, y0, x1, y1 }; });
+      // overlapping text blocks. A fitted line (lib/fit.js) is placed by its ink and its box is taller than that ink, so a
+      // row set close under giant type was reported as overlapping it: a fitted line is judged by its ink's own height,
+      // from the font's metrics (the box's top is the font's ascent above the baseline, at whatever scale the sheet is shown).
+      const pen = document.createElement('canvas').getContext('2d');
+      const inkY = (t, r) => {
+        if (!t.el.closest('.fit, .stack[data-w]')) return [r.top, r.bottom];
+        pen.font = `${t.cs.fontStyle} ${t.cs.fontWeight} ${t.cs.fontSize} ${t.cs.fontFamily}`;      // the shorthand is empty when the face has a width: a width moves no vertical metric
+        const tt = t.cs.textTransform, s = tt === 'uppercase' ? t.text.toUpperCase() : tt === 'lowercase' ? t.text.toLowerCase() : t.text;
+        const m = pen.measureText(s), fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+        if (!(fa + fd > 0) || !(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent > 0)) return [r.top, r.bottom];
+        const k = r.height / (fa + fd);
+        return [Math.max(r.top, r.top + (fa - m.actualBoundingBoxAscent) * k), Math.min(r.bottom, r.top + (fa + m.actualBoundingBoxDescent) * k)];
+      };
+      const boxes = texts.map((t) => { const ys = t.rects.map((r) => inkY(t, r)); const x0 = Math.min(...t.rects.map((r) => r.left)), y0 = Math.min(...ys.map((y) => y[0])), x1 = Math.max(...t.rects.map((r) => r.right)), y1 = Math.max(...ys.map((y) => y[1])); return { t, x0, y0, x1, y1 }; });
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i], b = boxes[j]; if (a.t.el === b.t.el || a.t.el.contains(b.t.el) || b.t.el.contains(a.t.el)) continue;
         const oa = a.t.el.closest('print-postmark, print-orn, print-barcode'), ob = b.t.el.closest('print-postmark, print-orn, print-barcode');
@@ -255,7 +270,9 @@
       if (!im.naturalWidth) { out.push(`PROBLEM a picture did not load: ${im.getAttribute('src')}`); continue; }
       const r = im.getBoundingClientRect(), need = r.width * dpr;
       // a picture whose own edge falls inside its clipping box, with art running up to that edge: the scan's border
-      // would show as a straight cut through the art
+      // would show as a straight cut through the art. A picture screened onto its sheet adds nothing where it is black,
+      // so its art is what is lit, and a black edge is no edge
+      const screened = getComputedStyle(im).mixBlendMode === 'screen';
       const box = im.parentElement.getBoundingClientRect(), sides = [];
       if (getComputedStyle(im.parentElement).overflow !== 'visible') {
         if (r.left > box.left + 1) sides.push(['left', 0, 0, 2, im.naturalHeight]);
@@ -268,11 +285,12 @@
           const c = document.createElement('canvas'); c.width = sw > 2 ? 400 : 2; c.height = sh > 2 ? 400 : 2;
           const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
           const d = cx.getImageData(0, 0, c.width, c.height).data; let inked = 0, n = 0;
-          for (let i = 0; i < d.length; i += 4) { n++; if (d[i + 3] > 40 && Math.min(d[i], d[i + 1], d[i + 2]) < 225) inked++; }
+          for (let i = 0; i < d.length; i += 4) { n++; if (d[i + 3] > 40 && (screened ? Math.max(d[i], d[i + 1], d[i + 2]) > 30 : Math.min(d[i], d[i + 1], d[i + 2]) < 225)) inked++; }
           if (inked / n > 0.04) out.push(`PROBLEM ${im.getAttribute('src')}: the picture's own ${side} edge is inside its box and the art runs up to it, so the scan's border shows as a straight cut. Raise data-zoom or move data-at until the picture covers that side.`);
         } catch (e) { /* cross-origin picture: cannot read it */ }
       }
-      if (im.naturalWidth < need * 0.8) out.push(`PROBLEM ${im.getAttribute('src')} is ${im.naturalWidth}px wide but is shown ${Math.round(need)}px wide: it will look soft. Fetch a larger file or show it smaller.`);
+      // a vector picture has no pixels to run out of
+      if (!/\.svg(\?|#|$)/i.test(im.getAttribute('src') || '') && im.naturalWidth < need * 0.8) out.push(`PROBLEM ${im.getAttribute('src')} is ${im.naturalWidth}px wide but is shown ${Math.round(need)}px wide: it will look soft. Fetch a larger file or show it smaller.`);
     }
     // cancellations: struck, dated, crossing an edge
     for (const pm of canvas.querySelectorAll('print-postmark')) {
@@ -293,7 +311,9 @@
       // poster.md's Presence is a share of the sheet: the art in a frame smaller than the sheet covers less of it
       const sheet = (a.cover * Math.max(0, Math.min(fr.right, cb.right) - Math.max(fr.left, cb.left)) * Math.max(0, Math.min(fr.bottom, cb.bottom) - Math.max(fr.top, cb.top))) / (W * H);
       out.push(`check: ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame${a.line ? ' (line work: measured by its outline)' : ''} (${px(a.bw)} x ${px(a.bh)} px)${poster ? `, ${(100 * sheet).toFixed(0)}% of the sheet` : ''}`);
-      if (poster) { if (sheet < 0.30 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * sheet).toFixed(0)}% of the sheet: under 30% a poster's subject does not own its frame. Crop in until it is 55% of the sheet's height or more (poster.md, "Presence").`); }
+      // a word set as a picture (chrome type: its word is in the picture's alt) is type, and is not judged as the sheet's subject
+      const word = (im.getAttribute('alt') || '').trim();
+      if (poster) { if (sheet < 0.30 && !word && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * sheet).toFixed(0)}% of the sheet: under 30% a poster's subject does not own its frame. Crop in until it is 55% of the sheet's height or more (poster.md, "Presence").`); }
       else if (a.cover < 0.4 && !im.closest('[data-finish]')) out.push(`PROBLEM ${name} covers ${(100 * a.cover).toFixed(0)}% of its frame: under 40% the stamp reads as empty and safe. Raise data-zoom until the art covers 55% or more (one bloom or creature alone: 55% of the frame's width or more). If the whole subject cannot reach 40% without an edge clipping it, it is too thin to carry the frame whole: change the stamp's shape to the subject's, or crop close on its densest part.`);
       // one picture running across the gutters (data-across): the sides that face a neighbouring stamp cut the
       // picture on purpose, so they are not judged as tips, near-misses or the scan's own edge
@@ -309,8 +329,10 @@
       const near = poster ? Math.round(0.03 * W) : Math.max(14, Math.round(0.05 * Math.min(px(a.bw), px(a.bh))));
       // a poster cuts a subject larger than its box on purpose: only a cut hiding under 5% of the sheet's width is a nick
       if (poster) for (const e of a.edges) e.nicks = e.nicks.filter((n) => px(n.hidden) < 0.05 * W);
+      // a coat printed to the sheet's edges on purpose (data-bleed: a whole-sheet layer of paint) has no subject for an edge to cut
+      const bleed = im.hasAttribute('data-bleed');
       for (const e of a.edges) {
-        if (inner.has(e.side)) continue;
+        if (inner.has(e.side) || bleed) continue;
         const along = e.side === 'left' || e.side === 'right' ? 'px down the frame' : 'px along the frame';
         if (e.nicks.length) {
           const worst = Math.max(...e.nicks.map((n) => n.hidden)), at = e.nicks.map((n) => px(n.at)).join(', ');
@@ -337,7 +359,7 @@
         for (const r of t.rects) { const o = a.over(r); over += o[0]; area += o[1]; }
         if (area > 0 && over / area > 0.04) { if (poster) onArt.push(`"${t.text.slice(0, 30)}" ${Math.round((100 * over) / area)}%`); else out.push(`PROBLEM type sits on the picture: "${t.text.slice(0, 30)}" (${Math.round((100 * over) / area)}% of it is over art). Type goes on bare paper: read the corners line above, or move the picture.`); }
       }
-      if (onArt.length) out.push(`check: type on ${name} (share of each block over art): ${onArt.join(', ')}. Right where the meeting puts it, wrong anywhere else: move any other block onto bare paper (poster.md, "The meeting").`);
+      if (onArt.length) out.push(`check: type on ${name} (share of each block over art): ${onArt.join(', ')}. Right where the look puts type on its picture (a cover poster's meeting in poster.md, facts printed over paint), wrong anywhere else: move any other block onto bare paper.`);
     }
     // steps
     const stepped = canvas.querySelectorAll('[data-step]').length;

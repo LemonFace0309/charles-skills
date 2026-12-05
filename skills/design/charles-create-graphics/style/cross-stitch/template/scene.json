@@ -1,0 +1,6 @@
+{"size": [2480, 3508], "origin": [20, 14], "cell": 40, "style": "x", "look": "thread", "width": 0.32, "seed": 1, "shadow": 0.35,
+ "layers": [
+  {"text": "TITLE", "font": "SpaceMono-Bold.ttf", "ppem": 13, "at": [18, 6], "tracking": 1, "flat": true, "strays": 2, "color": "#a3222a"},
+  {"chart": "pic/motif.txt", "at": [22, 30], "color": "#a3222a"},
+  {"run": [[20, 28], [41, 28], [41, 49], [20, 49]], "close": true, "dash": [1.0, 0.5], "width": 0.16, "color": "#2b211d"}
+ ]}

@@ -15,7 +15,9 @@ This folder is the one kit of `charles-create-graphics`: every look and both for
 - `python3` with Pillow, only for `source thumbs` and `source pages` (their contact sheets) and for Cleveland's
   full-size TIFFs; without it `source get` still works and takes the largest JPEG.
 - Nothing else. Fonts (`fonts.json`) and the study references (`refs.json`) download on first use into
-  `~/.cache/charles-print/`.
+  `~/.cache/charles-print/`. A page names its faces in `<html data-fonts="archivo geist">`; a face marked `ask` in
+  `fonts.json` loads only when named there. A Python tool that needs a font file reads it from that cache, after
+  `print.mjs fonts <face>`.
 
 `<kit>` below is this folder's path.
 
@@ -46,6 +48,7 @@ node <kit>/print.mjs refs                                               # the st
 node <kit>/print.mjs check <piece.png>... --route <route>               # a blind folder: yours beside the references
 node <kit>/print.mjs house <dir> <dir>...                               # pieces of one job: do two share one house (face, value, frame, edge)?
 node <kit>/print.mjs fonts [face ...]
+uv run <kit>/chrome.py --text "2000" --font "Unbounded[wght].ttf" --size 900 --out <dir>/pic/chrome.png   # chrome type as a picture (references/finishes.md, "Chrome")
 ```
 
 `render` writes `out/piece.png` at 2x (a 1080 x 1350 piece comes out 2160 x 2700), `out/piece-phone.png`, and prints
@@ -80,6 +83,13 @@ cell the same `<img data-across data-focus data-zoom data-at>` to run ONE pictur
 and grows away from where it hangs, so moving it to another corner is one word. `--inset` on the stamp (default
 56 px) is the distance from the stamp's edge to the type. `class="turn"` turns a line to read up a side.
 
+**Giant type sits by its ink.** Load `/kit/lib/fit.js` after `print.js`, and a `<span class="fit" data-x="54"
+data-w="972" data-y="206">` is sized and placed so the word's own ink starts at x, is w wide and has its cap tops at
+y (`data-mid` centres a numeral on a line; `data-size` with `data-baseof="<id>"` sits a unit on its number's
+baseline). A `<div class="stack">` fits several lines to one measure at one size, with square brackets drawn to cap
+height. The file's first lines list every attribute. Why: at 400 px a letter's side bearing is 20 to 40 px, so type
+placed by its box never meets the margin.
+
 ## Components
 
 | Element | What it makes | Attributes (defaults) |
@@ -93,7 +103,7 @@ and grows away from where it hangs, so moving it to another corner is one word. 
 | `<img class="plate">` | A scanned plate whose paper was lifted to white: multiplied into our paper | prepare it with `print.mjs plate` |
 | `<print-orn>` | A drawn ornament in the current colour | `name`: `globe` (`wide`, `meridians`, `parallels`), `crosshair` (`kind` `plus`, `dot`, `ring`, `target`, `register`), `rings` (`n`), `star` (`pinch`), `moon`, `arrow` (`dir`), `brackets` (`w`), `slashes` (`n`), `dots`, `stitch`, `scale` (`w`, `ticks`), `orbit`; plus `size`, `stroke` |
 | `<print-postmark>` | A cancellation: ring, type on the curve, killer waves | `text` (top of the ring), `text2` (bottom), `date` (centre; `|` breaks lines), `size` (ring diameter), `stroke` (1.5% of the size), `font-size`, `date-size`, `waves` (0 for none), `side`, `font`, `inner="0"` (no inner ring). Give it `class="ink-worn"` and a date |
-| `<print-barcode>` | A Code 128 barcode that scans | `value`, `h`, `bar`, `vertical` |
+| `<print-barcode>` | A Code 128 barcode that scans; with `kind="ean13"`, the retail and newsstand code with its digits under the bars | `value`, `h`, `bar`, `vertical`. For `ean13`: `value` is 12 digits (the check digit is worked out; a wrong 13th is refused), `addon` 2 digits (a periodical's issue number), `digits="0"` leaves the digits off, `font` names their face; the box is 140 modules of `bar` wide with the add-on (113 without) and `h` + 12 modules tall |
 | `<print-grain>` | One grain over everything in its parent | `amount` 0.12; `size` 1.1; `blend` `soft-light` |
 
 Type classes (`print.css`): `.serif`, `.serif-fine`, `.grot`, `.grot-x` (compressed black), `.grot-w` (wide black),
@@ -182,6 +192,12 @@ load, pure black. For every picture on bare paper (a lifted plate or a cut-out i
 - `PROBLEM type sits on the picture`: a block of type over art.
 - A line picture (an engraving in one ink, lines for foil) is measured by its outline, filled.
 - For a full-bleed picture: `PROBLEM ... a light strip runs along the picture's left edge`: the scan's margin is in the frame.
+- Three things are not judged as a subject in a frame: a whole-sheet coat marked `data-bleed` (paint that runs off the
+  sheet: its edges cut nothing), a word set as a picture with the word in its `alt` (chrome type), and a vector
+  picture's pixel size.
+- A fitted line (`lib/fit.js`) is judged by its ink, not its line box: `PROBLEM two pieces of type overlap` means
+  the letters themselves meet. A picture screened onto its sheet (`mix-blend-mode: screen`) has an edge only where
+  it is lit: black adds nothing.
 
 `render` also writes `out/house.json` (the faces, the value's form, the issuer word, the frame, the imprint, the edge,
 the paper and the ground). `print.mjs house <dir> <dir> ...` compares the pieces of one job and refuses two that

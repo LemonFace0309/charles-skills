@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-fonts="mona-sans" data-seed="4">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<script src="/kit/lib/fit.js"></script>
+<link rel="stylesheet" href="air.css">
+<style>
+  /* A box of parts, not a layout. The sheet is 1240 x 1754 (--w in air.css; the paint is made at 2480 x 3508).
+     The blocks below have NO position: airbrush.md step 5 looks at the paint first, reads where it leaves bare paper
+     and where it lies at full strength, and only then gives each block a left and a top on the margin (--m) or on a
+     column line. Keep ONE headline form and delete the other. No grain layer goes on this sheet. */
+</style>
+</head>
+<body>
+<print-canvas w="1240" h="1754" ground="#f6f5f1" ground-texture="paper" seed="4">
+  <!-- Printed before the paint: type that sits on bare paper. -->
+
+  <!-- HEADLINE, form BLACK: each line placed by its ink. data-x is the margin; the second line's data-y is the
+       first's plus 0.84 of the size. -->
+  <span class="fit air black ink-clean" data-x="46" data-y="46" data-size="206">Two</span>
+  <span class="fit air black ink-clean" data-x="46" data-y="219" data-size="206">Words</span>
+
+  <!-- HEADLINE, form CAPS: a frame of caps on the margin, what it is on the left and when on the right.
+  <div class="air caps ink-clean">What it is<br>How many</div>
+  <div class="air caps num ink-clean">14.05.2027<br>18:00–02:00</div> -->
+
+  <div class="air key ink-clean">The date<br>The hours, the price</div>
+  <div class="air small ink-clean">Two to four facts<br>one to a line</div>
+
+  <img class="paint" src="pic/paint.png" alt="" data-bleed>
+
+  <!-- Printed after the paint: every fact that sits on paint. Black (ink-clean) on a light paint at full strength;
+       paper white on a dark one: class="air key lt knock". -->
+  <div class="air key ink-clean">The place</div>
+</print-canvas>
+</body>
+</html>

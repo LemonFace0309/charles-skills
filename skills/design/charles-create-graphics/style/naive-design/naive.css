@@ -1,0 +1,40 @@
+/* Naive design: the printed facts beside the drawing, the only crisp thing on the sheet. The drawing is one picture,
+   pic/art.png (hand.py draws it at 2480 x 3508, twice the 1240 x 1754 sheet). The facts are set in Bricolage Grotesque
+   (<html data-fonts="bricolage">) in the felt pen's black, multiplied into the paper (class="print ink-clean"), in
+   three sizes: .mark (who it is), .act (the line a viewer acts on: when) and the rest. One setting a sheet:
+
+     .block.tl | .block.tr   a wordmark over a rule, the act line and one to three lines, in a bare top corner
+     .head                   a head row across the top: the wordmark and two columns, feet on one rule
+     .label                  the same words on a paper label cut in art.py: give it that paper's box, halved, and
+                             its turn (style="left:..;top:..;width:..;height:..;transform:rotate(-1.6deg)")
+
+   Sizes are CSS px on the sheet; --m is the one margin. */
+:root { --ink: #17171b; --m: 84px; }
+.art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+.print { position: absolute; font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 14;
+         font-size: 24px; line-height: 1.26; font-weight: 450; font-stretch: 92%;
+         font-variant-numeric: tabular-nums lining-nums; }
+.print p { margin: 0; }
+.print .mark { font-weight: 800; font-stretch: 84%; letter-spacing: -0.02em; line-height: 0.9;
+               font-variation-settings: "opsz" 96; }
+.print .act { font-size: 42px; line-height: 1.08; font-weight: 650; font-stretch: 88%; letter-spacing: -0.012em;
+              font-variation-settings: "opsz" 48; }
+
+/* a corner block, as wide as its longest line, so its rule ends where the words end */
+.block { width: max-content; max-width: 600px; }
+.block .mark { font-size: 80px; }
+.block .mark + * { margin-top: 16px; padding-top: 14px; border-top: 2.5px solid currentColor; }
+.block .act + p { margin-top: 10px; }
+.block.tl { left: var(--m); top: 74px; }
+.block.tr { right: var(--m); top: 74px; text-align: right; }
+
+/* a head row: the wordmark, then two columns, feet on one rule */
+.head { left: var(--m); right: var(--m); top: 74px; display: grid; grid-template-columns: auto 1fr 1.25fr;
+        column-gap: 40px; align-items: end; padding-bottom: 14px; border-bottom: 2.5px solid currentColor; }
+.head .mark { font-size: 48px; font-variation-settings: "opsz" 72; }
+
+/* a glued label */
+.label { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center;
+         column-gap: 28px; padding: 0 30px; box-sizing: border-box; }
+.label .mark { font-size: 48px; font-variation-settings: "opsz" 72; }

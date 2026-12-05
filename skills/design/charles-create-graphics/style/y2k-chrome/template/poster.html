@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Y2K chrome: a starting sheet, 1240 x 1754. references/y2k-chrome.md decides everything on it.
+     Write the chrome's commands here once they are final, so the sheet can be rebuilt:
+       uv run <kit>/chrome.py --text "..." --size ... --out pic/chrome.png
+     The blocks below have classes but no positions or sizes: give each its left/top/size in the <style>. -->
+<html lang="en" data-fonts="michroma exo-2">
+<head>
+<meta charset="utf-8">
+<title>Y2K chrome</title>
+<link rel="stylesheet" href="/kit/lib/print.css">
+<script src="/kit/lib/print.js"></script>
+<link rel="stylesheet" href="y2k.css">
+<script src="y2k.js"></script>
+<style>
+  /* the chrome: shown at half its PNG width, placed by its ink (the ink starts 40 px inside the box at the default pad) */
+  .c1 { left: 0; top: 0; width: 0; }
+  /* type: sizes from the table in y2k-chrome.md, step 5; every block on the 76 px margin or centred */
+  .top { top: 0; font-size: 48px; line-height: 1; }
+  .kick { top: 0; font-size: 30px; line-height: 1; }
+  .fact { top: 0; font-size: 42px; line-height: 1; --track: 0.16em; }     /* tracking is --track, never letter-spacing */
+  .voice { top: 0; font-size: 78px; }                                     /* 64 to 96 px */
+  .list { bottom: 0; font-size: 24px; }
+</style>
+</head>
+<body>
+<!-- ground: the darkest tone of the lead (BLUE #06103f, LIME #a9da12, HOLO #dcd6ee), flat: this look has no paper -->
+<print-canvas w="1240" h="1754" ground="#06103f" ground-texture="flat">
+  <!-- BLUE --> <div class="fill ground-blue"></div><div class="fill sheen"></div>
+  <!-- LIME:   <div class="fill ground-lime"></div><div class="band-black" style="top:1180px"></div>
+               <svg class="speed" data-box="0,420,960,480" data-n="46" data-seed="11"></svg> -->
+  <!-- HOLO:   <img class="fill" src="pic/holo.jpg" alt=""><img class="object" src="pic/object-clean.png" alt=""> -->
+
+  <img class="chrome c1" src="pic/chrome.png" alt="">        <!-- alt: the word it sets; add on-lime or on-holo off blue -->
+
+  <div class="label centre on-blue glow top"></div>          <!-- the event's or the thing's name -->
+  <div class="kicker centre on-blue dim kick"></div>         <!-- one line, tracked until its ends meet the top line's -->
+  <div class="techno centre on-blue glow voice"></div>       <!-- the second voice: the date, the time or the price -->
+  <div class="label centre on-blue glow fact"></div>         <!-- every other fact a reader acts on, one size -->
+  <div class="label centre on-blue list"></div>              <!-- up to three lines -->
+
+  <print-grain amount="0.1" size="1"></print-grain>
+</print-canvas>
+</body>
+</html>

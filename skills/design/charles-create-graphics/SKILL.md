@@ -1,18 +1,18 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps that look printed, from real plates and photographs with live type: botanical, space age (NASA photos), Japanese Swiss (a red sun), neo-Swiss (grotesk, grain), sports micrographics (a giant number, tiny technical marks) or two looks fused, with foil or chrome on request. Use for a botanical, space, Japanese, Swiss, brutalist or sports poster, two styles in one poster, or a stamp. Not for a one-idea brand poster, a logo or a screen."
-compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the botanical, Japanese Swiss, space-age, sports micrographics and fusion tools, and uv for the fusion tools' figure matte and registration. Pictures, fonts and study references are fetched from the network on first use."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, naive design, polka dots, cross-stitch, Y2K chrome, supergraphics, soft focus, airbrush, magazine cover, American dynamism, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
 # Goal
 
-One printed piece, a poster or a stamp, in ONE look (or a poster of two looks fused, which has its own page), with
-the format and any finish decided before a picture is chosen. The steps below only decide. Each decision names the
+One piece, a poster or a stamp, in ONE look (or a poster of two looks fused, which has its own page), with the
+format and any finish decided before a picture is chosen. The steps below only decide. Each decision names the
 reference that makes the piece; read those and no others. Why: each look is one decision about picture, palette and
 type that took its own study, and a maker who has read three looks averages them.
 
-It makes printed pieces only. For a logo, a screen or a one-idea brand poster, say in one line that it isn't one and
-stop: never offer a print-look version, because pressed into one of these looks it becomes a costume of the look.
+It makes posters and stamps only. For a logo, a screen or a one-idea brand poster, say in one line that it isn't one
+and stop: never offer a version in one of these looks, because pressed into a look it becomes a costume of the look.
 
 `<skill>` is this folder. `<kit>` is `<skill>/kit`, the one renderer every look and format uses
 (`<kit>/README.md` lists every command and component). A look's own style files are in `<skill>/style/<look>/`.
@@ -37,28 +37,56 @@ What object did they ask for?
     [references/fusion.md](references/fusion.md).
   - A sports micrographics poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own reference; it
     does not use poster.md.
+  - The ten looks from hard tech to airbrush in step 2's table each state their own sheet (1080 x 1440, or the
+    A-series 1240 x 1754) and carry all their steps in their own reference; they do not use poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
-  numbers in [references/stamp.md](references/stamp.md).
+  numbers in [references/stamp.md](references/stamp.md). Step 4's table says which looks make one.
 
 ## 2. Look
 
-Match their words and their subject, top to bottom. The first row that fits wins.
+Match in two passes:
 
-| They say, or the subject is | Look | Read |
-| --- | --- | --- |
-| flowers, plants, fruit, fungi, insects, herbarium, garden, "botanical" | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face; a stamp, a set or a poster | [references/botanical.md](references/botanical.md) |
-| space, the Moon, orbit, rockets, astronauts, NASA, "space age" | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them; a poster (this look's stamps have not passed their rounds: for a stamp, say so and offer the poster) | [references/space-age.md](references/space-age.md) |
-| Japan, a red sun, Japanese words, kanji, Kamekura, ink landscape, "Japanese Swiss" | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts; a poster, a tutorial poster in steps or a stamp pair | [references/japanese-swiss.md](references/japanese-swiss.md) |
-| sport, an athlete, a team, a race, match day, "micrographics", motion blur and a giant number, a sports data poster | A sharp sports photograph from a strong angle, put on a slow shutter and under one colour in code, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue; a poster (for a stamp, say this look makes posters and offer one) | [references/sports-micrographics.md](references/sports-micrographics.md) |
-| "Swiss", "International Style", "brutalist", "grotesk", grainy gradients, a studio or event poster, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [references/neo-swiss.md](references/neo-swiss.md) |
+1. **Their words.** A look they name, or describe in the first column's words, is the look, whatever the subject: a
+   naive design poster of a rocket is naive design, never space age. Why: the name is the one thing they were sure of.
+2. **The subject,** only when their words named none: the second column, top to bottom. The first row that fits wins.
 
-If they gave a reference image, read it for seven signals before the table: the picture's kind (plate, painting,
-photograph, none), the ground, serif or grotesk headline, how many colours besides black and paper, any Japanese
-type, which ornaments (globe, crosshair, barcode, cancellation), and whether one giant numeral sits on a sports
-photograph with small light technical marks packed in blocks (sports micrographics). Name the look those add up to.
+| They say | Or the subject is | Look | Read |
+| --- | --- | --- | --- |
+| "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face; a stamp, a set or a poster | [botanical.md](references/botanical.md) |
+| "space age", NASA | space, the Moon, orbit, rockets, astronauts | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
+| "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts; a poster, a tutorial poster in steps or a stamp pair | [japanese-swiss.md](references/japanese-swiss.md) |
+| "micrographics", motion blur and a giant number, a sports data poster | sport, an athlete, a team, a race, match day | A sharp sports photograph on a slow shutter under the scene's one colour, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue | [sports-micrographics.md](references/sports-micrographics.md) |
+| "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
+| "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
+| "magazine cover", a cover, a masthead, "Vogue-style", a fan edit | one person as the star: them, a friend, a band member | A full-bleed black-and-white portrait, one hot colour, a masthead as heavy and narrow as type gets set behind the head, the star's name, cover lines, an issue line and a barcode that scans | [magazine-cover.md](references/magazine-cover.md) |
+| "Y2K", "2000s", millennium, bubble letters, cyber, chrome letters as the whole idea | a thing of 1997 to 2004: a rave, a game, a gadget, a pop release | Liquid or bevelled chrome type as big as the sheet allows on electric blue, lime and black, or pastel holographic foil; wide techno labels; glossy, never paper | [y2k-chrome.md](references/y2k-chrome.md) |
+| "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
+| "naive", childlike, a kid's drawing, crayon, cut paper | none: by their words only | A drawing made the way a child makes one (felt-pen lines that wobble, crayon over the line, torn and cut paper) with a handwritten title, beside a few crisp printed facts | [naive-design.md](references/naive-design.md) |
+| "polka dots", dots, confetti dots | none: by their words only | Flat round dots laid on top: packed over a face, packing a numeral on a black sheet, or ringing a stack of tilted heavy serif type | [polka-dots.md](references/polka-dots.md) |
+| "cross-stitch", embroidery, a sampler, folk pattern, stitched, pixel folk | none: by their words only | Every mark an X stitch of thread on one grid: a motif read from a real old pattern book, a stitched title, linen or one photograph as the ground | [cross-stitch.md](references/cross-stitch.md) |
+| "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic | none: by their words only | One real photograph thrown out of focus until it is the sheet's colour, a fine dot screen and hairline contours taken from it, one frosted glass object, a light grotesk | [soft-focus.md](references/soft-focus.md) |
+| "airbrush", airbrushed, sprayed, a soft glow with a hard edge | none: by their words only | A picture painted with an airbrush in code (a cut mask's hard edge against a soft falloff) on white paper, under a tidy grid of small grotesk facts | [airbrush.md](references/airbrush.md) |
+| "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [neo-swiss.md](references/neo-swiss.md) |
+
+Three pairs sit close. Decide them by what the sheet shows, never by mood:
+
+- **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
+  picture, is American dynamism; a mission with NASA's own photograph is space age.
+- **Chrome, glass or grain: a look or a finish?** "Chrome" or "frosted glass" asked for on a subject is a finish
+  (step 3) on the look the subject picks. Chrome letters as the whole poster is Y2K chrome; a blurred photograph
+  under glass is soft focus; a gradient computed from two inks is neo-Swiss; a painted object or glow is airbrush.
+- **Stripes?** Flat stepped stripes running off the sheet are supergraphics; fields of a grainy gradient in the
+  proportions of the subject's numbers are neo-Swiss.
+
+If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
+machine seen through, a drawing by hand, a sprayed painting, none), the ground (paper, black, a blurred photograph,
+linen, a printed grid), the headline's face (serif, grotesk, chrome, stitched, handwritten), how many colours besides
+black and paper, any Japanese type, and the one device that repeats (a red sun, a giant numeral among small marks,
+dots on top, stripes running off the sheet, a masthead behind a head, a barcode, frosted glass). Name the look
+those add up to.
 
 ```
-How many rows fit?
+How many looks fit?
 ├── One   → that look
 ├── Two, or they name two styles ("an old master and the space age", "a Japanese print on a Swiss sheet")
 │        ├── a POSTER → a fusion. Say both in one line ("a Japanese print on a Swiss sheet") and walk
@@ -70,9 +98,9 @@ How many rows fit?
 └── None
     ├── a STAMP, or they handed over finished artwork to frame or finish
     │        → no look: stamp-steps.md alone, with their artwork as the picture
-    └── a POSTER → say in one line that no look here makes it, name the nearest, and ask what the piece is for
-                   and what picture they imagine. Never pick silently, and never fake a look this table does
-                   not list.
+    └── a POSTER → say in one line that they named no look, offer the two rows nearest the subject, and ask
+                   what the piece is for and what picture they imagine. Never pick silently, and never fake a
+                   look this table does not list.
 ```
 
 Why a fusion has its own page: each look is one decision about picture, palette and type, and half of two looks is
@@ -84,7 +112,8 @@ called "the stock museum poster".
 
 Only when they ask: foil, holographic, gold, chrome, liquid metal, glass, frosted, prism, embossed. One finish a
 piece. The recipes are in [references/finishes.md](references/finishes.md); they are written on a stamp and work
-through a poster's shapes too.
+through a poster's shapes too. Its "On which look" says which finish each look takes and through what, and which it
+refuses: a Y2K chrome poster's chrome and a soft focus poster's glass are the look's own, and neither takes a finish.
 
 ## 4. Read, then make
 
@@ -98,16 +127,21 @@ pages in your row, all in `references/`, and no others:
 | Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
 | Sports micrographics | sports-micrographics.md, sports-micrographics-pictures.md | none: offer the poster |
 | Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
+| Any of the ten from hard tech to airbrush | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, magazine cover, cross-stitch, soft focus; polka dots only for a face). Y2K chrome also reads finishes.md, "Chrome" | none: offer the poster |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish.
+takes the finish. A hard tech, polka dots or magazine cover piece whose picture must be generated adds
+generated-pictures.md.
 
 Walk them in one of three orders:
 
 - **One page, first step to last:** a neo-Swiss or sports micrographics poster (sports reads its pictures page at
-  its step 2), and a stamp with no look (stamp-steps.md, with their artwork as the picture).
+  its step 2), and a stamp with no look (stamp-steps.md, with their artwork as the picture). A poster whose row ends
+  in words-sets-checks.md is walked the same way, with that page read in three places: "Whose facts" before the
+  look's first step, "Words", "Small type" and "A set" when the look's page sets type, and "Render and check" and
+  "Deliver" last. The look's page reads its pictures page at the step that names it.
 - **The look, then the format, then the look:** every other poster in one look, and every stamp in a look.
   1. The look's page: the subject, the picture and its preparation.
   2. The format's page: for a poster, poster.md's sheet, peak, presence and meeting, with the look's poster steps
@@ -122,7 +156,8 @@ Walk them in one of three orders:
   the hero picture for finding and preparing it, the other for the sheet, type and marks. Then render, poster.md's
   checks and fusion.md's tests.
 
-Pass on to those steps: the subject, the format, the finish, every word the person gave, and any reference image.
+Carry into those pages what steps 1 to 3 settled: the subject, the format, the finish, every word the person gave, and
+any reference image.
 
 # Never
 
@@ -132,10 +167,12 @@ Pass on to those steps: the subject, the format, the finish, every word the pers
   pictures and type; a guessed one is a costume.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
-- **Never pass off a generated photograph as a real one.** Only the sports micrographics look may use a generated
-  photograph, when no usable real one exists; say so in the line that delivers the piece.
+- **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
+  exists.** Four looks may use a generated picture, each only as its pictures page allows: sports micrographics'
+  photograph, hard tech's machine, polka dots' face and a magazine cover's portrait. Say so in the line that
+  delivers the piece.
 
 # Deliver
 
 The one line saying where the request went, then everything the look's reference (and stamp-steps.md, for a
-stamp) lists under its own Deliver.
+stamp, or words-sets-checks.md, for a poster whose row names it) lists under its own Deliver.

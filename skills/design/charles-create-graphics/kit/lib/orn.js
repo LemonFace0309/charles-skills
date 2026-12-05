@@ -177,10 +177,66 @@
     codes.push(sum % 103, 106);
     return codes.map((c) => C128[c]).join('');
   };
+  /* kind="ean13": the retail and newsstand code, 12 digits and their check digit, with the digits set under the bars
+     and an optional 2-digit add-on (a periodical's issue number). Every bar is the real encoding, so it scans; a
+     periodical's code starts 977 (the ISSN range). <print-barcode kind="ean13" value="977123456700" addon="07"
+     h="58" bar="1.25">: h is the bar height, bar the module width; the box is 140 modules wide with the add-on,
+     113 without, and h + 12 modules tall. digits="0" leaves the digits off; font names their face. */
+  const EAN_L = '0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(' ');
+  const EAN_G = '0100111 0110011 0011011 0100001 0011101 0111001 0000101 0010001 0001001 0010111'.split(' ');
+  const EAN_R = '1110010 1100110 1101100 1000010 1011100 1001110 1010000 1000100 1001000 1110100'.split(' ');
+  const EAN_FIRST = 'LLLLLL LLGLGG LLGGLG LLGGGL LGLLGG LGGLLG LGGGLL LGLGLG LGLGGL LGGLGL'.split(' ');
+  P.ean13 = function (value, addon) {
+    const d = String(value).replace(/[\s-]/g, '').split('').map(Number);
+    if ((d.length !== 12 && d.length !== 13) || d.some(Number.isNaN)) throw new Error('print-barcode: an EAN-13 takes 12 digits (the check digit is worked out) or all 13');
+    const check = (10 - (d.slice(0, 12).reduce((s, v, i) => s + v * (i % 2 ? 3 : 1), 0) % 10)) % 10;
+    if (d.length === 13 && d[12] !== check) throw new Error(`print-barcode: the check digit of ${d.slice(0, 12).join('')} is ${check}, not ${d[12]}`);
+    d[12] = check;
+    let bits = '101';
+    for (let i = 1; i <= 6; i++) bits += (EAN_FIRST[d[0]][i - 1] === 'L' ? EAN_L : EAN_G)[d[i]];
+    bits += '01010';
+    for (let i = 7; i <= 12; i++) bits += EAN_R[d[i]];
+    bits += '101';
+    let add = '';
+    if (addon != null && addon !== '') {
+      const a = String(addon);
+      if (!/^\d\d$/.test(a)) throw new Error('print-barcode: the add-on is 2 digits (a periodical\'s issue number)');
+      const par = ['LL', 'LG', 'GL', 'GG'][parseInt(a, 10) % 4];
+      add = '1011' + (par[0] === 'L' ? EAN_L : EAN_G)[+a[0]] + '01' + (par[1] === 'L' ? EAN_L : EAN_G)[+a[1]];
+    }
+    return { digits: d.join(''), bits, add };
+  };
+  function ean13Svg(el, h, m) {
+    const addon = el.getAttribute('addon'), { digits, bits, add } = P.ean13(el.getAttribute('value') || '', addon);
+    const q0 = 11, gap = 9, guard = 5 * m, addTop = 10.5 * m;       // quiet zone, the gap before the add-on, how far guard bars run on
+    const W = (q0 + 95 + (add ? gap + add.length + 5 : 7)) * m, H = h + 12 * m;
+    const longer = (i) => i < 3 || (i >= 45 && i < 50) || i >= 92;  // the guard bars: start, centre, end
+    let b = '';
+    const runs = (code, x0, each) => { for (let i = 0; i < code.length;) { if (code[i] !== '1') { i++; continue; } let j = i; while (j < code.length && code[j] === '1') j++; b += each(x0 + i * m, (j - i) * m, i); i = j; } };
+    runs(bits, q0 * m, (x, w, i) => `<rect x="${f(x)}" y="0" width="${f(w)}" height="${f(h + (longer(i) ? guard : 0))}"/>`);
+    const ax = (q0 + 95 + gap) * m;
+    if (add) runs(add, ax, (x, w) => `<rect x="${f(x)}" y="${f(addTop)}" width="${f(w)}" height="${f(h + guard - addTop)}"/>`);
+    let t = '';
+    if (el.getAttribute('digits') !== '0') {
+      const face = el.getAttribute('font') || "'JetBrains Mono', ui-monospace, monospace";
+      const at = (x, y, s) => `<text x="${f(x)}" y="${f(y)}" font-family="${face}" font-weight="500" font-size="${f(10 * m)}" text-anchor="middle" shape-rendering="auto">${s}</text>`;
+      const y = h + 9.6 * m;
+      t += at(5 * m, y, digits[0]);
+      for (let k = 0; k < 6; k++) t += at((q0 + 3 + 7 * k + 3.5) * m, y, digits[1 + k]) + at((q0 + 50 + 7 * k + 3.5) * m, y, digits[7 + k]);
+      if (add) t += at(ax + (add.length * m) / 2, 8 * m, addon);
+    }
+    el.dataset.code = digits + (add ? ' ' + addon : '');
+    return { w: W, h: H, body: b + t };
+  }
   class PrintBarcode extends HTMLElement {
     upgrade() {
       if (this._done) return; this._done = true;
       const h = parseFloat(this.getAttribute('h') || 34), bar = parseFloat(this.getAttribute('bar') || 1.4);
+      if (this.getAttribute('kind') === 'ean13') {
+        const e = ean13Svg(this, h, bar), vertical = this.hasAttribute('vertical');
+        this.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${f(vertical ? e.h : e.w)}" height="${f(vertical ? e.w : e.h)}" viewBox="0 0 ${f(vertical ? e.h : e.w)} ${f(vertical ? e.w : e.h)}" fill="currentColor" shape-rendering="crispEdges"><g${vertical ? ` transform="rotate(90) translate(0 ${f(-e.h)})"` : ''}>${e.body}</g></svg>`;
+        return;
+      }
       const widths = P.code128(this.getAttribute('value') || '0000');
       let x = 0, b = '';
       [...widths].forEach((ch, i) => { const w = parseInt(ch, 10) * bar; if (i % 2 === 0) b += `<rect x="${f(x)}" y="0" width="${f(w)}" height="${h}"/>`; x += w; });

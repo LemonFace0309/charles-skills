@@ -1,0 +1,29 @@
+/* Polka dots: the sheet, the palette and the two type voices. Faces come from the kit (data-fonts="roboto-serif
+   newsreader", and archivo when a shape is cut from it). */
+:root {
+  --black: #0b0a0a;      /* the sheet: a warm printed black (ground-texture="card"), never #000 */
+  --white: #f5f1e6;      /* type, and the paper-white dots of a dot shape (never beside type of the same white) */
+  --yellow: #ffd21f; --pink: #ff5aa5; --sky: #4cb9ff; --orange: #ff7a2b; --lilac: #b8a4ff;
+  --m: 62px;             /* the margin: 5% of a 1240 px sheet */
+}
+print-canvas { color: var(--white); --ink: var(--white); }   /* ink is paper white on this sheet: class="ink knock" */
+
+/* the heavy condensed serif: a title, the lines of a tilted stack. font-stretch stays a named step (62.5%), because
+   dots.js redraws these lines on a canvas to find their ink, and a canvas takes only the named widths */
+.heavy { font-family: 'Roboto Serif', serif; font-weight: 880; font-stretch: 62.5%; font-optical-sizing: auto;
+         text-transform: uppercase; line-height: 0.86; white-space: nowrap; }
+/* a stack of lines turned ONE way: placed by its centre (left, top), turned about it by --r; each child is one line */
+.stack { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); transform-origin: 50% 50%;
+         display: flex; flex-direction: column; align-items: center; gap: var(--gap, 30px); }
+.stack > * { position: static; }
+
+/* the book serif in capitals: every small line */
+.small { font-family: 'Newsreader', serif; font-optical-sizing: auto; font-weight: 420; text-transform: uppercase;
+         letter-spacing: 0.02em; line-height: 1.06; white-space: nowrap; font-size: 46px; }
+
+svg.dots { position: absolute; left: 0; top: 0; overflow: visible; }
+
+/* a face: the photograph in black and white inside its egg; one feature lifted out in a tint */
+.face img { filter: grayscale(1) contrast(1.06) brightness(1.05); }
+.face .lift img { filter: grayscale(1) contrast(1.06) brightness(1.14); }
+.face .lift::after { content: ''; position: absolute; inset: 0; background: var(--tint); mix-blend-mode: multiply; }
