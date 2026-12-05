@@ -14,7 +14,7 @@
 - `shot <html-file-or-url> --size WxH [--scale 2] [--wait 4000] [--digest FILE] --out FILE`: screenshotting a page, ours or a reference. `--digest` also saves a local page's design facts.
 - `site <digest.json>`: reading a page's type styles, colours, radii, shadows, motion and variables from `site.js`'s JSON.
 - `blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N]`: before each critic round. Writes lettered images of one size and aspect with no metadata, phone copies and a sheet, and keeps the key out of the critic's folder.
-- `score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] [--log FILE]`: after the critic answers. Checks both controls and gives PASS, FAIL or VOID.
+- `score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f" [--log FILE]`: after both critics answer. Checks the four controls, measures quality (rank gap) and essence (ours caught against real accused), gives PASS, FAIL or VOID, and with `--log` says whether the round beat the best one so far.
 - `page <work-dir>`: turning `essence.json` into the page people read, with crops cut from the evidence boxes.
 - `check <work-dir>`: before `page` and before sharing, to list every problem in `essence.json`.
 

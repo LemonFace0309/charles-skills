@@ -14,7 +14,8 @@
   python3 -I essence.py site <digest.json>
   python3 -I essence.py blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE
                               [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N]
-  python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] [--log FILE]
+  python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f"
+                              [--log FILE]
   python3 -I essence.py page <work-dir>
   python3 -I essence.py check <work-dir>
 
@@ -50,9 +51,13 @@ blind    a blind round for a critic subagent: --trim F off every side, centre-cr
          --real; warns past 20% area lost), resize to --width, sRGB JPEG q 88 without metadata, letters a.jpg... in a
          seeded shuffle, phone copies (--phone 0 skips), sheet.jpg. Max 26 images. --out must be new or empty, and the
          key must live outside it.
-score    the critic's ranking, best first, against the key. Control 1: every weak piece below every real one.
-         Control 2: no real piece called generated or templated. VOID if a control failed; PASS if ours' mean rank
-         <= real's, none of ours is called generated or templated, and none of ours is last among real and ours.
+score    a round's two critics against the key. The ranking critic (--rank best first, --called): control 1, every
+         weak piece below every real one; control 2, no real piece called generated or templated; quality holds if
+         ours' mean rank <= real's, none of ours is called generated or templated, and none is last among real and
+         ours. The same-hand critic (--caught, the letters it picked as not by the designer): control 3, every weak
+         piece caught; control 4, under half the real pieces accused; essence holds if the share of ours caught <= the
+         share of real accused. VOID if a control failed (it names the critic to replace); PASS if quality and essence
+         both hold. With --log it compares the round with the best earlier one: essence gap first, then rank gap.
 page     <work-dir>/essence.json -> <work-dir>/page/index.html and page/img/ (opens from disk, no network).
 check    validates <work-dir>/essence.json, prints every problem and exits 1 if there are any.
 
@@ -803,51 +808,93 @@ def cmd_blind(a):
 def cmd_score(a):
     key = json.loads(Path(a.key).read_text())
     role = {k: v["role"] for k, v in key["letters"].items()}
-    rank = re.split(r"[\s,]+", a.rank.strip())
-    dupes = sorted({x for x in rank if rank.count(x) > 1})
-    missing, extra = sorted(set(role) - set(rank)), sorted(set(rank) - set(role))
-    if dupes or missing or extra:
-        raise ValueError(f"--rank must hold every letter once: duplicated {dupes}, missing {missing}, unknown {extra}")
-    called = None
-    if a.called:
-        called = dict(tok.split("=", 1) for tok in a.called.split())
-        if set(called) - set(role):
-            raise ValueError(f"--called names letters not in the key: {sorted(set(called) - set(role))}")
-    pos = {x: i + 1 for i, x in enumerate(rank)}
-    of = lambda r: [x for x in rank if role[x] == r]
-    ours, real, weak = of("ours"), of("real"), of("weak")
-    mean = lambda xs: sum(pos[x] for x in xs) / len(xs)
-    flagged = lambda x: called is not None and called.get(x, "").lower() in ("generated", "templated")
-    print("ranking, best first:")
-    for x in rank:
-        print(f"  {pos[x]:>2}  {x}  {role[x]}" + (f"  called {called[x]}" if called and x in called else ""))
-    print(f"ours mean rank {mean(ours):.2f} ({', '.join(f'{x} {pos[x]}' for x in ours)})")
-    print(f"real mean rank {mean(real):.2f} ({', '.join(f'{x} {pos[x]}' for x in real)})")
-    if weak:
-        print(f"weak places: {', '.join(f'{x} {pos[x]}' for x in weak)}")
-    c1 = ("held" if min(pos[x] for x in weak) > max(pos[x] for x in real) else "failed") if weak else "not run (no weak pieces)"
-    c2 = "unknown (no --called)" if called is None else "failed" if any(flagged(x) for x in real) else "held"
-    ours_called = [x for x in ours if flagged(x)]
-    last = [x for x in rank if role[x] != "weak"][-1]
-    print(f"control 1, every weak below every real: {c1}")
-    print(f"control 2, no real called generated or templated: {c2}")
-    print(f"ours called generated or templated: {', '.join(f'{x} ({called[x]})' for x in ours_called) or 'none'}")
-    print(f"last among real and ours: {last} ({role[last]})")
-    if c1 == "failed" or c2 == "failed":
-        v = "VOID"
-    elif mean(ours) <= mean(real) and not ours_called and role[last] != "ours":
-        v = "PASS"
+    if a.rank is None and a.caught is None:
+        raise ValueError("give --rank (the ranking critic), --caught (the same-hand critic), or both")
+    roles = lambda r: [x for x in role if role[x] == r]
+    ours, real, weak = roles("ours"), roles("real"), roles("weak")
+    controls, essence_gap, rank_gap, held = {}, None, None, []
+    entry = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "key": str(a.key), "seed": key["seed"]}
+
+    if a.rank is not None:
+        rank = re.split(r"[\s,]+", a.rank.strip())
+        dupes = sorted({x for x in rank if rank.count(x) > 1})
+        missing, extra = sorted(set(role) - set(rank)), sorted(set(rank) - set(role))
+        if dupes or missing or extra:
+            raise ValueError(f"--rank must hold every letter once: duplicated {dupes}, missing {missing}, unknown {extra}")
+        called = None
+        if a.called:
+            called = dict(tok.split("=", 1) for tok in a.called.split())
+            if set(called) - set(role):
+                raise ValueError(f"--called names letters not in the key: {sorted(set(called) - set(role))}")
+        pos = {x: i + 1 for i, x in enumerate(rank)}
+        mean = lambda xs: sum(pos[x] for x in xs) / len(xs)
+        flagged = lambda x: called is not None and called.get(x, "").lower() in ("generated", "templated")
+        print("ranking critic, best first:")
+        for x in rank:
+            print(f"  {pos[x]:>2}  {x}  {role[x]}" + (f"  called {called[x]}" if called and x in called else ""))
+        print(f"  ours mean rank {mean(ours):.2f} ({', '.join(f'{x} {pos[x]}' for x in sorted(ours, key=pos.get))})")
+        print(f"  real mean rank {mean(real):.2f} ({', '.join(f'{x} {pos[x]}' for x in sorted(real, key=pos.get))})")
+        if weak:
+            print(f"  weak places: {', '.join(f'{x} {pos[x]}' for x in sorted(weak, key=pos.get))}")
+        controls["1, every weak ranked below every real"] = ("held" if min(pos[x] for x in weak) > max(pos[x] for x in real)
+                                                            else "failed") if weak else "not run (no weak pieces)"
+        controls["2, no real called generated or templated"] = ("unknown (no --called)" if called is None else
+                                                               "failed" if any(flagged(x) for x in real) else "held")
+        ours_called = [x for x in ours if flagged(x)]
+        last = [x for x in rank if role[x] != "weak"][-1]
+        rank_gap = round(mean(ours) - mean(real), 2)
+        quality = rank_gap <= 0 and not ours_called and role[last] != "ours"
+        print(f"  ours called generated or templated: {', '.join(f'{x} ({called[x]})' for x in ours_called) or 'none'}")
+        print(f"  last among real and ours: {last} ({role[last]})")
+        print(f"  quality: {'holds' if quality else 'fails'} (rank gap {rank_gap:+.2f}; 0 or less holds)")
+        held.append(quality)
+        entry.update(rank=rank, called=called, ours_mean=round(mean(ours), 2), real_mean=round(mean(real), 2),
+                     weak_places=[pos[x] for x in weak], ours_called=ours_called, last=last, rank_gap=rank_gap)
+
+    if a.caught is not None:
+        caught = [] if a.caught.strip().lower() in ("", "none", "-") else re.split(r"[\s,]+", a.caught.strip())
+        if set(caught) - set(role):
+            raise ValueError(f"--caught names letters not in the key: {sorted(set(caught) - set(role))}")
+        share = lambda xs: sum(x in caught for x in xs) / len(xs)
+        print("same-hand critic, picked as not by the designer: " + (" ".join(f"{x} ({role[x]})" for x in caught) or "none"))
+        print(f"  ours caught {sum(x in caught for x in ours)} of {len(ours)}, real accused {sum(x in caught for x in real)} "
+              f"of {len(real)}, weak caught {sum(x in caught for x in weak)} of {len(weak)}")
+        controls["3, every weak caught"] = ("held" if all(x in caught for x in weak) else "failed") if weak \
+            else "not run (no weak pieces)"
+        controls["4, under half the real accused"] = "held" if share(real) < 0.5 else "failed"
+        essence_gap = round(share(ours) - share(real), 2)
+        print(f"  essence: {'holds' if essence_gap <= 0 else 'fails'} (essence gap {essence_gap:+.2f}: ours caught share "
+              f"minus real accused share; 0 or less holds)")
+        held.append(essence_gap <= 0)
+        entry.update(caught=caught, ours_caught=sum(x in caught for x in ours), real_accused=sum(x in caught for x in real),
+                     weak_caught=sum(x in caught for x in weak), essence_gap=essence_gap)
+
+    for name, state in controls.items():
+        print(f"control {name}: {state}")
+    void = sorted({"ranking" if n[0] in "12" else "same-hand" for n, s in controls.items() if s == "failed"})
+    v = "VOID" if void else "PASS" if all(held) else "FAIL"
+    if void:
+        print(f"verdict: VOID: run a new {' and a new '.join(void)} critic on the same blind folder")
     else:
-        v = "FAIL"
-    print(f"verdict: {v}")
+        print(f"verdict: {v}" + ("" if a.rank is not None and a.caught is not None else
+                                 " (one critic only: a round needs both for its verdict)"))
+
     if a.log:
-        Path(a.log).parent.mkdir(parents=True, exist_ok=True)
-        with open(a.log, "a") as f:
-            f.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "key": str(a.key), "seed": key["seed"], "rank": rank,
-                                "called": called, "roles": [role[x] for x in rank], "ours_mean": round(mean(ours), 2),
-                                "real_mean": round(mean(real), 2), "weak_places": [pos[x] for x in weak], "control1": c1,
-                                "control2": c2, "ours_called": ours_called, "last": last, "verdict": v}) + "\n")
-        print(f"logged: {a.log}")
+        log = Path(a.log)
+        past = [json.loads(l) for l in log.read_text().splitlines() if l.strip()] if log.exists() else []
+        scored = lambda e: e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
+        best = min((e for e in past if scored(e)), key=lambda e: (e["essence_gap"], e.get("rank_gap") or 0), default=None)
+        entry.update(roles={x: role[x] for x in sorted(role)}, controls=controls, verdict=v)
+        if v != "VOID" and essence_gap is not None:
+            mine = (essence_gap, rank_gap or 0)
+            better = best is None or mine < (best["essence_gap"], best.get("rank_gap") or 0)
+            entry["beats_best"] = better
+            print("beats the best round so far: " + ("yes" if better else
+                  f"no (best: essence gap {best['essence_gap']:+.2f}, rank gap {(best.get('rank_gap') or 0):+.2f}, {best['key']})"))
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a") as f:
+            f.write(json.dumps(entry) + "\n")
+        print(f"logged: {log}")
 
 
 # page ----------------------------------------------------------------------------------------------------------------
@@ -1048,9 +1095,10 @@ def cmd_page(a):
     section("Naive against real", naive + (f'<h4>Avoid</h4><ul class="plain">{avoid}</ul>' if avoid else ""))
 
     rounds = e.get("rounds", [])
-    section("Rounds", table(["round", "verdict", "ours mean", "real mean", "controls", "notes"], [
-        [td(r.get("n"), "mono"), (f'<b>{esc(r.get("verdict", ""))}</b>', ""), td(r.get("ours_mean"), "mono"),
-         td(r.get("real_mean"), "mono"), td(r.get("controls")), td(r.get("notes"))] for r in rounds])
+    section("Rounds", table(["round", "verdict", "caught", "ours mean", "real mean", "controls", "notes"], [
+        [td(r.get("n"), "mono"), (f'<b>{esc(r.get("verdict", ""))}</b>', ""), td(r.get("caught")),
+         td(r.get("ours_mean"), "mono"), td(r.get("real_mean"), "mono"), td(r.get("controls")), td(r.get("notes"))]
+        for r in rounds])
         + "".join(f'<h4>Round {esc(r["n"])} sheet</h4><figure>{picture(r["sheet"], "round-" + str(r["n"]) + ".jpg", 1100)}</figure>'
                   for r in rounds if r.get("sheet")))
 
@@ -1225,10 +1273,11 @@ def main():
     s.add_argument("--aspect", default="auto")
     s.add_argument("--trim", type=float, default=0)
     s.add_argument("--seed", type=int)
-    s = sub.add_parser("score", help="score a critic's ranking against the key")
+    s = sub.add_parser("score", help="score a round's two critics against the key")
     s.add_argument("--key", required=True)
-    s.add_argument("--rank", required=True)
-    s.add_argument("--called")
+    s.add_argument("--rank", help="the ranking critic's letters, best first")
+    s.add_argument("--called", help="the ranking critic's calls, like a=hand b=templated")
+    s.add_argument("--caught", help="the same-hand critic's picks, like \"b f\", or none")
     s.add_argument("--log")
     s = sub.add_parser("page", help="essence.json -> page/index.html")
     s.add_argument("work_dir", metavar="work-dir")

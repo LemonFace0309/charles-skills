@@ -1,6 +1,6 @@
 ---
 name: charles-visual-essence
-description: "Extracts the visual essence of an aesthetic from real examples (a creator's posts, a board, a site, a set of images): names the look and each effect, measures what makes it work, then proves it with new pieces that blind judges rank beside the originals. Use to reverse-engineer a style, break down a vibe or study a reference. A poster in one of charles-create-graphics' looks goes there."
+description: "Extracts the visual essence of an aesthetic from real examples (a creator's posts, a board, a site, a set of images): names the look and each effect, measures what makes it work, then proves it with new pieces that blind judges can't pick out from the originals. Use to reverse-engineer a style, break down a vibe or study a reference. A poster in one of charles-create-graphics' looks goes there."
 compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames. Google Chrome or Chromium to render pieces made in HTML and to screenshot sites. Proving the essence needs subagents (the Agent tool), and an image model in the session when the look's pictures are photographs or paintings it can't source."
 ---
 
@@ -8,8 +8,9 @@ compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for vid
 
 The visual essence of a body of work: the few decisions that make every piece look like it belongs, named in the
 field's own words, measured, and proven. Proven means a fresh agent given only the written essence makes new pieces,
-on subjects the set never had, that a blind critic ranks among the originals. It ends in two things: a page that
-teaches what the look is and why it works, with zoomed crops as evidence, and `STYLE.md`, the guide a maker follows.
+on subjects the set never had, that a blind critic can't pick out from the originals. A breakdown ends in a page that
+teaches what the look is and why it works, with zoomed crops as evidence. A full run adds `STYLE.md`, the guide a
+maker follows, climbed round by round until it stops improving.
 
 Why both halves: a description nobody has tested is an opinion ("moody, cinematic lighting" is how generated pictures
 end up looking generated), and a copy made without understanding is a costume that has the props and misses the
@@ -25,6 +26,20 @@ or where the person or the project's instructions say: `refs/` (the set), `work/
 decision, with the time).
 
 # Steps
+
+```
+What do they want?
+├── To know what it is: its name, its effects, why it works ("what's this style called", "break down this vibe")
+│     → THE BREAKDOWN: steps 1 to 3, then the rules as what holds in at least 80% of the set, each with its number
+│       (step 4, items 3 and 4, without naive pieces), then `E check` and `E page`. No STYLE.md and no rounds. Mark
+│       the rules "measured, not tested", and end by offering the full run
+└── To make pieces in it: recreate it, a guide, "make my own", a new look for another skill to make
+      → THE FULL RUN: all seven steps
+```
+
+Why the split: the rounds cost an hour or more of agents, and only someone making pieces needs them. For them the
+rounds are the point, because they find the decisions nobody sees by looking: first copies that follow every written
+rule still look wrong beside the originals.
 
 ## 1. Gather the set
 
@@ -141,40 +156,52 @@ picture.
   Fix what's wrong in `essence.json` and rebuild, never in the HTML. Why: one data file drives every section, so a
   fix there can't leave two sections disagreeing.
 
-## 7. Prove it
+## 7. Climb: test the guide until it stops improving
 
-Run rounds. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, the critic's prompt word
-for word, the scoring, and the record.
+Each round tests the frozen guide on new subjects with two blind critics, and what gave ours away becomes the next
+fix. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, both critics' prompts word for
+word, the scoring and the record.
 
 1. Freeze `STYLE.md`: copy it to `rounds/rN/STYLE.md`, and that copy is what the maker reads.
-2. **A maker:** a fresh agent that gets only the frozen `STYLE.md`, the kit, and 2 to 3 subjects the set never had,
-   in a person's words. It makes the pieces and reports what in `STYLE.md` was unclear, wrong or missing, by heading.
+2. **A maker:** a fresh agent that gets only the frozen `STYLE.md`, the kit, and 3 subjects in a person's words, of
+   the same kind as the set's but never one it had, chosen to span `variables` (a dark piece and a pale one, say). It
+   makes the pieces and reports what in `STYLE.md` was unclear, wrong or missing, by heading.
 3. `E blind --real <4 to 6 refs> --ours <the maker's pieces> --weak naive/n1.png naive/n2.png --out rounds/rN/blind
    --key keys/rN.json`
-4. **A critic:** a fresh agent that reads only `rounds/rN/blind/`, with the prompt from blind-rounds.md.
-5. `E score --key keys/rN.json --rank "<its ranking>" --called "<its calls>" --log rounds/log.jsonl`
+4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
+   - **the same-hand critic** tests the essence: told that most pieces are by one designer and some are copies, it
+     picks the copies and says exactly what gave each away;
+   - **the ranking critic** tests the quality: it ranks every piece for craft and wow.
+
+   Why both: a piece can be beautiful and out of the look, and a critic ranking for quality alone has ranked copies
+   above the originals they copied, and called the originals AI-made.
+5. `E score --key keys/rN.json --rank "<ranking>" --called "<calls>" --caught "<same-hand picks>"
+   --log rounds/log.jsonl`
 
 ```
 What did score say?
-├── VOID: a control failed (a real piece called generated or templated, or a naive piece above a real one)
-│     → this critic isn't seeing the look. Run a new critic, its question pointed at the essence's rules.
-│       Two VOIDs in a row: show the person the sheet, ask which they'd rank where, and their ranking is the round
-├── FAIL → fix STYLE.md (below), then a new round: new maker, new subjects, new critic
-└── PASS → one more round. Two PASSes in a row pass the essence
+├── VOID: a control failed (the same-hand critic missed a naive piece or accused half the originals, or the ranking
+│     critic put a naive piece above an original or called one generated or templated)
+│     → that critic can't see the look. Run a new one on the same folder, its prompt pointed at the essence's rules.
+│       Two VOIDs in a row: show the person the sheet, and their judgment is the round
+├── FAIL → fix STYLE.md (below), then a new round: new maker, new subjects, new critics
+└── PASS → one more round, with STYLE.md unchanged unless a critic named the same weakness on 2 or more of ours
 ```
 
-- **Change STYLE.md only for what failed in 2 or more pieces,** or what the critic and step 4's comparison both name.
-  Write the fix as a step with a why, never as a rule about one subject. Why: a fix for one piece is how the guide
-  fills up with exceptions that make the next round's pieces worse.
-- **A critic's point that can be measured** (a size, a margin, a share) is fixed and checked with the kit, not with
-  another round. Why: a round costs a maker and a critic, and a measurement costs one command.
+**Stop** at two PASSes in a row, after two rounds in a row that don't beat the best one (`score` says so), or after 5
+rounds, more only when the person asks. Then the person is the last critic: show them ours beside the real pieces at
+the size they'll meet them, ask what still gives ours away, fix that and run one more round. Their verdict outranks a
+PASS. Why: blind critics catch defects well and predict taste badly, and the person's eye is the finest test the
+climb has.
+
+- **What gave ours away is the climb's direction.** A tell the same-hand critic names on 2 or more of ours, or in 2
+  rounds, becomes a fix in STYLE.md: a step with a number and a why, never a rule about one subject. A tell on one
+  piece belongs to that piece. Why: a fix for one piece is how a guide fills up with exceptions that make the next
+  round's pieces worse.
+- **A point that can be measured** (a size, a margin, a share) is fixed and checked with the kit, not with another
+  round. Why: a round costs a maker and two critics, and a measurement costs one command.
 - **Never edit STYLE.md while a maker runs,** never show a maker the refs or your notes, and never reuse a maker or a
   critic. Why: a maker who saw the refs copies them, and a critic who saw an earlier round isn't blind.
-- **Five rounds at most.** Then stop, and say what the last critic still calls weaker.
-
-The person judges last: show them ours beside the real pieces at the size they'll meet them. Their verdict outranks
-a PASS. Why: blind critics catch defects well and predict taste badly, and they have ranked copies above the
-originals they copied.
 
 # Never
 
@@ -190,9 +217,18 @@ originals they copied.
 
 # Deliver
 
+The breakdown:
+1. Three lines: the look's name (and what else it's called), its essence in one sentence, and its 3 strongest rules.
+2. The page: its path, or a private link when the person reviews on another device. Say its rules are measured, not
+   tested.
+3. One line offering the full run, and what it takes: rounds of agents, and an image model if the look is
+   photographic.
+
+The full run:
 1. Three lines: the look's name (and what else it's called), its essence in one sentence, and the 3 rules a copy
    gets wrong.
 2. The page: its path, or a private link when the person reviews on another device.
-3. `STYLE.md`'s path, and the last round's sheet: the passing pieces beside the real ones.
-4. One line per round: the verdict, ours' mean rank against the real pieces', and what changed.
-5. What the last critic or the person still calls weaker, and anything that wasn't checked.
+3. `STYLE.md`'s path, and the last round's sheet: ours beside the real pieces.
+4. One line per round: the verdict, how many of ours the same-hand critic caught, ours' mean rank against the real
+   pieces', and what changed.
+5. What the last critic or the person still says gives ours away, and anything that wasn't checked.

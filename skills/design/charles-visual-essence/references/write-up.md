@@ -74,7 +74,7 @@ type[] {role, face, swap, weight, size, tracking, case, sample}
 effects[] {fx, on, recipe, evidence[]}     not_found[] {fx, text}
 moves[] {name, how, examples[]}            keep[], swap[]
 naive[] {id, file, brief, beside}          avoid[] {tell, seen_in}
-rounds[] {n, verdict, ours_mean, real_mean, controls, notes, sheet}
+rounds[] {n, verdict, caught, ours_mean, real_mean, controls, notes, sheet}
 terms {fx: {name, def, test}}
 ```
 

@@ -22,8 +22,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Measures what makes it work: the colours and how much of each, the type sizes, how much of the canvas is left
   empty, the grain. Then it makes a quick copy the way most people would and compares, so the guide only keeps the
   rules a copy gets wrong.
-- Proves it: fresh agents make new pieces from nothing but the guide, a blind critic ranks them mixed in with the
-  originals, and the guide gets fixed until the new pieces hold their own.
+- Proves it: fresh agents make new pieces from nothing but the guide, and a blind critic, told some pieces are
+  copies, tries to pick them out from the originals. Whatever gives them away gets fixed in the guide, round after
+  round, until it stops improving. If you only want to know what a style is called and why it works, it stops before
+  this part, so it's quick.
 
 ## Try it
 
