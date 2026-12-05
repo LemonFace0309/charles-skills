@@ -196,15 +196,15 @@
   const meOn = (b) => !!GS && !!b && b.me === "front";
   function syncMe(force = false) {
     if (!meVid) return;
-    const run = playing && !buffering && waitingSince == null && !me.hidden;
+    const run = playing && !buffering && waitingSince == null && !me.hidden && t < LAST;   // still through the hold
     const d = meVid.duration;
     if (Number.isFinite(d) && d > 0 && !me.hidden) {
-      const want = t % d;                    // the loop on the reel's clock, so a seek or a replay lands on the same frame
+      const want = Math.min(t, LAST) % d;    // the loop on the reel's clock, so a seek or a replay lands on the same frame
       let off = Math.abs(meVid.currentTime - want);
       off = Math.min(off, d - off);          // wrapping round the loop's seam isn't drift
       const now = performance.now();
       if (meVid.readyState >= 1 && !meVid.seeking && off > (run && !force ? 0.25 : 0.05)
-          && (!run || force || now - (meVid.seekAt || 0) > 1000)) {
+          && (!run || force || meVid.held === true || now - (meVid.seekAt || 0) > 1000)) {
         meVid.seekAt = now;
         try { meVid.currentTime = want; } catch { /* its metadata isn't in yet */ }
       }
@@ -212,6 +212,7 @@
     if (meVid.playbackRate !== rate) { meVid.defaultPlaybackRate = rate; meVid.playbackRate = rate; }
     if (run && meVid.paused && meVid.readyState >= 3) meVid.play().catch(() => {});
     if (!run && !meVid.paused) meVid.pause();
+    meVid.held = t >= LAST;                  // after the hold it seeks straight back, not a second later
   }
   const cap = $("#cap");
   cap.style.fontSize = px(R.captions.size);
@@ -265,6 +266,10 @@
   let shown = -1;
   let shownCard = null;
   const total = V.total;
+  // The reel's last frame, held through HOLD: from it to the loop, the stand-in loop and the line's clip stay on their
+  // frame instead of running on (a video run to its end stops, and play() then starts it over from 0: his take on the
+  // plan pages replayed its first words with no sound after the last one, 5 Dec 2026)
+  const LAST = Math.max(0, total - 0.02);
 
   const indexAt = (time) => {
     let i = 0;
@@ -352,22 +357,30 @@
     if (!clip) return;
     const { vid, start, from } = clip;
     const d = vid.duration;
-    let want = Math.max(0, t - start + from);
+    let want = Math.max(0, Math.min(t, LAST) - start + from);
     if (Number.isFinite(d) && d > 0) want = vid.loop ? want % d : Math.min(want, Math.max(0, d - 0.04));
-    const run = playing && !buffering && waitingSince == null;   // still while the music starts or a file loads
+    // Still while the music starts or a file loads, through the hold at the reel's end, and on its last frame when it
+    // doesn't loop: play() on a clip that has run to its end starts it over from 0 (LAST, above)
+    const held = t >= LAST || (!vid.loop && Number.isFinite(d) && d > 0 && want >= Math.max(0, d - 0.04));
+    const run = playing && !buffering && waitingSince == null && !held;
+    // one stopped on its last frame, or held through the reel's end, goes straight back onto the reel's clock when the
+    // reel is before it again (at 2x the hold is shorter than the second between seeks, and its tail played on)
+    const stopped = vid.ended || vid.held === true
+      || (vid.paused && Number.isFinite(d) && d > 0 && vid.currentTime >= d - 0.05);
     const off = Math.abs(vid.currentTime - want);
     // Seek only when the frame is clearly off, never on top of a seek still under way, and while it plays at most once
     // a second. Seeking a clip on every frame while it was still arriving restarted its download each time, so on a
     // computer without the files it never caught up (913 seeks in 22 s and frames 6 s off, 18 Nov 2026).
     const now = performance.now();
     if (vid.readyState >= 1 && !vid.seeking && off > (run && !force ? 0.25 : 0.05)
-        && (!run || force || now - (vid.seekAt || 0) > 1000)) {
+        && (!run || force || stopped || now - (vid.seekAt || 0) > 1000)) {
       vid.seekAt = now;
       try { vid.currentTime = want; } catch { /* not seekable until its metadata loads; loadedmetadata syncs again */ }
     }
     if (vid.playbackRate !== rate) { vid.defaultPlaybackRate = rate; vid.playbackRate = rate; }
-    if (run && vid.paused && vid.readyState >= 3) vid.play().catch(() => {});
+    if (run && vid.paused && !vid.ended && vid.readyState >= 3) vid.play().catch(() => {});
     if (!run && !vid.paused) vid.pause();
+    vid.held = held;
   }
   // The next line's clip waits on its first frame a second before its cut, so the cut lands on a frame that's already
   // decoded instead of a black one while it seeks.
