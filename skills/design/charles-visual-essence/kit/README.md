@@ -1,0 +1,21 @@
+# kit
+
+`essence.py` needs Python 3 with Pillow and NumPy (run it as `python3 -I essence.py ...`), Chrome for `shot`, ffmpeg for `frames`, and node only when X refuses `fetch`'s default token. BOX is `x0,y0,x1,y1`, as fractions of the image or as pixels. A folder given to `sheet` or `set` means its image files, so videos and `refs.json` are skipped. `python3 -I essence.py -h` has the details and the probe's calibration.
+
+- `fetch <x-status-url | post-id | image-url>... --out DIR`: collecting the set. Saves each post's photos and videos (the quoted post's too) with maker, date and likes in `refs.json`, and a `.gitignore` that keeps other people's images out of git.
+- `frames <video> --out DIR [--fps 2] [--scenes 0.3]`: when a reference is a video. Pulls stills at a steady rate, or one per cut with `--scenes`.
+- `sheet <img-or-folder>... --out FILE [--cols N] [--width 2400] [--labels]`: seeing the whole set at once, to spot what repeats.
+- `grid <img> --out FILE [--step 100]`: before `zoom`, `probe`, `palette` or `ink`, to read off the box you want.
+- `zoom <img> BOX --scale N --out FILE`: looking at a texture or an edge pixel by pixel before you name an effect.
+- `probe <img> BOX`: telling halftone, dither, grain and flat apart on a patch of plain tone. Confirm its verdict at the zoom.
+- `palette <img> [BOX] [--k 8]`: the colours of one piece or region, with shares, in hex and OKLCH.
+- `ink <img> BOX [--below V | --above V] [--rows]`: measuring type and marks: their box, cap height and line pitch as a share of the width.
+- `set <img-or-folder>... [--json FILE]`: finding what holds across the set: aspect, lightness, chroma, empty ground, where the detail sits, grain.
+- `shot <html-file-or-url> --size WxH [--scale 2] [--wait 4000] [--digest FILE] --out FILE`: screenshotting a page, ours or a reference. `--digest` also saves a local page's design facts.
+- `site <digest.json>`: reading a page's type styles, colours, radii, shadows, motion and variables from `site.js`'s JSON.
+- `blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N]`: before each critic round. Writes lettered images of one size and aspect with no metadata, phone copies and a sheet, and keeps the key out of the critic's folder.
+- `score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] [--log FILE]`: after the critic answers. Checks both controls and gives PASS, FAIL or VOID.
+- `page <work-dir>`: turning `essence.json` into the page people read, with crops cut from the evidence boxes.
+- `check <work-dir>`: before `page` and before sharing, to list every problem in `essence.json`.
+
+`site.js` reads a live page: evaluate it in the tab with a browser tool and save the string it returns. `shot --digest` does this for local HTML files.
