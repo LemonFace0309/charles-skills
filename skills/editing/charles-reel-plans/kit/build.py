@@ -560,15 +560,60 @@ def without_asks(caption):
     return "\n".join(kept)
 
 
+def captions_named(post):
+    """(its label on the page, the caption, its TikTok/YouTube/Facebook version as the plan writes it, the key that
+    holds that version) for every caption the post has."""
+    return ([("Caption", post.get("caption"), post.get("caption_no_cta"), "post.caption_no_cta"),
+             ("Shorter alternative", post.get("caption_alt"), None, None)]
+            + [(o.get("label"), o.get("text"), o.get("text_no_cta"), f"the \"{o.get('label')}\" option's text_no_cta")
+               for o in post.get("options") or []])
+
+
 def no_cta_captions(post):
-    """Each caption option's version for TikTok, YouTube and Facebook, by its label on the page, when it has a comment
-    ask: `caption_no_cta` for the main caption when the plan words it differently, else the caption without the ask."""
-    named = [("Caption", post.get("caption"))] + [(o.get("label"), o.get("text")) for o in post.get("options") or []]
+    """Each caption's version for TikTok, YouTube and Facebook, by its label on the page, where it differs from
+    Instagram's: the one the plan writes (`caption_no_cta`, an option's `text_no_cta`), else the caption without its
+    comment ask."""
     out = {}
-    for label, text in named:
-        if text and any(is_ask(line) for line in text.split("\n")):
-            out[label] = (label == "Caption" and post.get("caption_no_cta")) or without_asks(text)
+    for label, text, theirs, _ in captions_named(post):
+        if text and (theirs or without_asks(text)) != text:
+            out[label] = theirs or without_asks(text)
     return out
+
+
+HANDLE = re.compile(r"(?<![\w.@])@[\w.]*\w")
+
+
+def caption_checks(post):
+    """A caption that reaches TikTok, YouTube and Facebook with an @ nobody chose for them: the @ stays there only when
+    that handle is on all three (charles-claude-editing, Export), and only the plan's writer can know."""
+    out = []
+    for label, text, theirs, key in captions_named(post):
+        handles = sorted(set(HANDLE.findall(without_asks(text)))) if text and not theirs and key else []
+        if handles:
+            out.append(f"{label}: TikTok, YouTube and Facebook would get {', '.join(handles)}. Write their version in {key}: "
+                       "an @ stays only for a handle on all three, and anyone else is named.")
+    return out
+
+
+# The ask as he says it: "Comment “SITES” and I'll send you all ten", or "Comment GRAPHICS" then "and I'll send you the
+# skill". Its keyword is quoted, in capitals, or followed by the promise; "comment below" isn't one.
+SPOKEN_ASK = re.compile(r"""\b(?i:comment)\s+(?:["“”'‘’][^"“”'‘’]+["“”'‘’]|[A-Z][A-Z0-9-]+\b"""
+                        r"""|[\w-]+(?=,?\s+(?i:and\s+i(?:'|’|\s+wi)ll\s+(?:send|dm|give)|for)\b))""")
+
+
+def ask_lines(beats):
+    """The plan's lines that make up its comment ask, which TikTok, YouTube and Facebook's cut leaves out: the lines
+    marked "ask": true, or, in a plan that marks none, the last line where an ask starts through the end of its
+    sentence."""
+    if any("ask" in b for b in beats):
+        return [i for i, b in enumerate(beats) if b.get("ask")]
+    for i in range(len(beats) - 1, -1, -1):
+        if SPOKEN_ASK.search(beats[i]["say"]):
+            j = i
+            while j + 1 < len(beats) and not re.search(r"""[.?!]["”’')]*\s*$""", beats[j]["say"]):
+                j += 1
+            return list(range(i, j + 1))
+    return []
 
 
 def norm(text):
@@ -768,10 +813,11 @@ def assets_for(plan, vd, beats, groups, under_chin):
 
 
 
-def cut_music(plan, vd, length):
-    """build/music/<n>-<title>.mp3: each track from its start point for the reel's length and the loop's hold, faded out at
-    the end, at one loudness so switching tracks doesn't jump. The page then plays each clip from 0 and never has to seek
-    inside a long song. MP3 because every browser plays it and the Artifact host serves it."""
+def cut_music(plan, vd, length, tag=""):
+    """build/music/<n>-<title><tag>.mp3: each track from its start point for the reel's length and the loop's hold, faded
+    out at the end, at one loudness so switching tracks doesn't jump. The page then plays each clip from 0 and never has to
+    seek inside a long song. MP3 because every browser plays it and the Artifact host serves it. A cut without the comment
+    ask gets its own clip (tag "-no-cta"), faded at its own end, as the edit ends its music."""
     m = plan.get("music") or {}
     entries = [m] if m.get("file") else []          # the player plays the pick; alternatives stay in the plan for the edit
     folder = vd / "build/music"
@@ -784,7 +830,7 @@ def cut_music(plan, vd, length):
             continue
         stem = path.stem
         title, artist = (re.split(r" [-—] ", stem, maxsplit=1) + [""])[:2] if re.search(r" [-—] ", stem) else (stem, "")
-        out = folder / f"{k + 1}-{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}.mp3"
+        out = folder / f"{k + 1}-{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}{tag}.mp3"
         at = float(e.get("at") or 0)
         stamp = {"file": str(path), "at": at, "length": round(length, 2)}
         side = out.with_suffix(".json")
@@ -862,6 +908,12 @@ def build(vd):
             row += 1
         t += dur
     total = round(t, 3)
+    # A reel with a comment ask posts two cuts (charles-claude-editing, Export): Instagram's whole, and TikTok, YouTube
+    # and Facebook's without the ask's lines, whose music fades at its own end. The page switches between them.
+    ask = ask_lines(plan["beats"])
+    for i in ask:
+        beats[i]["ask"] = True
+    no_cta_total = round(total - sum(beats[i]["dur"] for i in ask), 3)
     # Every line's start and length on the reel's clock (the estimate's, or the cut's), for anything timed to his words: a
     # clip that runs across lines, an explainer card that changes on a word (charles-explainers-assets).
     (vd / "build").mkdir(exist_ok=True)
@@ -894,11 +946,14 @@ def build(vd):
                                                 [f"{plan.get('assets_dir', 'assets/beats')}/", "the images and their sources"]],
                   "rebuild": f"python3 -I {os.path.relpath(KIT_AS_RUN, vd) if KIT_AS_RUN.is_relative_to(root) and root != vd else '<charles-reel-plans>/kit'}/build.py . --site"},
     }
-    data["checks"] = checks(plan, vd, beats, hook, lst, data["music"], data["reel"]["under_chin"])
+    data["checks"] = checks(plan, vd, beats, hook, lst, data["music"], data["reel"]["under_chin"]) + caption_checks(data["post"])
     write_sources(plan, vd, groups)
     player = {k: data[k] for k in ("title", "total", "timed", "beats", "reel", "music", "fonts")}
     player["post"] = {k: data["post"][k] for k in ("handle", "caption", "caption_alt", "options", "comment") if data["post"].get(k)}
     player["post"]["no_cta"] = no_cta_captions(data["post"])
+    if ask:
+        music = cut_music(plan, vd, no_cta_total + HOLD + 0.4, tag="-no-cta")["tracks"]
+        player["no_cta"] = {"ask": ask, "total": no_cta_total, "music": music[0]["src"] if music else None}
     player["script"] = script_for(plan, vd, beats, hook)
     player["assets"] = assets_for(plan, vd, beats, groups, data["reel"]["under_chin"])
     player["references"] = refs_for(plan, vd)
@@ -918,6 +973,12 @@ def build(vd):
     for n, r in enumerate(player["references"], 1):
         if not r.get("why"):
             print(f"  references: {n} ({r.get('title')}) has no `why`: say what it gave this video")
+    if ask:
+        said = " / ".join(beats[i]["say"] for i in ask)
+        print(f"  two cuts: Instagram's {total:.1f} s, and TikTok, YouTube and Facebook's {no_cta_total:.1f} s without the ask, "
+              f"line{'s' if len(ask) > 1 else ''} {', '.join(str(i + 1) for i in ask)} (\"{said}\")")
+    elif player["post"]["no_cta"]:
+        print("  one cut, and TikTok, YouTube and Facebook get their own captions (no line he says is a comment ask)")
     print("Checks against charles-claude-editing's rules: " + ("all pass" if not data["checks"] else ""))
     for c in data["checks"]:
         print(f"  - {c}")
@@ -1068,6 +1129,8 @@ def write_site(data, vd):
             im["src"] = im["large"]
     for tr in d["music"]["tracks"]:
         tr["src"] = put(tr["src"], 0, 0, "music")
+    if (d.get("no_cta") or {}).get("music"):
+        d["no_cta"]["music"] = put(d["no_cta"]["music"], 0, 0, "music")
     for r in d["references"]:
         if r.get("image"):
             r["large"] = put(r["image"], 1400, 80, "large")

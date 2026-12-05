@@ -1,6 +1,7 @@
 /* The reel plan page. The player: the reel, laid out on the edit's 1080x1920 grid (charles-claude-editing's numbers) and
-   scaled to fit, playing on the plan's timeline with its music, with a play bar (full screen at its end), the Safe area
-   and Instagram UI toggles and the music under it, and nothing else around it. Beside it (under it on a phone): the script as he reads it, the caption options, every asset with its
+   scaled to fit, playing on the plan's timeline with its music, with a play bar (full screen at its end), the switch
+   between Instagram's cut and TikTok, YouTube and Facebook's when they differ, the Safe area and Instagram UI toggles
+   and the music under it, and nothing else around it. Beside it (under it on a phone): the script as he reads it, the caption options, every asset with its
    source and the references the video came from. Everything comes from window.VIDEO, which kit/build.py writes from the video's edit/plan.json and SCRIPT.md.
    The music keeps the time while it plays. Tap the reel or press space to play and pause, the arrow keys step through
    the lines, F goes full screen, and a script line or an asset's card jumps the reel there. */
@@ -20,6 +21,14 @@
   // has its files right there instead.
   const useMemory = location.protocol !== "file:" && typeof fetch === "function" && !!URL.createObjectURL;
   const R = V.reel;
+  // The cuts it posts (charles-claude-editing, Export): Instagram's whole reel, and, when it has a comment ask, TikTok,
+  // YouTube and Facebook's without the ask's lines (V.no_cta: those lines, its length and its music, faded at its end),
+  // since only Instagram's DM automation answers the ask. V.post.no_cta is each caption's version for those three where
+  // it differs. With neither, the reel has one cut and one caption, and the switch stays hidden.
+  const NC = V.no_cta || null;
+  const NC_CAPS = (V.post && V.post.no_cta) || {};
+  const twoCuts = !!NC || Object.keys(NC_CAPS).length > 0;
+  let cut = "ig";
   const HOLD = 1.2;                    // the last frame holds this long before the loop starts again
   // reel-spec.json's platform zones and text inset, which kit/build.py passes in
   const SAFE = R.safe || { top: 200, bottom: 1500, rail_x: 940, rail_y: 840, side: 60 };
@@ -265,17 +274,37 @@
   let rate = 1;                        // 1 or 2: the speed toggle in the play bar ("so I can review these faster")
   let shown = -1;
   let shownCard = null;
-  const total = V.total;
+  let total = V.total;                 // the length of the cut that plays
   // The reel's last frame, held through HOLD: from it to the loop, the stand-in loop and the line's clip stay on their
   // frame instead of running on (a video run to its end stops, and play() then starts it over from 0: his take on the
   // plan pages replayed its first words with no sound after the last one, 5 Dec 2026)
-  const LAST = Math.max(0, total - 0.02);
+  let LAST = Math.max(0, total - 0.02);
 
+  // A line the cut that plays leaves out (the ask, on TikTok, YouTube and Facebook's) has no length there, and is never
+  // shown, stepped to or cued.
   const indexAt = (time) => {
-    let i = 0;
-    while (i < N - 1 && time >= beats[i + 1].start) i += 1;
-    return i;
+    let i = -1;
+    for (let k = 0; k < N; k += 1) if (!beats[k].out && (i < 0 || time >= beats[k].start)) i = k;
+    return Math.max(0, i);
   };
+  // the cut's next (d = 1) or previous (d = -1) line from line i, or -1
+  const step = (i, d) => { for (let k = i + d; k >= 0 && k < N; k += d) if (!beats[k].out) return k; return -1; };
+  // Each line's times in Instagram's cut. The other cut drops the ask's lines, and every line after them moves up by
+  // their length, captions and all.
+  const base = beats.map((b) => ({ start: b.start, dur: b.dur, cards: b.cards.map((c) => [c.start, c.end]) }));
+  function retime() {
+    let gone = 0;
+    beats.forEach((b, i) => {
+      const o = base[i];
+      b.out = cut === "no-cta" && !!b.ask;
+      b.start = o.start - gone;
+      b.dur = b.out ? 0 : o.dur;
+      b.cards.forEach((c, k) => { c.start = o.cards[k][0] - gone; c.end = b.out ? c.start : o.cards[k][1] - gone; });
+      if (b.out) gone += o.dur;
+    });
+    total = Math.round((V.total - gone) * 1000) / 1000;
+    LAST = Math.max(0, total - 0.02);
+  }
   // Each line is its own take, so the picture jumps a little at every cut, as hard cuts between takes do.
   const jump = (i) => [((i * 37) % 9 - 4) * 5, ((i * 53) % 7 - 3) * 5, 1 + ((i * 29) % 5 - 2) * 0.01];
 
@@ -331,7 +360,7 @@
     me.hidden = !meOn(b);
     if (me.hidden !== !wasOn) syncMe(true);
     const [dx, dy, s] = jump(i);
-    const end = list && i === N - 1 && b.row == null && N > 1; // a list reel's sign-off punches in 6%, as list_reel.py does; nothing else zooms
+    const end = list && i === step(N, -1) && b.row == null && N > 1; // a list reel's sign-off punches in 6%, as list_reel.py does; nothing else zooms
     const fx = R.face_x || 0;   // how far right of centre he sits (plan.json face_x), so the mockup shows what covers him
     person.style.transform = end ? `translate(${fx - 30}px, ${20 + faceShift(v)}px) scale(1.06)` : `translate(${dx + fx}px, ${dy + faceShift(v)}px) scale(${s})`;
     light(i);
@@ -385,12 +414,13 @@
   // The next line's clip waits on its first frame a second before its cut, so the cut lands on a frame that's already
   // decoded instead of a black one while it seeks.
   function prime(i) {
-    const nx = beats[i + 1];
+    const n = step(i, 1);
+    const nx = n < 0 ? null : beats[n];
     const v = nx && nx.visual;
     if (!v || v.type !== "video" || nx.start - t > 1.2 || (clip && clip.src === v.src)) return;
     const vid = clipEls.get(v.src);
-    if (!vid || vid.readyState < 1 || vid.seeking || vid.primed === i + 1) return;
-    vid.primed = i + 1;
+    if (!vid || vid.readyState < 1 || vid.seeking || vid.primed === n) return;
+    vid.primed = n;
     if (!vid.paused) vid.pause();
     try { vid.currentTime = v.from || 0; } catch { /* its metadata isn't in yet */ }
   }
@@ -485,10 +515,14 @@
 
   /* ---- music ---------------------------------------------------------------------------------------------------- */
   // A browser only starts sound from a tap or a key press, so the reel waits on its first frame until play is pressed.
-  const track = V.music && V.music.tracks && V.music.tracks[0];
+  const igTrack = V.music && V.music.tracks && V.music.tracks[0];
+  // the cut without the ask has its own clip of the same music, faded out at its own end, as the edit ends it
+  const ncTrack = igTrack && NC && NC.music ? { ...igTrack, src: NC.music } : null;
+  let track = igTrack;                 // the clip of the cut that plays
   const audio = track ? new Audio() : null;
   let waitingSince = null;             // when play asked the music to start; the reel holds still up to 1.5 s for it
-  let musicCopy = null;                // the music in memory (the media loader), which can always seek
+  let musicCopy = null;                // the playing cut's music in memory (the media loader), which can always seek
+  const musicCopies = new Map();       // each cut's music clip -> its copy in memory
   let musicSeekAt = 0;
   let musicRetries = 0;
   // A host that can't serve byte ranges makes the browser start a file over from 0 when it's asked to seek, and play
@@ -563,6 +597,7 @@
   if (audio) {
     audio.addEventListener("error", () => {
       if (audio.src.startsWith("blob:")) {   // a frame that refuses blob: plays the network copy
+        musicCopies.delete(track.src);
         musicCopy = null;
         noteMem();
         audio.preload = "auto";
@@ -636,12 +671,15 @@
     loadingText.textContent = arrived < kindOf.size ? `Loading ${arrived + 1} of ${kindOf.size}` : "Loading";
   }
   // The music comes first, into memory, and goes in as soon as the reel isn't playing. The reel's files wait for it,
-  // up to 4 s.
+  // up to 4 s. The other cut's clip follows the reel's files, so a switch finds it in memory.
+  const fetchMusic = (src) => fetch(src).then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.blob(); })
+    .then((blob) => {
+      musicCopies.set(src, URL.createObjectURL(blob));
+      if (src === track.src) { musicCopy = musicCopies.get(src); noteMem(); useMusicCopy(); }
+    });
   const musicFetched = !audio ? Promise.resolve()
     : !useMemory ? new Promise((resolve) => { ["canplaythrough", "error"].forEach((ev) => audio.addEventListener(ev, resolve, { once: true })); })
-    : fetch(track.src).then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.blob(); })
-      .then((blob) => { musicCopy = URL.createObjectURL(blob); noteMem(); useMusicCopy(); })
-      .catch(() => { audio.preload = "auto"; });
+    : fetchMusic(track.src).catch(() => { audio.preload = "auto"; });
   const musicIn = Promise.race([musicFetched, new Promise((resolve) => { setTimeout(resolve, 4000); })]);
   async function worker(first) {
     if (!first) await musicIn;
@@ -658,6 +696,7 @@
     loadingText.textContent = `Loading 1 of ${kindOf.size}`;
     Promise.all([worker(true), worker(false)]).then(reelIn, reelIn);
     setTimeout(reelIn, 15000);
+    if (audio && ncTrack) afterReel(() => { if (!musicCopies.has(ncTrack.src)) fetchMusic(ncTrack.src).catch(() => {}); });
   } else {
     kindOf.forEach((kind, src) => (kind === "video" ? giveClip(src, src) : stillIn(src, src)));
     reelIn();
@@ -743,10 +782,10 @@
   $("#big-play").addEventListener("click", (e) => { e.stopPropagation(); seek(0); setPlaying(true); });
   phone.addEventListener("click", () => setPlaying(!playing)); // tap the reel to pause, as on Instagram
   function prevBeat() {
-    const i = indexAt(t);
-    seekBeat(t - beats[i].start > 0.4 ? i : Math.max(0, i - 1));
+    const i = indexAt(t), p = step(i, -1);
+    seekBeat(t - beats[i].start > 0.4 || p < 0 ? i : p);
   }
-  const nextBeat = () => seekBeat(Math.min(N - 1, indexAt(t) + 1));
+  const nextBeat = () => { const i = indexAt(t), n = step(i, 1); seekBeat(n < 0 ? i : n); };
   scrub.addEventListener("input", () => seek(Number(scrub.value)));
   // the hatched safe area (what Instagram's header, caption and buttons cover, and the side margins) and Instagram's UI
   const optSafe = $("#opt-safe"), optIg = $("#opt-ig");
@@ -830,6 +869,7 @@
   // page, so it scrolls back to it.
   const narrow = matchMedia("(max-width: 980px)");
   function jumpTo(i) {
+    if (beats[i].out) setCut("ig");    // a line only Instagram's cut has plays there
     document.body.classList.add("started");
     seek(into(i));
     if (narrow.matches) $("#player").scrollIntoView({ block: "start" });
@@ -866,6 +906,7 @@
   const scriptBox = $("#script-lines");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const plain = [], rich = [];
+  const tiedEls = [];                  // [element, the plan's lines it stands for]: dimmed where the cut leaves them all out
   S.forEach((ln) => {
     const t0 = ln.text.trim();
     const bold = /^\*\*(.+)\*\*$/.exec(t0);
@@ -878,26 +919,31 @@
     if (ln.i != null) {
       el.classList.add("seekable");
       el.addEventListener("click", () => jumpTo(ln.i));
-      for (let k = ln.i; k <= (ln.last ?? ln.i); k += 1) tie(el, k);   // lit through every beat of its sentence
+      const span = [];
+      for (let k = ln.i; k <= (ln.last ?? ln.i); k += 1) { tie(el, k); span.push(k); }   // lit through every beat of its sentence
+      tiedEls.push([el, span]);
     }
     scriptBox.append(el);
   });
   if (S.length) $("#copy-script").addEventListener("click", (e) => copy(e.currentTarget, scriptBox, plain.join("\n"), rich.join("")));
   else hideSection("script");
 
-  // The caption options, each ready to paste. One with a comment ask is followed by its version for TikTok, YouTube and
-  // Facebook, which leaves the ask out (build.py's no_cta_captions).
+  // The caption options, each ready to paste, for the cut the switch picks: Instagram's as the plan writes them, or
+  // TikTok, YouTube and Facebook's (build.py's no_cta_captions: without the ask, and a credit there by name where the
+  // plan says so). The first comment is the same on all four.
   const P = V.post || {};
-  const theirs = P.no_cta || {};
   const options = [["Caption", P.caption], ["Shorter alternative", P.caption_alt],
-    ...(P.options || []).map((o) => [o.label, o.text]), ["First comment", P.comment]].filter(([, text]) => text)
-    .flatMap(([label, text]) => (theirs[label] ? [[label, text], [`${label} · TikTok, YouTube, Facebook`, theirs[label]]] : [[label, text]]));
-  options.forEach(([label, text]) => {
-    const pre = h("pre", { text });
-    const btn = h("button", { class: "copy", type: "button", text: "Copy" });
-    btn.addEventListener("click", () => copy(btn, pre, text));
-    $("#captions").append(h("div", { class: "capbox" }, h("div", { class: "capbox-head" }, h("span", { text: label }), btn), pre));
-  });
+    ...(P.options || []).map((o) => [o.label, o.text]), ["First comment", P.comment]].filter(([, text]) => text);
+  function showCaptions() {
+    $("#captions").replaceChildren(...options.map(([label, ig]) => {
+      const text = (cut === "no-cta" && NC_CAPS[label]) || ig;
+      const pre = h("pre", { text });
+      const btn = h("button", { class: "copy", type: "button", text: "Copy" });
+      btn.addEventListener("click", () => copy(btn, pre, text));
+      return h("div", { class: "capbox" }, h("div", { class: "capbox-head" }, h("span", { text: label }), btn), pre);
+    }));
+  }
+  showCaptions();
   if (!options.length) hideSection("caption");
 
   // The assets, in the order the reel shows them. Sources are web pages or paths in the repository; a published copy
@@ -963,6 +1009,7 @@
       a.meta && (a.meta.source || a.meta.license) ? h("p", { class: "meta" }, ...metaOf(a.meta)) : null,
       pieces.length ? h("ul", { class: "pieces" }, pieces) : null);
     a.beats.forEach((i) => tie(card, i));
+    tiedEls.push([card, a.beats]);
     $("#cards").append(card);
   });
   if (!assets.length) hideSection("assets");
@@ -988,6 +1035,38 @@
   });
   if (!refs.length) hideSection("refs");
 
+  /* ---- the switch between the cuts ------------------------------------------------------------------------------ */
+  // Under the player and at the Caption section, one state: the cut that plays, its music and the captions that show.
+  // The reel stays where it was, or holds at the new cut's end when that's sooner.
+  const switches = [...document.querySelectorAll(".cuts input")];
+  function setCut(c) {
+    if (c === cut || !twoCuts) return;
+    cut = c;
+    switches.forEach((r) => { r.checked = r.value === c; });
+    retime();
+    if (audio && ncTrack) {
+      track = c === "no-cta" ? ncTrack : igTrack;
+      musicCopy = musicCopies.get(track.src) || null;
+      audio.pause();
+      audio.preload = "auto";
+      audio.src = musicCopy || track.src;   // its loadedmetadata puts it where the reel is
+      noteMem();
+    }
+    $("#t-total").textContent = `${secs(total)} s`;
+    scrub.max = String(total);
+    t = Math.min(t, total);
+    shown = -1;
+    shownCard = null;
+    showCaptions();
+    tiedEls.forEach(([el, span]) => el.classList.toggle("off-cut", span.length > 0 && span.every((k) => beats[k].out)));
+    render();
+  }
+  switches.forEach((r) => r.addEventListener("change", () => { if (r.checked) setCut(r.value); }));
+  if (twoCuts) {
+    document.body.classList.add("two-cuts");
+    document.querySelectorAll(".cuts").forEach((el) => { el.hidden = false; });
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || viewer.open) return;
     if (e.key === "Escape" && stage.classList.contains("full") && !document.fullscreenElement) setFull(false);
@@ -999,8 +1078,9 @@
 
   /* ---- start ---------------------------------------------------------------------------------------------------- */
   // ?solo&t=12.3 shows just the reel at 1080x1920, paused at that time, for exporting a frame. &ig=1 and &safe=1 turn
-  // the Instagram UI and the safe area on, for frame checks.
+  // the Instagram UI and the safe area on, for frame checks, and &cut=no-cta plays TikTok, YouTube and Facebook's cut.
   const params = new URLSearchParams(location.search);
+  if (params.get("cut") === "no-cta") setCut("no-cta");
   if (params.get("ig") === "1") { optIg.checked = true; $("#ig").hidden = false; }
   if (params.get("safe") === "1") { optSafe.checked = true; $("#safe").hidden = false; }
   if (params.get("speed") === "2") setRate(2);

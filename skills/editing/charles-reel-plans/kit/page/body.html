@@ -80,6 +80,10 @@
         <svg class="i-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
       </button>
     </div>
+    <div class="cuts" role="radiogroup" aria-label="The cut that plays" hidden>
+      <label class="cut"><input type="radio" name="cut" value="ig" checked><span>Instagram</span></label>
+      <label class="cut"><input type="radio" name="cut" value="no-cta"><span>TikTok, YouTube, Facebook</span></label>
+    </div>
     <div class="opts">
       <label class="opt"><input type="checkbox" id="opt-safe"> Safe area</label>
       <label class="opt"><input type="checkbox" id="opt-ig"> Instagram UI</label>
@@ -104,7 +108,12 @@
     </section>
 
     <section class="sheet" id="caption" aria-labelledby="caption-h">
-      <div class="sheet-head"><h2 id="caption-h">Caption</h2></div>
+      <div class="sheet-head"><h2 id="caption-h">Caption</h2>
+        <div class="cuts" role="radiogroup" aria-label="The captions for" hidden>
+          <label class="cut"><input type="radio" name="cut-caption" value="ig" checked><span>Instagram</span></label>
+          <label class="cut"><input type="radio" name="cut-caption" value="no-cta"><span>TikTok, YouTube, Facebook</span></label>
+        </div>
+      </div>
       <div class="captions" id="captions"></div>
     </section>
 

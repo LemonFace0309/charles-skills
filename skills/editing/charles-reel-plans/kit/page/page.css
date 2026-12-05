@@ -1,5 +1,6 @@
-/* The reel plan page: the player (the reel, a play bar with a 1x/2x speed toggle and full screen, the Safe area and
-   Instagram UI toggles and the music, nothing else around it), then the script, the caption options, the assets and the references. Dark on purpose, like a phone in a dark room, so the reel reads as it will on
+/* The reel plan page: the player (the reel, a play bar with a 1x/2x speed toggle and full screen, the switch between
+   its two cuts when it has a comment ask, the Safe area and Instagram UI toggles and the music, nothing else around it),
+   then the script, the caption options, the assets and the references. Dark on purpose, like a phone in a dark room, so the reel reads as it will on
    Instagram; the only accent is the list's orange. The reel itself (1080x1920) is laid out on the edit's grid and scaled
    to the phone, so what plays is where the edit will put it. Fonts the reel needs come inlined in the data. */
 
@@ -21,6 +22,11 @@
 }
 @supports (height: 100dvh) {
   :root { --pw: clamp(260px, calc((100dvh - 190px) * 0.5625), 400px); }
+}
+/* the switch between the cuts takes a row of its own under the bar */
+body.two-cuts { --pw: clamp(260px, calc((100vh - 228px) * 0.5625), 400px); }
+@supports (height: 100dvh) {
+  body.two-cuts { --pw: clamp(260px, calc((100dvh - 228px) * 0.5625), 400px); }
 }
 
 * { box-sizing: border-box; }
@@ -125,6 +131,21 @@ body.buffering .loading { opacity: 1; transition-delay: 300ms; }
 .heard-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); }
 .heard-dot.on { background: var(--accent); }
 
+/* which cut plays and which captions show: Instagram's, or TikTok, YouTube and Facebook's without the comment ask. One
+   state, switched under the player or at the Caption section, so a phone needn't scroll back up to change it */
+.cuts { display: inline-flex; align-self: flex-start; padding: 2px; border-radius: 10px; background: var(--surface); }
+.cut { position: relative; display: block; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.cut input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cut span {
+  display: block; padding: 4px 10px; border-radius: 8px; color: var(--text-3); font-size: 13px; font-weight: 500;
+  line-height: 20px; white-space: nowrap; transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.cut:hover span { color: var(--text-2); }
+.cut input:checked + span { background: #34312e; color: var(--text); }
+.cut input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.off-cut { opacity: 0.4; }
+#caption .sheet-head { flex-wrap: wrap; row-gap: 10px; }
+
 .opts { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0 4px; }
 .opt { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; cursor: pointer; user-select: none; }
 .opt input { margin: 0; width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
@@ -142,7 +163,7 @@ body.buffering .loading { opacity: 1; transition-delay: 300ms; }
   .stage.full .phone, .stage.full .bar, .stage.full .opts { width: min(100%, calc((100dvh - 96px) * 0.5625)); }
 }
 .stage.full .phone { box-shadow: none; }
-.stage.full .music-line { display: none; }
+.stage.full .music-line, .stage.full .cuts { display: none; }
 body.full-open { overflow: hidden; }
 
 /* ---- the sections ---------------------------------------------------------------------------------------------- */
@@ -347,7 +368,7 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spa
 
 /* ---- ?solo: the reel alone at 1080x1920, for exporting frames ---------------------------------------------------- */
 body.solo { background: #000; padding: 0; }
-body.solo .sheets, body.solo .bar, body.solo .opts, body.solo .music-line, body.solo .big-play, body.solo .loading { display: none; }
+body.solo .sheets, body.solo .bar, body.solo .cuts, body.solo .opts, body.solo .music-line, body.solo .big-play, body.solo .loading { display: none; }
 body.solo .board { display: block; max-width: none; padding: 0; }
 body.solo .stage { position: static; width: 1080px; }
 body.solo .phone { border-radius: 0; box-shadow: none; }

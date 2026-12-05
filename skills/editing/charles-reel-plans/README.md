@@ -21,6 +21,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Publishes a page you can open on your phone: the reel playing as a moving mockup with its music over a blurred
   stand-in for your footage, with full screen, a 2× speed toggle and toggles for the safe area and Instagram's UI, and beside it the script, the caption options to copy, every asset
   with its source and the posts and reels the video came from
+- When the reel ends on a comment ask, the page has a switch between the Instagram version and the one TikTok, YouTube
+  and Facebook get, which ends before the ask and has its own captions
 
 All that's left is to read the script and film, and the plan file tells the editing session what goes where.
 
