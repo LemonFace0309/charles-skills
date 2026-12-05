@@ -19,6 +19,8 @@ Write down, in the project's `research/notes.md`:
   range, human beat, tagline, end card).
 - Every claim, word for word, only to learn its rhythm and length. Never reuse a reference's words.
 - How text arrives (seconds a word, fade or rise, how long the second line trails) and how it leaves.
+- The camera, shot by shot: its angle (flat, raked, rolled), its scale, how fast it moves and where it rests, and
+  whether the frame on each hit is still. The lens: depth of field, fringes, flares, grain, and on which hits.
 - The transitions, and what each one means in the story.
 - Where the music hits and what lands there.
 - The end: the tagline, the mark, the name, how long it holds.

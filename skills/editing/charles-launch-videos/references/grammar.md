@@ -2,6 +2,10 @@ Contents: The chain · Shot types · Story spines · Bar maps · Openings · End
 
 # The grammar of a launch film
 
+Most of this file is the cards style's grammar: its chain, shot types, spines and bar maps. Openings, endings,
+transitions and pacing hold for both styles. The cinematic film, the default, has its own shots, map, camera and
+lens in cinematic.md; where the two differ, cinematic.md wins for a cinematic film.
+
 ## The chain
 
 A launch film is a chain of claims, each followed by its proof.
@@ -26,7 +30,7 @@ claim with more words.
 |---|---|---|
 | **Claim** | A feature card on the ground, nothing else: an eyebrow, a headline naming the feature (with its number), a body of the fact then the reason, on the left margin, each part landing on its own beat (copy.md). A one-idea claim or the hook: one centred line | 1 to 1.5 bars (4 to 6 beats; 0.75 in the fastest maps) |
 | **Proof** | The real interface doing what the claim said, cropped close, driven by a cursor, caret or finger | 1 to 3 bars, one action |
-| **Captioned proof** | The claim's words large above (or beside) the product while it does exactly that, each phrase landing as the interface does it: "Text," as a line lands, "photos," as a photo does, "and files." as a PDF does | 1.5 to 3 bars |
+| **Captioned proof** | The claim's words large above (or beside) the product while it does exactly that, each phrase landing as the interface does it: "Text," as a line lands, "photos," as a photo does, "and files." as a PDF does. Claim and proof in one frame and one world: the words build line by line (Statement's `linesAt`) on the left, in a column of about 42% of the width (`maxWidth`), or in the top third, while the product, large (half the frame or more), acts beside or under them | 1.5 to 3 bars |
 | **Macro** | An extreme close-up: a button pressed, a caret typing, a row arriving, a toggle flipping | 1 to 4 beats, the punctuation inside a proof |
 | **Mechanism** | How it works, drawn in the product's own language: a monospace diagram for a developer tool, its own shapes otherwise | 1 to 2 bars |
 | **Number** | One figure that matters, counting up to its value, with a label of two to four words | 1 bar |
@@ -36,8 +40,12 @@ claim with more words.
 | **End card** | A big lockup: the mark lands, the name slides out from behind it in one move, one line (availability); the address only when the next step needs one (a URL, an install command) | 1 bar (1.5 in a 16-bar film), then the ring-out |
 
 A film needs both kinds of words: full-text screens for the big turns (the hook, every feature the brief names, the
-tagline), and captioned proofs to explain more without turning into slides. A captioned proof doesn't replace a
-feature's claim screen: it carries a minor feature, a range or a number, or a feature the map has no room to pair. A run of plain
+tagline), and captioned proofs to explain more without turning into slides. In 12 and 16 bars a captioned proof
+carries a minor feature, a range or a number, or a feature the map has no room to pair. In 8 bars it can carry every
+feature: its words get the whole shot to be read (a claim screen there gets three beats), every clause of the brief
+fits, and the film stays in one world. A film of captioned proofs keeps its hook and a one-idea claim or two as
+full-text screens, and one focal point a frame: the words land, then the eye goes to the product as it acts, so keep
+the product large and the space between them small (an empty centre reads as two focal points). A run of plain
 text on the ground longer than about two seconds reads as a slide deck; break it with the product.
 
 ## Story spines
@@ -65,6 +73,11 @@ Every map ends on the downbeat after its last bar, which rings 1 to 1.5 s under 
 - **8 bars, three features** (the fast map): three pairs of claim 0.75 + proof 1.25, the first claim doubling as the
   hook · tagline 1 · end 1. Each claim lands on a downbeat and cuts to its proof on the beat-4 snare, so the cursor
   has one beat to arrive and clicks on the next downbeat. Claims of five words or fewer at this pace.
+- **8 bars in captioned proofs** (the most words at this length): hook 1.5 (the name, the promise at headline size
+  and where it lives) · captioned proof 1.5 · captioned proof 1.5 · one-idea claim 1 (a refusal or a number: "No
+  account needed.", on the full-bleed accent) · captioned proof 1.5 · end card 1,
+  its line carrying the tagline. Each proof's phrases land on the beats the product does them. Its text share runs
+  near the 60% ceiling: give each caption only the words its proof needs.
 - **8 bars, four features**: the two features that need a beat of attention as claim 0.75 + proof 1.25 pairs (the
   first claim doubling as the hook), the other two as captioned proofs of one bar each, landing on 5.1 and 6.1, the
   words arriving as the product does them · tagline 1 · end 1. A proof can carry two features when one action
@@ -72,7 +85,9 @@ Every map ends on the downbeat after its last bar, which rings 1 to 1.5 s under 
 - **12 bars, three features, each with its own claim screen** (23 s; the usual brief): hook 1 · proof 1 ·
   claim 1 · proof 2 · claim 1 · proof 2 · claim 1 · proof 1 · tagline 1 · end 1. The hook (the name and what it
   is) gets one bar of proof, since it only has to show what the product is; the first feature's proof then puts its
-  input on the phrase downbeat 5.1, and the third claim lands on 9.1.
+  input on the phrase downbeat 5.1, and the third claim lands on 9.1. A feature card
+  with a two-part body (eyebrow, headline, the fact, then the reason: 10 to 13 words) needs about 6 beats to be read:
+  give it 1.5 bars and take the half bar from the 2-bar proof after it.
 - **12 bars, the hook as the first claim**: hook-claim 1 · proof 2 · claim 1 · proof 2 · claim 1 · proof 2 ·
   captioned proof or number 1 · tagline 1 · end 1. The first claim is the hook (the name and what it does, on 1.1), the second proof
   starts on the phrase downbeat 5.1, and the third proof puts its biggest landing on 9.1. Where a phrase downbeat
@@ -84,29 +99,37 @@ When the user's limit falls between two phrase lengths (under 20 s at 126 BPM, w
 22.9 s), the limit wins: take the shorter phrase, use the fast map, and spend the spare second on the ring-out. Say
 so in the storyboard, with the longer cut as the alternative.
 
-Text screens should fill 30 to 60% of the running time (a captioned proof counts half; check.mjs prints the share). Below that the film shows without explaining; above it, it
-turns into slides.
+In the cards style, text screens fill 30 to 60% of the running time (a captioned proof counts half; check.mjs
+prints the share). Below that the film shows without explaining; above it, it turns into slides. A cinematic film
+keeps its words to 10 to 35% and lets the camera carry the rest (cinematic.md).
 
 ## Openings
 
 The first frame is already designed: no fade from black, no logo sting, unless the music itself starts from silence.
 The drop or the chorus downbeat is the film's loudest moment, so the first frame is its boldest: words at the largest
 size the frame takes, cut in on the beat (not faded), with something already moving with them. The hook visibly
-arrives across the first beat: letters snap into the wordmark, the line lands one word per eighth, the mark draws
-and the name types beside it. A title complete on frame 0 that then only drifts wastes the drop: a judge sees a
+arrives across the first beat: the name lands in one move (a command-line tool's may type at its caret), the line lands
+one word per eighth, the mark draws itself. A title complete on frame 0 that then only drifts wastes the drop: a judge sees a
 static frame where the music is loudest. Within two seconds the
 viewer must know what the product is (name it by the end of the second bar: "Meet Ferry." or the mark landing) and
-have a reason to keep watching. Openings that work:
+have a reason to keep watching. The promise is the headline: a logo lockup with what it does in a small line under
+it is the end card's layout, and opening on it spends the drop on a sign-off. Openings that work:
 
 - the problem as a question the viewer has asked themselves ("Still emailing yourself links?"), huge, with the
   problem moving under it (self-sent mail piling up), then the name;
 - the promise as a claim that says what the product is ("Copy here. Paste there."), landing on the downbeat;
 - the product's most striking moment in a macro crop, explained a beat later;
-- the name, huge, then the camera pulls back into the interface.
+- the name, huge, then the camera pulls back into the interface;
+- the name on the drop, then what it does at the claim size, a line a beat apart, in ink (Ferry's `Claim1`: a name
+  over a two-line promise, with `linesAt` and `secondScale`).
 
 A teaser line that doesn't say what the product is ("No cables.") wastes the drop.
 
 ## Endings
+
+In an 8-bar film, a tagline bar, an end card bar and a 1.5 s ring are a third of the film, and a judge feels the
+film stop: let the end card's line carry the tagline (on the full-bleed accent) and give the bar to a proof, or keep
+the tagline and ring under a second. In 12 and 16 bars:
 
 The tagline (two lines, the second trailing), then the end card: a big lockup (the name at about 15% of the height),
 the mark landing and the name sliding out from behind it in one move on the next beat, one line under it
@@ -134,10 +157,15 @@ transition only when the move means something:
 | **Scroll away** (the whole frame leaves upward, fast) | Ending a long proof, as if the page were dismissed |
 | **Match cut** (same shape, same place, across the cut) | Linking two shots that share an object |
 
+The cinematic film adds three of its own: the fly-through (the camera flies through the title into the product),
+the slam to black on the hardest hit, and the match cut through light (cinematic.md, "Shots").
+
 Never: crossfades between busy frames, shape wipes, spins, zoom-blur flashes, glitches, page curls.
 
 ## Pacing
 
 A new shot every one to two bars on average, faster where the music hits hardest. Nothing holds longer than two
 bars. Inside a proof, something answers every beat or two: a click, a row, a tick, a number arriving. Alternate quiet
-(text on the ground) with busy (the interface): the contrast is what makes both read.
+with busy, because the contrast is what makes both read. In the cards style that means text on the ground against
+the interface; in a cinematic film it means a still or drifting camera against a whip, and a dark beat against a
+bright one.

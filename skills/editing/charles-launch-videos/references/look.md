@@ -23,6 +23,16 @@ art direction in STORYBOARD.md, three lines:
    frames reads as a typo in any still. It acts on the product's objects (the code, the rows, the mark), or on the
    type only for an instant.
 
+A cinematic film writes these three lines into cinematic.md's direction (three words, the world, the concept, the
+signature). Its ground system is the studio, dark or light, with the accent's one full-bleed frame. Its signature is
+the thing the camera follows from the first downbeat to the end card's light.
+
+Then the one-world test: count the grounds the film shows, the interface's surroundings included. A desktop picture,
+a bezel strip, a white window filling the frame and the accent's full-bleed each count as one. Two at most, plus the
+full-bleed moment: a film that cuts between dark cards, a blue-grey desktop, white windows and the accent looks like
+four films stitched together. Put the menu bar and the interface on the film's own ground, in its mode (`MenuBar
+bare`, the parts' `theme`), and give each shot its `ground` in the storyboard so check.mjs can count them.
+
 Then the template test: lay the claim screens side by side and imagine another product's words in them. If nothing
 else would have to change, the film has no point of view yet: change the ground system, the voice or the
 signature, not the words.
@@ -32,11 +42,13 @@ signature, not the words.
 - **One ground** for the film, two at most (a dark body and a light end card, say): `graphite` (#0C0E12), `black`,
   `cream` (#F4F2EC) or `white`. Dark grounds make light interface glow; cream feels warm and editorial; white feels
   clean and consumer.
-- At most one soft light from above (the `Stage` does it). Never mesh gradients, coloured blobs, glows, bokeh.
+- At most one soft light from above (the `Stage` does it), or, in a cinematic film, the studio's rim light along the
+  devices. Never mesh gradients, coloured blobs, decorative glows or bokeh balls. The one flare a film may have is
+  the streak on its signature and the hits it makes (cinematic.md, "Lens").
 - **One accent**: the product's own colour. It marks one word per claim (or, on a light card, the whole headline, when the accent is dark enough to read as text), the key moment in each proof (the clicked
   button, the arriving row, the moving packet) and the mark. Under 10% of any frame. Everything else is ink, dim ink
   and the interface's own colours.
-- A light accent (mint, yellow, a pale green) on a light card or a light interface is a fill with dark ink on it,
+- A light accent (yellow, sand, a pale green) on a light card or a light interface is a fill with dark ink on it,
   never text: as text on white it is unreadable.
 - **One full-bleed moment**: once in the film, the accent becomes the ground: the tagline or the end card on the
   product's colour, ink on it, cut in on the tagline's downbeat. It needn't be a phrase downbeat: the 8- and 12-bar
@@ -48,7 +60,8 @@ signature, not the words.
 - One family is the film's voice. The system sans (SF Pro Display) at weight 600 with tight tracking (−0.02 to
   −0.03 em; the kit's claims use −0.022) is the neutral choice, right for a product of Apple's own world, but not a
   point of view by itself; a serif (New York) suits a warm or editorial brand, mono a command-line tool; the brand's
-  own face wins when it has one (load it with `@font-face`).
+  own face wins when it has one (load it with `@font-face`, add it to `FONT` in `src/kit/type.tsx`, since the parts
+  take `font` as one of its keys, and check it's installed wherever the film renders).
 - Headlines in a display face, never all in mono: a mono headline reads as a code sample, not a statement, even for
   a command-line tool. Mono for the product's own strings inside the copy (`swift build`, a file's name), the
   eyebrows, code, commands, diagrams and data.
@@ -78,7 +91,9 @@ pixel becomes a fifth of a point.
 | Labels nobody needs to read | 2.5% | 27 px |
 
 Anything smaller is texture, not text. When interface text is too small, move the camera closer; don't enlarge the
-interface out of proportion.
+interface out of proportion. Keep the small labels few: when more than one line in seven on screen is under 3.5%
+(`measure.py --text` prints the share), a phone shows grey crumbs. Move closer, or leave out what the shot doesn't need:
+axis ticks, the clock, dates, a sidebar, a window behind the subject.
 
 ## Interface
 
@@ -95,21 +110,30 @@ interface out of proportion.
 - In a crop, every line the viewer reads sits whole inside the frame with a margin, or is cut decisively (most of
   it out of frame, on purpose). A word clipped at the edge, or a panel jammed against it, reads as a mistake: look
   for it in the hit stills.
+- A crop shows the interface whole on the ground with a margin around it, or fills the frame with it: never a
+  window's edge partway across the frame with the desktop, a bezel or another surface beyond it. Shadows follow the
+  card's shape; a rectangular shadow box behind a rounded card reads as a rendering fault.
 - When two shots crop one window (a report, then the card inside it), draw each crop's rectangle on the layout
   first, then place the window's parts so none straddles a crop's edge: a sliver of the next subject at the frame's
   edge reads as a mistake too.
 
 ## System interface
 
-A menu bar app, a notification or a popover has no window to frame it, and a crop of the menu bar against the frame's
-top edge leaves most of the frame empty. Draw the display's corner (`DisplayCorner`: the rim, the bezel, the rounded
-screen) so the menu bar sits on the upper third with the bezel above it, the product's item on a third line. The kit's
+A menu bar app, a notification or a popover has no window to frame it. Set the menu bar straight on the film's
+ground (`MenuBar bare`: its items on the ground, no bar, no wallpaper), so the proof stays in the claims' world, with
+the product's item near the top of the frame (on the upper third line when what opens under it is short, nearer the
+top edge when it's tall, so it fits whole) and the popover, the notification or the claim's words filling the frame
+under it.
+Draw the display's corner (`DisplayCorner`: the rim, the bezel, the rounded screen) only when the device itself is
+the point; it adds a ground (the one-world test). The kit's
 `MenuBar`, `Popover` and `Notification` (`kit/src/kit/mac.tsx`) are laid out at twice a Mac's points, so a 3x macro
 crop stays sharp. The clock, the date and the numbers in every shot must agree with each other and with the calendar
 (the weekday of the date shown).
 
-Behind the product, the Mac is in use: a desktop picture (`Wallpaper`), the frontmost app's menus on the left of the
-bar (`MenuBar`'s `menus`) and a window of real work, all darker than the product so it keeps the focus. An empty grey
+Behind the product, the Mac is in use: the frontmost app's menus on the left of the bar (`MenuBar`'s `menus`) and a
+window of real work, in the film's own value and darker than the product so it keeps the focus. A desktop picture
+(`Wallpaper`) only when it shares the ground's value; a blue-grey desktop or a white window behind a dark film is
+another ground. An empty grey
 screen with only the product on it reads as a mockup, and so do grey placeholder boxes or a blurred grey window: the
 window behind is a real app with real content (the editor with code in it, the design app with a design, the browser
 with a page open), dimmed, never a wireframe. Whatever the product opens (a settings pane, a preview,
@@ -127,14 +151,17 @@ syntax colours low in chroma (`SYN`) so the product's accent stays the only loud
 
 ## Depth
 
-Cards and windows float with a hairline edge and layered soft shadows (the kit's `Card` and frames have them). A
-hero moment can tilt in 3D and settle flat. A grid of many things in 3D can blur its far rows (6 to 12 px) like a
-lens. Nothing else needs depth.
+Cards and windows float with a hairline edge and layered soft shadows (the kit's `Card` and frames have them). In
+the cards style, a hero moment can tilt in 3D and settle flat, and a grid of many things in 3D can blur its far rows
+(6 to 12 px) like a lens; nothing else needs depth. In a cinematic film, depth is the lens itself. The camera rakes
+everything it sees, so focus falls off with depth (`ScreenFocus` with `focusBand`), and a vignette and grain finish
+the frame (cinematic.md, "Lens").
 
 ## Grain
 
 Animated grain at 3% on dark grounds keeps gradients from banding after H.264 compression and gives a filmed finish.
-Render at CRF 14 to 16.
+In a cinematic film the `Lens` draws it (`grain` 0.04 to 0.06), so turn the Stage's off (`grain={0}`). Render at
+CRF 14 to 16.
 
 ## Other sizes
 

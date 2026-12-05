@@ -14,6 +14,7 @@ and not like parts assembled from different places:
 | `E.inOut` | Moving from one place to another; the cursor between stops |
 | `E.camera` (0.45, 0, 0.15, 1) | The camera between subjects: an unhurried start and a long landing, so it settles on the beat instead of stopping |
 | `E.in` | Exits that leave the frame |
+| `E.fall` (t^2.2) | A slam: a lid shutting or anything dropped, faster every frame until it lands on the hit |
 | `settle` (spring, about 3% overshoot) | Small objects landing: a tile, a tick, a badge, the mark. Never text |
 | `glide` (spring, no overshoot) | Interface state changes and anything with text in it |
 
@@ -41,6 +42,7 @@ At 60 fps, and in beats at 120 to 130 BPM (a beat is 28 to 30 frames):
 | A card or window arriving | 24 to 36 | 1 |
 | A camera move | 30 to 60 | 1 to 2, landing on a beat |
 | A cursor hop | 24 to 48 | 1 to 1.5 |
+| A whip, or a slam | 10 to 16 | about half, landing on the beat |
 | A click: press, then release | 3 + 9 | |
 | An exit | 8 to 12 | or a hard cut |
 
@@ -51,7 +53,8 @@ Faster than these reads as a glitch; slower drags against the music.
 - Words arrive one by one where they will rest, so nothing reflows while a line builds. Each rises a few pixels
   (`reveal="rise"`) or fades (`"fade"`); `"blur"` gives a softer, dreamier arrival. The newest word can arrive dim and
   brighten (`fresh`), which reads as live text being written.
-- Letter by letter only for typed input and for the name on the end card.
+- Letter by letter only for typed input and a command-line tool's name (typing is its own gesture); any other name
+  arrives in one move.
 - A claim *lands* on its beat: its first word is already legible on the cut frame (`Statement` starts the words
   `lead` frames early, 0.1 s by default), and the second line lands on the next beat (`secondAt`). Nothing in the
   film shows empty ground on a cut.
@@ -59,6 +62,9 @@ Faster than these reads as a glitch; slower drags against the music.
   tagline, a list) lands one word per eighth instead (`stagger={G.len(0.5)}`): each word is a hit, and the line is
   read as it builds.
 - Leave with a hard cut on the next beat, or word by word in reading order (`out`). Never fade a claim slowly.
+- In a cinematic film, words hit rather than build. `Slam` lands a whole line on its beat (`drop` from oversize,
+  `slide` in at speed, `cut`, or `rise` for the end card), and the line leaves with the camera: `through` the lens as
+  the camera flies into the product, or `slide` out against a pan.
 - Once landed, text holds still, but the frame keeps moving: wrap the claim in `Push` (a 3 to 5% zoom over the shot).
   A push alone doesn't keep a screen alive, though: within two beats of the last word landing, something else lands
   (the subhead on the backbeat, the accent lighting on the next downbeat with `accentAt`) or the film cuts. A screen
@@ -68,6 +74,17 @@ Faster than these reads as a glitch; slower drags against the music.
 
 Treat the scene as a set the camera films: lay the interface out at real size in scene pixels and move the camera,
 not the interface. Every key's frame is where the move lands: put it on a beat.
+
+A cinematic film shoots the set in three dimensions with `Space` and `camAt`, and cinematic.md has its rules
+("Camera", "Shutter"):
+
+- every view raked, turned and rolled a little;
+- macros at 6 to 10x;
+- the camera at rest on every hit;
+- one fast move a shot, smeared by `Exposed`;
+- a shake only when a hit lands.
+
+The cards style keeps the camera flatter, with the kit's `Camera`:
 
 - **Macro crops** at 2 to 3x on the thing that changes. Cutting text off at the frame edge is fine; cutting through a
   phone's notch or a window's title is not.
@@ -109,8 +126,13 @@ rather than travelling, so a move or a camera key keeps its key on the beat.
 Numbers count up in tabular figures with `E.outSoft` over 0.6 to 1.2 s and stop on a beat: a count looks finished
 when its last digit stops changing, long before its ramp ends, so start it with `landStart(beat, dur, E.outSoft,
 1 - 0.5 / to)`. Rings and bars fill over the same time. A number that matters gets a shot of its own; a number inside a proof is part of the proof.
+Show a count with `Math.round` (a floored minutes figure lands frames late) and key it a frame early when its last
+digit must read on the beat. A total over bars or rows adds each one as it lands, never on a ramp of its own ahead
+of them.
 A race may run its clocks faster than real time to fit the beat, as long as both run at one rate so the ratio on
 screen stays true (0.6 s against 1.5 s is still 2.5×); say so in STORYBOARD.md.
+A list that re-sorts or swaps its rows: the old rows clear in about 6 frames on `E.out` and the new ones enter from 4
+frames after the input, so the two never print over each other.
 
 ## Transitions
 
@@ -127,4 +149,5 @@ screen stays true (0.6 s against 1.5 s is still 2.5×); say so in STORYBOARD.md.
 
 Bouncing or rotating text, letters flying in from off screen, scaling text up from zero, elastic overshoots bigger
 than 5%, several unrelated things moving at once, a move that lands between beats (an answer lands on the next
-eighth), motion that loops while the viewer reads, slow-motion for padding.
+eighth), motion that loops while the viewer reads, slow-motion for padding, a camera still moving on a hit's frame,
+a shutter over something that steps (a caret, a count), a white flash.

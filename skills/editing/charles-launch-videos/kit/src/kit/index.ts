@@ -10,3 +10,4 @@ export * from './shot';
 export * from './end';
 export * from './mac';
 export * from './code';
+export * from './lens';

@@ -127,6 +127,7 @@ if a.text:
 
     small = 0
     total = 0
+    distinct, distinct_small = set(), set()
     print("text lines, height as a share of the frame's height (under 3.5% is unreadable on a phone)")
     for f in files:
         lines = [
@@ -142,5 +143,12 @@ if a.text:
             total += 1
             flag = "  small" if h < 0.035 else ""
             small += h < 0.035
+            distinct.add(t)
+            if h < 0.035:
+                distinct_small.add(t)
             print(f"    {h * 100:4.1f}%  {t[:70]}{flag}")
     print(f"{small} of {total} lines under 3.5%")
+    if distinct:
+        share = len(distinct_small) / len(distinct)
+        verdict = "" if share <= 0.15 else ": over 15%, so too much is held too small; move the camera closer, or leave out the labels the shot doesn't need (axis ticks, the clock, dates, a window's sidebar)"
+        print(f"{len(distinct_small)} of {len(distinct)} distinct lines under 3.5% ({share * 100:.0f}%){verdict}")

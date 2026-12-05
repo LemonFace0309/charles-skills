@@ -29,13 +29,23 @@ After the style frames, and after every build pass:
 
 ## The rubric
 
-Every line must pass.
+Every line must pass. In a cinematic film, run cinematic.md's checks first, and read six of these lines this way:
+
+- **1:** the words alone (the name and its promise, the feature lines, the full-bleed line) say what the product is
+  and what it does. Every clause of the brief is in a line, in a shot that shows it plainly, or in the caption.
+- **2:** every feature line sits over the product doing exactly what it says.
+- **4:** the end bookends the start (cinematic.md, "Shots"), with no tagline before it.
+- **5:** the name at 20 to 30% of the height, the promise at 5 to 6%, feature lines at 8 to 10% on the left margin,
+  and words up 10 to 35% of the time.
+- **7:** each line holds for 0.3 s plus 0.2 s a word, plus a frame (check.mjs passes with `"style": "cinematic"`).
+- **13:** the camera rests on every hit, and its speeds vary from shot to shot.
 
 **Story**
 1. The claims alone, read in order, say what the product is, what it does and why it matters; by the end of the
-   second bar the viewer knows the name and what kind of thing it is. Every feature the brief names has a full-text
-   screen that names it (a captioned proof stands in only for a minor feature when the map has no room for another
-   pair), and every subhead gives a reason or a number, not the headline again. Every feature card's body ends on a
+   second bar the viewer knows the name, what kind of thing it is and where it lives, in words at headline size
+   (never a promise in a small line under a logo). Every clause of the brief that says what the product does is in
+   the words, at headline or body size: a feature card names it, or a captioned proof builds it phrase by phrase as
+   the product does it. Every subhead gives a reason or a number, not the headline again. Every feature card's body ends on a
    reason (what changes for the viewer), never a before-state or the fact again.
 2. Every claim is followed by its proof within two bars, and each proof shows exactly what its claim said and ends
    on its outcome, held a beat or more: a number's proof ends on the number, big, beside the evidence.
@@ -43,23 +53,29 @@ Every line must pass.
    under it), and the first two seconds give a reason to keep watching.
 4. The film ends on a two-line tagline, then the mark and the name with one line (and the address only when the next
    step needs one), its parts arriving until the last downbeat, then nothing: no end card sits finished for more
-   than the ring.
+   than the ring. The sign-off (tagline, end card and ring) is at most about a quarter of the film: in 8 bars, the
+   end card's line carries the tagline, or the ring stays under a second. The name never crosses the mark.
 
 **Type**
 5. Claims: feature cards of an eyebrow, a headline of two to five words at one size for the film as large as fits
    (10 to 16% of the height; 7 to 9% over a proof) and a body in ink at 4.5 to 6%, the parts landing on successive
-   beats; the hook and the tagline centred; one emphasis a screen. No headline set in mono.
-6. Everything the viewer must read is at least 3.5% of the height on screen.
+   beats; the hook and the tagline centred; one emphasis a screen. No headline set in mono (a command-line tool's name set as
+   its command is a wordmark and may be; its claims never are).
+6. Everything the viewer must read is at least 3.5% of the height on screen, and no more than one line in seven is
+   smaller (`measure.py --text` prints the share).
 7. Each claim is held long enough to read twice (check.mjs passes).
 
 **Image**
 8. One focal point per frame; any frame passes the poster test. The film has a point of view (look.md): its claim
    screens fail the template test, and its signature recurs.
-9. One ground and one accent; the accent covers under 10% of any frame, except the one full-bleed moment.
-10. The interface is the product's, crisp, with real copy, cropped to the part that matters. In every strip through
+9. One world: two grounds at most, the interface's surroundings counted (a desktop picture, a bezel, a white window
+   filling the frame), plus the one full-bleed moment; one accent, under 10% of any frame except that moment.
+10. The interface is the product's, crisp, with real copy, cropped to the part that matters: it fills the frame or
+    sits whole on the ground with a margin, never with a window's edge partway across and a desktop or bezel beyond. In every strip through
     a camera move and at every landing, no letter fragments or highlight bars sit at the frame's edges, and the
     evidence (the log line, the toast, the number) is whole in frame when it lands.
-11. No slop: no gradient blobs, glows, flares, emoji icons, glass for its own sake, stock 3D, shadows behind text.
+11. No slop: no gradient blobs, decorative glows or flares (the streak lives only on the signature and its hits),
+    bokeh balls, white flashes, emoji icons, glass for its own sake, stock 3D, shadows behind text.
 
 **Motion**
 12. Every cut on a beat; every landing on a beat or an eighth (check the hit stills frame by frame).
@@ -109,15 +125,17 @@ shot type: your claim screen beside theirs, your proof beside theirs, your end c
 - Is my type as large, as tightly set, as well placed? Is there as much empty space around it?
 - Is my crop as close? Is my interface as crisp and as real?
 - Does my frame carry anything theirs doesn't need? Remove it.
-- Does theirs have a finish mine lacks (a soft light, layered shadows, grain, a slower push)? Add it.
+- Does theirs have a finish mine lacks (a soft light, layered shadows, grain, a slower push, a lens)? Add it.
+- Is their camera closer, lower, faster on the move and stiller on the hit? Match it.
 
 Make the pairs with the teardown sheets and `stills.mjs`, side by side in one image if it helps
 (`ffmpeg -i a.png -i b.png -filter_complex hstack pair.png`).
 
 With no references, hold the frames to the numbers the best launch films share: full-text claims at 10 to 16% of the
 height (7 to 9% over a proof, a one-word claim up to 15%), everything the viewer reads at 3.5% or more, a new shot every one to two bars, text on
-screen 30 to 60% of the time, the accent under 10% of any frame, no frame without a focal point. Then put every claim
-screen side by side at phone size: they should read as one family, and none should look like a slide.
+screen 30 to 60% of the time in the cards style and 10 to 35% in a cinematic film, the accent under 10% of any frame,
+no frame without a focal point. Then put every claim screen side by side at phone size: they should read as one
+family, and none should look like a slide.
 
 ## Reading a strip
 
@@ -130,22 +148,31 @@ move its key earlier; if it shows two things moving at once that aren't one gest
 
 | What you see | Fix |
 |---|---|
-| Looks like slides | Bigger type (`fitSize`), captioned proofs in place of some text screens, no plain text on the ground for more than about two seconds, `Push` on every hold, macro crops instead of whole screens |
+| Looks like slides | Make it a cinematic film (cinematic.md). In the cards style: bigger type (`fitSize`), captioned proofs in place of some text screens, no plain text on the ground for more than about two seconds, `Push` on every hold, macro crops instead of whole screens |
+| Looks like a screen recording | Rake, turn and roll the camera, go closer (3 to 10x), and key it at rest on the hits with one fast move a shot (cinematic.md, "Camera") |
 | The opening is quiet | The drop takes the boldest frame: words at full size cut in on the beat, something moving with them, the name by the end of bar 2 |
 | One dark value throughout | One full-bleed moment in the product's colour, cut in on the tagline's downbeat (or the end card's) |
 | Busy, nowhere to look | Remove elements until one focal point is left; dim the context |
-| Interface too small to read | Move the camera closer; crop through the window instead of showing it all |
+| Interface too small to read | Move the camera closer; crop through the window instead of showing it all; or lift the one card that matters out of its window and set it whole on the ground, so no window edge crosses the frame |
 | Off the beat | Put the key's frame on `G.b(...)`: the beat is where the move lands |
-| Flat | The ground's top light, layered shadows on cards, one 3D tilt for the hero moment |
+| Flat | The lens: depth of field on a raked camera, fringes kicked on the hits, grain and a vignette (cinematic.md, "Lens"). In the cards style: the ground's top light, layered shadows on cards, one 3D tilt for the hero moment |
 | Generic | The product's own interface, colour and words; a human beat only this product could have |
 | Mushy motion | Shorter durations, `E.out` arrivals, one thing moving at a time |
 | Claims feel like ads | Say what it does in the viewer's words; cut every adjective |
-| The end drags | Tagline one bar; the end card's parts land one per beat or two until the last downbeat, then only the ring (1 to 1.5 s), then stop |
+| The end drags | Tagline one bar; the end card's parts land one per beat or two until the last downbeat, then only the ring (1 to 1.5 s), then stop. In an 8-bar film, two bars of sign-off and a 1.5 s ring are a third of it: let the end card's line carry the tagline and give the bar to a proof, or keep the ring under 1 s |
 | A screen sits finished (`--still` lists a quiet span) | Land the subhead on the backbeat, light the accent on the next downbeat (`accentAt`), set the line one word per eighth (`stagger={G.len(0.5)}`), or cut a beat sooner |
-| An empty desktop | A wallpaper (`Wallpaper`) and a frontmost app's menus (`MenuBar menus`) behind the product: a Mac with nothing open reads as a mockup |
+| An empty Mac | The frontmost app's menus (`MenuBar menus`) and a dimmed window of real work behind the product, in the film's own value: a Mac with nothing open reads as a mockup |
+| Too many worlds (dark cards, a desktop, white windows, the accent) | Two grounds at most plus the full-bleed: the menu bar on the film's ground (`MenuBar bare`), the interface in the film's mode, each crop filled by the interface or holding it whole on the ground |
+| An interface's edge partway across the frame, desktop or bezel beyond it | Crop so the window fills the frame, or sits whole on the ground with a margin; a shadow follows the card's shape, never a rectangle behind it |
+| The hook is a logo with a small line under it | The promise at headline size with the name ("Meet Ferry." over what it does, or the promise with the name landing on the next beat); the lockup is the end card's layout |
+| The end card's name runs into the mark | `reveal="rise"` when the mark is strokes or an outline, or lands from huge; slide only from behind a solid mark that has settled |
+| The cursor parked half off the frame | Park it inside the frame with a margin, or let it leave in one move |
 | A card lands on words or a number still being read | Clear the first before the second lands, or slide the new card out of the one it comes from |
 | The interface's data looks made up (equal bars, round numbers) | Specific rows: names, uneven values, a legend; the numbers agree with each other and with the claims |
 | A cut lands on empty ground | Start the incoming shot's first move a few frames before the cut (`lead`), so the cut frame is already designed |
 | The interface answers late | An answer to a click starts on the click frame and eases out; only choreography lands on the beat |
 | A dark ground shifts colour during camera moves | The motion blur's filter must blur in sRGB (the kit's `MotionBlur` does) |
 | The song is quieter than it should be | A mono song upmixed at -3 dB: play the stereo `--cut` from beats.py |
+
+A cinematic film's own faults (a blurred hit, a doubled caret, a white flash, a slam that jumps, a jump cut) are in
+cinematic.md, "Faults".

@@ -1,4 +1,4 @@
-Contents: Files · Time · Shots · Type · Stage · Camera and cursor · Interface · Mac system interface · Developer tools · Cuts and landings · Music · End card · storyboard.json · Tools · Rendering
+Contents: Files · Time · Shots · Type · Stage · Camera and cursor · Lens · Interface · Mac system interface · Developer tools · Cuts and landings · Music · End card · storyboard.json · Tools · Rendering
 
 # The kit
 
@@ -11,8 +11,9 @@ A Remotion 4 project. Copy it into the project
 ```
 src/index.ts            registerRoot
 src/Root.tsx            one <Composition> per film (add yours to `films`)
-src/kit/                the parts below
-src/films/ferry/        the example: Ferry.tsx, index.ts, storyboard.json
+src/kit/                the parts below; lens.tsx is the cinematic film's camera, lens and shutter
+src/films/ferry/        the example: Ferry.tsx (the cards style), FerryLens.tsx (its first proof, cinematic),
+                        index.ts, storyboard.json
 src/films/<film>/       yours: <Film>.tsx, index.ts, storyboard.json, STORYBOARD.md, CRITIQUE.md
 tools/beats.py          the song's grid, sections and hits
 tools/clicktrack.py     a stand-in song at any tempo
@@ -33,7 +34,8 @@ writes begins on the film's first downbeat, so it plays from 0.
 
 - `G.bar(bar, beat = 1)`: the frame of bar.beat (both from 1). `G.bar(3, 2)` is bar 3, beat 2; an eighth is a
   fractional beat (`G.bar(3, 2.5)`). Write every hit's key this way: a sum such as `G.bar(3, 2) + G.len(0.5)` can round
-  a frame away from the grid, and `check.mjs` reads only literal grid calls.
+  a frame away from the grid, and `check.mjs` reads only literal grid calls. A key computed from a constant
+  (`CUTS.tag + i * 15`) gets a `// key 7.2` comment beside it, so check.mjs can see it.
 - `G.b(n)`: the frame of beat n counted from 0; halves and quarters allowed (`G.b(8.5)` is the and after beat 9).
 - `G.len(beats)`: a length in frames. `G.s(sec)`: a time in seconds.
 
@@ -61,13 +63,16 @@ writes begins on the film's first downbeat, so it plays from 0.
   `align="left"` (on the left margin, `marginX` 0.075 of the width) with `eyebrow` (mono, 3.5% of the height, on the
   cut frame; `eyebrowColor`, `eyebrowFont`), `lines` (the headline) and `sub` as a list of body lines (the fact, then
   the reason) with `subAt` a list, one beat per line, and `underAt` for the emphasis on the beat after; see Ferry's
-  `Claim2`. Props: `secondAt` (the
-  beat line two lands on; otherwise it follows line one by `lineGap` frames), `sub` + `subAt` + `subScale` (0.42) +
+  `Claim2`. A captioned proof's words are a Statement too: `align="left"`, `maxWidth` 0.42 (the words in the left
+  half, the product large in the right) and `linesAt`, one beat per line, each landing as the product does that
+  part. Props: `secondAt` (the
+  beat line two lands on; otherwise it follows line one by `lineGap` frames), `linesAt` (a beat per line), `sub` + `subAt` + `subScale` (0.42) +
   `subColor` + `subFont` (a smaller, dimmer subhead under the claim, landing on its own beat; under a mono claim, a
   command-line tool's name, it is set in the sans unless `subFont` says otherwise), `accentAt` (the frame the accent
   word reads lit, in the headline or the subhead: put it on a beat; it arrives in ink until then), `size`, `font`, `weight`, `color`,
   `secondColor`, `accent`, `fresh` (the colour a word arrives in, the subhead's too), `reveal` ('rise' | 'fade' | 'blur' | 'cut'), `stagger` (frames between words, 5),
-  `out` + `outMode` ('mirror' | 'fade'), `align`, `y` (vertical centre, 0.47), `maxWidth`.
+  `out` + `outMode` ('mirror' | 'fade'), `align`, `y` (vertical centre, 0.47), `maxWidth` (the widest line as a
+  share of the width: 0.78 centred, the margins' span on the left).
 - `<Words text at accentAt>`: one line of the same, for text inside a scene (`at` is when its first word starts).
 - `<Typed text at cps>`: typed input with a caret that blinks only while idle; `fresh` colours the newest letter.
 - `<Count from to at dur format>`: a number counting in tabular figures.
@@ -94,6 +99,45 @@ writes begins on the film's first downbeat, so it plays from 0.
 - `<Cursor path={[{f, x, y}]} clicks={[f]} size arc show hand>`: inside the Camera, in scene pixels. Hops ease
   in-out on a slight arc (`arc`, a share of each hop's length); each click dips it.
 
+## Lens
+
+From `kit/src/kit/lens.tsx`: the cinematic film's camera, lens and shutter. cinematic.md says how to use them, and
+`FerryLens.tsx` uses most of them.
+
+- `Cam`, `{ax, ay, s, rx, ry, rz, z?, cx?, cy?}`: the camera aims at (`ax`, `ay`) in the subject's own pixels and
+  puts that point on the frame's centre, or at (`cx`, `cy`). `s` is the dolly. `rx` tilts (positive: the top leans
+  away), `ry` pans (positive: the right side leans away) and `rz` rolls, in degrees; `z` moves toward the lens.
+- `<Space cam perspective w h>`: a flat subject, any layout `w` × `h` in its own pixels drawn from its (0, 0), seen
+  by the camera. `perspective` is the lens: 1100 is wide, 1500 the default, 2400 long.
+- `camAt(frame, [[f, cam, ease?], …])`: the camera through keys, each segment on the ease of the key it ends on.
+  The default, `E.camera`, rests at both ends, so a key on a hit leaves that frame still. `camMix(a, b, t)` mixes two
+  cameras (the scale in log space). `keys(frame, [[f, value, ease?], …])` keys any other value (`E.inOut` by
+  default).
+- `project(u, v, cam, W, H, P)`: where a point of the subject lands on the frame, as `{x, y, k, z}`, for anything
+  drawn in the frame's own pixels: a streak, a word pinned to the interface.
+- `focusBand(cam, u, v, W, H, P, dz)` with `<ScreenFocus band blur render>`: depth of field. The band is where the
+  camera's plane of focus crosses the subject through (u, v), `dz` pixels deep. `render` draws the scene, and
+  ScreenFocus draws it three times (sharp, soft and out of focus); a null band (the subject square to the lens)
+  draws it once, sharp. `<Focus blur from to feather angle>` is a simpler band, in per cent of the subject, inside
+  the Space.
+- `<Exposed cam cut pts threshold perspective>`: the shutter sized to the camera's move (cinematic.md, "Shutter").
+  Under `threshold` (18 px a frame) it draws once. `camMove` and `camSpeed` give the fastest move on screen between
+  two frames, for a shutter of your own.
+- `<Shutter samples shutter active from>`: the children drawn at `samples` moments across the last `shutter` of a
+  frame, with `from` the shot's first frame. `<DirBlur x y>` blurs along one direction.
+- `<Lens ca caHits caKick caTau vignette grain flashes flashGain flashLift flashColor>`: wraps the film once, with
+  fringes at rest (`ca`) kicked on `caHits` (each a frame, or `[frame, strength]`), a vignette, grain, and exposure
+  pushes on `flashes`.
+- `<Streak x y intensity length thickness core color>`: an anamorphic flare through a bright point, in frame pixels.
+- `<Shake hits amp tau>`: the frame jolted by hits. `impulse(frame, hits, tau)` is 1 on a hit and dies away with a
+  time constant of `tau` frames: drive a streak, a fringe or a glow from it.
+- `<Slam text at size color mode out outMode outDir accent accentAt x y align font weight tracking lead>`: a line
+  that hits on `at`, starting `lead` frames early (7). `mode` is `drop` from oversize, `slide` in from the left,
+  `cut` or `rise`. `out` takes it away: `slide` (`outDir` 1 to the right, -1 to the left) or `through` the lens.
+  `_word_` takes the accent from `accentAt`, and `size` is a share of the height.
+- `<TimeWarp map>`: the children see `map(frame)`. Never put it around a Shutter or `Exposed` (cinematic.md,
+  "Shutter").
+
 ## Interface
 
 - `<MacWindow x y w h title dark>` and `<Phone x y w screen>`: quiet device chrome; the product's screen goes inside.
@@ -102,7 +146,9 @@ writes begins on the film's first downbeat, so it plays from 0.
   them outside the Camera in frame pixels: `x` is the row's centre, `y` its top edge, and `size` defaults to 8% of
   the frame's height, which keeps the label over the 3.5% floor. Keep them in one place all film (bottom centre,
   under the interface), never over the lines they act on: frame every proof that shows keys with its bottom 15% clear
-  of interface (a window overlapping another's corner lands right where the caps go). Inside a Shot, `at` needs `lead` frames after the Shot's
+  of interface (a window overlapping another's corner lands right where the caps go). A camera push grows the interface toward
+  the caps: at the push's largest scale `s` (centred on the frame), an interface bottom edge `b` must keep
+  `540 + (b − 540) × s` under 918, 85% of 1080. Inside a Shot, `at` needs `lead` frames after the Shot's
   start, or the caps pop in on the cut.
 
 ## Mac system interface
@@ -114,14 +160,20 @@ From `kit/src/kit/mac.tsx`, in scene pixels at twice a Mac's points (menu bar 48
   inside, from (0, 0). Put it at the scene's origin and pass `displayBounds(w, h).screen` (a crop inside the screen)
   or `.display` (a shot that shows the bezel) as the Camera's `bounds`, so no move shows the stage past the rim.
 - `<Wallpaper w h hues base theme>`: the desktop picture, dim light pooling over a dark field (or a pale one, light).
-  Put it and a window of real work behind a menu bar app's shots: a Mac with nothing open reads as a mockup.
-- `<MenuBar w clock item itemX pressedAt menus>`: the bar with the frontmost app's menus (`menus`, its name first),
-  the product's item (its glyph and text) at `itemX` (about `w - 520`), the status glyphs and the clock, spaced and
-  weighted as macOS draws them; `pressedAt` highlights the item for a click.
-- `<Popover at x y w h closeAt>`: drops open on `at` (two frames after the click), contents laid out inside.
+  Only when it shares the film's ground value: a desktop of another value is another ground (look.md, one world).
+- `<MenuBar w clock item itemX pressedAt menus bare>`: the bar with the frontmost app's menus (`menus`, its name
+  first), the product's item (its glyph and text) just left of the status glyphs, laid out leftwards from the clock so a
+  long clock can't run into it (`itemX` pins its centre instead), the status glyphs and the clock,
+  spaced and weighted as macOS draws them; `pressedAt` highlights the item for a click. `bare` drops the bar's fill
+  and edge, so the items sit straight on the film's ground: the usual way to keep a menu bar app's proofs in the
+  claims' world.
+- `<Popover at x y w h closeAt>`: drops open on `at`, within two frames of the click; contents laid out inside.
 - `<Notification at x y icon title body clickAt>`: slides in from the right, landing on `at`; darkens on the click
-  and leaves. It can't open into what it announced: for that, cut on the click to the opened window, or build the
-  opened state as its own component.
+  and leaves. `handoff` hands it to what it announced: the banner is gone on the click frame, so a window grown from
+  it (start the window as the pressed banner, its words clearing in 6 frames) never has the banner showing over it.
+- At 1x the Mac parts' type is under the 3.5% floor (the notification's title and body are 30 and 27 px, 2.8 and
+  2.5% of 1080; the menu bar's items 27 px): a proof that asks the viewer to read them needs the camera at 1.3x or
+  more.
 - `uiType(px, scale = 2)`: the style for interface text at `px` scene pixels, with the optical size of its points
   (`px / scale`). Spread it into every rebuilt label (`style={{...uiType(26), fontWeight: 560}}`); claims keep the
   display cut.
@@ -137,7 +189,8 @@ From `kit/src/kit/code.tsx`:
   answers on `at` itself); it throws if the two differ in more than whitespace. Its `KEYWORDS` cover the C family,
   Swift, TypeScript, Rust, Go and Python. `typing`
   types one line before `at`; `flash` (the accent) lights each token as it leaves and cools it on landing, so the
-  eye reads the wave.
+  eye reads the wave. A second edit is a second CodeMorph, which starts in plain syntax colours: switch to it only
+  once the first one's flash has cooled (about 2 × `dur` after its key), or lines change colour on one frame.
 - `<TermFrame x y w h title>` with `<Runs runs={[[text, colour], …]}>` lines; `SYN` is a low-chroma syntax palette,
   `colorOf(token)` picks from it, and `monoAdvance()` measures the mono font's advance in the page.
 - `<TreeRow x y w name folder open depth lit hot accent>`: one row of a project sidebar, with `FolderGlyph` or
@@ -154,7 +207,7 @@ From `kit/src/kit/code.tsx`:
 - `<Draw d at dur stroke width>`: an SVG path drawing itself on; `landAt` in place of `at` starts it so the stroke
   reads as drawn on that beat. `<Tick at size color>`. `<Working color size from>`.
 - `<MotionBlur x y id>`: directional blur for anything moving fast.
-- Easing: `E.out`, `E.outSoft`, `E.inOut`, `E.camera`, `E.in`; `ramp(frame, start, dur, ease)` (0 to 1),
+- Easing: `E.out`, `E.outSoft`, `E.inOut`, `E.camera`, `E.in`, `E.fall` (a slam); `ramp(frame, start, dur, ease)` (0 to 1),
   `settle(frame, start, fps)`, `glide(frame, start, fps)`, `mix`, `mixColor`; `landStart(beat, dur, ease)`: the
   frame to start an arrival so that it reads as landed (95% of the way) on `beat`.
 
@@ -171,6 +224,8 @@ late at 60 fps): use it only for a quick look.
 (`size`). The mark settles from `lead` frames before `at`, so the cut frame is never empty; the name slides out from
 behind it in one move, landing on `nameAt` (put it on the next beat; with no mark it rises out of a mask), while the
 group stays centred on its final layout; then the line and the address, each at least 3.6% of the frame's height.
+Sliding needs a solid mark that has settled; for a mark of strokes or an outline, or one landing from huge, use
+`reveal="rise"` (the name rises out of a mask beside the mark and never crosses it).
 `reveal="type"` types the name instead, its newest letter in the accent: for a command-line tool only. `url` is set
 in mono: a URL or an install command, only when the next step needs one. `nameFont` sets the name in its own face
 (a command-line tool's name in mono), `nameTracking` its tracking in em, `lineScale` the line's size against the
@@ -204,11 +259,19 @@ name's.
 mechanism, diagram, number, range, human, captioned, tagline, end. Claims and taglines carry `lines` (and a claim
 may carry a `sub`, with `subAt` when it lands on a later beat: check.mjs then checks its words against the time
 from there to the cut; a feature card adds its `eyebrow`, counted as one word, and gives `sub` and `subAt` as
-lists, one per body line); every other shot says what it `shows`, and a captioned proof carries both. Keep `hits` in
+lists, one per body line); every other shot says what it `shows`, and a captioned proof carries both. Give each
+shot its `ground` ("graphite", "cream", "accent", "desktop": what fills the frame behind it): check.mjs warns when
+the film shows more than two grounds besides the accent's full-bleed. Keep `hits` in
 step with the code: the hits sheet checks the storyboard's beats, and check.mjs warns about a hit with no key
-written at its beat in the film's `.tsx` (`G.bar(3, 2)`, `G.b(9)`). `ring` is the seconds the film runs past its last bar (the downbeat after it rings under the end
+written at its beat in the film's `.tsx` (`G.bar(3, 2)`, `G.b(9)`, or a `// key 3.2` comment beside a computed key). `ring` is the seconds the film runs past its last bar (the downbeat after it rings under the end
 card); `limit` is the user's longest length in seconds, checked with the ring included. The film's
 `durationInFrames` is `G.bar(bars + 1) + Math.round(ring * fps)`.
+
+A cinematic film sets `"style": "cinematic"` and gives every shot a `camera`: the angle, the scale, the move and where
+it rests. check.mjs then holds its words to 10 to 35% of the running time, takes 0.8 s as the shortest hold, and
+warns about a shot with no `camera`. Any shot may set `wordsOut` (a bar.beat, or a frame) when its words leave before
+the cut, and the hold and the text share count up to there. The direction (`concept`, `signature`, `lens`) may sit
+at the top level as plain text, for STORYBOARD.md.
 
 ## Tools
 
@@ -243,5 +306,7 @@ card); `limit` is the user's longest length in seconds, checked with the ring in
 - Studio: `npx remotion studio src/index.ts`.
 - Final: `npx remotion render src/index.ts <Film> out/<film>.mp4` (H.264, CRF 14, from `remotion.config.ts`).
 - Draft or animatic: add `--scale 0.5 --crf 23`; the stand-in click track keeps the timing honest.
+- One stretch of a film: `--frames=<from>-<to>`, on the film's own frames. FerryLens is Ferry's 2.3 to 4.1:
+  `npx remotion render src/index.ts FerryLens out/ferry-lens.mp4 --frames=180-359`.
 - Check: `ffprobe -v error -show_entries format=duration out/<film>.mp4`, and pull frames at hits with
   `ffmpeg -ss <seconds> -i out/<film>.mp4 -frames:v 1 hit.png`.

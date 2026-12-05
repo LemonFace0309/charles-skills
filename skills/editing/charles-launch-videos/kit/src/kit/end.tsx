@@ -9,8 +9,11 @@ import {FONT} from './type';
  *
  * The mark lands on `at`, settling from `lead` frames before it, so the cut frame is never empty. The name then
  * arrives in one move, landing on `nameAt` (put it on a beat): it slides out from behind the mark, or rises out of a
- * mask when there is no mark (`reveal="slide"`, the default). `reveal="type"` types it letter by letter instead, its
- * newest letter in the accent: only for a command-line tool, where typing is the product's own gesture.
+ * mask when there is no mark (`reveal="slide"`, the default). Sliding needs a solid mark that has settled: a mark of
+ * strokes or an outline can't hide the name, and one still landing from huge covers the name's path, so either reads
+ * as letters colliding with the mark. Use `reveal="rise"` for those: the name rises out of a mask beside the mark and
+ * never crosses it. `reveal="type"` types it letter by letter instead, its newest letter in the accent: only for a
+ * command-line tool, where typing is the product's own gesture.
  *
  * The group sits centred on its final layout from the first frame. A mark that draws itself must be whole on the cut
  * frame too: pass it as a function, which gets the frame the mark starts on, and start its drawing at least 0.25 s
@@ -23,8 +26,9 @@ export const EndCard: React.FC<{
   /** the mark, or a function given the frame the mark starts settling (a mark that times its own drawing) */
   mark?: React.ReactNode | ((start: number) => React.ReactNode);
   name: string;
-  /** how the name arrives: one move ('slide', the default) or letter by letter ('type', a command-line tool) */
-  reveal?: 'slide' | 'type';
+  /** how the name arrives: one move out from behind the mark ('slide', the default), up out of a mask beside it
+   * ('rise', for a mark that isn't solid or lands from huge), or letter by letter ('type', a command-line tool) */
+  reveal?: 'slide' | 'rise' | 'type';
   /** the frame the name lands on ('slide') or starts typing on ('type'); defaults to 0.3 s after `at` with a mark */
   nameAt?: number;
   /** letters of the name that keep the accent, as [from, to) indices: a version number ("Ferry 2") */
@@ -154,7 +158,7 @@ export const EndCard: React.FC<{
               color: ink,
               whiteSpace: 'pre',
               fontFamily: FONT[nameFont ?? font],
-              transform: typing ? undefined : mark ? `translateX(calc(${slide - 1} * (100% + 0.3em)))` : `translateY(${(1 - slide) * 110}%)`,
+              transform: typing ? undefined : mark && reveal === 'slide' ? `translateX(calc(${slide - 1} * (100% + 0.3em)))` : `translateY(${(1 - slide) * 110}%)`,
               opacity: typing ? 1 : Math.min(1, slide * 2.5),
             }}
           >

@@ -1,9 +1,10 @@
 # charles-launch-videos
 
-![Six frames from the kit's example film: the name with what it does, the paste landing on the Mac, a feature card, the range of things it carries, the tagline on the full-bleed accent, the end card](examples/ferry.jpg)
+![Three frames from the kit's cinematic example: the tap on Copy with an amber streak through it, the whip to the Mac smeared by the shutter, the paste landing sharp on the beat](examples/ferry-lens.jpg)
 
-Makes launch films for software that look like the ones the best product teams post: short claims that say what each
-feature does and why it matters, each proven by the real app up close, all of it cut to the beat of your song.
+Makes launch films for software that look like the ones the best product teams post: your app's real interface,
+rebuilt and filmed like a car commercial by a camera that moves around it in 3D, through a lens with depth of field
+and motion blur, every cut and hit on the beat of your song. Words only for the name, a few features and the close.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-launch-videos
@@ -14,11 +15,15 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Writes the claims first, as what each feature does and why you'd care, and checks they're short enough to read
-  and held long enough to be read
-- Finds the chorus or the drop in your song, fits a beat grid to it, and puts every cut, click and landing on a beat
-- Rebuilds your app's real screens and films them close, with a cursor or a finger doing the work, then critiques
-  its own frames against your reference films and fixes them before it hands anything over
+- Finds the chorus or the drop in your song, fits a beat grid to it, and gives its hardest hits the film's biggest
+  moments
+- Rebuilds your app's real screens and films them close: raked and tracking shots, whips that smear, focus that
+  racks, and one signature light the camera follows from the first frame to the end card
+- Keeps the words to the few a picture can't carry and checks they're held long enough to read, then critiques its
+  own frames against your reference films (every hit frame sharp, nothing doubled) and fixes them before it hands
+  anything over
+- On request, a text-led cut instead, with a feature card before each proof
+  ([the example film in that style](examples/ferry.jpg))
 
 ## Try it
 

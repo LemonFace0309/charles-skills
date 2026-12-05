@@ -135,6 +135,8 @@ export const Words: React.FC<WordsProps> = ({
   const tokens = parse(text);
   // the accent reads lit on `accentAt` itself: its 8-frame ramp is placed so it is 95% there on that frame
   const lit = accentAt === undefined ? 1 : ramp(frame, landStart(accentAt, 8, E.out), 8, E.out);
+  // a line set wholly in the accent arrives in it, like an _accent_ word: `fresh` would grey it on the cut frame
+  const wholly = accent !== undefined && color.toLowerCase() === accent.toLowerCase();
   // each run of underlined words draws as one stroke: word k of the run starts 6 frames after word k - 1
   const runIndex = tokens.map((t, i) => {
     if (!t.under) return -1;
@@ -154,8 +156,8 @@ export const Words: React.FC<WordsProps> = ({
         }
         const base = t.accent && accent ? (lit >= 1 ? accent : mixColor(color, accent, lit)) : color;
         const cool = ramp(frame, start, dur * 2.2, E.inOut);
-        const c = fresh && !t.accent ? mixColor(fresh, base, cool) : base;
-        const plain = fresh ? mixColor(fresh, color, cool) : color; // punctuation after an accent word
+        const c = fresh && !t.accent && !wholly ? mixColor(fresh, base, cool) : base;
+        const plain = fresh && !wholly ? mixColor(fresh, color, cool) : color; // punctuation after an accent word
         const rise = reveal === 'rise' ? (1 - p) * 0.28 : 0;
         const blur = reveal === 'blur' ? (1 - p) * 10 : 0;
         // an underlined word followed by another carries the space inside its stroke, so the phrase reads as one
@@ -215,6 +217,9 @@ export type StatementProps = {
   lead?: number;
   /** the beat the second line lands on; omit and it follows the first line by `lineGap` */
   secondAt?: number;
+  /** one start per line, for a claim that builds phrase by phrase as the product does each part beside it (a split:
+   * "Your day sorts itself" / "by project," / "and by app."); overrides `at` and `secondAt` for the lines after the first */
+  linesAt?: number[];
   /** a small label above the headline, on the cut frame: the chapter and the feature's kind ("01 / 03 · Speed") */
   eyebrow?: string;
   /** the eyebrow's colour; defaults to `color`, dimmed */
@@ -242,10 +247,11 @@ export type StatementProps = {
   weight?: number;
   /** font size as a share of frame height (see SIZE) */
   size?: number;
-  /** the second line's size as a share of the first's; 1 keeps them equal */
+  /** the size of the lines after the first as a share of the first's; 1 keeps them equal (a name over its promise:
+   * the claim size over the hero's) */
   secondScale?: number;
   color: string;
-  /** colour of the second line; defaults to `color` */
+  /** colour of the lines after the first; defaults to `color` */
   secondColor?: string;
   accent?: string;
   fresh?: string;
@@ -261,6 +267,8 @@ export type StatementProps = {
   y?: number;
   tracking?: number;
   leading?: number;
+  /** the block's widest line as a share of the width: 0.78 centred; with `align="left"` the margins' span, or less for
+   * a split (0.42 keeps the words in the left half while the product works in the right) */
   maxWidth?: number;
 };
 
@@ -273,6 +281,7 @@ export const Statement: React.FC<StatementProps> = ({
   at,
   lead,
   secondAt,
+  linesAt,
   eyebrow,
   eyebrowColor,
   eyebrowFont = 'mono',
@@ -301,7 +310,7 @@ export const Statement: React.FC<StatementProps> = ({
   y = 0.47,
   tracking,
   leading = 1.12,
-  maxWidth = 0.78,
+  maxWidth,
 }) => {
   const {height, width, fps} = useVideoConfig();
   const px = size * height;
@@ -309,7 +318,7 @@ export const Statement: React.FC<StatementProps> = ({
   // tight, but not so tight that big letters touch ('atch' fusing at 15% of the height)
   const track = tracking ?? (font === 'serif' ? -0.012 : -0.022);
   const firstWords = parse(lines[0]).length;
-  const lineAt = (i: number) => (i === 0 ? at : secondAt ?? at + firstWords * stagger + lineGap);
+  const lineAt = (i: number) => (linesAt?.[i] !== undefined ? linesAt[i] : i === 0 ? at : secondAt ?? at + firstWords * stagger + lineGap);
   const lastWords = parse(lines[lines.length - 1]).length;
   const subLines = sub === undefined ? [] : Array.isArray(sub) ? sub : [sub];
   const subStagger = Math.max(2, Math.round(stagger * 0.6));
@@ -340,7 +349,7 @@ export const Statement: React.FC<StatementProps> = ({
         fontSize: px,
         letterSpacing: `${track}em`,
         lineHeight: leading,
-        maxWidth: left ? width * (1 - 2 * marginX) : width * maxWidth,
+        maxWidth: left ? width * (maxWidth ?? 1 - 2 * marginX) : width * (maxWidth ?? 0.78),
         margin: left ? 0 : '0 auto',
         fontFeatureSettings: '"ss01" on',
       }}
@@ -361,15 +370,15 @@ export const Statement: React.FC<StatementProps> = ({
         </div>
       ) : null}
       {lines.map((line, i) => (
-        <div key={i} style={{fontSize: i === 1 ? `${secondScale}em` : undefined}}>
+        <div key={i} style={{fontSize: i >= 1 ? `${secondScale}em` : undefined}}>
           <Words
             text={line}
             at={lineAt(i) - pre}
             stagger={stagger}
             reveal={reveal}
-            out={out === undefined ? undefined : out + (i === 1 ? 4 : 0)}
+            out={out === undefined ? undefined : out + Math.min(i, 3) * 4}
             outMode={outMode}
-            color={i === 1 && secondColor ? secondColor : color}
+            color={i >= 1 && secondColor ? secondColor : color}
             accent={accent}
             fresh={fresh}
             accentAt={accentAt}

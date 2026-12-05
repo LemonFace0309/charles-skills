@@ -33,7 +33,7 @@ export const BPM = 120;
 export const FPS = 60;
 const G = makeGrid(BPM, FPS);
 const T = GROUND.graphite;
-const ACCENT = '#FFB224';
+export const ACCENT = '#FFB224';
 
 // What the interface shows that a brief wouldn't give is a stand-in: kept here, listed in STORYBOARD.md, swapped in
 // one place. Ferry is made up, so even its address is one; a real film's comes from the brief, or the end card
@@ -57,37 +57,36 @@ export const CUTS = {
   kinds: G.bar(6, 3), // 6.3
   tagline: G.bar(7), // 7.1
   end: G.bar(8), // 8.1
-  out: G.bar(9) + Math.round(1.25 * FPS), // the downbeat after the last bar rings 1.25 s under the end card
+  out: G.bar(9) + Math.round(1 * FPS), // the downbeat after the last bar rings 1 s under the end card
 };
 
 // One claim size for the film: the largest that fits its longest claim line.
 const CLAIM = fitSize(['Phone to Mac, directly.', 'Your clipboard,', 'on every device.']);
 
-// On the drop: the name, huge and cut in on the beat, then what it does a beat later. Its accent word lights on the
-// next downbeat, so the screen never sits finished for more than two beats before the cut.
+// On the drop: the name, huge and cut in on the beat, then what it does at the claim size, one line a beat apart, in
+// ink: the promise is the headline, never a small line under a logo (that is the end card's layout). Its accent word
+// lights on the beat after the last line lands, so the screen keeps arriving until the cut.
 const Claim1: React.FC = () => (
   <Push>
     <Statement
-      lines={['Ferry.']}
+      lines={['Ferry.', 'Copy on your iPhone.', 'Paste on your _Mac._']}
       at={CUTS.claim1}
+      linesAt={[CUTS.claim1, G.bar(1, 3), G.bar(2, 1)]}
       size={SIZE.hero}
+      secondScale={0.66}
       reveal="cut"
-      sub="Copy on your iPhone. Paste on your _Mac._"
-      subAt={G.bar(1, 3)}
-      subScale={0.36}
       color={T.ink}
-      subColor={T.dim}
       accent={ACCENT}
-      accentAt={G.bar(2, 1)}
+      accentAt={G.bar(2, 2)}
     />
   </Push>
 );
 
 // ---- Proof: the copy on the phone, the camera travels to the Mac, ⌘V lands on the beat ----
 
-const PASTE = G.b(9);
-const PHONE = {x: 330, y: 95, w: 430};
-const MAC = {x: 860, y: 190, w: 930, h: 540};
+export const PASTE = G.b(9);
+export const PHONE = {x: 330, y: 95, w: 430};
+export const MAC = {x: 860, y: 190, w: 930, h: 540};
 
 const Bubble: React.FC<{y: number; children: React.ReactNode}> = ({y, children}) => (
   <div
@@ -109,7 +108,7 @@ const Bubble: React.FC<{y: number; children: React.ReactNode}> = ({y, children})
   </div>
 );
 
-const PhoneScreen: React.FC = () => {
+export const PhoneScreen: React.FC = () => {
   const frame = useCurrentFrame();
   const sel = ramp(frame, G.b(6.25), 8, E.out);
   const menu = usePop(G.b(6.5), 0.4);
@@ -165,7 +164,7 @@ const PhoneScreen: React.FC = () => {
   );
 };
 
-const MacScreen: React.FC = () => {
+export const MacScreen: React.FC = () => {
   const frame = useCurrentFrame();
   const pasted = frame >= PASTE;
   const glow = 1 - ramp(frame, PASTE + 6, 40, E.inOut);
@@ -400,6 +399,6 @@ export const Ferry: React.FC<{bpm: number}> = () => (
         <EndCard at={CUTS.end} mark={<Mark />} name="Ferry" line="Free for iPhone and Mac" lineAt={G.bar(8, 3)} url={STAND_IN.url} urlAt={G.bar(9)} ink={T.ink} dim={T.dim} accent={ACCENT} />
       </Push>
     </Shot>
-    <Music src="click-120.wav" fadeOut={Math.round(1.25 * FPS)} />
+    <Music src="click-120.wav" fadeOut={Math.round(1 * FPS)} />
   </Stage>
 );

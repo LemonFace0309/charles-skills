@@ -27,7 +27,7 @@ export const MAC = {
   pressed: 'rgba(255,255,255,0.2)',
 };
 
-/** The same parts in light mode (`theme="light"`). A light accent (mint, yellow) on it is a fill with dark ink on it,
+/** The same parts in light mode (`theme="light"`). A light accent (yellow, a pale green) on it is a fill with dark ink on it,
  * never text: as text on white it is unreadable. */
 export const MAC_LIGHT: typeof MAC = {
   menubar: 'rgba(246,246,248,0.88)',
@@ -155,9 +155,9 @@ export const MenuBar: React.FC<{
   h?: number;
   clock: string;
   item: React.ReactNode;
-  /** the item's centre, in scene pixels from the left: macOS puts it just left of the status items, at w - 520 for
-   * h = 48 and a "Mon Dec 1  9:41 AM" clock */
-  itemX: number;
+  /** the item's centre, in scene pixels from the left, to pin it. Omit it and the item sits just left of the status
+   * items, where macOS puts it, laid out leftwards from the clock so a long clock can't run into it */
+  itemX?: number;
   itemW?: number;
   pressedAt?: number;
   pressFor?: number;
@@ -166,7 +166,10 @@ export const MenuBar: React.FC<{
   /** the frontmost app's menus, its name first (set bold), e.g. ['Xcode', 'File', 'Edit', 'View']: a Mac in use */
   menus?: string[];
   theme?: MacTheme;
-}> = ({w, h = 48, clock, item, itemX, itemW = 168, pressedAt, pressFor = 10, others = [], menus = [], theme}) => {
+  /** the items straight on the film's ground: no bar, no edge, no wallpaper behind, so a proof stays in the claims'
+   * world. Set `theme` to the ground's value (dark items on a light ground) */
+  bare?: boolean;
+}> = ({w, h = 48, clock, item, itemX, itemW = 168, pressedAt, pressFor = 10, others = [], menus = [], theme, bare}) => {
   const frame = useCurrentFrame();
   const P = palette(theme);
   const pressed = pressedAt !== undefined && frame >= pressedAt && frame < pressedAt + pressFor;
@@ -177,8 +180,8 @@ export const MenuBar: React.FC<{
   );
   const fs = Math.round(h * 0.56);
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, background: P.menubar, borderBottom: `1px solid ${P.edge}`, fontFamily: FONT.sans, ...uiType(fs), fontWeight: 400, color: P.ink, fontVariantNumeric: 'tabular-nums'}}>
-      {pressed ? <div style={{position: 'absolute', left: itemX - itemW / 2, top: h * 0.1, width: itemW, height: h * 0.8, borderRadius: h * 0.19, background: P.pressed}} /> : null}
+    <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, background: bare ? 'transparent' : P.menubar, borderBottom: bare ? 'none' : `1px solid ${P.edge}`, fontFamily: FONT.sans, ...uiType(fs), fontWeight: 400, color: P.ink, fontVariantNumeric: 'tabular-nums'}}>
+      {pressed && itemX !== undefined ? <div style={{position: 'absolute', left: itemX - itemW / 2, top: h * 0.1, width: itemW, height: h * 0.8, borderRadius: h * 0.19, background: P.pressed}} /> : null}
       {menus.length ? (
         <div style={{position: 'absolute', left: h * 0.75, top: 0, height: h, display: 'flex', alignItems: 'center', gap: h * 0.8}}>
           {menus.map((m, i) => (
@@ -189,10 +192,16 @@ export const MenuBar: React.FC<{
         </div>
       ) : null}
       {others.map(([x, node], i) => at(x, node, i))}
-      {at(itemX, item, 'item')}
+      {itemX !== undefined ? at(itemX, item, 'item') : null}
       {/* macOS spaces the status items about 40 px apart at 2x (34 between these padded glyphs) and draws the clock
           light, in SF's display cut, named first: the renderer's system font has no light weight */}
       <div style={{position: 'absolute', right: h * 0.5, top: 0, height: h, display: 'flex', alignItems: 'center', gap: h * 0.72, whiteSpace: 'pre'}}>
+        {itemX === undefined ? (
+          <div style={{position: 'relative', display: 'flex', alignItems: 'center', height: h}}>
+            {pressed ? <div style={{position: 'absolute', left: -h * 0.3, right: -h * 0.3, top: h * 0.1, bottom: h * 0.1, borderRadius: h * 0.19, background: P.pressed}} /> : null}
+            <div style={{position: 'relative', display: 'flex', alignItems: 'center'}}>{item}</div>
+          </div>
+        ) : null}
         <StatusGlyphs gap={h * 0.72} color={P.ink} />
         <span style={{fontFamily: `"SF Pro Display", ${FONT.sans}`, fontSize: Math.round(h * 0.54), fontVariationSettings: `'opsz' ${Math.round(h * 0.54)}`, fontWeight: 300}}>{clock}</span>
       </div>
@@ -250,7 +259,8 @@ export const Popover: React.FC<{
 
 /**
  * A notification banner sliding in from the right edge of the screen, landing on `at`. `clickAt` darkens it the
- * way a click does, and it leaves on `outAt` (or two frames after the click).
+ * way a click does, and it leaves on `outAt` (or two frames after the click). With `handoff` it is gone on the click
+ * frame, for a window that grows from it.
  */
 export const Notification: React.FC<{
   at: number;
@@ -263,14 +273,17 @@ export const Notification: React.FC<{
   time?: string;
   clickAt?: number;
   outAt?: number;
+  /** with `clickAt`: gone on the click frame, so a window grown from the banner (started as the pressed banner, its
+   * words clearing in 6 frames) never has the banner showing over it */
+  handoff?: boolean;
   theme?: MacTheme;
-}> = ({at, x, y, w = 728, icon, title, body, time = 'now', clickAt, outAt, theme}) => {
+}> = ({at, x, y, w = 728, icon, title, body, time = 'now', clickAt, outAt, handoff, theme}) => {
   const frame = useCurrentFrame();
   const P = palette(theme);
   const inP = ramp(frame, at - 13, 16, E.out);
   const leave = outAt ?? (clickAt !== undefined ? clickAt + 2 : undefined);
   const outP = leave === undefined ? 0 : ramp(frame, leave, 12, E.in);
-  if (frame < at - 13 || outP >= 1) return null;
+  if (frame < at - 13 || outP >= 1 || (handoff && clickAt !== undefined && frame >= clickAt)) return null;
   const pressed = clickAt !== undefined && frame >= clickAt - 1 && frame < clickAt + 8;
   return (
     <div

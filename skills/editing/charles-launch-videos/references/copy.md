@@ -1,6 +1,31 @@
-Contents: What a claim says · A headline and its subhead · How many words the tempo allows · Words · Emphasis · Taglines · The end card · Stand-ins · Checks
+Contents: Lines in a cinematic film · What a claim says · A headline and its subhead · How many words the tempo allows · Words · Emphasis · Taglines · The end card · Stand-ins · Checks
 
 # Writing the words
+
+A cinematic film, the default, uses few words, and its rules come first. Most of the rest of this file writes the
+cards style's claims; "Words", "Emphasis", "The end card" and "Stand-ins" hold for both.
+
+## Lines in a cinematic film
+
+A cinematic film (cinematic.md) puts four kinds of words on screen, and nothing else:
+
+1. **The name and the promise,** in the first two seconds: the name alone, then five words at most saying what the
+   product is in the viewer's terms, with one accent word ("Your clipboard, on _every_ device."). This is the only
+   line that sits under another.
+2. **A line for each feature that needs one,** two to five words saying what happens for the viewer, over the
+   product as it does that: "Chats and memory follow.", "Prompt from your phone.". No eyebrow, no subhead, no reason
+   clause: the picture is the reason. A feature the picture says plainly needs no line, and one with no picture goes
+   in the post's caption.
+3. **The full-bleed line:** the reassurance in one to three words ("Open source.", "Free for everyone.").
+4. **The end card:** the name, and one line or the address.
+
+Each line holds for 0.3 s plus 0.2 s a word, plus one frame, and never under 0.8 s. At 120 to 130 BPM:
+
+| Line held for | Seconds | Words |
+|---|---|---|
+| 2 beats | about 0.95 | 3 |
+| 3 beats | about 1.45 | 5 |
+| 1 bar | about 1.9 | 8 |
 
 ## What a claim says
 
@@ -11,16 +36,16 @@ claim. A viewer who reaches the end card before learning what the product is has
 Then one feature a screen, and each feature screen says three things:
 
 1. **Its name**, the one the product uses (Offline mode, Shared inboxes, Quick capture), so the viewer can find it
-   and repeat it. Every feature the brief names gets a full-text screen that names it. List the brief's clauses that
+   and repeat it. Every feature the brief names gets words on screen that name it: its own claim screen, or a captioned proof. List the brief's clauses that
    say what the product does ("backs up every photo the moment it's taken", "a summary of your week every Monday") and
    tick each against a claim's words: a feature shown but never said is a feature the viewer misses. Say where the
    product lives (a menu bar app, an iPhone app, a command-line tool) in words by the second claim too.
 
    When the words run out (at 120 BPM and up, eight bars rarely hold every clause), spend them in this order: the
-   feature's name and what sets it apart; the reason; then where the product lives, which the first proof may show
-   instead when it opens on it (the menu bar, the terminal) and the end card can say ("Out now for Mac"). If a
-   feature the brief names still has no words, take the next phrase length when the user's limit allows it; when
-   it doesn't, give that feature a captioned proof.
+   feature's name and what sets it apart; where the product lives ("in your menu bar", "in your terminal"), in the
+   hook or the first claim, since showing it isn't saying it; then the reason. If a clause still has no words, put
+   the feature in a captioned proof, whose words get the whole shot ("Your day sorts itself / by project, / and by
+   app." as the popover does each), or take the next phrase length when the user's limit allows it.
 2. **What it does**, in words the viewer already uses.
 3. **Why it matters**: what changes in the viewer's day, or the number that proves it.
 
@@ -38,7 +63,7 @@ for every upload.", "Work smarter.") is generic, however true. When the brief gi
 number, the before and after, the thing's own name. "70% smaller. / 4.0 MB down to 1.2 MB." beats "Light enough for
 every upload."; "One inbox. / Five accounts became one list." beats "Everything, at a glance." The proof then shows
 the same fact happening (the size counting down to that number, the five accounts folding into one list). Only
-facts the brief gives go on a claim screen: when it gives only a ratio ("3× faster"), the subhead gives the reason,
+facts the brief gives go on a claim screen: when it gives only a ratio ("2× faster"), the subhead gives the reason,
 and the proof shows stand-in numbers that keep the ratio exactly. Specific
 words are what the best launch films share: their numbers are on the screen, not only in the interface. A feature
 card's body passes both tests at once: the fact on its first line, the reason on its second ("4.0 MB down to 1.2 MB.
@@ -70,7 +95,7 @@ own beat, so the card keeps arriving and never reads as a slide:
 1. **The eyebrow**, on the cut frame: the chapter and the feature's kind, small, in mono ("01 / 03 · Speed",
    `eyebrow`, 3.5% of the height). It tells the viewer where they are and that a feature is coming.
 2. **The headline**, on the cut: two to five words at the film's claim size (`fitSize`), the feature's name or what
-   it does, with the brief's number when it gives one ("3× faster.", "One inbox."). On a light card the whole
+   it does, with the brief's number when it gives one ("2× faster.", "One inbox."). On a light card the whole
    headline may take the accent.
 3. **The body**, one or two lines in ink (not a grey whisper) at about 40% of the headline, kept between 4.5 and 6% of
    the height: the fact on the next beat, the reason on the beat after (`sub` as a list, `subAt` a list), twelve
@@ -140,7 +165,8 @@ word; the tagline is the claims' sum.
 
 ## The end card
 
-The name, and one line: availability ("Free and open source.", "Out now for Mac."). Under it, the address only when
+The name, and one line: availability ("Free and open source.", "Out now for Mac."; before launch, with no date or
+address yet, the platform, "For Mac.", which stays true on the day). Under it, the address only when
 the viewer's next step needs one: a URL, or for a developer tool its install command (`brew install <name>`). A
 developer tool's next step is always its install line, so its end card has one: if the brief doesn't give it, ask;
 with the user away, use the ecosystem's usual form, keep it in `STAND_IN` and name it first in the hand-over as the
@@ -170,3 +196,6 @@ hand-over as the things to swap before posting.
 3. Count the words: `node tools/check.mjs` fails any line over eight words and any claim not held long enough.
 4. Each claim names something the next shot shows. If you can't say what the proof will show, rewrite the claim.
 5. By the end of the second bar the viewer knows the product's name and what kind of thing it is.
+
+In a cinematic film, check 2 reads: every feature the brief names is in a line, or in a shot that shows it plainly,
+and what has neither is in the post's caption. Check 4 holds for each feature line and the shot it sits over.

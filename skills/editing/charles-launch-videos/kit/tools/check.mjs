@@ -14,7 +14,12 @@
 // its "eyebrow" ("01 / 03 · Speed") counts as one word: it is glanced at, not read.
 // It also reads the film's .tsx files beside the storyboard and warns about a hit with no key written at its beat
 // (G.bar(3, 2) or G.b(9)): the hits sheet checks the storyboard's beats, so a key moved in the code leaves it checking
-// the wrong frame.
+// the wrong frame. A key computed from a constant (CUTS.tag + i * 15) can't be read from the text: put a `// key 7.2`
+// comment beside it.
+// "style": "cinematic" is the cut where the product is filmed and words are few: a camera on every proof ("camera"), one
+// line a claim with no subhead, words on screen 10 to 35% of the time, and a 0.8 s floor on a short claim instead of
+// 1.2 s. Any shot may set "wordsOut" (bar.beat, or a frame number) when its words leave before the cut: the words are
+// then checked against the time they are actually up, and the text share counts only that.
 // Exit code 1 when a rule fails. Warnings don't fail; read them anyway.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +50,9 @@ const parseBB = (s, what) => {
   return (Number(m[1]) - 1) * 4 + (Number(m[2]) - 1) + (m[3] ? 0.5 : 0);
 };
 const words = (lines) => (lines ?? []).join(' ').split(/\s+/).filter(Boolean);
+const cinematic = board.style === 'cinematic';
+/** a bar.beat, or a frame number, as beats from 1.1 */
+const atBeats = (v, what) => (typeof v === 'number' ? v / ((fps * 60) / bpm) : parseBB(v, what));
 const TEXT = new Set(['claim', 'tagline']);
 const CAPTIONED = 'captioned'; // words over the product: counts as half text, never as a slide
 
@@ -72,17 +80,24 @@ const rows = [];
 let textBeats = 0;
 shots.forEach((s, i) => {
   const beatsLong = (i + 1 < shots.length ? starts[i + 1] : endBeat) - starts[i];
-  const sec = beatsLong * beatSec;
+  // how long the words are up: to the cut, or to "wordsOut" when they leave first
+  const outBeat = s.wordsOut === undefined ? starts[i] + beatsLong : atBeats(s.wordsOut, `shot ${i + 1} wordsOut`);
+  if (s.wordsOut !== undefined && (outBeat <= starts[i] || outBeat > starts[i] + beatsLong + 1e-6)) fails.push(`shot ${i + 1}: wordsOut ${s.wordsOut} is outside the shot`);
+  const upBeats = Math.min(beatsLong, Math.max(0, outBeat - starts[i]));
+  const sec = upBeats * beatSec;
+  if (cinematic && s.kind !== 'end' && !s.camera) warns.push(`shot ${i + 1} (${s.kind}): a cinematic cut films every shot; say what the "camera" does`);
   const subs = s.sub === undefined ? [] : Array.isArray(s.sub) ? s.sub : [s.sub];
   const w = [...words([...(s.lines ?? []), ...subs]), ...(s.eyebrow ? ['(eyebrow)'] : [])];
   let need = '';
   if (beatsLong < 1) fails.push(`shot ${i + 1}: shorter than a beat`);
   if (beatsLong > 8) warns.push(`shot ${i + 1} (${s.kind}): ${beatsLong} beats; past two bars the pace drops`);
   if (TEXT.has(s.kind)) {
-    textBeats += beatsLong;
+    textBeats += upBeats;
     const lines = s.lines ?? [];
     if (!lines.length) fails.push(`shot ${i + 1}: a ${s.kind} with no lines`);
-    if (lines.length > 2) fails.push(`shot ${i + 1}: ${lines.length} lines; a claim screen holds two at most`);
+    // a name over a two-line promise is the one three-line claim
+    const maxLines = words([lines[0]]).length === 1 ? 3 : 2;
+    if (lines.length > maxLines) fails.push(`shot ${i + 1}: ${lines.length} lines; a claim screen holds two at most (three when the first is the name)`);
     lines.forEach((l, j) => {
       const n = words([l]).length;
       if (n > 8) fails.push(`shot ${i + 1} line ${j + 1}: ${n} words; eight at most, six reads better`);
@@ -97,7 +112,7 @@ shots.forEach((s, i) => {
       ats.forEach((at, k) => {
         // a line landing on a later beat has only the rest of the hold to be read in, with the lines after it
         const from = parseBB(at, `shot ${i + 1} subAt`);
-        const until = i + 1 < shots.length ? starts[i + 1] : endBeat;
+        const until = starts[i] + upBeats;
         const left = (until - from) * beatSec;
         const rest = words(subs.slice(k)).length;
         const needSub = 0.3 + 0.2 * rest;
@@ -105,30 +120,46 @@ shots.forEach((s, i) => {
         else if (left + 1e-6 < needSub) fails.push(`shot ${i + 1} sub: ${rest} words from ${at} to the cut is ${left.toFixed(2)} s; needs ${needSub.toFixed(2)} s (cut words, or land it a beat sooner)`);
       });
     }
-    const needSec = Math.max(1.2, 0.3 + 0.2 * w.length);
+    const needSec = Math.max(cinematic ? 0.8 : 1.2, 0.3 + 0.2 * w.length);
     const budget = Math.max(0, Math.floor((sec - 0.3) / 0.2 + 1e-6));
-    need = `${w.length}/${sec + 1e-6 >= 1.2 ? budget : 0}`;
+    need = `${w.length}/${sec + 1e-6 >= (cinematic ? 0.8 : 1.2) ? budget : 0}`;
     if (sec + 1e-6 < needSec) fails.push(`shot ${i + 1}: ${w.length} words held ${sec.toFixed(2)} s; needs ${needSec.toFixed(2)} s to be read`);
     const accents = w.filter((x) => /^_.*_[.,!?;:]*$/.test(x)).length;
     if (accents > 1) warns.push(`shot ${i + 1}: ${accents} accented words; one carries more`);
     const prev = shots[i - 1];
     if (prev && TEXT.has(prev.kind) && s.kind === 'claim') warns.push(`shots ${i} and ${i + 1}: two text screens in a row; show the first one working before the next claim`);
-    if (s.kind === 'claim' && !subs.length && !/\?\s*$/.test(lines[0] ?? '')) {
+    if (!cinematic && s.kind === 'claim' && i > 0 && !subs.length && !/\?\s*$/.test(lines[0] ?? '')) {
       // a feature screen is a headline over a subhead that says why it matters; two equal lines read as a slide
       warns.push(`shot ${i + 1}: a claim with no "sub"; put why it matters (a consequence or a number) in a subhead, not a second line at the same size`);
     }
   } else if (!s.shows) warns.push(`shot ${i + 1} (${s.kind}): say what it "shows"`);
   if (s.kind === CAPTIONED) {
-    textBeats += beatsLong / 2;
+    textBeats += upBeats / 2;
     if (!(s.lines ?? []).length) warns.push(`shot ${i + 1}: a captioned proof with no lines`);
+    const n = words(s.lines).length;
+    const needSec = 0.3 + 0.2 * n;
+    if (n && sec + 1e-6 < needSec) fails.push(`shot ${i + 1}: a captioned proof of ${n} words held ${sec.toFixed(2)} s; needs ${needSec.toFixed(2)} s to be read`);
+    need = n ? `${n}/${Math.max(0, Math.floor((sec - 0.3) / 0.2 + 1e-6))}` : '';
   }
   rows.push({n: i + 1, at: s.at, kind: s.kind, sec, frame: Math.round(starts[i] * beatSec * fps), need, text: [...(s.eyebrow ? [`[${s.eyebrow}]`] : []), ...(s.lines ?? []), ...subs.map((x) => `(${x})`)].join(' / ') || s.shows || ''});
 });
 const last = shots[shots.length - 1];
 if (last && last.kind !== 'end') warns.push('the film should end on its end card (kind "end")');
+// the sign-off: from the tagline's cut (or the end card's) to the film's last frame, ring included
+const offAt = shots.findIndex((s) => s.kind === 'tagline' || s.kind === 'end');
+if (offAt >= 0) {
+  const off = total - starts[offAt] * beatSec;
+  if (off / total > 0.3) warns.push(`the sign-off (tagline, end card and ring) is ${off.toFixed(1)} s, ${((off / total) * 100).toFixed(0)}% of the film; at most about a quarter: let the end card's line carry the tagline and give the bar to a proof, or shorten the ring`);
+}
+// one world: the grounds the film shows, the accent's full-bleed aside
+const grounds = [...new Set(shots.map((s) => s.ground).filter((g) => g && g !== 'accent'))];
+if (shots.length && shots.every((s) => !s.ground)) warns.push('give each shot its "ground" (what fills the frame behind it), so the grounds can be counted');
+else if (grounds.length > 2) warns.push(`${grounds.length} grounds (${grounds.join(', ')}) besides the accent; two at most: put the interface on the film's own ground`);
 const share = textBeats / endBeat;
-if (share < 0.3) warns.push(`text screens fill ${(share * 100).toFixed(0)}% of the film; say what it does and why it matters more often`);
-if (share > 0.6) warns.push(`text screens fill ${(share * 100).toFixed(0)}% of the film; it is turning into slides, show more`);
+// a cut of feature cards reads its words; a cinematic cut lets the camera carry it and keeps words to a few beats
+const [lo, hi] = cinematic ? [0.1, 0.35] : [0.3, 0.6];
+if (share < lo) warns.push(`text screens fill ${(share * 100).toFixed(0)}% of the film; say what it does and why it matters more often`);
+if (share > hi) warns.push(`text screens fill ${(share * 100).toFixed(0)}% of the film; ${cinematic ? 'a cinematic cut lets the pictures carry it: cut words' : 'it is turning into slides, show more'}`);
 
 const pad = (s, n) => String(s).padEnd(n);
 const ringNote = ring ? ` + ${ring} s ring = ${total.toFixed(2)} s` : '';
@@ -146,9 +177,11 @@ if (code) {
   for (const m of code.matchAll(/G\.bar\(\s*(\d+(?:\.\d+)?)\s*(?:,\s*(\d+(?:\.\d+)?)\s*)?\)/g)) keys.add((Number(m[1]) - 1) * 4 + (Number(m[2] ?? 1) - 1));
   // G.b(21 + i * 0.5) in a loop counts its first beat
   for (const m of code.matchAll(/G\.b\(\s*(\d+(?:\.\d+)?)\b/g)) keys.add(Number(m[1]));
+  // a key computed from a constant, declared in a comment: // key 7.2
+  for (const m of code.matchAll(/\/[/*]\s*key\s+(\d+)\.(\d+)\b/g)) keys.add((Number(m[1]) - 1) * 4 + (Number(m[2]) - 1));
   for (const h of board.hits ?? []) {
     const b = parseBB(h.at, 'hit');
-    if (!keys.has(b)) warns.push(`hit ${h.at} ("${h.what}"): no key at its beat in the film's code (G.bar(...) or G.b(${b})); if the key moved, move the hit, or the hits sheet checks the wrong frame`);
+    if (!keys.has(b)) warns.push(`hit ${h.at} ("${h.what}"): no key at its beat in the film's code (G.bar(...), G.b(${b}), or a \`// key ${h.at}\` comment beside a computed key); if the key moved, move the hit, or the hits sheet checks the wrong frame`);
   }
 }
 if (beats?.window?.length) {
