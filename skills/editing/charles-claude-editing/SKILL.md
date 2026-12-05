@@ -298,11 +298,10 @@ What does the viewer get from this asset?
 
 # Export
 
-* Small text anywhere on screen (a UI demo, a website, code, a tweet, a screenshot) means a 2160x3840 export. At 1080 wide, ~10 px UI text goes soft once the phone stretches it to fill the screen, and it looked blurry in Photos
-* Capture screens at 2x and keep them at 2x the whole way. Never shrink a capture to 1080 wide and let it get scaled back up. Draw captions and the hook at 2x too. My footage is 1080x1920, so it gets scaled up once and that's fine
-* Every position in this file is on the 1080x1920 grid. At 2160x3840, double it
-* H.264, CRF 16 at 2160x3840 (about 25 Mbps), AAC 256k. Less smears fine text and grain
-* A talking head with only captions and the hook can stay 1080x1920
+* Every reel and every render is 1080x1920, even with small text on screen (a UI demo, a website, code, a tweet). Why: "we don't need to render on 4k. All renders can be 1080p—that's fine" (5 Dec 2026). It reversed the 2160x3840 rule for small text: a 4K render took 15-25 minutes and set a batch's pace. Keep small text readable by zooming or cropping to what I'm talking about, not by resolution (the old rule's soft text was ~10 px UI text at 1080 wide)
+* Capture screens at 2x and scale them down once, at the export. Never shrink a capture and let it get scaled back up
+* Every position in this file is on the 1080x1920 grid
+* H.264, CRF 16, AAC 256k. Less smears fine text and grain
 * On a Mac, save every finished reel to my Apple Photos. I post from my phone, so that's where I check it. Replace an old version rather than leaving both. Elsewhere, put the export where I asked and say where it is
 * When the reel ends on a comment ask ("Comment “SITES” and I'll send you all ten"), export a second cut without it, for TikTok, YouTube and Facebook: `exports/<name>-v<N>-no-cta.mp4` beside `exports/<name>-v<N>.mp4`. Why: the ask only works where a DM automation answers it, which for me is Instagram. Everywhere else it promises a DM that never comes
    * The ask starts at the last silence before it: when I run another clause into it with no gap to cut on ("This is not sponsored, but comment ..."), that clause goes with it
