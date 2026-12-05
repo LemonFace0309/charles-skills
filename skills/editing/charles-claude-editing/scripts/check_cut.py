@@ -5,6 +5,12 @@ Each kept line is measured on the raw take (painted as cuts.json says, so it rea
 - CLIPPED: his word still sounds, within 20 dB of its last syllable, more than 15 ms past the cut, or before it at a line's
   start. That is a cut through his word ("poli-" for "polished"). Broadband tests miss it, because a final "s", "t", "f"
   or "sh" is quiet below 3 kHz.
+- CLIPPED TAIL: a hiss or a release (a final s, sh, f, th, t or ch) still going where a line's sound ends: its out, or
+  where a "paint" starts over its tail. The 4-16 kHz energy of the last 30 ms before that point, read on the take
+  before any painting, is more than HISS_MAX dB over the room in that band. The CLIPPED test reads the painted take, so
+  a paint laid over the rest of a word ("featch-" for "features") leaves it nothing to hear; this one can't be fooled
+  that way. A whole word measured up to 23 dB on the takes it was calibrated on (an "s" or a "k" fading under a paint
+  laid right at the voice's end), a cut 15 ms after a "ch" 31 dB.
 - dead air at a join: more than 0.1 s from his last sound (its fade 30 dB down) to his next, counted on both sides of the
   cut. A breath or a click inside that stretch counts as dead air, not as speech: it shows him getting ready.
 - noise under a crossfade: a breath or click where the 11 ms crossfade sits, heard as a tick.
@@ -34,6 +40,9 @@ TAIL_MAX = 0.15      # after his last word, at the reel's end
 PAUSE_MIN = 0.35     # a pause inside a line this long is dead air to cut, unless it's a held beat
 SOFT_MIN = 0.02      # a fade running on this far past the cut gets mentioned
 XF_NOISE = 6.0       # dB over a band's sound threshold that a crossfade may not carry
+HISS_BAND = (4000, 16000)   # where a final s, sh, f, th, t or ch carries its energy
+HISS_LOOK = 0.030    # the stretch before a line's sound ends that the tail test reads
+HISS_MAX = 27.0      # dB over the room in HISS_BAND, averaged over HISS_LOOK: above it the hiss is still going at the cut
 
 
 def read_wav(path):
@@ -62,6 +71,44 @@ def first_word(text):
     return w[0] if w else text.strip()
 
 
+class Hiss:
+    """The take's HISS_BAND level over that band's room, on 10 ms windows every 2.5 ms. The room is soundmap's: the
+    take's quiet 12th percentile, raised wherever the quietest 5% of the 6 s around a moment is louder."""
+
+    def __init__(self, x, rate, holes=()):
+        n = int(round(0.010 * rate))
+        n += n % 2
+        hop = int(round(0.0025 * rate))
+        f = np.fft.rfftfreq(n, 1 / rate)
+        band = (f >= HISS_BAND[0]) & (f < min(HISS_BAND[1], rate / 2))
+        frames = np.lib.stride_tricks.sliding_window_view(x, n)[::hop]
+        db = np.empty(len(frames))
+        win = np.hanning(n)
+        for s in range(0, len(frames), 4096):
+            p = np.abs(np.fft.rfft(frames[s:s + 4096] * win, axis=1)) ** 2
+            db[s:s + 4096] = 10 * np.log10(p[:, band].sum(axis=1) + 1e-14)
+        self.t = (np.arange(len(db)) * hop + n / 2) / rate     # each window's centre on the take's timeline
+        self.half, self.hop = n / rate / 2, hop / rate
+        keep = np.ones(len(db), bool)
+        for a, b in holes:                                      # timestamp holes read as silence: keep them out of the room
+            keep[(self.t > a - 0.1) & (self.t < b + 0.1)] = False
+        floor = np.percentile(db[keep] if keep.any() else db, 12)
+        step, half = max(1, round(0.25 / self.hop)), round(3.0 / self.hop)
+        grid = np.arange(0, len(db), step)
+        local = []
+        for g in grid:
+            sl = slice(max(0, g - half), g + half + 1)
+            local.append(np.percentile(db[sl][keep[sl]], 5) if keep[sl].any() else floor)
+        self.over = db - np.maximum(floor, np.interp(np.arange(len(db)), grid, local))
+
+    def before(self, t, look=HISS_LOOK):
+        """The energy mean, in dB over the room, of the windows lying in the `look` seconds before t."""
+        sel = (self.t - self.half >= t - look - self.hop) & (self.t + self.half <= t + 1e-6)
+        if not sel.any():
+            return -99.0
+        return float(10 * np.log10(np.mean(10 ** (self.over[sel] / 10))))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raw", default="../footage/raw.mov")
@@ -75,8 +122,10 @@ def main():
     cfg = json.load(open(a.cuts))
     kept = json.load(open(os.path.join(a.work, "cut.cuts.json")))["kept"]
     audio, rate, holes = timeline_audio.load(a.raw)
-    raw = paint(audio.mean(axis=1), rate, cfg, cfg["phrases"], say=lambda *_: None)
+    take = audio.mean(axis=1)
+    raw = paint(take, rate, cfg, cfg["phrases"], say=lambda *_: None)
     sm = soundmap.SoundMap(raw, rate, holes)
+    hiss = Hiss(take, rate, holes)          # the unpainted take: a paint must not hide what it covers
     cut, crate = read_wav(os.path.join(a.work, "cut_voice.wav"))
     assert crate == rate, ("the cut's sound and the take have different rates", crate, rate)
     dur = len(raw) / rate
@@ -85,7 +134,7 @@ def main():
     ends = sorted(k["voice_out"] for k in kept)
     hole_starts = sorted(h[0] for h in holes)
     hole_ends = sorted(h[1] for h in holes)
-    fails, notes, rows = [], [], []
+    fails, notes, rows, tails = [], [], [], []
 
     def fail(msg):
         fails.append(msg)
@@ -106,7 +155,15 @@ def main():
         e_clip, e_fade = sm.end(k["voice_out"], lim_out, soundmap.ends_in_stop(last_word(k["text"])), level)
         s_clip, s_fade = sm.start(k["voice_in"], lim_in, level)
         edges.append((s_clip, s_fade, e_clip, e_fade))
-        label = f"line {i + 1:2d} {k['text'][:40]!r}"
+        # Where the line's own sound stops: its out, or a paint that starts over its tail.
+        painted = [p0 for p0, _ in cfg.get("paint", []) if k["voice_out"] - 1e-3 <= p0 < k["out"]]
+        t_end = min(painted + [k["out"]])
+        tail = hiss.before(t_end)
+        where = f"{'the paint' if painted else 'the cut'} at {t_end:.3f} on the take, " \
+                f"{k['cut_start'] + t_end - k['in']:.2f} s on the cut"
+        tails.append({"line": i + 1, "take": round(t_end, 4), "cut": round(k["cut_start"] + t_end - k["in"], 4),
+                      "painted": bool(painted), "db": round(tail, 1)})
+        label = f"line {i + 1:2d} {k['text'][:40]!r}  (end hiss {tail:+.0f} dB)"
         rows.append(label)
         if e_clip > k["out"] + soundmap.CLIP_SLACK:
             fail(f"line {i + 1}: CLIPPED, the end of {last_word(k['text'])!r} sounds {(e_clip - k['out']) * 1000:.0f} ms past the cut "
@@ -114,6 +171,12 @@ def main():
         elif e_fade > k["out"] + SOFT_MIN:
             note(f"line {i + 1}: the fade of {last_word(k['text'])!r} runs {(e_fade - k['out']) * 1000:.0f} ms past the cut, "
                  f"30 dB down. Listen: if it stops abruptly, set its out to {e_fade:.3f}.")
+        if tail > HISS_MAX:
+            fix = ("start the paint where that sound has died away, out of the word" if painted
+                   else "move the out to where that sound has died away")
+            fail(f"line {i + 1}: CLIPPED TAIL, {last_word(k['text'])!r} still hisses at {where}: {tail:.0f} dB over the room "
+                 f"above 4 kHz in its last {HISS_LOOK * 1000:.0f} ms (at most {HISS_MAX:.0f}). An s, sh, f, th, t or ch is cut "
+                 f"off there: {fix}, and cut again.")
         if s_clip < k["in"] - soundmap.CLIP_SLACK:
             fail(f"line {i + 1}: CLIPPED, the start of {first_word(k['text'])!r} sounds {(k['in'] - s_clip) * 1000:.0f} ms before the cut "
                  f"(cut {k['in']:.3f}, his word starts {s_fade:.3f}). Set its in to {s_fade:.3f} and cut again.")
@@ -188,7 +251,7 @@ def main():
     print("\n".join(rows))
     print(f"\n{len(kept)} lines, {len(kept) - 1} joins: " + ("every word whole, every join tight" if not fails else f"{len(fails)} to fix"))
     if a.json:
-        json.dump({"fails": fails, "notes": notes, "lines": len(kept)}, open(a.json, "w"), indent=1)
+        json.dump({"fails": fails, "notes": notes, "lines": len(kept), "tails": tails}, open(a.json, "w"), indent=1)
     sys.exit(1 if fails else 0)
 
 
