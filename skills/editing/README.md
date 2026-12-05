@@ -11,6 +11,7 @@ voice), so expect to change a few paths to fit yours.
 | [charles-explainers-assets](charles-explainers-assets/) | A line in your video explains something and needs a visual that teaches it, timed to your words, in a clean look or a playful look |
 | [charles-3d-explainers](charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
 | [charles-arcade-assets](charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
+| [charles-launch-videos](charles-launch-videos/) | You're launching software and want a fast, beat-cut motion-design film whose text screens say what each feature does and why it matters |
 
 Install one with `npx skills add LemonFace0309/charles-skills --skill <name>`, or the whole shelf in Claude Code:
 

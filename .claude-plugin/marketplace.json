@@ -27,7 +27,7 @@
     },
     {
       "name": "editing",
-      "description": "Charles' reel pipeline: plan, script and edit talking-head reels, with explainer, pixel-art and 3D visuals timed to the words",
+      "description": "Charles' reel pipeline: plan, script and edit talking-head reels, with explainer, pixel-art and 3D visuals timed to the words, plus beat-cut launch films for software",
       "source": "./",
       "strict": false,
       "skills": [
@@ -36,7 +36,8 @@
         "./skills/editing/charles-scripting-voice",
         "./skills/editing/charles-explainers-assets",
         "./skills/editing/charles-3d-explainers",
-        "./skills/editing/charles-arcade-assets"
+        "./skills/editing/charles-arcade-assets",
+        "./skills/editing/charles-launch-videos"
       ]
     },
     {

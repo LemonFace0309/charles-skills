@@ -123,6 +123,7 @@ Each drop goes deep on a single craft.
 | [charles-explainers-assets](skills/editing/charles-explainers-assets/) | A line in your video explains something and needs a visual that teaches it, timed to your words, in a clean look or a playful look |
 | [charles-3d-explainers](skills/editing/charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
 | [charles-arcade-assets](skills/editing/charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
+| [charles-launch-videos](skills/editing/charles-launch-videos/) | You're launching software and want a fast, beat-cut motion-design film whose text screens say what each feature does and why it matters |
 
 ### [QoL](skills/qol/): small things that save time
 
