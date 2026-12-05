@@ -1,7 +1,7 @@
 # Words, sets and checks
 
-What every poster in these looks shares: hard tech, naive design, polka dots, cross-stitch, Y2K chrome,
-supergraphics, soft focus, airbrush, magazine cover and American dynamism. The look's own page decides the picture,
+What every poster in these looks shares: hard tech, supergraphics, soft focus, magazine cover and American
+dynamism. The look's own page decides the picture,
 the palette, the type and the layout; this page decides whose facts go on the sheet, how small type may be, how a
 set of pieces differs, and how a render is checked. Where the look's page gives a number for the same thing, the
 look's page wins.
@@ -25,7 +25,7 @@ Whose piece is it?
 ├── A kind of thing with no name and no facts: "a poster for a bike workshop's tune-up weekend"
 │        → It may be theirs. Ask once whose it is and for its facts (name, date, place, price). When they say to make
 │          them up, or nobody can answer, it is nobody's.
-└── Nobody's: "a Y2K poster", "something in polka dots", a sample
+└── Nobody's: "a supergraphics poster", "something in soft focus", a sample
          → Fiction, and the line that delivers the piece says so. The rules below keep fiction from reading as a lie.
 ```
 

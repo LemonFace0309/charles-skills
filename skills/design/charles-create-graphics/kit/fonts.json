@@ -244,7 +244,7 @@
     },
     "mona-sans": {
       "family": "Mona Sans",
-      "role": "Grotesk with a width axis: the airbrush look's one face, a Black headline at wdth 88 and bold tabular facts.",
+      "role": "Grotesk with a width axis, to Black, with tabular figures.",
       "licence": "OFL-1.1",
       "dir": "monasans",
       "ask": true,
@@ -265,7 +265,7 @@
     },
     "bricolage": {
       "family": "Bricolage Grotesque",
-      "role": "A grotesk with character: the few crisp printed lines beside a naive design drawing.",
+      "role": "A grotesk with character, with width and optical-size axes.",
       "licence": "OFL-1.1",
       "dir": "bricolagegrotesque",
       "ask": true,
@@ -280,7 +280,7 @@
     },
     "unbounded": {
       "family": "Unbounded",
-      "role": "Rounded wide display sans, to Black: the letters Y2K bubble chrome is poured from.",
+      "role": "Rounded wide display sans, to Black: the letters chrome type is poured from.",
       "licence": "OFL-1.1",
       "dir": "unbounded",
       "ask": true,
@@ -294,7 +294,7 @@
     },
     "exo-2": {
       "family": "Exo 2",
-      "role": "Techno sans with a true italic, to Black: Y2K bevel chrome and its kickers.",
+      "role": "Techno sans with a true italic, to Black: bevel chrome type.",
       "licence": "OFL-1.1",
       "dir": "exo2",
       "ask": true,
@@ -313,7 +313,7 @@
     },
     "michroma": {
       "family": "Michroma",
-      "role": "Square extended sans (the Microgramma voice): Y2K labels, tracked wide; one line of panel lettering.",
+      "role": "Square extended sans (the Microgramma voice), tracked wide: one line of panel lettering.",
       "licence": "OFL-1.1",
       "dir": "michroma",
       "ask": true,
@@ -365,7 +365,7 @@
     },
     "roboto-serif": {
       "family": "Roboto Serif",
-      "role": "Serif with width and optical-size axes: polka dots' heavy condensed lines (wdth 55 to 62, wght 880 to 900) and American dynamism's condensed serif headline.",
+      "role": "Serif with width and optical-size axes: American dynamism's condensed serif headline.",
       "licence": "OFL-1.1",
       "dir": "robotoserif",
       "ask": true,
@@ -386,7 +386,7 @@
     },
     "space-mono": {
       "family": "Space Mono",
-      "role": "Mono with a pixel-friendly Bold: cross-stitch's small type, and the letters its stitched titles are sampled from.",
+      "role": "Mono with a pixel-friendly Bold.",
       "licence": "OFL-1.1",
       "dir": "spacemono",
       "ask": true,

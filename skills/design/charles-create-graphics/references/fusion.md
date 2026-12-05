@@ -29,7 +29,7 @@ card of BOTH looks: this is the one case where two looks are read for one piece.
 ## What each look gives
 
 A fusion takes the hero picture from one look and the system (sheet, faces, small type, marks) from the other
-(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and sports micrographics can give either. The ten
+(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and sports micrographics can give either. The five
 below give what this table says, read from the look's own page for that part only. Their pages are written for
 their own sheets (1080 x 1440 or 1240 x 1754); on the 1080 x 1440 cover, scale an A-series number by 0.87.
 
@@ -38,16 +38,11 @@ their own sheets (1080 x 1440 or 1240 x 1754); on the 1080 x 1440 cover, scale a
 | Hard tech | the machine seen through, screened onto the dark sheet so its black is the sheet's black | the name fitted to both margins, leaders and mono rows, each measuring the other look's picture | on a light sheet: the picture has no black to sit in |
 | American dynamism | nothing: it has no picture | the printed grid, one giant fitted word, mono rows on cell lines; the other look's picture stands on a cell line | a second giant headline |
 | Magazine cover | the portrait, cut by its matte, in front of the other look's field | the masthead behind the other look's subject, the cover lines, the issue line, the barcode | a second face |
-| Y2K chrome | chrome type as the one luminous shape, on a dark or deep-colour field | wide techno labels on its blue, lime or foil ground | chrome on paper: it turns to grey plastic |
 | Supergraphics | one stripe device that runs on from a line the other look's picture already rules | its stepped inks and the faces of its years | stripes boxed inside a frame |
-| Naive design | the subject drawn by hand: cut paper, felt pen, crayon | the handwritten title | a found picture traced stroke for stroke |
-| Polka dots | dots packing the other look's numeral or one flat shape | dots laid on top of the other look's picture, its features left bare | dots behind anything |
-| Cross-stitch | a motif from a pattern book, in thread | the one stitch grid: the other look's title or one flat shape set as stitches | a face in stitches; a second grid |
 | Soft focus | one photograph out of focus as the sheet's whole field, with the other look's sharp subject on it | one glass object and a light grotesk | glass the tone of its ground |
-| Airbrush | the painted object or glow, hard edge against soft falloff | a tidy grid of small grotesk facts on white | a second sprayed picture |
 
-Two of these fused with each other work only when one is a pure system (American dynamism, cross-stitch's grid,
-polka dots on top) and the other a pure picture. Two pictures, or two systems, give "two things on one sheet"
+Two of these fused with each other work only when one is a pure system (American dynamism) and the other a pure
+picture. Two pictures, or two systems, give "two things on one sheet"
 (step 1, rule 3).
 
 ## 1. The hinge

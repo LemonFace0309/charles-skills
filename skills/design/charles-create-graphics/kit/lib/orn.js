@@ -89,7 +89,7 @@
     return svg(w, h, `<g fill="currentColor" stroke="none">${b}</g>`);
   };
 
-  // Cross-stitch: small x marks on a grid, from rows of text ("x.x" = stitch, gap, stitch) or a seeded scatter.
+  // Stitch marks: small x marks on a grid, from rows of text ("x.x" = stitch, gap, stitch) or a seeded scatter.
   O.stitch = (o) => {
     let rows = o.pattern ? String(o.pattern).split('/') : null;
     if (!rows) {

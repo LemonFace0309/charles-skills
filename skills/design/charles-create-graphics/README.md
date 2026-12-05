@@ -6,8 +6,8 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in fifteen looks, from a botanical plate to Y2K chrome: real pictures, live type, true
-words, and foil when you want it.
+Posters and postage stamps in ten looks, from a botanical plate to a magazine cover: real pictures, live type,
+true words, and foil when you want it.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-create-graphics
@@ -18,7 +18,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look of the fifteen below. Name a look and you get that
+- Reads your request, or a reference image, and picks one look of the ten below. Name a look and you get that
   look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
@@ -47,13 +47,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | A black-and-white portrait with one hot colour, the masthead behind the head, and a barcode that scans |
-| Y2K chrome | Liquid or bevelled chrome type on electric blue, lime and black, or holographic foil |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
-| Naive design | A child's felt-pen, crayon and torn-paper drawing with a handwritten title, beside a few crisp facts |
-| Polka dots | Flat round dots over a face, packed into a number, or ringed round tilted type |
-| Cross-stitch | A motif from a real old pattern book and a stitched title, every mark an X of thread |
 | Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass |
-| Airbrush | A painted object or glow, a hard edge against soft spray, over a tidy grid of small type |
 
 ## Examples
 
@@ -113,8 +108,8 @@ field. A blind critic ranked them first and second of eight posters and stamps.
 /charles-create-graphics a holographic foil stamp of a stag beetle from an old engraving
 /charles-create-graphics a sports poster of a track cyclist with micrographics and one big number
 /charles-create-graphics a poster that fuses a Japanese woodblock print with Swiss design
-/charles-create-graphics a Y2K chrome poster for our New Year's Eve party at the boathouse, doors at 9
-/charles-create-graphics a naive design poster for the school dog show on 14 June
+/charles-create-graphics a poster for our record fair with those big 70s stripes running off the edge
+/charles-create-graphics a soft focus poster for our flower farm's open day, from our tulip photo ./tulips.jpg
 /charles-create-graphics a magazine cover of my friend Mira for her birthday, here's her photo ./mira.jpg
 /charles-create-graphics an American dynamism poster for our machine shop's open house
 /charles-create-graphics which look is this? ./reference.jpg
@@ -123,11 +118,11 @@ field. A blind critic ranked them first and second of eight posters and stamps.
 ## Needs
 
 Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow and
-NumPy for the looks' picture tools. The tools that need more (a cut-out, chrome type, the naive design hand, the
-stitches, the airbrush) run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts
-and the study references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public
-APIs. A machine, a face or a cover portrait you have no picture of needs an image model in your agent, or a picture
-from you.
+NumPy for the looks' picture tools. The tools that need more (a cut-out, chrome type, the supergraphics echo, a
+fusion's matte) run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts and the
+study references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs. A
+machine, an athlete or a cover portrait you have no picture of needs an image model in your agent, or a picture from
+you.
 
 ## Pairs with
 
@@ -136,7 +131,7 @@ from you.
 ## Credits
 
 Inspiration from Alex Socoloff ([produx.design](https://produx.design)), whose posters and stamps are the bar it's
-held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso and Nick Vinny, plus my own ideas. It takes
+held to, and from Kyle Anthony Miller, helloHEX, Muse Designer and Lusso, plus my own ideas. It takes
 the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's

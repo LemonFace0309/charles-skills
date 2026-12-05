@@ -33,7 +33,7 @@ Rules that hold for all of them:
 
 A finish goes through a shape the look already has as its own element: live type, or a picture placed on its own.
 Botanical, space age, Japanese Swiss, neo-Swiss and sports micrographics take any one finish the Choosing table
-allows. For the ten looks below, this table says which finish and through what. A "never" stands even when it is
+allows. For the five looks below, this table says which finish and through what. A "never" stands even when it is
 asked for: say why in one line, and offer the row's own finish or the piece without one.
 
 | Look | Takes | Through | Never, and why |
@@ -41,13 +41,8 @@ asked for: say why in one line, and offer the row's own finish or the piece with
 | Hard tech | silver foil | the fitted name, or the one number's figures | gold, copper or holographic foil, chrome (its sky is blue) or a prism: a second colour on a sheet whose rule is one orange. Glass: it frosts the picture the sheet exists to show |
 | American dynamism | a blind emboss on the cream sheet; gold or copper foil on the olive-black one | the numbered square beside the name plate: mark the block and set its number white, so the square rises and the number stays pressed into it (emboss); the giant serif line (foil) | an emboss through the giant type: uninked, the sheet's one fact is gone on a phone. Chrome, glass, prism: there is no picture to reflect or to see through |
 | Magazine cover | foil in one palette (gold or copper on a pale wall, silver on a dark one), or chrome type (lit as night on a pale wall) | the masthead where it stands, inside its `.behind.over`, in place of the hot colour: the head still covers it, the metal is the cover's one colour, and the colour takes no other job | foil beside the hot colour: two colours on one cover. Glass or a prism: nothing crosses the eyes |
-| Y2K chrome | nothing more: its chrome is its finish | | a second material beside chrome cancels both |
 | Supergraphics | a blind emboss | one small part on bare card (a roundel, a keyline) | foil, chrome, glass, prism: the look is flat matt ink, and gloss makes it another decade's poster |
-| Naive design | gold or silver foil | one small shape set as its own element over the drawing, 120 px across or less (a star, a rosette's centre): a sticker | foil through the drawing or the title: metal over crayon reads as an effect. Chrome, glass, prism: materials no child's table has |
-| Polka dots | foil in one metal | the display type: a stack's lines, or the title under a face | on a dot: every dot is flat ink. A SHAPE sheet has no display type and takes none |
-| Cross-stitch | gold or silver foil | ONE sewn thing, the title or the motif, sewn as a scene of its own and placed as its own picture: metal thread. Gold on natural linen, silver on dyed cloth | both the title and the motif: metal thread is the accent. Chrome, glass, prism: nothing in thread is smooth enough to reflect or to see through |
 | Soft focus | nothing more: its glass, when it has one, is its one material | | foil or chrome: metal on a sheet whose only surface is a photograph's grain |
-| Airbrush | gold or copper foil; a blind emboss | the BLACK headline on bare paper (foil); one small fact (emboss) | chrome: a mirror beside a painted sheen kills the paint. Glass or a prism over the painting: frosting what is already soft changes nothing |
 
 A metal through type or a solid shape is `data-finish="foil"` with `data-finish-palette="gold"` (or `silver`,
 `copper`, `rose`) on that element; `foil-flat` is the silver that goes with a holographic picture ("Foil" below).
@@ -116,7 +111,7 @@ window of light. A flat grey gradient or a bevel preset is not chrome. What take
 
 ```
 What takes the chrome?
-├── type: one word or a numeral (a headline in any look; the whole of a Y2K chrome poster)
+├── type: one word or a numeral (a headline in any look)
 │        → CHROME TYPE: <kit>/chrome.py renders the word as a picture, placed where the type stood
 └── any other shape the piece already has (a solid ornament, a ring, a silhouette, a thick rule)
          → CHROME THROUGH A SHAPE: data-finish="chrome" on that element
@@ -127,8 +122,7 @@ each stroke inflated as its own pillow or cut as a bevel, and each letter must s
 two of the same letter reflect alike and the word reads as a filter.
 
 Both sit on black, a deep colour or a saturated one. Chrome on bone has nothing dark to reflect and turns to grey
-plastic; the one way onto a pale ground is chrome type lit as night (`--env night`). A Y2K chrome poster's chrome
-is made here too and is that sheet's one finish; [y2k-chrome.md](y2k-chrome.md) picks its mode and its ground.
+plastic; the one way onto a pale ground is chrome type lit as night (`--env night`).
 
 ### Chrome type
 
@@ -165,8 +159,7 @@ uv run <kit>/chrome.py --text "2000" --font "Unbounded[wght].ttf" --size 900 --o
   glyph's slab (a 2's foot). Open the PNG at 100%: where a counter or a gap between two strokes is narrower than the radius, the swell
   runs across it, so pass a `--radius` no larger than that gap or open `--tracking`. Why: up close a critic saw
   chrome that "drips down the H and melts over the R's bowl".
-- **No star glints or sparkles drawn onto the metal,** and no flare but the one a Y2K chrome sheet may take
-  (y2k-chrome.md, step 4). Why: a four-point sparkle is read as today's "AI" icon; the highlights the softboxes
+- **No star glints, sparkles or flares drawn onto the metal.** Why: a four-point sparkle is read as today's "AI" icon; the highlights the softboxes
   leave are the chrome's light.
 - **It is the one word on a piece that is a picture.** Put the word in the image's `alt`: the render then reads the
   picture as type and does not judge it as the sheet's subject. Every other word stays live type.
