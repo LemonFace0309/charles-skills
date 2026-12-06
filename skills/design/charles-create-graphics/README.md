@@ -6,7 +6,7 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in eleven looks, from a botanical plate to a magazine cover: real pictures, live type,
+Posters and postage stamps in twelve looks, from a botanical plate to a magazine cover: real pictures, live type,
 true words, and foil when you want it.
 
 ```bash
@@ -18,7 +18,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look of the eleven below. Name a look and you get that
+- Reads your request, or a reference image, and picks one look of the twelve below. Name a look and you get that
   look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
@@ -50,6 +50,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
 | Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass |
 | Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
+| Night glow | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
 
 ## Examples
 
@@ -132,8 +133,8 @@ you.
 ## Credits
 
 Inspiration from Alex Socoloff ([produx.design](https://produx.design)), whose posters and stamps are the bar it's
-held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso, Easya and Goodmanprotocol, plus my own
-ideas. It takes the art direction, never anyone's pictures or words.
+held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso, Easya, Goodmanprotocol and Namduhang Limbu,
+plus my own ideas. It takes the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's
 photograph of Sakurajima, 2026 (both CC0, Wikimedia Commons). Jet Lowe's "View looking E at Manhattan Tower with
