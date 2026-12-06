@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, night glow, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, night glow, tech spec, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -35,8 +35,8 @@ What object did they ask for?
     its own compose tree and type table at sheet size: [references/botanical-poster.md](references/botanical-poster.md).
   - A fusion is a cover poster too, 1080 x 1440 by default; its steps are in
     [references/fusion.md](references/fusion.md).
-  - A sports micrographics poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own reference; it
-    does not use poster.md.
+  - A sports micrographics or tech spec poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own
+    reference; it does not use poster.md.
   - The five looks from hard tech to soft focus in step 2's table, halftone poem and night glow each state their own
     sheet (1080 x 1440, or the A-series 1240 x 1754) and carry all their steps in their own reference; they do not
     use poster.md.
@@ -65,8 +65,9 @@ Match in two passes:
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [neo-swiss.md](references/neo-swiss.md) |
 | "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 | "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
+| "tech spec", "blueprint aesthetic", "schematic", a tech poster with a codename and its serial | a piece of technology issued as a product with a code: a vehicle, an engine, a chip, an instrument, a program or protocol, made-up or real | The thing's name stacked giant in a drawn stencil or techno face and its code giant elsewhere in a heavy grotesk, flat panels of one saturated accent crossing each other and the type, dozens of tiny capitals hung on the edges of things among small dot clusters and triangles, and depth behind: a pale ghost on white, a photograph of its world faded into grey, or a glow on near-black | [tech-spec.md](references/tech-spec.md) |
 
-Five pairs sit close. Decide them by what the sheet shows, never by mood:
+Six pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -82,6 +83,11 @@ Five pairs sit close. Decide them by what the sheet shows, never by mood:
 - **A dark photograph in grain: space age or night glow?** One real archive photograph lit by its own world, with
   the record's numbers set as its press set them, is space age; a scene built from several photographs, in which
   one subject is the only light and falls on what is beside it, with small plain white type, is night glow.
+- **A machine with its name and specs: hard tech or tech spec?** Hard tech shows one machine seen through, white
+  shells on black with the joints that matter lit in one orange and leaders to mono data; tech spec never shows the
+  inside: its name and its code are the two biggest things, the name stacked in a drawn face, over flat accent
+  panels, a ghost or a glow and dozens of tiny capitals, on white, grey or black, with the machine as an elevation, a
+  faded photograph of its world or a render in a cut window.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -136,10 +142,11 @@ pages in your row, all in `references/`, and no others:
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
 | Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 | Night glow | night-glow.md, which sends you to night-glow-pictures.md at steps 2, 3 and 5, and words-sets-checks.md | none: offer the poster |
+| Tech spec | tech-spec.md, which sends you to tech-spec-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A hard tech, magazine cover, halftone poem or night glow piece whose picture must be generated adds
-generated-pictures.md.
+takes the finish. A hard tech, magazine cover, halftone poem, night glow or tech spec piece whose picture must be
+generated adds generated-pictures.md.
 
 Walk them in one of three orders:
 
@@ -174,9 +181,10 @@ any reference image.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
 - **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Five looks may use a generated picture, each only as its pictures page allows: sports micrographics'
-  photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs and night glow's
-  ground, second scene and subject. Say so in the line that delivers the piece.
+  exists.** Six looks may use a generated picture, each only as its pictures page allows: sports micrographics'
+  photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, night glow's
+  ground, second scene and subject, and tech spec's line drawing or render. Say so in the line that delivers the
+  piece.
 
 # Deliver
 
