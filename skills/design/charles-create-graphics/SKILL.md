@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -37,8 +37,9 @@ What object did they ask for?
     [references/fusion.md](references/fusion.md).
   - A sports micrographics poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own reference; it
     does not use poster.md.
-  - The five looks from hard tech to soft focus in step 2's table each state their own sheet (1080 x 1440, or the
-    A-series 1240 x 1754) and carry all their steps in their own reference; they do not use poster.md.
+  - The five looks from hard tech to soft focus in step 2's table, and halftone poem, each state their own sheet
+    (1080 x 1440, or the A-series 1240 x 1754) and carry all their steps in their own reference; they do not use
+    poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md). Step 4's table says which looks make one.
 
@@ -62,8 +63,9 @@ Match in two passes:
 | "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
 | "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic | none: by their words only | One real photograph thrown out of focus until it is the sheet's colour, a fine dot screen and hairline contours taken from it, one frosted glass object, a light grotesk | [soft-focus.md](references/soft-focus.md) |
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [neo-swiss.md](references/neo-swiss.md) |
+| "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 
-Three pairs sit close. Decide them by what the sheet shows, never by mood:
+Four pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -72,6 +74,10 @@ Three pairs sit close. Decide them by what the sheet shows, never by mood:
   from two inks is neo-Swiss.
 - **Stripes?** Flat stepped stripes running off the sheet are supergraphics; fields of a grainy gradient in the
   proportions of the subject's numbers are neo-Swiss.
+- **A word behind a head?** A black-and-white portrait filling the sheet under a masthead, with a cover's furniture,
+  is magazine cover; a colour photograph filling only the lower half and dissolving into bare paper, its word printed
+  in the photograph's own colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone
+  poem.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -124,9 +130,10 @@ pages in your row, all in `references/`, and no others:
 | Any of the five from hard tech to soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, magazine cover, soft focus) | none: offer the poster |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
+| Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A hard tech or magazine cover piece whose picture must be generated adds
+takes the finish. A hard tech, magazine cover or halftone poem piece whose picture must be generated adds
 generated-pictures.md.
 
 Walk them in one of three orders:
@@ -162,8 +169,9 @@ any reference image.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
 - **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Three looks may use a generated picture, each only as its pictures page allows: sports micrographics'
-  photograph, hard tech's machine and a magazine cover's portrait. Say so in the line that delivers the piece.
+  exists.** Four looks may use a generated picture, each only as its pictures page allows: sports micrographics'
+  photograph, hard tech's machine, a magazine cover's portrait and a halftone poem's two photographs. Say so in the
+  line that delivers the piece.
 
 # Deliver
 
