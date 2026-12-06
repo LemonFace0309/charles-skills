@@ -13,7 +13,7 @@
   python3 -I essence.py shot <html-file-or-url> --size WxH [--scale 2] [--wait 4000] [--digest FILE] --out FILE
   python3 -I essence.py site <digest.json>
   python3 -I essence.py blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE
-                              [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match]
+                              [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match [--match-video CRF]]
   python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f"
                               [--log FILE]
   python3 -I essence.py page <work-dir>
@@ -51,7 +51,8 @@ blind    a blind round for a critic subagent: --trim F off every side, centre-cr
          --real; warns past 20% area lost), resize to --width, sRGB JPEG q 88 without metadata, letters a.jpg... in a
          seeded shuffle, phone copies (--phone 0 skips), sheet.jpg. Max 26 images. --out must be new or empty, and the
          key must live outside it. --match first shrinks --ours and --weak to the reals' median long side and saves
-         them once as JPEG (--match-quality, default 80), so every piece has one file history.
+         them once as JPEG (--match-quality, default 80), so every piece has one file history. --match-video CRF
+         (originals that are stills from a reel) first passes them once through H.264 in 4:2:0 at that CRF.
 score    a round's two critics against the key. The ranking critic (--rank best first, --called) has no control: a
          good copy may out-rank weaker originals. Quality holds if ours' mean rank <= real's, ours are called generated
          or templated no more often than the real pieces, and none of ours is last among real and ours. The same-hand
@@ -105,6 +106,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -752,6 +754,20 @@ def cmd_site(a):
 
 # blind, score --------------------------------------------------------------------------------------------------------
 
+def video_pass(im, crf):
+    """One frame through H.264 in 4:2:0 and back, the way a reel stores a poster: softer edges, smeared colour."""
+    if not shutil.which("ffmpeg"):
+        raise ValueError("--match-video needs ffmpeg on the PATH")
+    im = im.convert("RGB").crop((0, 0, im.width // 2 * 2, im.height // 2 * 2))
+    with tempfile.TemporaryDirectory() as tmp:
+        src, mid, out = Path(tmp, "in.png"), Path(tmp, "frame.mp4"), Path(tmp, "out.png")
+        im.save(src)
+        for args in (["-i", str(src), "-c:v", "libx264", "-crf", str(crf), "-pix_fmt", "yuv420p", "-frames:v", "1",
+                      str(mid)], ["-i", str(mid), "-frames:v", "1", str(out)]):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True, stdin=subprocess.DEVNULL)
+        return Image.open(out).convert("RGB")
+
+
 def cmd_blind(a):
     out, key = Path(a.out).resolve(), Path(a.key).resolve()
     if key == out or out in key.parents:
@@ -768,6 +784,8 @@ def cmd_blind(a):
         im = load(p)
         t = round(a.trim * im.width), round(a.trim * im.height)
         ims.append(im.crop((t[0], t[1], im.width - t[0], im.height - t[1])))
+    if a.match_video and not a.match:
+        raise ValueError("--match-video goes with --match")
     if a.match:
         side = float(np.median([max(im.size) for im, (role, _) in zip(ims, items) if role == "real"]))
         for i, (role, _) in enumerate(items):
@@ -777,11 +795,14 @@ def cmd_blind(a):
             if max(im.size) > side:
                 s = side / max(im.size)
                 im = im.resize((round(im.width * s), round(im.height * s)), LANCZOS)
+            if a.match_video:
+                im = video_pass(im, a.match_video)
             buf = io.BytesIO()
             im.convert("RGB").save(buf, "JPEG", quality=a.match_quality)
             buf.seek(0)
             ims[i] = Image.open(buf).convert("RGB")
-        print(f"matched ours and weak to the real pieces' file history: long side at most {side:.0f} px, saved once "
+        how = f"through H.264 at CRF {a.match_video} in 4:2:0, then " if a.match_video else ""
+        print(f"matched ours and weak to the real pieces' file history: long side at most {side:.0f} px, {how}saved once "
               f"as JPEG q {a.match_quality}")
     if a.aspect == "auto":
         aspect = float(np.median([im.width / im.height for im, (role, _) in zip(ims, items) if role == "real"]))
@@ -1292,6 +1313,8 @@ def main():
     s.add_argument("--seed", type=int)
     s.add_argument("--match", action="store_true", help="give ours and weak the reals' size and one JPEG save first")
     s.add_argument("--match-quality", type=int, default=80)
+    s.add_argument("--match-video", type=int, default=0, metavar="CRF",
+                   help="with --match: pass ours and weak through H.264 at this CRF first (reel stills; 28 is typical)")
     s = sub.add_parser("score", help="score a round's two critics against the key")
     s.add_argument("--key", required=True)
     s.add_argument("--rank", help="the ranking critic's letters, best first")

@@ -77,8 +77,10 @@ be a new folder, and a VOID's new critic reads the same one.
   will sort by any difference it can see, including the shape.
 - **File history.** When the originals are web or reel copies (resized, recompressed, softened), add `--match`: ours
   and the naive pieces are shrunk to the originals' median size and saved once as JPEG at quality 80
-  (`--match-quality`) before the shared crop and resize. Use the originals themselves, never their upscales. Why: a
-  critic sorts by file quality when it differs, and a round spent on that says nothing about the guide.
+  (`--match-quality`) before the shared crop and resize. When they are stills from a reel, add `--match-video 28`:
+  ours first pass once through H.264 in 4:2:0, as a reel stores a poster, which softens edges and smears colour the
+  way a resize and a JPEG save don't. Use the originals themselves, never their upscales. Why: a critic sorts by
+  file quality when it differs, and a round spent on that says nothing about the guide.
 - **The weak control** is the naive pieces from step 4 of SKILL.md. They stay the same in every round, so the
   same-hand critic's eye is measured on a known answer: it must catch both.
 
