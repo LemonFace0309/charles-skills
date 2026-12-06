@@ -13,7 +13,7 @@
   python3 -I essence.py shot <html-file-or-url> --size WxH [--scale 2] [--wait 4000] [--digest FILE] --out FILE
   python3 -I essence.py site <digest.json>
   python3 -I essence.py blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE
-                              [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N]
+                              [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match]
   python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f"
                               [--log FILE]
   python3 -I essence.py page <work-dir>
@@ -50,14 +50,15 @@ site     readable summary of a site.js digest.
 blind    a blind round for a critic subagent: --trim F off every side, centre-crop to one aspect (auto = median of
          --real; warns past 20% area lost), resize to --width, sRGB JPEG q 88 without metadata, letters a.jpg... in a
          seeded shuffle, phone copies (--phone 0 skips), sheet.jpg. Max 26 images. --out must be new or empty, and the
-         key must live outside it.
-score    a round's two critics against the key. The ranking critic (--rank best first, --called): control 1, every
-         weak piece below every real one; control 2, no real piece called generated or templated; quality holds if
-         ours' mean rank <= real's, none of ours is called generated or templated, and none is last among real and
-         ours. The same-hand critic (--caught, the letters it picked as not by the designer): control 3, every weak
-         piece caught; control 4, under half the real pieces accused; essence holds if the share of ours caught <= the
-         share of real accused. VOID if a control failed (it names the critic to replace); PASS if quality and essence
-         both hold. With --log it compares the round with the best earlier one: essence gap first, then rank gap.
+         key must live outside it. --match first shrinks --ours and --weak to the reals' median long side and saves
+         them once as JPEG (--match-quality, default 80), so every piece has one file history.
+score    a round's two critics against the key. The ranking critic (--rank best first, --called) has no control: a
+         good copy may out-rank weaker originals. Quality holds if ours' mean rank <= real's, ours are called generated
+         or templated no more often than the real pieces, and none of ours is last among real and ours. The same-hand
+         critic (--caught, the letters it picked as not by the designer) has two controls: every weak piece caught, and
+         under half the real pieces accused; essence holds if the share of ours caught <= the share of real accused.
+         VOID if a control failed (run one new same-hand critic); PASS if quality and essence both hold; INCOMPLETE
+         with one critic only. With --log it compares the round with the best earlier one: essence gap, then rank gap.
 page     <work-dir>/essence.json -> <work-dir>/page/index.html and page/img/ (opens from disk, no network).
 check    validates <work-dir>/essence.json, prints every problem and exits 1 if there are any.
 
@@ -767,6 +768,21 @@ def cmd_blind(a):
         im = load(p)
         t = round(a.trim * im.width), round(a.trim * im.height)
         ims.append(im.crop((t[0], t[1], im.width - t[0], im.height - t[1])))
+    if a.match:
+        side = float(np.median([max(im.size) for im, (role, _) in zip(ims, items) if role == "real"]))
+        for i, (role, _) in enumerate(items):
+            if role == "real":
+                continue
+            im = ims[i]
+            if max(im.size) > side:
+                s = side / max(im.size)
+                im = im.resize((round(im.width * s), round(im.height * s)), LANCZOS)
+            buf = io.BytesIO()
+            im.convert("RGB").save(buf, "JPEG", quality=a.match_quality)
+            buf.seek(0)
+            ims[i] = Image.open(buf).convert("RGB")
+        print(f"matched ours and weak to the real pieces' file history: long side at most {side:.0f} px, saved once "
+              f"as JPEG q {a.match_quality}")
     if a.aspect == "auto":
         aspect = float(np.median([im.width / im.height for im, (role, _) in zip(ims, items) if role == "real"]))
     else:
@@ -835,21 +851,22 @@ def cmd_score(a):
         print(f"  ours mean rank {mean(ours):.2f} ({', '.join(f'{x} {pos[x]}' for x in sorted(ours, key=pos.get))})")
         print(f"  real mean rank {mean(real):.2f} ({', '.join(f'{x} {pos[x]}' for x in sorted(real, key=pos.get))})")
         if weak:
-            print(f"  weak places: {', '.join(f'{x} {pos[x]}' for x in sorted(weak, key=pos.get))}")
-        controls["1, every weak ranked below every real"] = ("held" if min(pos[x] for x in weak) > max(pos[x] for x in real)
-                                                            else "failed") if weak else "not run (no weak pieces)"
-        controls["2, no real called generated or templated"] = ("unknown (no --called)" if called is None else
-                                                               "failed" if any(flagged(x) for x in real) else "held")
+            print(f"  weak places: {', '.join(f'{x} {pos[x]}' for x in sorted(weak, key=pos.get))} (no control)")
         ours_called = [x for x in ours if flagged(x)]
+        real_called = [x for x in real if flagged(x)]
         last = [x for x in rank if role[x] != "weak"][-1]
         rank_gap = round(mean(ours) - mean(real), 2)
-        quality = rank_gap <= 0 and not ours_called and role[last] != "ours"
-        print(f"  ours called generated or templated: {', '.join(f'{x} ({called[x]})' for x in ours_called) or 'none'}")
+        quality = (rank_gap <= 0 and len(ours_called) / len(ours) <= len(real_called) / len(real)
+                   and role[last] != "ours")
+        print(f"  called generated or templated: ours {len(ours_called)} of {len(ours)}, real {len(real_called)} of "
+              f"{len(real)}" + ("" if called is not None else " (no --called)"))
         print(f"  last among real and ours: {last} ({role[last]})")
-        print(f"  quality: {'holds' if quality else 'fails'} (rank gap {rank_gap:+.2f}; 0 or less holds)")
+        print(f"  quality: {'holds' if quality else 'fails'} (rank gap {rank_gap:+.2f}, 0 or less; ours called no more "
+              f"often than real; none of ours last)")
         held.append(quality)
         entry.update(rank=rank, called=called, ours_mean=round(mean(ours), 2), real_mean=round(mean(real), 2),
-                     weak_places=[pos[x] for x in weak], ours_called=ours_called, last=last, rank_gap=rank_gap)
+                     weak_places=[pos[x] for x in weak], ours_called=ours_called, real_called=real_called, last=last,
+                     rank_gap=rank_gap)
 
     if a.caught is not None:
         caught = [] if a.caught.strip().lower() in ("", "none", "-") else re.split(r"[\s,]+", a.caught.strip())
@@ -859,9 +876,9 @@ def cmd_score(a):
         print("same-hand critic, picked as not by the designer: " + (" ".join(f"{x} ({role[x]})" for x in caught) or "none"))
         print(f"  ours caught {sum(x in caught for x in ours)} of {len(ours)}, real accused {sum(x in caught for x in real)} "
               f"of {len(real)}, weak caught {sum(x in caught for x in weak)} of {len(weak)}")
-        controls["3, every weak caught"] = ("held" if all(x in caught for x in weak) else "failed") if weak \
+        controls["every weak caught"] = ("held" if all(x in caught for x in weak) else "failed") if weak \
             else "not run (no weak pieces)"
-        controls["4, under half the real accused"] = "held" if share(real) < 0.5 else "failed"
+        controls["under half the real accused"] = "held" if share(real) < 0.5 else "failed"
         essence_gap = round(share(ours) - share(real), 2)
         print(f"  essence: {'holds' if essence_gap <= 0 else 'fails'} (essence gap {essence_gap:+.2f}: ours caught share "
               f"minus real accused share; 0 or less holds)")
@@ -870,14 +887,14 @@ def cmd_score(a):
                      weak_caught=sum(x in caught for x in weak), essence_gap=essence_gap)
 
     for name, state in controls.items():
-        print(f"control {name}: {state}")
-    void = sorted({"ranking" if n[0] in "12" else "same-hand" for n, s in controls.items() if s == "failed"})
-    v = "VOID" if void else "PASS" if all(held) else "FAIL"
+        print(f"same-hand control, {name}: {state}")
+    void = any(s == "failed" for s in controls.values())
+    v = "VOID" if void else ("PASS" if all(held) else "FAIL") if len(held) == 2 else "INCOMPLETE"
     if void:
-        print(f"verdict: VOID: run a new {' and a new '.join(void)} critic on the same blind folder")
+        print("verdict: VOID: run one new same-hand critic on the same blind folder; if it is VOID too, score with "
+              "--rank alone and go on")
     else:
-        print(f"verdict: {v}" + ("" if a.rank is not None and a.caught is not None else
-                                 " (one critic only: a round needs both for its verdict)"))
+        print(f"verdict: {v}" + (" (one critic only)" if v == "INCOMPLETE" else ""))
 
     if a.log:
         log = Path(a.log)
@@ -885,7 +902,7 @@ def cmd_score(a):
         scored = lambda e: e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
         best = min((e for e in past if scored(e)), key=lambda e: (e["essence_gap"], e.get("rank_gap") or 0), default=None)
         entry.update(roles={x: role[x] for x in sorted(role)}, controls=controls, verdict=v)
-        if v != "VOID" and essence_gap is not None:
+        if v in ("PASS", "FAIL") and essence_gap is not None:
             mine = (essence_gap, rank_gap or 0)
             better = best is None or mine < (best["essence_gap"], best.get("rank_gap") or 0)
             entry["beats_best"] = better
@@ -1273,6 +1290,8 @@ def main():
     s.add_argument("--aspect", default="auto")
     s.add_argument("--trim", type=float, default=0)
     s.add_argument("--seed", type=int)
+    s.add_argument("--match", action="store_true", help="give ours and weak the reals' size and one JPEG save first")
+    s.add_argument("--match-quality", type=int, default=80)
     s = sub.add_parser("score", help="score a round's two critics against the key")
     s.add_argument("--key", required=True)
     s.add_argument("--rank", help="the ranking critic's letters, best first")

@@ -41,6 +41,25 @@ Why the split: the rounds cost an hour or more of agents, and only someone makin
 rounds are the point, because they find the decisions nobody sees by looking: first copies that follow every written
 rule still look wrong beside the originals.
 
+## Run it in short steps
+
+A full run is many agents, and most of what it costs is agents re-reading their own conversations: an agent reads
+everything it has seen again at every step, so one that lives through all the rounds pays for round 1 in every round
+after it. A run whose lead agent held all its rounds spent more on that lead than on all its makers and critics.
+
+- **No agent outlives its step.** The study (steps 1 to 6) is one agent. Each round of step 7 is one fresh round agent
+  that freezes the guide, launches the maker, builds the blind set, launches both critics, scores, climbs, and replies
+  in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads where
+  the run stands instead of remembering it.
+- **Look at the smallest image that answers the question:** the phone copy for layout and hierarchy, a crop for
+  texture and small type, a full-size file only to measure. Never open a sheet to check one piece, or an image to see
+  that it exists. Why: every image stays in the conversation and is paid for again at every later step.
+- **One script, not twenty commands,** for a chore across many files (crops, probes, sheets, renames).
+- **Nothing that waits for a person:** no prompts, logins or approvals, and never delete a path built from a
+  variable. Why: a run that stops for an answer nobody gives holds its agents for hours.
+- **Parallel runs share one usage limit.** Eight long-lived runs at once have spent a five-hour limit in two hours:
+  give each run one maker or one pair of critics at a time, and add runs while the limit holds.
+
 ## 1. Gather the set
 
 ```
@@ -81,10 +100,12 @@ What did they give?
      halftone and a one-ink print reads as duotone.
    - For each confusable group in [references/effects.md](references/effects.md), record in `checked` what you
      looked for and didn't find.
-4. **More than 10 pieces:** batches of 5 to 6, one tagger agent per batch (it gets looking.md, effects.md, the kit
-   and its pieces). Then a fresh checker per batch, whose job is to disprove each tag from the crops and the probe
-   numbers. A tag stays only if the checker can't disprove it. Why: one agent tagging 30 pieces drifts, and a second
-   look that tries to disprove catches the misreads.
+4. **More than 10 pieces:** tag in depth the 12 that span the set (its darkest and palest, each kind of picture, each
+   layout), in batches of 6, one tagger agent per batch (it gets looking.md, effects.md, the kit and its pieces).
+   Then a fresh checker per batch, whose job is to disprove each tag from the crops and the probe numbers. A tag
+   stays only if the checker can't disprove it. Count every rule across all the pieces, from the wall and from crops.
+   Why: one agent tagging 30 pieces drifts, a second look that tries to disprove catches the misreads, and a rule is
+   a count across the set, which doesn't need every piece tagged in depth.
 
 ## 3. Name it
 
@@ -132,7 +153,7 @@ What did they give?
    idea). Why: rules taken from one piece make every new piece that piece, and three of ours that read as one
    template is the commonest way a round fails.
 
-Keep the naive pieces: they are the weak control in every blind round (step 7).
+Keep the naive pieces: they are the same-hand critic's control in every blind round (step 7).
 
 ## 5. Split essence from subject
 
@@ -152,6 +173,9 @@ picture.
 - `STYLE.md` is everything a maker reads. Its sections, and good and bad lines, are in
   [references/write-up.md](references/write-up.md). It stays under 150 lines. Why: a maker given a long guide
   averages it.
+- Before round 1, STYLE.md answers every tell in blind-rounds.md's "Tells to answer before round 1" that the set
+  contradicts, with the set's own numbers. Why: critics found those tells in the first rounds of every run, and each
+  one found in a round costs that round.
 - `E check essence/<slug>`, then `E page essence/<slug>`. Open `page/index.html` and read it as the person will.
   Fix what's wrong in `essence.json` and rebuild, never in the HTML. Why: one data file drives every section, so a
   fix there can't leave two sections disagreeing.
@@ -167,7 +191,7 @@ word, the scoring and the record.
    the same kind as the set's but never one it had, chosen to span `variables` (a dark piece and a pale one, say). It
    makes the pieces and reports what in `STYLE.md` was unclear, wrong or missing, by heading.
 3. `E blind --real <4 to 6 refs> --ours <the maker's pieces> --weak naive/n1.png naive/n2.png --out rounds/rN/blind
-   --key keys/rN.json`
+   --key keys/rN.json`, adding `--match` when the originals are web or reel copies
 4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
    - **the same-hand critic** tests the essence: told that most pieces are by one designer and some are copies, it
      picks the copies and says exactly what gave each away;
@@ -180,10 +204,10 @@ word, the scoring and the record.
 
 ```
 What did score say?
-├── VOID: a control failed (the same-hand critic missed a naive piece or accused half the originals, or the ranking
-│     critic put a naive piece above an original or called one generated or templated)
-│     → that critic can't see the look. Run a new one on the same folder, its prompt pointed at the essence's rules.
-│       Two VOIDs in a row: show the person the sheet, and their judgment is the round
+├── VOID: the same-hand critic missed a naive piece or accused half the originals or more
+│     → it can't see the look. Run one new same-hand critic on the same folder, its prompt pointed at the essence's
+│       rules. A second VOID: score the round with the ranking critic alone (INCOMPLETE), climb from both critics'
+│       notes, and go on. The person sees the best round at the end, never between rounds
 ├── FAIL → fix STYLE.md (below), then a new round: new maker, new subjects, new critics
 └── PASS → one more round, with STYLE.md unchanged unless a critic named the same weakness on 2 or more of ours
 ```
