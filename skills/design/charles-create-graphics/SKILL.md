@@ -38,8 +38,8 @@ What object did they ask for?
   - A sports micrographics, tech spec or bitmap editorial poster's sheet is 1080 x 1350 (4:5), and its steps are
     all in its own reference; it does not use poster.md.
   - The five looks from hard tech to soft focus in step 2's table, halftone poem, night glow, one-hue anime, torn
-    portrait and editorial blocks each state their own sheet (1080 x 1440, or the A-series 1240 x 1754 or 1080 x
-    1527) and carry all their steps in their own reference; they do not use poster.md.
+    portrait, editorial blocks, and line and spectrum each state their own sheet (1080 x 1440, 1080 x 1534, or the
+    A-series 1240 x 1754 or 1080 x 1527) and carry all their steps in their own reference; they do not use poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md). Step 4's table says which looks make one.
 
@@ -70,8 +70,9 @@ Match in two passes:
 | "anime poster", "manga poster", "one-hue anime", a one-colour anime or manga print, a fan poster of an anime or manga series | an anime or manga series, or one of its characters | One drawn face of an original character (a manga panel in ink or an anime still) pushed through a hard cut into one hue and a charcoal and cropped hard, its silhouette breaking into the series' name, set in condensed capitals as big as the sheet allows in a face with its own character (a stencil, squared corners, worn edges), on the hue, charcoal grit or grey stock, one grain through every ink | [one-hue-anime.md](references/one-hue-anime.md) |
 | "torn portrait", torn paper, ripped, a torn or sliced portrait, a face in strips, a split face, a cut-up portrait | one person's face as the subject of a film, a book, a release or a show | One face, large and close, torn through the eyes and put back wrong (a strip of the same photograph laid back larger, torn bands, a split in two prints, a window or tiles), real torn paper at every tear (a grey core on one edge, a contact shadow under it), and the title in one deep ink laid into the damage | [torn-portrait.md](references/torn-portrait.md) |
 | "editorial blocks", "editorial brutalism", a poster tiled into blocks, a photo-grid programme poster, a club or festival poster in black-and-white blocks | an event with a programme of several parts: a club night with a line-up, a film or music festival, a season or series of dates, an exhibition told in several photographs | The sheet tiled edge to edge into hard rectangles: two or more black-and-white photographs of people or things seen close butt blocks of flat black type in one grotesk at the two ends of the scale, on neutral white paper with at most one clean accent ink, and one big move plays across the grid: the name's giant letters changing ink at the photographs' edges, or the name or date run from a photograph over its edge | [editorial-blocks.md](references/editorial-blocks.md) |
+| "line and spectrum", "Japanese geometric", geometric lines and colours, hairline fans, wire meshes, wireframe geometry on black, the rainbow in steps, a 1980s Japanese geometric poster | none: by their words only | One constructed object or scene in ruled hairlines of one weight and flat hard-edged inks on near-black or a drawn night sky, the spectrum laid down in printed steps round the printer's wheel through magenta to violet and blue, light graded off hard edges, halos and horizons, and the facts small in Japanese gothic with Latin capitals; no photograph | [line-and-spectrum.md](references/line-and-spectrum.md) |
 
-Nine pairs sit close. Decide them by what the sheet shows, never by mood:
+Ten pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -109,6 +110,11 @@ Nine pairs sit close. Decide them by what the sheet shows, never by mood:
   sheet is tiled edge to edge into rectangles, two or more photographs, or one photograph through several blocks,
   butt blocks of type set at the two ends of the scale, and one move (the name's letters, or a giant date) crosses
   the blocks' edges.
+- **Stepped spectrum: supergraphics or line and spectrum?** Supergraphics is one device of warm flat stripes at wall
+  scale, running off the sheet, with no glow and no gradient, on cream or black card; line and spectrum runs the
+  whole printer's wheel, through magenta, violet and blue to teal and green, as one part of a construction of ruled
+  hairlines and flat solids on near-black or a drawn sky, with light glowing off hard edges and horizons, and its
+  type stays small, in Japanese gothic with Latin capitals.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -168,6 +174,7 @@ pages in your row, all in `references/`, and no others:
 | One-hue anime | one-hue-anime.md, which sends you to one-hue-anime-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
 | Torn portrait | torn-portrait.md, which sends you to torn-portrait-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 | Editorial blocks | editorial-blocks.md, which sends you to editorial-blocks-pictures.md at step 4, and words-sets-checks.md | none: offer the poster |
+| Line and spectrum | line-and-spectrum.md and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A hard tech, magazine cover, halftone poem, night glow, tech spec, bitmap editorial, one-hue anime
