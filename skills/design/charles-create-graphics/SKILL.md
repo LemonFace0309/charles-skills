@@ -38,9 +38,9 @@ What object did they ask for?
   - A sports micrographics, tech spec or bitmap editorial poster's sheet is 1080 x 1350 (4:5), and its steps are
     all in its own reference; it does not use poster.md.
   - The five looks from hard tech to soft focus in step 2's table, halftone poem, night glow, one-hue anime, torn
-    portrait, editorial blocks, line and spectrum, and construction grid each state their own sheet (1080 x 1440,
-    1080 x 1534, or the A-series 1240 x 1754 or 1080 x 1527) and carry all their steps in their own reference; they
-    do not use poster.md.
+    portrait, editorial blocks, line and spectrum, and construction grid each state their own sheet (1080 x 1350,
+    1080 x 1440, 1080 x 1534, or the A-series 1240 x 1754 or 1080 x 1527) and carry all their steps in their own
+    reference; they do not use poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
   numbers in [references/stamp.md](references/stamp.md). Step 4's table says which looks make one.
 
@@ -62,7 +62,7 @@ Match in two passes:
 | "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
 | "magazine cover", a cover, a masthead, "Vogue-style", a fan edit | one person as the star: them, a friend, a band member | A full-bleed black-and-white portrait, one hot colour, a masthead as heavy and narrow as type gets set behind the head, the star's name, cover lines, an issue line and a barcode that scans | [magazine-cover.md](references/magazine-cover.md) |
 | "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
-| "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic | none: by their words only | One real photograph thrown out of focus until it is the sheet's colour, a fine dot screen and hairline contours taken from it, one frosted glass object, a light grotesk | [soft-focus.md](references/soft-focus.md) |
+| "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain | none: by their words only | One real photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare) | [soft-focus.md](references/soft-focus.md) |
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [neo-swiss.md](references/neo-swiss.md) |
 | "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 | "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
@@ -183,6 +183,7 @@ pages in your row, all in `references/`, and no others:
 | Editorial blocks | editorial-blocks.md, which sends you to editorial-blocks-pictures.md at step 4, and words-sets-checks.md | none: offer the poster |
 | Line and spectrum | line-and-spectrum.md and words-sets-checks.md | none: offer the poster |
 | Construction grid | construction-grid.md, which sends you to construction-grid-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
+| Soft focus, the bare way | soft-focus.md's opening tree, then soft-focus-bare.md, which sends you to soft-focus-bare-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A hard tech, magazine cover, halftone poem, night glow, tech spec, bitmap editorial, one-hue anime,

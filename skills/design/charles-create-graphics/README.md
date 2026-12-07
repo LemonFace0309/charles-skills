@@ -48,7 +48,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | A black-and-white portrait with one hot colour, the masthead behind the head, and a barcode that scans |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
-| Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass |
+| Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
 | Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
 | Night glow | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
 | Tech spec | A machine's or a program's datasheet as a poster: its name and code set giant over flat panels of one bright colour, with dozens of tiny capitals |
@@ -140,13 +140,14 @@ you.
 ## Credits
 
 Inspiration from Alex Socoloff ([produx.design](https://produx.design)), whose posters and stamps are the bar it's
-held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso, Easya, Goodmanprotocol, Namduhang Limbu, the
-unknown maker of the Visual Study tech posters, Kirill Luc, Victoria Angel, Bluespring Studios, Aether, omietkaaaa,
-sushiblayder, passingspiritz, shaurya.designs, ice9cassis, the unknown makers of the other anime fan posters, Emre
-Unayli, reni.design, Chaebiely2k, the unknown designers of the other torn-portrait film, festival, book and fan
-posters, Heimann und Schwantes, Raffinerie AG für Gestaltung, Sascia Reibel, Anna Cairns, Studio Flux, Bureau David
-Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the unknown designers of the other club and event
-posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran
+held to, and from Kyle Anthony Miller, helloHEX, jurree, Waliz B. Lan, Mathias Jonsson, dlodesign, the unknown
+designers of the other posters on a blurred photograph, Muse Designer, Lusso, Easya, Goodmanprotocol, Namduhang Limbu,
+the unknown maker of the Visual Study tech posters, Kirill Luc, Victoria Angel, Bluespring Studios, Aether,
+omietkaaaa, sushiblayder, passingspiritz, shaurya.designs, ice9cassis, the unknown makers of the other anime fan
+posters, Emre Unayli, reni.design, Chaebiely2k, the unknown designers of the other torn-portrait film, festival, book
+and fan posters, Heimann und Schwantes, Raffinerie AG für Gestaltung, Sascia Reibel, Anna Cairns, Studio Flux, Bureau
+David Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the unknown designers of the other club and
+event posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran
 Dogaroglu, Reinaldo Camejo, Thea Kleinhempel, Carl Dair, Nicolas Konecki and the unknown designers of the other
 posters that show their grid, plus my own ideas. It takes the art direction, never anyone's pictures or words.
 
