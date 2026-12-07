@@ -1,16 +1,16 @@
 ---
-name: charles-visual-essence
-description: "Extracts the visual essence of an aesthetic from real examples (a creator's posts, a board, a site, a set of images): names the look and each effect, measures what makes it work, then proves it with new pieces that blind judges can't pick out from the originals. Use to reverse-engineer a style, break down a vibe or study a reference. A poster in one of charles-create-graphics' looks goes there."
+name: charles-extract-aesthetic
+description: "Extracts the visual aesthetic of real examples (a creator's posts, a board, a site) so it can be recreated: names the look and each effect, measures why it works, and writes a guide an agent follows to make new pieces, tested until blind judges can't tell them from the originals. Use to extract or recreate a style, or break down a vibe. A poster in a charles-create-graphics look goes there."
 compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames. Google Chrome or Chromium to render pieces made in HTML and to screenshot sites. Proving the essence needs subagents (the Agent tool), and an image model in the session when the look's pictures are photographs or paintings it can't source."
 ---
 
 # Goal
 
-The visual essence of a body of work: the few decisions that make every piece look like it belongs, named in the
-field's own words, measured, and proven. Proven means a fresh agent given only the written essence makes new pieces,
-on subjects the set never had, that a blind critic can't pick out from the originals. A breakdown ends in a page that
-teaches what the look is and why it works, with zoomed crops as evidence. A full run adds `STYLE.md`, the guide a
-maker follows, climbed round by round until it stops improving.
+A visual aesthetic extracted from a body of work so it can be recreated later: `STYLE.md`, the guide a fresh agent
+follows to make new pieces in the look, on subjects the set never had, that a blind critic can't pick out from the
+originals. The guide holds the look's essence, the few decisions that make every piece look like it belongs, named in
+the field's own words and measured, and it is climbed round by round until it stops improving. For someone who only
+wants to know what the look is and why it works, a breakdown stops at a page with zoomed crops as evidence.
 
 Why both halves: a description nobody has tested is an opinion ("moody, cinematic lighting" is how generated pictures
 end up looking generated), and a copy made without understanding is a costume that has the props and misses the
@@ -29,12 +29,13 @@ decision, with the time).
 
 ```
 What do they want?
-├── To know what it is: its name, its effects, why it works ("what's this style called", "break down this vibe")
-│     → THE BREAKDOWN: steps 1 to 3, then the rules as what holds in at least 80% of the set, each with its number
-│       (step 4, items 3 and 4, without naive pieces), then `E check` and `E page`. No STYLE.md and no rounds. Mark
-│       the rules "measured, not tested", and end by offering the full run
-└── To make pieces in it: recreate it, a guide, "make my own", a new look for another skill to make
-      → THE FULL RUN: all seven steps
+├── To make pieces in it, now or later (the skill's main use): extract it, recreate it, a guide, "make my own", a new
+│     look for another skill to make
+│     → THE FULL RUN: all seven steps
+└── Only to know what it is: its name, its effects, why it works ("what's this style called", "break down this vibe")
+      → THE BREAKDOWN: steps 1 to 3, then the rules as what holds in at least 80% of the set, each with its number
+        (step 4, items 3 and 4, without naive pieces), then `E check` and `E page`. No STYLE.md and no rounds. Mark
+        the rules "measured, not tested", and end by offering the full run
 ```
 
 Why the split: the rounds cost an hour or more of agents, and only someone making pieces needs them. For them the

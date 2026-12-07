@@ -1,15 +1,15 @@
-# charles-visual-essence
+# charles-extract-aesthetic
 
 <!-- TODO before it goes public: real output under the title, from a run that passed. Use a section of its essence
      page that shows none of the source's work (a rules card with our crops, or the palette strip and the rounds
      table), about 1,200 px wide and under 400 KB. -->
 
-Give it a set of work you love, and it tells you what the look is called and why it works, then writes a guide that
-lets an agent make new pieces in it, and keeps testing that guide until blind critics can't tell the new pieces from
-the originals.
+Give it a set of work you love, and it extracts the aesthetic so you can recreate it: a guide an agent follows to
+make new pieces in the look, tested round after round until blind critics can't tell the new pieces from the
+originals. It also tells you what the look is called and why it works.
 
 ```bash
-npx skills add LemonFace0309/charles-skills --skill charles-visual-essence
+npx skills add LemonFace0309/charles-skills --skill charles-extract-aesthetic
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or
@@ -30,9 +30,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## Try it
 
 ```text
-/charles-visual-essence these 15 posters by the same designer on X: <links>
-/charles-visual-essence what's the aesthetic on this Pinterest board called, and how would I make it myself?
-/charles-visual-essence this landing page's style, so I can build my own pages in it
+/charles-extract-aesthetic these 15 posters by the same designer on X: <links>
+/charles-extract-aesthetic what's the aesthetic on this Pinterest board called, and how would I make it myself?
+/charles-extract-aesthetic this landing page's style, so I can build my own pages in it
 ```
 
 ## Needs

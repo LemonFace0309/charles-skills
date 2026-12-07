@@ -8,6 +8,7 @@
   "charles-print-japanese-swiss": "charles-create-graphics",
   "charles-print-neo-swiss": "charles-create-graphics",
   "charles-print-stamps": "charles-create-graphics",
+  "charles-visual-essence": "charles-extract-aesthetic",
   "color": "charles-color-analysis",
   "colour": "charles-color-analysis",
   "effect": "charles-hero-effects",

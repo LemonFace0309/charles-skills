@@ -97,7 +97,7 @@ Codex uses `$charles-unslop` instead of the slash.
 | [charles-unreasonable-craft](skills/design/charles-unreasonable-craft/) | A site or app screen has to wow people, held to the bar of an Awwwards Site of the Day |
 | [charles-store-screenshots](skills/design/charles-store-screenshots/) | You need App Store screenshots that make people stop scrolling, rendered at Apple's exact sizes |
 | [charles-create-graphics](skills/design/charles-create-graphics/) | You want a poster or a postage stamp in a named look, with live type, real pictures and true words: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, night glow, tech spec, bitmap editorial, one-hue anime, torn portrait, editorial blocks, line and spectrum or construction grid, or two looks fused in one poster, with foil when you ask |
-| [charles-visual-essence](skills/design/charles-visual-essence/) | You love a style (a designer's posts, a board, a site) and want to know what it's called, why it works and how to make your own pieces in it, with the guide tested until blind critics rank new pieces beside the originals |
+| [charles-extract-aesthetic](skills/design/charles-extract-aesthetic/) | You love a style (a designer's posts, a board, a site) and want to recreate it: it extracts the look into a guide an agent follows to make new pieces in it, tested until blind critics rank them beside the originals, and tells you what it's called and why it works |
 
 ### [Drops](skills/drops/): specialist skills, one craft each
 
@@ -151,7 +151,7 @@ Each drop goes deep on a single craft.
   [Practical Animation Tips](https://animations.dev/learn/animation-theory/practical-animation-tips) lesson, and the
   [Animations](https://www.interfacecraft.dev/library/animation-tips) lesson in Josh Puckett's Interface Craft. Its
   README credits each one.
-- `charles-visual-essence` takes inspiration from ibelick's
+- `charles-extract-aesthetic` takes inspiration from ibelick's
   [extract-taste](https://github.com/ibelick/skills/tree/main/skills/extract-taste) and Easya's
   [three steps for AI pictures that don't look AI](https://x.com/Callmeeasya/status/2128324951598129251).
 - `charles-design-tips` takes twelve of its tips from Dan Liu's threads on
