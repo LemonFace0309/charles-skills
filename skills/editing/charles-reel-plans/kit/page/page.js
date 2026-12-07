@@ -332,12 +332,12 @@
       if (v.type === "video") {
         // The clip runs on the reel's clock from its line's start (syncClip), so it waits for play, pauses, seeks and
         // loops with the reel. "loop": false holds its last frame instead, for a clip timed to its line's words.
-        if (same) Object.assign(clip, { start: b.start, from: v.from || 0, wait: v.wait || null });
+        if (same) Object.assign(clip, { start: b.start, from: v.from || 0, wait: v.wait || null, cycle: v.cycle || 0 });
         else {
           const vid = clipEls.get(v.src);
           vid.loop = v.loop !== false;
           visual.append(vid);
-          clip = { vid, src: v.src, start: b.start, from: v.from || 0, wait: v.wait || null };
+          clip = { vid, src: v.src, start: b.start, from: v.from || 0, wait: v.wait || null, cycle: v.cycle || 0 };
           syncClip(true);
         }
       } else {
@@ -384,7 +384,7 @@
   });
   function syncClip(force = false) {
     if (!clip) return;
-    const { vid, start, from, wait } = clip;
+    const { vid, start, from, wait, cycle } = clip;
     const d = vid.duration;
     // A clip with "wait" ([at, s], from the build) stops on its frame at `at` for s seconds, so the change it starts
     // there lands on the word that names it, then plays on
@@ -392,6 +392,9 @@
     const waiting = !!wait && u >= wait[0] && u < wait[0] + wait[1];
     if (wait && u > wait[0]) u = Math.max(wait[0], u - wait[1]);
     let want = Math.max(0, u);
+    // A loop card ("cycle", its change's period) runs its last cycle round again past its end instead of holding its
+    // last frame, as the edit loops it: its entry frames stay out of the loop
+    if (cycle && Number.isFinite(d) && d > cycle && want >= d - 0.02) want = d - cycle + ((want - (d - cycle)) % cycle);
     if (Number.isFinite(d) && d > 0) want = vid.loop ? want % d : Math.min(want, Math.max(0, d - 0.04));
     // Still while the music starts or a file loads, through the hold at the reel's end, and on its last frame when it
     // doesn't loop: play() on a clip that has run to its end starts it over from 0 (LAST, above)

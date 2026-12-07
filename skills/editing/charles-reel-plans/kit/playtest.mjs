@@ -94,9 +94,11 @@ const state = (page) => page.evaluate(() => {
     let u = t - b.start + (vis.from || 0);
     if (vis.wait && u > vis.wait[0]) u = Math.max(vis.wait[0], u - vis.wait[1]);   // held on its change until its word
     let want = Math.max(0, u);
+    const c = vis.cycle || 0, top = el.duration - c;                  // a loop card runs its last cycle round again
+    if (c && el.duration > c && want >= el.duration - 0.02) want = top + ((want - top) % c);
     want = el.loop ? want % el.duration : Math.min(want, Math.max(0, el.duration - 0.04));
     const d = Math.abs(el.currentTime - want);
-    drift = el.loop ? Math.min(d, el.duration - d) : d;
+    drift = el.loop ? Math.min(d, el.duration - d) : c ? Math.min(d, c - d) : d;
   }
   // the green-screen stand-in: a loop on the reel's clock (page.js syncMe), measured while it shows and plays
   const mv = document.querySelector("#me:not([hidden]) video");

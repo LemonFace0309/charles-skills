@@ -37,7 +37,8 @@ KIT_AS_RUN = Path(os.path.abspath(__file__)).parent  # through the project's ski
 HN = "/System/Library/Fonts/HelveticaNeue.ttc"
 IMG = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"}
 VID = {".mp4", ".webm", ".mov", ".m4v"}
-ACRONYMS = {"ios": 3, "ai": 2, "nft": 3, "nfts": 4, "ui": 2, "ux": 2, "css": 3, "api": 3, "url": 3, "gpu": 3, "ceo": 3, "mrr": 3}
+ACRONYMS = {"ios": 3, "ai": 2, "nft": 3, "nfts": 4, "ui": 2, "ux": 2, "css": 3, "api": 3, "url": 3, "gpu": 3, "ceo": 3, "mrr": 3,
+            "fps": 3, "svh": 3, "dvh": 3, "lvh": 3}
 HOLD = 1.2                 # page.js holds the last frame this long before it loops
 LIMITS = (255, 60e6)       # what one Artifact publish takes: files, bytes
 # The frame every editing skill lays a reel out on: charles-claude-editing owns reel-spec.json and this skill carries an
@@ -796,7 +797,9 @@ def assets_for(plan, vd, beats, groups, under_chin):
                 d, at = clip_length(src), (v.get("from") or 0) + 0.7 * b["dur"]      # most of the way into its line
                 if v.get("wait"):           # held until its word: the line's last frame, after the change
                     at = max(v["wait"][0], (v.get("from") or 0) + b["dur"] - 0.05 - v["wait"][1])
-                if d > 0 and at >= d:
+                if d > 0 and at >= d and v.get("cycle") and d > v["cycle"]:       # a loop card's last cycle, again
+                    at = d - v["cycle"] + (at - (d - v["cycle"])) % v["cycle"]
+                elif d > 0 and at >= d:
                     at = at % d if v.get("loop", True) is not False else d - 0.05
                 p = poster_for(vd, src, at)
                 plate["poster"] = rel_from_page(vd, p.relative_to(vd)) if p else None
@@ -933,6 +936,7 @@ def build(vd):
             at = float(ch.get("at", 0))
             if ch.get("period"):
                 v["from"] = round((at - off) % float(ch["period"]), 3)
+                v["cycle"] = float(ch["period"])      # page.js runs its last cycle round again past its end
                 lands = off
             else:
                 lands = max(off, at - start_in)
