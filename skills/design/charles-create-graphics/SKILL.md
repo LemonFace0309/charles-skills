@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, night glow, tech spec, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, supergraphics, soft focus, magazine cover, American dynamism, halftone poem, night glow, tech spec, bitmap editorial, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -35,8 +35,8 @@ What object did they ask for?
     its own compose tree and type table at sheet size: [references/botanical-poster.md](references/botanical-poster.md).
   - A fusion is a cover poster too, 1080 x 1440 by default; its steps are in
     [references/fusion.md](references/fusion.md).
-  - A sports micrographics or tech spec poster's sheet is 1080 x 1350 (4:5), and its steps are all in its own
-    reference; it does not use poster.md.
+  - A sports micrographics, tech spec or bitmap editorial poster's sheet is 1080 x 1350 (4:5), and its steps are
+    all in its own reference; it does not use poster.md.
   - The five looks from hard tech to soft focus in step 2's table, halftone poem and night glow each state their own
     sheet (1080 x 1440, or the A-series 1240 x 1754) and carry all their steps in their own reference; they do not
     use poster.md.
@@ -66,8 +66,9 @@ Match in two passes:
 | "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 | "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
 | "tech spec", "blueprint aesthetic", "schematic", a tech poster with a codename and its serial | a piece of technology issued as a product with a code: a vehicle, an engine, a chip, an instrument, a program or protocol, made-up or real | The thing's name stacked giant in a drawn stencil or techno face and its code giant elsewhere in a heavy grotesk, flat panels of one saturated accent crossing each other and the type, dozens of tiny capitals hung on the edges of things among small dot clusters and triangles, and depth behind: a pale ghost on white, a photograph of its world faded into grey, or a glow on near-black | [tech-spec.md](references/tech-spec.md) |
+| "bitmap", "1-bit", a dithered or photocopied photo, "a daily poster", a poster-a-day series | a festival, a holiday or a day of the year | One photograph of the theme's most literal sign printed as a grainy photograph in one pale tint's own dark ink, a light screen over its darks, cut by the trim, on cold white paper ruled edge to edge with pale hairlines that run across the picture and through the type, a second picture or layer, one worn headline crossing the picture, a soft light, and small worn notes in the designer's own voice | [bitmap-editorial.md](references/bitmap-editorial.md) |
 
-Six pairs sit close. Decide them by what the sheet shows, never by mood:
+Seven pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -88,6 +89,12 @@ Six pairs sit close. Decide them by what the sheet shows, never by mood:
   inside: its name and its code are the two biggest things, the name stacked in a drawn face, over flat accent
   panels, a ghost or a glow and dozens of tiny capitals, on white, grey or black, with the machine as an elevation, a
   faded photograph of its world or a render in a cut window.
+- **One monochrome photograph and small type: neo-Swiss or bitmap editorial?** A photograph printed as grainy tones
+  of one pale tint's own dark ink, with a light dot screen or scanlines over it, under pale hairlines ruled across
+  the whole sheet and through the small type, with a worn headline crossing the picture and small notes scattered
+  through the fields, is bitmap editorial; a photograph kept in clean continuous tone or a grainy gradient, with one
+  hot colour, a clean grotesk headline stating the one fact the picture proves and small type from the record on
+  calm ground, is neo-Swiss.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -143,10 +150,11 @@ pages in your row, all in `references/`, and no others:
 | Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 | Night glow | night-glow.md, which sends you to night-glow-pictures.md at steps 2, 3 and 5, and words-sets-checks.md | none: offer the poster |
 | Tech spec | tech-spec.md, which sends you to tech-spec-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
+| Bitmap editorial | bitmap-editorial.md, which sends you to bitmap-editorial-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A hard tech, magazine cover, halftone poem, night glow or tech spec piece whose picture must be
-generated adds generated-pictures.md.
+takes the finish. A hard tech, magazine cover, halftone poem, night glow, tech spec or bitmap editorial piece whose
+picture must be generated adds generated-pictures.md.
 
 Walk them in one of three orders:
 
@@ -181,10 +189,10 @@ any reference image.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
 - **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Six looks may use a generated picture, each only as its pictures page allows: sports micrographics'
+  exists.** Seven looks may use a generated picture, each only as its pictures page allows: sports micrographics'
   photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, night glow's
-  ground, second scene and subject, and tech spec's line drawing or render. Say so in the line that delivers the
-  piece.
+  ground, second scene and subject, tech spec's line drawing or render, and bitmap editorial's photograph. Say so in
+  the line that delivers the piece.
 
 # Deliver
 
