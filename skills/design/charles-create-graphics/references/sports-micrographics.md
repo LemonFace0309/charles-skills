@@ -1,8 +1,8 @@
 # Motion blur sports poster
 
 The motion blur sports poster look: a sharp sports photograph from a strong angle, put on a slow shutter and under one
-colour, one giant numeral, and small light marks in tight blocks, each mark drawn from a number of the sport. A
-poster. Read it whole before making one.
+colour, one giant numeral, and small light marks in tight blocks, each mark drawn from a number of the sport. Read
+it whole before making one.
 
 **Contents:** Goal · 1. The record, then the one number · 2. The photograph · 3. The numeral · 4. The marks ·
 5. Where everything goes · 6. Words · 7. Render, read the checks, look twice · 8. More than one piece ·
@@ -40,6 +40,9 @@ Start the piece and a notes file before any layout:
 ```bash
 node <style>/new.mjs <dir> --sheet        # piece.html, sheet.html, style.css, style.js, fonts/, pic/, work/, out/
 ```
+
+Sizes in px on this page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the
+widths, and give `photo.py clear` the sheet as `--sheet`.
 
 In `<dir>/notes.md` write twelve facts about the sport or more, each with where it came from. Fetch them; never
 write one from memory. They come from three places:

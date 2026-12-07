@@ -2,7 +2,7 @@
 
 The American dynamism look: the paperwork of a works, made into a poster. Cream grid paper, black and safety
 orange, one giant piece of type, a strip of squared mono capitals that reads like a job ticket, and one drawing made
-of bars. No picture. A poster. Read it whole before making one.
+of bars. No picture. Read it whole before making one.
 
 **Contents:** Goal · 1. The works, the job and the one fact · 2. The ground · 3. The giant type · 4. The name plate
 and the rows · 5. The one drawing · 6. Words · 7. Render, read the grid check, measure · A set · Never · Deliver
@@ -71,8 +71,9 @@ One ground a sheet. Put its class on `<print-canvas>` and its colour in the `gro
 | Safety orange | `orange`, `#f05a1a` | `<div class="grid">`: black graph lines at half a cell. Cut a `.pan` (a plain panel on cell lines) under every block of type; a line drawing may run on the graph lines themselves | the fact is a number meant to be read across a shop floor |
 | Olive-black | `dark`, `#1c1e18` | `<div class="weave">`, a dot weave; no `.scan` | the fact itself is about night or dark (a night shift, a blackout, first light). Never to look technical |
 
-- The sheet is 1080 x 1440: 24 x 32 cells of 45 px, with one cell of margin. For another proportion change the
-  rows, never the cell (30 rows is 4:5, 34 rows an A sheet); for print, `render --scale 4` gives 4320 px across.
+- The grid is 24 cells across, each a twenty-fourth of the sheet's width (45 px on the template's canvas), with one
+  cell of margin, and as many whole rows as the sheet's height holds. For another sheet change the rows, never the
+  cell; for print, `render --scale 4`.
 - Black is `#161513`, never `#000`. Orange is the only colour; olive and rust exist only on the dark sheet.
 - Why cream by default: shown without its name, the look was called "graph-paper industrial", and a critic who saw
   it beside X-ray hardware sheets said the two shared "one palette and one spec-sheet frame". The printed grid
@@ -121,8 +122,8 @@ The fitter places type by its ink, in px (cells x 45):
 - **Read the gaps at full size.** No two letters touch, and no gap in a word is more than about twice another.
   Pair kerning is off on `.cn`; open or close a pair by hand with `data-pairs` (px after each letter, summing to
   zero). Why: an L whose foot ran 15 px into its A was the last defect found on a sheet that ranked first.
-- **Nothing else comes near its size.** Two bracketed lines take 14 of the 32 rows, numerals a panel of about 11, a
-  serif line about 5 (there the drawing takes half the sheet). No other type on the sheet has capitals more than a
+- **Nothing else comes near its size.** Two bracketed lines take 14 rows, numerals a panel of about 11, a serif line
+  about 5 (there the drawing takes half the sheet). No other type on the sheet has capitals more than a
   quarter as tall. The brackets are drawn as tall as the capitals (`data-bracket`), never typed: the font's own
   bracket runs into the next line.
 - **NUMERALS take one companion:** what the number does, in two or three words of mono capitals at 106 px, in a
@@ -218,7 +219,7 @@ node <kit>/print.mjs render <dir>          # the kit's lines, then this look's "
 2. Walk words-sets-checks.md, "Render and check". In its three-second test on `out/piece-phone.png`, the answers
    are: the giant type, the works' name, what the drawing is.
 3. Measure, because a critic will: `node <kit>/print.mjs look <dir>/out/piece.png --box x,y,w,h` on each end of
-   the giant type (its ink on the margins, 90 and 2070 px in the 2x render) and on each gap between its letters.
+   the giant type (its ink on the margins, one cell in from each side) and on each gap between its letters.
 
 ## A set
 

@@ -1,11 +1,11 @@
-# Botanical plates as a cover poster
+# Botanical plates as a poster
 
-What a cover poster needs beyond [botanical.md](botanical.md): how a plate is composed at sheet size, how it stands
+What a poster needs beyond [botanical.md](botanical.md): how a plate is composed at sheet size, how it stands
 in front of its own title, the type sizes, and which parts of the plate's period house move from a stamp to a
 sheet. botanical.md still decides the subject, the plate, its preparation, the colours, the period face and the
-words; [poster.md](poster.md) holds the numbers every cover keeps. The numbers here were measured on three
-posters: a foxglove breaking out of a panel, a bunch of fruit hung from the sheet's top edge, and an engraved iris
-as foil lines on a dark sheet.
+words; [poster.md](poster.md) holds the numbers it shares with the other looks that walk that page. The numbers here
+were measured on three posters: a foxglove breaking out of a panel, a bunch of fruit hung from the sheet's top edge, and
+an engraved iris as foil lines on a dark sheet.
 
 **Contents:** When this route applies · The plate for a sheet · Compose on the sheet · The plate in front of the
 title · Type on a sheet · The house on a sheet · Checks · Never
@@ -27,9 +27,8 @@ house on a sheet". Its words rules, its blind check, its `Never` list and its de
 ## The plate for a sheet
 
 - **Twice the pixels.** A sheet shows the subject two to three times larger than a stamp does, and the renderer
-  needs 2 source px for every CSS px the picture covers: 2,270 px across a bunch that is 93% of a TALL sheet,
-  1,750 px across a bloom that is 80% of a COVER. Fetch with `source get ... --max 4200` or larger, and refuse a
-  plate whose subject is under 1,400 px across.
+  needs 2 source px for every CSS px the picture covers. Fetch with `source get ... --max 4200` or larger, and
+  refuse a plate whose subject is under 1,400 px across.
 - **Lines for a dark sheet or for foil.** When the scan gives the subject under 2,000 px, cut the subject's box out
   of the scan and enlarge it 2x with Lanczos BEFORE `print.mjs plate --mono` (`python3 -I` with Pillow:
   `im.crop(box).resize((w * 2, h * 2), Image.LANCZOS)`). Why: lines taken from the enlarged scan are cut at the
@@ -51,15 +50,15 @@ Place the plate before any type, render it alone, and take the first branch that
 ```
 What does the plate give you?
 ├── a bunch, a branch or a bouquet drawn hanging or tied, its stems at the top
-│       → HUNG, on a TALL sheet (1214 x 2048)
+│       → HUNG
 ├── one plant taller than 1.6 times its width, with paper round it (a spike, a stem with its leaves)
-│       → BREAK OUT, on a COVER (1080 x 1440)
+│       → BREAK OUT
 ├── a line engraving in one ink, and the request is a dark sheet, foil or lines alone
-│       → LINES ON DARK, on a COVER
+│       → LINES ON DARK
 ├── a plate painted on its own dark ground or sky (a still life, a night piece)
 │       → FULL BLEED: the plate is the sheet; poster.md's OVERPRINT meeting, the title in paper colour
 ├── one bloom, fruit or creature drawn whole and wider than it is tall
-│       → HUNG's numbers without the cut: the subject 80 to 88% of a COVER's width, its centre 42% down the sheet
+│       → HUNG's numbers without the cut: the subject 80 to 88% of the sheet's width, its centre 42% down the sheet
 └── none of these → another plate (botanical.md, step 2). Never shrink a dense plate to make it fit.
 ```
 
@@ -72,9 +71,9 @@ comment gives.
   nick): `data-at="50% 0%"` and the cut's height as the second number of `data-focus`. Why: a thing drawn hanging
   needs an edge to hang from, and the sheet's own edge is the only one that is not a box.
 - The mass is 90 to 94% of the sheet's width and ends 73 to 76% down the sheet. Each side edge clears the art
-  by 3% of the width (poster.md, "Edges": 36 px on a TALL sheet) and by no more than 5%. Why so wide: at 5%
-  margins the same bunch covered 32% of the sheet and left 190 px of dead paper under its title; at 3% it covers
-  35% and the foot closes up.
+  by 3% of the width (poster.md, "Edges") and by no more than 5%. Why so wide: at 5% margins the same bunch
+  covered 32% of the sheet and left 9% of its height in dead paper under its title; at 3% it covers 35% and the
+  foot closes up.
 - The foot keeps 24 to 27% of the sheet: the title at its top, a rule, then the table and the imprint hung from
   the foot's margin. Why the title at the foot: that is where a plate carries its title, and the picture's own
   gravity ends there.
@@ -146,11 +145,11 @@ the kit's key, which differs: `garamond` → `eb-garamond`, `fell` → `im-fell`
 
 | Element | Font size, % of the sheet's width | Setting |
 | --- | --- | --- |
-| Title, a name or a list, roman | 9.5 to 11 (122 px on a TALL sheet): capitals 6.5 to 7.5% | weight 400 to 500, tracking -0.02 to -0.03em, line height 1.0 to 1.05, `ink-press`, 1 or 2 lines |
-| Title, a statement, italic | 12 to 12.5 (132 px on a COVER) | weight 500, tracking -0.03em, line height 1.1, 2 lines |
+| Title, a name or a list, roman | 9.5 to 11: capitals 6.5 to 7.5% | weight 400 to 500, tracking -0.02 to -0.03em, line height 1.0 to 1.05, `ink-press`, 1 or 2 lines |
+| Title, a statement, italic | 12 to 12.5 | weight 500, tracking -0.03em, line height 1.1, 2 lines |
 | A lead fact (BREAK OUT only) | 3.9, italic | line height 1.14, 2 lines, the one sentence to read second |
-| Capitals: the record, a table's names, the imprint | 2.0 to 2.2 (22 px COVER, 26 px TALL): cap height 1.33 to 1.5% | tracking 0.16 to 0.2em, weight 500 (600 on a dark sheet), line height 1.56 to 1.62, `ink` |
-| Italic captions and binomials | 2.3 to 2.4 (25 px COVER, 29 px TALL) | line height 1.22 to 1.45, sentence case, genus capitalised |
+| Capitals: the record, a table's names, the imprint | 2.0 to 2.2: cap height 1.33 to 1.5% | tracking 0.16 to 0.2em, weight 500 (600 on a dark sheet), line height 1.56 to 1.62, `ink` |
+| Italic captions and binomials | 2.3 to 2.4 | line height 1.22 to 1.45, sentence case, genus capitalised |
 
 - The title's form follows botanical.md's title tree: a name or a list in roman, a claim in italic, the plate's
   own title as the plate spells it.

@@ -2,7 +2,7 @@
 
 The halftone poem look: a sunlit colour photograph that hazes up into warm ivory paper, one giant serif word printed
 in the photograph's own colour and standing behind its subject, two typed couplets, and in the corner the photograph
-it was made again from, labelled ORIGINAL. A poster. Read it whole before making one.
+it was made again from, labelled ORIGINAL. Read it whole before making one.
 
 **Contents:** Goal · 1. The idea · 2. The two pictures · 3. Fit, cut out and read · 4. The word · 5. The layers ·
 6. The sheet · 7. Render, check, measure · A set · Never · Deliver
@@ -44,8 +44,9 @@ presses and bleeds the type, lines the word's screen up with the sheet, and prin
 Serif Display and Courier Prime, with their OFL licences) and `template/poster.html`. The pictures are generated:
 [halftone-poem-pictures.md](halftone-poem-pictures.md) has their briefs and repairs, on top of
 [generated-pictures.md](generated-pictures.md). What every poster in the newer looks shares is in
-[words-sets-checks.md](words-sets-checks.md); this page points at it where it applies. Sizes are px on the 1080 x
-1440 sheet; renders are 2x.
+[words-sets-checks.md](words-sets-checks.md); this page points at it where it applies. Sizes are CSS px on the
+template's canvas, so shares of the sheet's width: on another sheet, scale them by the ratio of the widths. Renders
+are 2x.
 
 ## Steps
 
@@ -193,7 +194,7 @@ paper, the filters, the poem's stroke.
 - **The couplets drift:** the first 47 to 62 px from the left with its first line 100 to 122 px down, the second 64 to
   86 px lower with its longest line ending 23 to 43 px short of the inset. `read` draws them for each word. Why:
   "one template to the pixel" was the first tell on three sheets with the same places.
-- **The ORIGINAL, top right:** `pic/thumb.jpg`, whole, unscreened and upright at 3:4, 150 to 167 px wide, 32 to 38 px
+- **The ORIGINAL, top right:** `pic/thumb.jpg`, whole, unscreened and in its own shape, 150 to 167 px wide, 32 to 38 px
   from the right edge and 24 to 31 px down, in a 1.5 px frame of the ink, with ORIGINAL under it in JetBrains Mono
   800 capitals at 18 px, tracking 0.04 em, in the small colour. Never the mat (`.hp-inset.mat`) or one sentence-case
   couplet (`.hp-poem.one`), which the CSS and the template's comment still offer. Why: the originals in that form are
@@ -211,7 +212,7 @@ python3 -I <style>/halftone-poem.py check <dir>/out/piece.png
    margins. When it says to, move both `--fade` figures by its number, run `layers` again and render; repeat until it
    passes. `read`'s fade runs high: the last round's sheets passed near `--fade 0.36,0.59`. If the render then says
    the first dots start low in the word, lower the word's `data-y` (`read --y`): those sheets passed with their cap
-   tops at 356 to 375 px.
+   tops a quarter of the way down the sheet.
 2. Walk words-sets-checks.md, "Render and check". In its three-second test on `out/piece-phone.png`, the answers are:
    the word, read aloud; the subject; the photograph growing out of the paper.
 3. Measure with `node <kit>/print.mjs look <dir>/out/piece.png --box x,y,w,h`: both ends of the word's ink (a critic

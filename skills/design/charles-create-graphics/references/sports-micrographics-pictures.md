@@ -51,7 +51,7 @@ sport, the move, what each limb is doing), the position and lens (straight down 
 beside the piste, wide lens; low on the infield, looking up the banking), the light (hard sun; one spotlight from
 above and behind; warm arena light), the place and its one colour, where the calm dark ground is, the kit (plain,
 no marks), then the refusals: "sharp, frozen at 1/2000 s, no motion blur; sports photojournalism; no text,
-numbers, logos or watermarks anywhere". Ask for 4:5 at the model's largest size.
+numbers, logos or watermarks anywhere". Ask for the sheet's shape at the model's largest size.
 
 - Make three and keep one. Open each at full size and count: hands, arms, wheels, the blade, the oars. Why: an
   image model's commonest sports faults are a sixth finger on the handlebar, a third arm in the spray and a bicycle

@@ -2,7 +2,7 @@
 
 The torn paper poster look: one face, large and close, torn through the eyes and put back wrong, so the viewer looks
 twice. One photograph, one break, real paper at every tear (its grey core, its shadow), and the title in one deep ink
-laid into the damage. A poster. Read it whole before making one.
+laid into the damage. Read it whole before making one.
 
 **Contents:** Goal · 1. The subject and the idea · 2. The picture · 3. The ground and the base · 4. The break ·
 5. The ink · 6. The title · 7. Small type and words · 8. Render, check, measure · A set · Never · Deliver
@@ -40,8 +40,8 @@ from the photograph, with its core, shadow, print treatment and grain, and print
 `python3 -I <style>/tear.py -h` explains every option) and `template/poster.html` (the layer order). The largest word
 is fitted by the kit's `lib/fit.js`. The picture is chosen and made by [torn-portrait-pictures.md](torn-portrait-pictures.md).
 What every poster in the newer looks shares is in [words-sets-checks.md](words-sets-checks.md); this page points at
-it where it applies. Sizes are shares of the sheet's width (W) or height (H): the sheet is 1240 x 1754 (A-series),
-so 1% W is 12.4 px.
+it where it applies. Sizes are shares of the sheet's width (W) or height (H); a size in px is CSS px on the
+template's canvas.
 
 ## Steps
 
@@ -50,7 +50,7 @@ so 1% W is 12.4 px.
 ```bash
 node <kit>/print.mjs new <dir> --format poster
 cp <style>/torn-portrait.css <dir>/
-cp <style>/template/poster.html <dir>/piece.html       # the canvas is 1240 x 1754
+cp <style>/template/poster.html <dir>/piece.html
 ```
 
 Answer "Whose facts" in words-sets-checks.md first: the title, the date, the place, the names. Then ask what the

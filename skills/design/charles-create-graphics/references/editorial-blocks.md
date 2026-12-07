@@ -2,8 +2,8 @@
 
 The editorial brutalism look: a programme for a club night, a show or a festival, cut
 into hard rectangles. Black-and-white photographs butt blocks of flat black type in one grotesk on white paper,
-nothing is decorated, and one big move, made with the name or the main picture, plays across the grid. A poster.
-Read it whole before making one.
+nothing is decorated, and one big move, made with the name or the main picture, plays across the grid. Read it
+whole before making one.
 
 **Contents:** Goal · 1. The facts · 2. The break · 3. The layout · 4. The pictures · 5. Ground, ink, accent and
 seam · 6. The blocks · 7. The type · 8. Render, read the block check, look twice · A set · Never · Deliver
@@ -189,9 +189,11 @@ One ground, one ink and at most one clean accent. Put the ground's class on `<pr
 
 ### 6. The blocks
 
-Tile the whole sheet into 6 or more rectangles on one uneven grid (12 of 12). The sheet is 1240 x 1754 (A-series,
-aspect 0.707), 24 x 34 cells; a block is `class="at"` with `--x`, `--y`, `--w` and `--h` in cells, pictures first,
-since their crops decide where the type blocks go.
+Tile the whole sheet into 6 or more rectangles on one uneven grid (12 of 12). The grid is 24 columns across and as
+many rows as keep its cells square (34 on the template's canvas; `--W`, `--H` and `--rows` set them for another
+sheet), and px on this page are CSS px on that canvas: on another sheet, scale them by the ratio of the widths. A
+block is `class="at"` with `--x`, `--y`, `--w` and `--h` in cells, pictures first, since their crops decide where
+the type blocks go.
 
 ```html
 <div class="at" id="p1" style="--x:0;--y:0;--w:14;--h:17"><print-photo src="pic/a.jpg" pos="40% 30%" zoom="1.4"></print-photo></div>

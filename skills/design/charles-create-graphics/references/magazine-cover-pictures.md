@@ -12,11 +12,11 @@ move worked
 
 | It must | The test | Why |
 | --- | --- | --- |
-| Hold one cover star, close | Head and shoulders, or three-quarter length at most; on the sheet the head, crown to chin, is 16% of the height or more (230 px) | A full figure with "a thumbnail-sized face" was "a lookbook page, not a cover" to two judges |
+| Hold one cover star, close | Head and shoulders, or three-quarter length at most; on the sheet the head, crown to chin, is 16% of the height or more | A full figure with "a thumbnail-sized face" was "a lookbook page, not a cover" to two judges |
 | Be caught, not posed | A laugh with hair across the face, a slouch, a glance back over a shoulder; hard direct flash; the two halves of the face unlike | Posed, symmetrical, evenly lit faces were called generated, twice |
 | Leave the eyes alone | Nothing crosses them: no hand, no hair band of shadow, and later no type or colour | The face is the cover |
 | Give the title something to sit behind | A head, a hat or hair with a clean top edge against the backdrop, and backdrop above it | The masthead behind the head is what makes it a cover |
-| Be large enough | The part shown is 1080 px wide or more; 2160 for a render that is sharp at full size | `fit` prints the width and a PROBLEM under 1080 |
+| Be large enough | The part shown is as many px wide as the sheet is CSS px wide, or more; twice that for a render that is sharp at full size | `fit` prints the width and a PROBLEM under the template's width |
 
 Any backdrop can carry a masthead. A pale plain one (a paper wall, a white room) can also take the colour as a wall
 and keeps the flash's shadow, which is the best version of the look.

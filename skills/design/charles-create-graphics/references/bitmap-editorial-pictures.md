@@ -15,7 +15,7 @@ How to tell it worked
 - **One that bleeds off the sheet, or one whose subject stands on its own plain ground,** so `--white` cuts it out.
   Never cut a subject out of a busy photograph by hand. Inside the sheet the main picture never shows a straight edge
   (bitmap-editorial.md, step 4).
-- 1,500 px or more on its long side: the sheet shows it up to 1080 px wide at 2x.
+- 1,500 px or more on its long side: the sheet may show it as wide as itself, at 2x.
 
 ## Where it comes from
 
@@ -79,8 +79,8 @@ Round 4's phone needed "far behind it so that no shadow falls on the ground": wi
 cast shadow. Never ask for dots, grain, dither, a halftone or a poster: `bitmap.py` does all of that, and a baked-in
 screen can't be printed again.
 
-The phone's whole request, as an example of wording that worked (GPT Image 2.6 at 1080 x 1440, quality high), not a
-template to copy word for word:
+The phone's whole request, as an example of wording that worked (GPT Image 2.6, quality high), not a template to
+copy word for word:
 
 > A black-and-white photograph of a hand holding up a smartphone with a blank black screen facing the camera, the
 > phone in the upper half of the frame and the bare wrist and forearm rising from the bottom edge of the frame, hard

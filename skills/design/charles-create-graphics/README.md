@@ -21,9 +21,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Reads your request, or a reference image, and picks one look of the nineteen below. Name a look and you get that
   look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
-- Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
+- Makes a poster unless you ask for a stamp, at whatever size and shape you need: every look is set in shares of
+  the sheet, so it carries to any aspect. In a botanical, space age or Japanese Swiss poster the subject fills the
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
-  or a cluster, with real perforations, in the botanical, Japanese Swiss and neo-Swiss looks
+  or a cluster, with real perforations, in any look
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
   Library) and credits it, or uses yours. It generates a picture only where nothing real can be used (a sports
   photograph, a machine nobody has photographed, a face for a cover when you have no portrait), and tells you
@@ -62,9 +63,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## Examples
 
 <p align="center">
-<img src="examples/sakurajima.jpg" width="27%" alt="A tall Japanese Swiss poster: the volcano Sakurajima in black and white with a red sun behind it, 桜島 down the right, and a timeline of when the first sunrise clears the volcano at four places in Kagoshima">
+<img src="examples/sakurajima.jpg" width="27%" alt="A Japanese Swiss poster: the volcano Sakurajima in black and white with a red sun behind it, 桜島 down the right, and a timeline of when the first sunrise clears the volcano at four places in Kagoshima">
 <img src="examples/kind-of-blue.jpg" width="35%" alt="A neo-Swiss poster for Miles Davis' Kind of Blue: five columns of grainy cobalt falling to near-black, each as wide as its track is long, with the timings from the 1959 label">
-<img src="examples/pine-trees-at-new-year.jpg" width="35%" alt="A se-tenant pair of tall stamps on black: one panel from each of Hasegawa Tōhaku's Pine Trees screens, one red sun across the perforations between them">
+<img src="examples/pine-trees-at-new-year.jpg" width="35%" alt="A se-tenant pair of stamps on black: one panel from each of Hasegawa Tōhaku's Pine Trees screens, one red sun across the perforations between them">
 </p>
 
 Three looks. The Sakurajima poster and both neo-Swiss posters were made by agents that had only the skill.
@@ -77,14 +78,14 @@ Three looks. The Sakurajima poster and both neo-Swiss posters were made by agent
 Stamps: a pair that shows one lily shut and open, and an etching's own lines stamped in holographic foil.
 
 <p align="center">
-<img src="examples/portugal-quince.jpg" width="45%" alt="A botanical cover poster on bone paper: Redouté's quince branch with one whole fruit and one cut across to show its five seed cells, titled Portugal quince, with the plate's imprint and volume mark in small serif type">
+<img src="examples/portugal-quince.jpg" width="45%" alt="A botanical poster on bone paper: Redouté's quince branch with one whole fruit and one cut across to show its five seed cells, titled Portugal quince, with the plate's imprint and volume mark in small serif type">
 </p>
 
-A botanical cover poster, made by an agent that had only the skill. A blind judge ranked it first of six.
+A botanical poster, made by an agent that had only the skill. A blind judge ranked it first of six.
 
 <p align="center">
-<img src="examples/saturn-v.jpg" width="30%" alt="A tall space age poster on black: the Apollo 11 Saturn V on its pad in bone ink with the launch tower printed in vermilion, SATURN V set vertically up the tower's edge, and four lines of facts above it">
-<img src="examples/untethered.jpg" width="30%" alt="A tall space age poster on black: Bruce McCandless floating free in bone ink above the Earth printed in its own blue, UNTETHERED set vertically beside him, three lines of facts at the top">
+<img src="examples/saturn-v.jpg" width="30%" alt="A space age poster on black: the Apollo 11 Saturn V on its pad in bone ink with the launch tower printed in vermilion, SATURN V set vertically up the tower's edge, and four lines of facts above it">
+<img src="examples/untethered.jpg" width="30%" alt="A space age poster on black: Bruce McCandless floating free in bone ink above the Earth printed in its own blue, UNTETHERED set vertically beside him, three lines of facts at the top">
 </p>
 
 Space age: NASA's own photographs, one second ink taken from the subject. Both were made by agents that had only the

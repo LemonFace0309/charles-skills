@@ -1,7 +1,7 @@
 # Soft focus
 
 The soft focus look: one real photograph of nature thrown out of focus until it becomes the sheet's colour, with
-quiet type on it. A poster. It has two ways, and this page is the screened way: the photograph under a screen of
+quiet type on it. It has two ways, and this page is the screened way: the photograph under a screen of
 small white squares and hairline contour lines, with a light grotesk set large. The bare way, with nothing over the
 photograph but film grain and one small white thing dead centre, is [soft-focus-bare.md](soft-focus-bare.md).
 Choose the way first, then read its page whole before making one.
@@ -39,7 +39,8 @@ glass), `soft.js` (the small marks) and `template/poster.html`. Finding and choo
 [soft-focus-pictures.md](soft-focus-pictures.md). Whose facts go on the sheet, the small-type floors, a set and the
 checks every render gets are in [words-sets-checks.md](words-sets-checks.md).
 
-The sheet is 1080 x 1440.
+Sizes in px on this page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the
+widths.
 
 ## Steps
 
@@ -91,9 +92,9 @@ python3 <style>/ground.py pic/<name>.jpg --out pic/ground.png --box x,y,w,h \
     --keep "x,y,w,h,soft;x,y,w,h,soft" --seed 7
 ```
 
-It writes the ground at 2160 x 2880 and `pic/ground-330.jpg`. Keep the command line in notes.md: it is how the
-ground is remade. Make it twice: once with no `--keep` to see where type can go (step 4), then with a keep box
-behind every block of type.
+It writes the ground at `--size`, the sheet at 2x (the template's canvas when left out), and `pic/ground-330.jpg`. Keep
+the command line in notes.md: it is how the ground is remade. Make it twice: once with no `--keep` to see where type can
+go (step 4), then with a keep box behind every block of type.
 
 | Part | Setting | Keep it within | It has gone wrong when |
 | --- | --- | --- | --- |
@@ -188,7 +189,7 @@ weather chart prints a plain H. A sheet does not need glass to be this look; it 
 
 One face, Geist (`data-fonts="geist"`), in ink `#26211d` or white. Never grey.
 
-| Part | Class | Size on the 1080 sheet | Weight | Set |
+| Part | Class | Size on the template's canvas | Weight | Set |
 | --- | --- | --- | --- | --- |
 | Headline | `.head` | 110 to 190 px | 330 to 350 in ink, 380 in white | sentence case, tracking -0.05 em, line height 0.97 to 1.04, three lines at most, no full stop |
 | Sub line | `.sub` | 46 px | 380 | one line or two, only if it adds a fact |
@@ -214,7 +215,7 @@ photograph's two colours, the lines' job and where they sit, and the glass (none
 ### 8. Render and check
 
 ```bash
-node <kit>/print.mjs render <dir>          # out/piece.png (2160 x 2880), out/piece-phone.png
+node <kit>/print.mjs render <dir>          # out/piece.png (at 2x), out/piece-phone.png
 ```
 
 Walk words-sets-checks.md's "Render and check", then this look's own:

@@ -43,7 +43,7 @@ Never a real person by name or likeness, and never a reference poster or any cro
 
 ## The brief
 
-At the model's sheet-shaped size (1856 x 2624 for GPT Image 2.6, about $0.25 a picture; at most 3 tries a piece),
+At the model's size nearest the sheet's shape (about $0.25 a picture from GPT Image 2.6; at most 3 tries a piece),
 in these words, filled in:
 
 > A <film still from a <decade> <genre> film | <decade> archival print | <decade> editorial fashion photograph |
@@ -56,8 +56,8 @@ in these words, filled in:
 Never ask for a collage, tears or a poster: tear.py makes every treatment, and the word "poster" brings a layout
 with it.
 
-An example of wording that worked: a flash snapshot of an invented dancer for a finished sheet (GPT Image 2.6 at
-1856 x 2624, quality high). Read it for how the slots fill, not as a template to copy word for word:
+An example of wording that worked: a flash snapshot of an invented dancer for a finished sheet (GPT Image 2.6,
+quality high). Read it for how the slots fill, not as a template to copy word for word:
 
 > A 1990s flash snapshot, shot on 35 mm film, of a male dancer in his late twenties, lean, black hair cropped close
 > and wet with sweat, a small scar through his right eyebrow and a narrow gap between his front teeth, a faded grey

@@ -1,7 +1,7 @@
 # Neo-Swiss
 
-The neo-Swiss look: a real monochrome photograph or a grainy gradient under a grotesk headline, as a poster or a
-label stamp. Read it whole before making one.
+The neo-Swiss look: a real monochrome photograph or a grainy gradient under a grotesk headline. Read it whole
+before making one.
 
 **Contents:** Goal · 1. Collect the record, then find the one fact · 2. Choose what carries the sheet · 3. Find the
 photograph and prepare it · 4. Sheet, ink and the one colour · 5. Compose from the picture · 6. Words · 7. Japanese,
@@ -134,8 +134,8 @@ nothing else. Once is enough when no second use has a job.
 
 ### 5. Compose from the picture
 
-Sizes are in the template and follow the sheet's width (`--w`: 1214 for the tall sheet 1214 x 2048, 1080 for 3:4 at
-1080 x 1440). Positions are decided here, in this order.
+Sizes are in the template and follow the sheet's width: set `--w` to it, in px. Positions are decided here, in this
+order.
 
 **a. Place the picture first, by its shape:**
 
@@ -341,8 +341,8 @@ label's picture, word and type.
 
 ```
 What shape is the part of the photograph that proves the fact?
-├── wider than tall (a machine, a room, a row of people) → landscape label, 900 x 600 on the 1080 x 1350 ground
-└── taller than wide (a tower, a figure, a rocket)       → portrait label, 600 x 900
+├── wider than tall (a machine, a room, a row of people) → landscape label (stamp.md's landscape shape)
+└── taller than wide (a tower, a figure, a rocket)       → portrait label (stamp.md's portrait shape)
 ```
 
 - **Three bands inside a 34 px margin** (4% of a landscape label's width: a label is printed nearer its teeth than

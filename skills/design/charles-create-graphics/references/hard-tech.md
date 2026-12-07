@@ -2,7 +2,7 @@
 
 The hard tech look: a machine seen through, as an X-ray on a black sheet with one joint lit in safety orange, its
 name in a heavy grotesk fitted to both margins, and its data in mono so small it reads as texture. The sheet a
-hardware maker's engineering office would print. A poster. Read it whole before making one.
+hardware maker's engineering office would print. Read it whole before making one.
 
 **Contents:** Goal · 1. The machine, its record and the one number · 2. The picture · 3. Which sheet this is ·
 4. Sheet, ink and the one orange · 5. Place the picture, then the frame and the type · 6. Light the joints the sheet
@@ -28,7 +28,8 @@ placed by its ink with the kit's `/kit/lib/fit.js`. Finding, making and repairin
 [hard-tech-pictures.md](hard-tech-pictures.md). Whose facts go on the sheet, small type, sets, the render and what
 to deliver are in [words-sets-checks.md](words-sets-checks.md); this page adds only what is this look's own.
 
-The sheet is 1080 x 1440 (3:4), with one margin of 54 px.
+The sheet has one margin on all four sides, 0.05 of its width. Sizes on this page are CSS px on the template's
+canvas, where that margin is 54 px: on another sheet, scale them by the ratio of the widths.
 
 ## Steps
 

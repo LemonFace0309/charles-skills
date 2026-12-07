@@ -2,8 +2,7 @@
 
 The bitmap poster look: a scrappy page from a designer's daily poster notebook. One photograph run through a
 cheap copier in one tinted ink, pinned to a pale ruled sheet with a headline and a scatter of small notes, the whole
-sheet handled, dusty and lit. Nothing on it is crisp, not even the small type. A poster. Read it whole before making
-one.
+sheet handled, dusty and lit. Nothing on it is crisp, not even the small type. Read it whole before making one.
 
 **Contents:** Goal · 1. The theme, the day and the headline's form · 2. The picture · 3. The sheet · 4. The layers ·
 5. The headline · 6. The light · 7. The small blocks and the marks · 8. Wear, grain, render and check · A set ·
@@ -50,8 +49,8 @@ cp -R <style>/bitmap-editorial.css <style>/bitmap-editorial.js <style>/bitmap.py
 cp <style>/template/poster.html <dir>/piece.html
 ```
 
-The template's sheet is 1080 x 1350 (4:5), and every size on this page is measured at it. The kit renders it at 2x
-(2160 x 2700): that is the file to deliver.
+Every size on this page is CSS px on the template's canvas, so a share of the sheet's width: on another sheet, scale
+them by the ratio of the widths. The kit renders at 2x: that is the file to deliver.
 
 The headline is the theme in its plainest words. Answer "Whose facts" in words-sets-checks.md first: a real day's
 date and story are fetched, never remembered, and go in `<dir>/notes.md` with where they came from. A theme with no
@@ -190,8 +189,8 @@ glow" and "a smooth blur halo".
 
 ### 8. Wear, grain, render and check
 
-- **The sheet's wear, after the small type:** `<be-wear w="1080" h="1350" share="0.006 to 0.015" scratch seed>` on
-  its own, in the paper's colour, so a few small letters break too.
+- **The sheet's wear, after the small type:** `<be-wear w h share="0.006 to 0.015" scratch seed>`, as large as the
+  sheet, on its own, in the paper's colour, so a few small letters break too.
 - **Last child of the sheet:** `<be-grain amount="12" size="1.5"></be-grain>`, one fine grain over everything, type
   and picture included.
 

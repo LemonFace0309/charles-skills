@@ -18,7 +18,7 @@ The orange sheet's photograph · Repairs · How to tell it worked
   face unless the machine has them.
 - **The same count on every limb:** three lit joints on each finger, one knee on each leg.
 - **True black round it,** or a plain backdrop that `xray.py` can take to black.
-- 1,500 px or more on its long side: the sheet shows it 780 px wide at 2x.
+- 1,500 px or more on its long side: the sheet shows it up to 0.72 of its width, at 2x.
 
 ## Where it comes from
 
@@ -88,8 +88,8 @@ what to count before keeping one, and how it is recorded. This look's request, i
 6. **The refusals:** "no feet with toes, no fingers unless it is a hand, no face, no lens, no text, numbers, logos
    or watermarks anywhere".
 
-Ask for 3:4 at the model's largest size. For a set, ask once for the whole mechanism and crop each sheet's part
-from that one picture. Why: two sheets made from two requests showed two different machines under one name.
+Ask for the sheet's shape at the model's largest size. For a set, ask once for the whole mechanism and crop each sheet's
+part from that one picture. Why: two sheets made from two requests showed two different machines under one name.
 
 ## The orange sheet's photograph
 

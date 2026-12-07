@@ -1,7 +1,7 @@
 # Botanical plates
 
 The botanical look: a real 16th- to 19th-century plate from an open collection, cropped hard and printed as its
-period would have printed it, as a stamp, a stamp set or a poster. Read it whole before making one.
+period would have printed it. Read it whole before making one.
 
 **Contents:** Goal · 1. Learn the subject, then say one true thing about it · 2. Find the plate · 3. Prepare it · 4.
 Compose from the picture · 5. Take the colours from the plate · 6. Set the type · 7. Spot engravings, at most two · 8.

@@ -1,7 +1,7 @@
 # Supergraphics
 
 The supergraphics look: one device of flat stripes at wall scale, in a stepped warm spectrum, running off the sheet
-as paint runs round a corner, with the type voices of 1968 to 1985. A poster. Read it whole before making one.
+as paint runs round a corner, with the type voices of 1968 to 1985. Read it whole before making one.
 
 **Contents:** Goal · 1. The one thing, then the device · 2. Start the sheet · 3. Make the device · 4. The spectrum
 and the card · 5. The device's voice · 6. Where the type goes · 7. Small parts · 8. Render and check · A set ·
@@ -28,7 +28,7 @@ device), `super.css` (the spectrum, the device layer, four type voices) and `tem
 on the sheet, how small type may be, how a set differs and how a render is checked are in
 [words-sets-checks.md](words-sets-checks.md); this page adds only what is this look's own.
 
-The sheet is 1240 x 1754, an A-series sheet. Every size below is CSS px on it.
+Every size below is CSS px on the template's canvas: on another sheet, scale them by the ratio of the widths.
 
 ## Steps
 
@@ -114,9 +114,9 @@ node <kit>/print.mjs fonts jost
 uv run <style>/echo.py --text 7 --size 2000 --at 0.5,0.41 --period 52 --out <dir>/pic/echo.png
 ```
 
-- The picture is 2480 x 3508 on white; the page multiplies it into the card (`class="echo ink-field"`). Try a
-  glyph at half size first (`--w 1240 --h 1754`, with `--size` and `--period` halved): it takes seconds and prints
-  the same lines.
+- The picture is the sheet at 2x (`--w`, `--h`; the template's canvas when left out), on white; the page multiplies
+  it into the card (`class="echo ink-field"`). Try a glyph at half size first (`--w`, `--h`, `--size` and `--period`
+  all halved): it takes seconds and prints the same lines.
 - **One glyph, heavy (Jost at weight 900), taking 45 to 60% of the sheet's width,** its centre above the middle of
   the sheet. Lines wrap one shape cleanly.
 - **`--period 52`:** a line and a gap of 26 px on the sheet, 40 to 60 lines across. Why: fewer read as stripes round

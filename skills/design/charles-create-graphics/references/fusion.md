@@ -1,9 +1,10 @@
 # Two looks in one poster
 
-A fusion is one cover poster made of two looks ("an old master and the space age", "a Japanese print on a Swiss
+A fusion is one poster made of two looks ("an old master and the space age", "a Japanese print on a Swiss
 sheet"). It has to do three things a single look does not: show both looks in half a second at card size, beat each
 source shown alone, and still read as ONE printed sheet. The steps below are in the order that failed first when
-they were skipped. Sizes are CSS px on the 1080 x 1440 cover.
+they were skipped. Sizes are CSS px on the sheet poster.md measures in: on another sheet, scale them by the ratio of
+the widths.
 
 **Contents:** Is it a fusion · What each look gives · 1 The hinge · 2 The hinge is the hero · 3 One print · 4 The system · 5 The words ·
 6 Card size · 7 The reveal · 8 The tests · A set · Never
@@ -30,8 +31,8 @@ card of BOTH looks: this is the one case where two looks are read for one piece.
 
 A fusion takes the hero picture from one look and the system (sheet, faces, small type, marks) from the other
 (steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster can give either. The five
-below give what this table says, read from the look's own page for that part only. Their pages are written for
-their own sheets (1080 x 1440 or 1240 x 1754); on the 1080 x 1440 cover, scale an A-series number by 0.87.
+below give what this table says, read from the look's own page for that part only. Their pages give px on their
+own templates' canvases: scale a number by the fusion's sheet width over the template's.
 
 | Look | As the hero | As the system | In a fusion, never |
 | --- | --- | --- | --- |
@@ -81,8 +82,8 @@ The place where the two looks meet is the largest and brightest event on the she
 - **Size.** The hinge and what it joins take 50% of the sheet's height or more, and the meeting itself (the stream
   turning to stars, the disc inside the wave) is at least 20% of the sheet's area. Hairlines do not count: rain
   drawn as hairlines across a sheet was read as "scratches on a scan".
-- **A stroke that joins the two** (a pour, a thread, a beam) is 8 px wide or more on the 1080 cover for most of its
-  length, so it is still 2.5 px at 320 wide, and it shows what it turns into before half its length. A 4 to 6 px
+- **A stroke that joins the two** (a pour, a thread, a beam) is 8 px wide or more for most of its length, so it is
+  still 2.5 px at 320 wide, and it shows what it turns into before half its length. A 4 to 6 px
   stream from a jug to a galaxy read at card size as "a white scratch", and "the change is the whole joke, and you
   can't see it at 320"; widened, with stars by mid-fall, the same stream read as the hinge.
 - **One figure.** The two sources join into one continuous shape with one outline you could trace: a stream that

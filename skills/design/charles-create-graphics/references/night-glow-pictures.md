@@ -34,9 +34,9 @@ real person.
 ## The briefs
 
 Each brief says the scene, the camera's height, the lens and the light in plain words, never this look's name, and
-ends with "no text, numbers, logos or watermarks anywhere". Ask at 1080 x 1440 and upscale before `fit`: a 1080
-picture stretched to the 2x sheet goes soft. The grade, the grain, the glow and the dots are made by glow.py, so a
-brief never asks for them (generated-pictures.md).
+ends with "no text, numbers, logos or watermarks anywhere". Ask in the sheet's shape and upscale before `fit`: a
+picture as wide as the sheet's CSS width, stretched to the 2x sheet, goes soft. The grade, the grain, the glow and
+the dots are made by glow.py, so a brief never asks for them (generated-pictures.md).
 
 - **Ground:** "<the place> at night, photographed from <height> with a <lens>. Lit only by very faint ambient
   light, deep shadows, nothing glowing: no lamps, windows, streetlights or reflections. A plain dark <band> across
@@ -48,7 +48,7 @@ brief never asks for them (generated-pictures.md).
   photograph, not an illustration."
 
 An example of wording that worked: the ground of a false-colour map, from the one finished sheet a blind critic took
-for the designer's (GPT Image 2.6 at 1080 x 1440, quality high, upscaled before `fit`). Read it for how the scene, the
+for the designer's (GPT Image 2.6, quality high, upscaled before `fit`). Read it for how the scene, the
 camera's height, the lens and the light fill in, not as a template to copy word for word:
 
 > A photograph taken at night on a bare mountain top. A walker stands with their back to the camera in the middle of

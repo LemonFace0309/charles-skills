@@ -77,9 +77,9 @@ If none passes, search again with other words before loosening a test.
 
 ## The crop
 
-`--box x,y,w,h` is the part of the photograph the sheet uses, as fractions of it; the tool then takes the 4:5 shape
-from the middle of the box. `--rot 90` turns a photograph taken sideways and `--flip` mirrors it; both apply before
-`--box`.
+`--box x,y,w,h` is the part of the photograph the sheet uses, as fractions of it; the tool then takes the sheet's
+shape (its `--size`) from the middle of the box. `--rot 90` turns a photograph taken sideways and `--flip` mirrors it;
+both apply before `--box`.
 
 - **Crop out what would smudge** (a dark trunk across the centre, a fence, a road) before trying to blur it away.
 - **Take in some shade** when the span of light and dark falls short: a darker band of leaves, the gaps between

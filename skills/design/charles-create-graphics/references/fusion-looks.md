@@ -34,7 +34,7 @@ Japanese prints of about 1760 to 1860: Hokusai, Hiroshige, Utamaro, Sharaku.
 
 | | |
 | --- | --- |
-| Reads as | flat areas of a few colours inside black key-block lines, a graded sky (bokashi), cartouches and seals, the wide ōban sheet |
+| Reads as | flat areas of a few colours inside black key-block lines, a graded sky (bokashi), cartouches and seals |
 | Pictures | `source search met|aic|rijks|loc|commons`. Impressions of one print differ: open three or more at 100% and take the one with the sharpest key-block, the cleanest paper and the least faded blue and red. Commons' largest scan is often a TIFF, which `source get` passes over for a smaller JPEG: fetch the original by hand when the sheet needs its pixels (Wikimedia answers a burst with 429; wait, and send a named User-Agent) |
 | On a sheet | in its OWN colours, never as one ink (the Japanese Swiss sun test is for monochrome pictures and rejects every colour print). Its paper becomes the sheet's, on WASHI stock, with the sky taken to bare paper so the print has no edge (fusion.md, "One print": `plate` cannot tell a pale sky from foam). Crop until one form fills the sheet. Never the whole print in a margin |
 | Faces | the other look's. Japanese only when it is the print's own title or series, checked (`style/neo-swiss/ja.mjs`), set vertically in a gothic or mincho, never a brush novelty face |
@@ -89,7 +89,7 @@ Reticles, brackets, tick scales and small capitals: what people call HUD graphic
 | | |
 | --- | --- |
 | Reads as | hairline brackets round one thing, a scale with numbered ticks, mono capitals, one very large numeral |
-| On a sheet | each mark starts from a line or a point the picture has, and measures it in a unit it names. Hairlines 2 to 3 px on the cover; labels with capitals 20 px or more (at 14 px "most labels vanish at phone size") |
+| On a sheet | each mark starts from a line or a point the picture has, and measures it in a unit it names. Hairlines 2 to 3 px; labels with capitals 20 px or more (at 14 px "most labels vanish at phone size") |
 | Faces | `plex-mono` or the kit's JetBrains Mono for labels, `michroma` for one line of panel lettering, a condensed grotesk numeral |
 | Colours | the sheet's light ink; one hot colour for the one reading that matters |
 

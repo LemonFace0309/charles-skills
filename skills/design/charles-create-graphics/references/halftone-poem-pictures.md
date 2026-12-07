@@ -25,8 +25,8 @@ folder).
   grass yellow-greens and olives (hue 98 to 115, chroma at most 0.125, L 0.42 to 0.61; teal water is not a green),
   its lower half averaging L 0.47 to 0.71 with at most a fifth darker than L 0.3. Why: flat noon light and acid lawn
   green were named as copies' tells; the sun is the mood. `read` measures all three.
-- **Portrait 3:4,** the ORIGINAL at 1536 x 2048, the re-make at the editor's 2K. `fit` refuses a crop that would run
-  past the photograph.
+- **In the sheet's shape,** the ORIGINAL at the image model's size nearest it, the re-make at the editor's 2K. `fit`
+  refuses a crop that would run past the photograph.
 
 ## Where they come from
 
@@ -41,23 +41,23 @@ Each asks for the plain scene in plain words, never this look's name, a poster o
 The dots, the dissolve and the print grain are made by `layers`. The re-make is the one place this look asks a model
 for light and film: the warm sun is the scene's own light, and the critics' tells were about the light, not a grade.
 
-- **The ORIGINAL** (an image model, 1536 x 2048): "A colour photograph in natural daylight; one <subject> rising from
-  the bottom edge of the frame, its top about a third of the way down; a plain <background> filling the frame above
-  it; one strong <red or green> filling a large part of the frame (<a wall, water, a field, a coat>), the <subject>
-  in another colour; frontal, close in, normal-to-long lens, the background soft; no text, no frame."
+- **The ORIGINAL** (an image model, in the sheet's shape): "A colour photograph in natural daylight; one <subject>
+  rising from the bottom edge of the frame, its top about a third of the way down; a plain <background> filling the
+  frame above it; one strong <red or green> filling a large part of the frame (<a wall, water, a field, a coat>), the
+  <subject> in another colour; frontal, close in, normal-to-long lens, the background soft; no text, no frame."
 - **The re-make** (an image editor, given only the ORIGINAL; about $0.15): "Make this photograph again as a second
   frame of the same moment: the same <subject>, <one change: turned, lifted, rearranged>, the camera a step closer
   so it fills more of the frame, its top still about a third of the way down and the <background> still plain above
   it. Warmer, sunnier light: low golden sun from the <side>, warm shadows, creamy highlights, the leaves and grass a
-  warm yellow-green, every other colour as it was. A colour film photograph with fine film grain. Portrait 3:4. No
-  text." When the word's ink is to come from a meadow or leaves, ask for them "still green" instead.
+  warm yellow-green, every other colour as it was. A colour film photograph with fine film grain. <The sheet's
+  shape>. No text." When the word's ink is to come from a meadow or leaves, ask for them "still green" instead.
   `python3 -I <style>/halftone-poem.py again <original.png> --prompt "<this>"` writes the request beside it (for Nano
-  Banana Pro's edit model, at 2K and 3:4); send it with this session's image model. A second try needs a new name
-  (`--name sheet2`): a request whose picture exists is skipped.
+  Banana Pro's edit model, at 2K in the template's shape); send it with this session's image model. A second try
+  needs a new name (`--name sheet2`): a request whose picture exists is skipped.
 - Never shade, dusk or dark water, in either.
 
-An example of wording that worked: the ORIGINAL of a finished sheet, white cosmos before a red wall (GPT Image 2.6 at
-1536 x 2048, quality high). Read it for how the slots fill, not as a template to copy word for word:
+An example of wording that worked: the ORIGINAL of a finished sheet, white cosmos before a red wall (GPT Image 2.6,
+quality high). Read it for how the slots fill, not as a template to copy word for word:
 
 > A colour photograph in natural daylight. White cosmos flowers on thin green stems rise from the bottom edge of the
 > frame: a loose handful of seven or eight blooms, white petals with small yellow centres, the tallest two or three in

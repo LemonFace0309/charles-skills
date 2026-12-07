@@ -3,7 +3,7 @@
 The visible grid look: a sheet that shows the grid it was laid out on. A few big square cells drawn in lines
 that run off the trim, or a fine module grid the letters are built from, and every word and picture placed by those
 lines and cut by them: a working drawing you could check with a ruler, calm, architectural, a little severe. One ink
-on white or pale grey paper, a greyed photograph at most. A poster. Read it whole before making one.
+on white or pale grey paper, a greyed photograph at most. Read it whole before making one.
 
 **Contents:** Goal · 1. Whose facts, the parts and the layout · 2. The stock and the grid · 3. The picture · 4. The
 giant type · 5. Blocks and built letters · 6. Small type · 7. Words · 8. Render, read the grid check, measure · A set
@@ -77,7 +77,8 @@ template.
 
 ### 2. The stock and the grid
 
-The sheet is 1080 x 1527, the set's A-series proportion (0.707). Render it with `--scale 1`.
+Sizes in px are CSS px on the template's canvas: on another sheet, scale them by the ratio of the widths. Render it
+with `--scale 1`.
 
 - **One stock:** white, `class="white"` and `ground="#f3f3f1"` (oklch 0.964 0.003 106), or pale grey, `class="light"`
   and `ground="#e3e3e1"`. Neutral, chroma under 0.006, never cream (11 of 12). The picture decides: a photograph goes

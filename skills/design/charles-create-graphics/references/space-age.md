@@ -65,8 +65,8 @@ pull three candidates at full size, keep one. Choose by this test, in order:
    rendering or visualization.
 2. **Somewhere for type.** Black sky, deep shadow or plain floor covers a quarter of the frame or more, or the
    subject is one simple shape that can be boxed.
-3. **Sharp where you will crop.** The part you keep is at least as many pixels wide as the piece renders (a
-   1080 px cover renders at 2,160), or within the 1.15x that `plates.py crop` will enlarge.
+3. **Sharp where you will crop.** The part you keep is at least as many pixels wide as the piece renders (twice its
+   CSS width), or within the 1.15x that `plates.py crop` will enlarge.
 4. **A record with three printable facts.** A frame captioned only "Echo satellite" needs the catalogue to speak
    for it; a frame with no facts anywhere is out.
 
@@ -85,11 +85,10 @@ What does the photograph give you?
 └── none of these → another photograph. Never cut a subject out and float it on a flat colour.
 ```
 
-- A poster takes DARK SHEET or PAPER + BOX, on poster.md's COVER: 1080 x 1440 CSS px (3:4, renders at 2160 x 2880).
-  `new.mjs --format dark-poster` starts at 642 x 856, the sheet for a build shown in steps (step 9): for a cover set
-  `<print-canvas w="1080" h="1440">` and multiply every size in the template by 1.68 (step 6 has them). Build the
-  tall sheet (1214 x 2048) only when the request asks for it and the photograph is tall: a square 70 mm frame
-  cannot fill it with the subject at 80% of its width.
+- A poster takes DARK SHEET or PAPER + BOX. `new.mjs --format dark-poster` starts on the canvas of a build shown in
+  steps (step 9): for any other sheet set `w` and `h` on `<print-canvas>` to it and multiply every size in the
+  template by its CSS width over the template's (step 6 has them). A sheet much taller than it is wide takes a tall
+  photograph: a square 70 mm frame cannot fill one with the subject at 80% of its width.
 - PAPER + BOX on a poster: put the stamp template's parts on a `<print-paper class="sheet">` the size of the canvas
   and scale them by the sheet's width over 680 (small type by step 6's table). The box becomes a band: it bleeds
   off both sides of the sheet and takes 55 to 75% of its height, and the wordmark stands on its top edge, 8% of
@@ -250,16 +249,15 @@ What is the wordmark?
 Why: one cut for every subject gave two posters "the exact grid ... full-width speckled grotesque", and a judge
 called the second templated. Numerals on a stamp take `.grot-x`.
 
-| Element | DARK SHEET poster, 642 px wide | Stamp, 680 px wide |
+| Element | DARK SHEET poster, on its template's canvas | Stamp, on its template's |
 | --- | --- | --- |
 | Wordmark | Its cut from the tree above; a fitted line is a `<span class="line">` with `data-fit="574"` (the width less two 34 px margins) | 66 to 72 px, one word, `.ink-solid` |
 | The number | In the facts block, with its unit | the value, 90 to 100 px in the face and finish `new.mjs --press` gives it, line-height 0.74: 6 to 6.5 times the small type, stamp.md's ceiling |
 | Small type | 17 px in the press's form: a cap height of 1.8% of the width. Nothing under 14 px (1.5%): Archivo's and Plex Mono's capitals are shorter than they look, and the audit stops a poster at 1.2% | 15 px in sentence case, 14 px in capitals: smaller fell to 5 or 6 px on a phone in four rounds |
 | Margins | 34 px | 38 px of bare paper inside the teeth |
 
-For another sheet multiply the poster column by its CSS width over 642. The 1080 x 1440 cover: 1.68, so margins of 56 px,
-`data-fit="968"` and small type of 24 to 28 px; a headline starts 90 px or more from the top when the poster
-will be shown under a platform's header.
+For another sheet multiply the poster column by its CSS width over the template's. A headline starts 8% of the
+width or more from the top when the poster will be shown under a platform's header.
 
 The wordmark hangs on a line the photograph draws, never on an empty band. Find the line first on the grid: a horizon
 or a limb, a rocket's, tower's or hull's long edge, a cord or a contrail, the edge of the box on paper. Then:

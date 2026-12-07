@@ -76,7 +76,7 @@ you deliver. Never average, never round a quoted number, never convert a unit th
 has its input's size, so the plates register when each fills the same box.
 
 ```bash
-python3 <style>/plates.py crop pic/nasa-S65-34635.jpg --out pic/base.jpg --size 1284x1712 --zoom 1.46 --focus 0.52,0.52 --at 0.55,0.50
+python3 <style>/plates.py crop pic/nasa-S65-34635.jpg --out pic/base.jpg --size <the box at 2x> --zoom 1.46 --focus 0.52,0.52 --at 0.55,0.50
 python3 <style>/plates.py probe pic/base.jpg 0.33,0.66 0.78,0.74                # hue, saturation, value on the thing
 python3 <style>/plates.py key pic/base.jpg --hue 15,55 --box 0.2,0.565,0.8,0.435 --out pic/second.png --black pic/black.jpg
 python3 <style>/plates.py matte pic/base.jpg --out pic/matte.png --until 0.60,0.72
@@ -85,13 +85,13 @@ python3 <style>/plates.py clear pic/black.jpg pic/second.png                    
 
 | Command | Use | Numbers that worked |
 | --- | --- | --- |
-| `crop` | The crop the piece shows. `--size` is twice the box's CSS size (the 1080 x 1440 cover: 2160x2880; a 642 x 856 step sheet: 1284x1712). `--focus` is a point of the photograph (read it off `print.mjs grid`), `--at` where it lands in the crop, `--zoom` how far in | It refuses a crop that enlarges the photograph past 1.15x: fetch a bigger file or zoom out |
+| `crop` | The crop the piece shows. `--size` is twice the box's CSS size (for a full-bleed photograph, twice the sheet's). `--focus` is a point of the photograph (read it off `print.mjs grid`), `--at` where it lands in the crop, `--zoom` how far in | It refuses a crop that enlarges the photograph past 1.15x: fetch a bigger file or zoom out |
 | `probe` | Reads the colour of the thing the second ink will print | Take three points on it and two on what surrounds it |
 | `grey` | The black plate when nothing is keyed: the whole photograph in greys, in `key`'s mix (`--out pic/black.jpg`), so `clear` has a plate to read | `--mix` as below |
 | `key` | The second-ink plate (`--out`: the thing alone, in its own tones on black) and the black plate (`--black`: the photograph in greys, giving up exactly what the second plate takes). `--grey` also writes the whole photograph in greys, for a tutorial's start | Gold tape: `--hue 15,55 --sat 0.27 --val 0.16`. A blue Earth: its clouds are white, so a hue key takes only the oceans and leaves ragged slabs; key everything lit inside a box round the globe (`--hue 0,360 --sat=-0.1 --val 0.12 --lift 1.0 --box ...`). Anything else: `probe` it first. `--box` keeps the key away from other things of that colour (Ed White's visor is gold-plated too); it is a rectangle, so a part of something else that dips into it (a boot over the Earth's limb) is painted out of the second plate afterwards with `print.mjs erase`; `--reach 4` (px) is how far a white highlight beside the thing still prints in its ink. `--paper` writes both plates for dark ink on bone paper (PAPER + BOX): print them without `invert` |
 | `--mix r,g,b` | The grey mix of the black plate | `0.30,0.59,0.11` (neutral). A blue-weighted mix prints a blue Earth as a wide field of light grey static that outshouts the subject; a red-weighted one (`0.5,0.4,0.1`) darkens it to black and loses the horizon |
 | `matte` | A flat shape of everything a black sky does not reach, cut a pixel inside the subject, to lay over a headline so it sits behind the subject | `--until y_left,y_right` stops it at the horizon; `--dark 0.085` is a black sky, raise it to 0.12 for a dim one |
-| `clear` | The dark a DARK SHEET's type can sit in: the largest clear rectangle from each corner of the margin and the pockets along each side, in sheet px | `--size 642x856 --margin 34` (the cover: `--size 1080x1440 --margin 56`); `--gap 8` keeps type that far from anything lit |
+| `clear` | The dark a DARK SHEET's type can sit in: the largest clear rectangle from each corner of the margin and the pockets along each side, in sheet px | `--size` the sheet's CSS size and `--margin` its margin (space-age.md, step 6); `--gap 8` keeps type that far from anything lit |
 
 Open every plate before you place it. Three things go wrong: the key catches a patch of something else (tighten
 `--box` or the hue range), the key breaks the thing into pieces (lower `--sat` and `--val`), the matte eats a dark

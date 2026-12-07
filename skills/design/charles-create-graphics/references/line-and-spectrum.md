@@ -3,7 +3,7 @@
 The line and spectrum look: light drawn with a ruling pen at night. One constructed object or scene glows on
 near-black, built of ruled hairlines of one weight and flat hard-edged inks, with the spectrum laid down in printed
 steps round the printer's wheel and the event's facts in small Japanese gothic and Latin capitals. No photograph and
-no generated picture: every part is drawn. A poster. Read it whole before making one.
+no generated picture: every part is drawn. Read it whole before making one.
 
 **Contents:** Goal · 1. The facts and the one idea · 2. The build · 3. The ground · 4. The construction ·
 5. The spectrum · 6. The light · 7. The type · 8. Words · 9. Render, check, measure · A set · Never · Deliver
@@ -75,8 +75,8 @@ What shape is the idea?
                                                  between them; the type in a vertical column or inside a panel
 ```
 
-The sheet is 1080 x 1534 (the set's B-sheet aspect, 0.704). A scene (a horizon, moon or mountains) or pure
-abstraction, 7 of 14 each, decided by the idea.
+A scene (a horizon, moon or mountains) or pure abstraction, 7 of 14 each, decided by the idea. Sizes in px on this
+page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the widths.
 
 ### 3. The ground
 
@@ -167,11 +167,11 @@ Light is graded colour at a hard edge, and it belongs to the shapes, not to a la
 
 Type is small, and the picture fills the sheet:
 
-- **Sizes, as a share of the 1080 width:** the largest characters 0.027 to 0.075 (29 to 81 px, median 49); the
-  dates and venue 22 to 37 px; the smallest lines 7 to 12 px; largest to smallest 3.4:1 to 10:1 (14 of 14). A band
-  of type takes at most a tenth of the height. Why: a headline, or type bands that squeeze the picture, turn it
-  into an advertisement. These sizes sit under words-sets-checks.md's "Small type" floors on purpose: this page
-  wins, as that page says.
+- **Sizes, as a share of the sheet's width (px on the template's canvas):** the largest characters 0.027 to 0.075 (29 to
+  81 px, median 49); the dates and venue 22 to 37 px; the smallest lines 7 to 12 px; largest to smallest 3.4:1 to 10:1
+  (14 of 14). A band of type takes at most a tenth of the height. Why: a headline, or type bands that squeeze the
+  picture, turn it into an advertisement. These sizes sit under words-sets-checks.md's "Small type" floors on purpose:
+  this page wins, as that page says.
 - **Japanese gothic carries the title and the facts** (13 of 14). Latin joins it on 9 of 14, always in capitals:
   condensed for a title or dates, regular for small lines; never lowercase or sentence case. Why: these are
   Japanese event posters; a Latin-only sheet in sentence case reads as a European poster borrowing the colours.

@@ -3,8 +3,8 @@
 The tech spec look: a piece of technology's datasheet, made into a poster. The thing's name is stacked giant in a
 drawn face and its code set giant somewhere else; flat panels of one saturated accent cross each other and the type;
 dozens of tiny capitals hang on the edges of things among two or three kinds of small mark; and depth sits behind
-everything: a pale ghost on white, a photograph of the subject's world faded into grey, or a glow on near-black. A
-poster on a 1080 x 1350 sheet. Read it whole before making one.
+everything: a pale ghost on white, a photograph of the subject's world faded into grey, or a glow on near-black.
+Read it whole before making one.
 
 **Contents:** Goal · 1. The subject, issued as a product · 2. The ground, the accent and the voice · 3. The picture
 and its depth · 4. The two giant blocks · 5. Zones, panels and the margin · 6. The fine print · 7. The marks ·
@@ -44,8 +44,11 @@ is one word.
 ```bash
 node <kit>/print.mjs new <dir> --format poster
 cp -R <style>/tech-spec.css <style>/tech-spec.js <style>/fonts <dir>/
-cp <style>/template/poster.html <dir>/piece.html     # the sheet: 1080 x 1350 (4:5), a 24 px margin
+cp <style>/template/poster.html <dir>/piece.html     # its canvas has a 24 px margin
 ```
+
+Sizes in px on this page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the
+widths.
 
 Answer "Whose facts" in words-sets-checks.md first. Then write in `<dir>/notes.md`, each line with where it came
 from: the thing's maker, its name, its class and role, a code of letters and digits (a real subject's own

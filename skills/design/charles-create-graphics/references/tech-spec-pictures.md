@@ -30,8 +30,8 @@ What is there to show?
   upright frame or a band. Why: critics called a crisp render in a plain frame "a product shot pasted on".
 - **The subject's own photograph keeps its full range,** near-black to near-white. Only its world is faded. Why: a
   photograph of the subject squeezed into pale greys read as washed out.
-- **1.6 times the pixels it is shown at** on the 1080 sheet (the render is 2x). A generated render 1920 px wide shows
-  at most 1200 px wide; smaller is soft under the grain.
+- **1.6 times the CSS px it is shown at** on the sheet (the render is 2x). A generated render 1920 px wide shows
+  at most 1200 CSS px wide; smaller is soft under the grain.
 
 ## Where it comes from
 
@@ -98,9 +98,8 @@ The render's brief: "a close three-quarter studio photograph of <the object> on 
 upper left, deep blacks, crisp specular highlights, shallow depth of field". Ask for it plain: the grain, the glow and
 the cut are made in code.
 
-An example of wording that worked, for a finished sheet's made-up headset (GPT Image 2.6 at 1920 x 1280, quality
-high). Read it for how the object fills the brief, its visible parts named in brackets, not as a template to copy word
-for word:
+An example of wording that worked, for a finished sheet's made-up headset (GPT Image 2.6, quality high). Read it
+for how the object fills the brief, its visible parts named in brackets, not as a template to copy word for word:
 
 > A close three-quarter studio photograph of a virtual-reality headset seen from its lens side (two large round glass
 > lenses set in a slim matte-black visor, a soft fabric face cushion, a woven head strap; no logo, no lettering) on

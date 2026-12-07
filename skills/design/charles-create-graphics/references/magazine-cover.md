@@ -1,8 +1,8 @@
 # Magazine cover
 
 The magazine cover look: one person in black and white, caught and not posed, one hot colour doing one job, a
-masthead as heavy and narrow as type gets set behind the head, and a magazine's own furniture. A poster. Read it
-whole before making one.
+masthead as heavy and narrow as type gets set behind the head, and a magazine's own furniture. Read it whole before
+making one.
 
 **Contents:** Goal · 1. The issue and its one story · 2. The portrait · 3. The colour and its one job · 4. Compose
 from the portrait · 5. Words · 6. Alternate covers · 7. Render and check · Never · Deliver
@@ -30,7 +30,9 @@ portrait is in [magazine-cover-pictures.md](magazine-cover-pictures.md). Whose f
 may be, how a set differs and how a render is checked are in [words-sets-checks.md](words-sets-checks.md); this
 page adds only what is a cover's own.
 
-The sheet is 1080 x 1440 (3:4) with one margin of 54 px.
+The sheet has one margin on all four sides, 0.05 of its width. Sizes and positions on this page are CSS px on the
+template's canvas, where that margin is 54 px: on another sheet, scale them by the ratio of the widths, and keep what
+stands on the bottom margin on it.
 
 ## Steps
 
@@ -176,18 +178,19 @@ italic, 120 px), black on a pale backdrop, `.wh` on the colour or on dark cloth.
 box: start a J, T or V 6 px left of the margin so its stem sits on it.
 
 **c. One cover line** under the name, on the name's own edge: `.line`, bold capitals at 38 px, two lines at most.
-Its last baseline is at y 1386: `top:1312px` for two lines, `top:1353px` for one, and the name's `top` is 124 px
-above the line's. On the right side both take `.r` and `right:54px`. Why 38: lines set at 22 px came out 7 px tall
-on a phone, and nobody could read them.
+Its last baseline is on the bottom margin (on the template's canvas, `top:1312px` for two lines and `top:1353px` for
+one), and the name's `top` is 124 px above the line's. On the right side both take `.r` and `right:54px`. Why 38: lines
+set at 22 px came out 7 px tall on a phone, and nobody could read them.
 
 **d. The barcode** in `.barbox` (196 x 96, white) on the opposite foot corner, its foot on the bottom margin:
 `<print-barcode kind="ean13" value="..." addon="07" h="58" bar="1.25">`. The name block's last baseline sits on the
-box's foot (y 1386). Why: a critic measures the foot first, and two feet that miss by a few px read as an error.
+box's foot, on the bottom margin. Why: a critic measures the foot first, and two feet that miss by a few px read as an
+error.
 
 **e. The issue line** goes where the photograph leaves plain ground near the top: `.issue` (34 px capitals), its
 `top` 32 px under the title's foot (the y `read` printed), with `.fine` (18 px mono) 42 px under that, on bare
-backdrop beside the head; or one `.fine` line along the foot at `top:1366px`. Never on the flash's shadow, and
-never where black type would lie half on shadow and half on paper.
+backdrop beside the head; or one `.fine` line along the foot, its `top` 74 px above the sheet's foot. Never on the
+flash's shadow, and never where black type would lie half on shadow and half on paper.
 
 **f. What each block lies on.** Black on the backdrop, white on hair and cloth; a `.wash` under white fine print on
 shiny cloth. No block lies half on cloth and half on backdrop, touches hair, or crosses the face. Why: type on a

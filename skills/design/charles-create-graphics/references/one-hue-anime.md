@@ -3,7 +3,7 @@
 The duotone anime look: a fan's print of a series they love. One drawn face and its name fight for the sheet, all
 in one hue's ink with a charcoal on one stock: an anime still or a manga panel of an original character, pushed
 through a hard cut into the sheet's inks and cropped hard, its silhouette breaking into the series' name, set in
-capitals as big as the sheet allows. A poster. Read it whole before making one.
+capitals as big as the sheet allows. Read it whole before making one.
 
 **Contents:** Goal · 1. The series, its name and its hue · 2. The ground and the grain · 3. The picture · 4. The
 title · 5. The layout · 6. Small type · 7. Render, press, check · A set · Never · Deliver
@@ -43,8 +43,8 @@ cp -R <style>/one-hue-anime.css <style>/one-hue-anime.js <style>/fonts <dir>/
 cp <style>/template/poster.html <dir>/piece.html
 ```
 
-The sheet is 1080 x 1527 (A4's shape, 0.707: the set's median), rendered at 2x (2160 x 3054). Answer "Whose
-facts" in words-sets-checks.md first. This look's answer:
+Sizes in px are CSS px on the template's canvas: on another sheet, scale them by the ratio of the widths. The sheet
+renders at 2x. Answer "Whose facts" in words-sets-checks.md first. This look's answer:
 
 ```
 Whose series is it?
@@ -89,8 +89,8 @@ One ground a sheet, from three. Decide it with the layout (step 5) and with the 
 | Grey stock (4 of 18) | `--paper` | flat stock | `--hue` or `--char` | the hue's ink on the stock |
 
 ```bash
-python3 -I <style>/tone.py grit --size 2160x3054 --out <dir>/pic/ground.png --color "<the hue's or --char's hex>" --sigma 4
-python3 -I <style>/tone.py grit --size 2160x3054 --out <dir>/pic/ground.png --color "<--paper's hex>" --sigma 1 --specks 0.0003 --blotch 0.01
+python3 -I <style>/tone.py grit --size <the sheet at 2x, WxH> --out <dir>/pic/ground.png --color "<the hue's or --char's hex>" --sigma 4
+python3 -I <style>/tone.py grit --size <the sheet at 2x, WxH> --out <dir>/pic/ground.png --color "<--paper's hex>" --sigma 1 --specks 0.0003 --blotch 0.01
 ```
 
 - Keep `ground-texture="flat"` on `<print-canvas>`: the grit image is the ground's texture, and the press (step 7)
@@ -141,10 +141,10 @@ sheet allows.
   without `data-size` fits every line to the measure at its own size, so a short word comes out taller. The largest
   cap height is 8 to 50 times the smallest.
 - **The margin, M:** 16-54 px (1.5-5% of the width), a different one on each piece of a set. The stack sits at
-  `data-x` and `data-y` M with `data-w` 1080 - 2M (a turned title's run is 1527 - 2M), and `--m` on
-  `<print-canvas>` (`style="--m:30px"`) puts the small type, a panel and a turned title on the same M; a line that
-  rule 3 cuts with a sheet edge (step 5) runs off that edge instead. Why: the set's margins run 0-7% of the width
-  (median 2.4%) and change from piece to piece; three copies that all sat 22 px in, title and small type alike,
+  `data-x` and `data-y` M with `data-w` the sheet's width less 2M (a turned title's run is its height less 2M), and
+  `--m` on `<print-canvas>` (`style="--m:30px"`) puts the small type, a panel and a turned title on the same M; a
+  line that rule 3 cuts with a sheet edge (step 5) runs off that edge instead. Why: the set's margins run 0-7% of the
+  width (median 2.4%) and change from piece to piece; three copies that all sat 22 px in, title and small type alike,
   read as one template.
 - **Spacing:** `data-track` 0; stacked lines 0.9-1.7% of the height apart (`data-gap` 14 to 18).
 - **Japanese,** when the name has a natural Japanese form: 7 of 18 add the name in katakana or kanji as a second

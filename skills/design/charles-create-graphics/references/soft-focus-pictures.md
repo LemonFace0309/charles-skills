@@ -75,7 +75,7 @@ is on the side the idea needs (soft-focus.md, step 1: the lines' centre takes th
 
 `--box x,y,w,h` is the part of the photograph the sheet uses, as fractions of the photograph;
 `node <kit>/print.mjs grid pic/<name>.jpg` prints a labelled grid to read them off. The tool then takes the sheet's
-3:4 shape from the middle of the box.
+shape (its `--size`) from the middle of the box.
 
 - **Tight on the flower:** each petal, cloud or band of field a tenth of the sheet or more. A box 40 to 45% of a
   landscape photograph's width is usual.

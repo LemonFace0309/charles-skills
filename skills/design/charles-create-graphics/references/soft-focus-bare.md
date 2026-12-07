@@ -2,8 +2,8 @@
 
 The bare way of the soft focus look: one real daylight photograph of nature, swept by a slow shutter or thrown out
 of focus to its edges, with film grain on it and one small white thing dead centre: a mark, a line, or the mark and
-its line. Nothing else lies over the photograph. A poster. [soft-focus.md](soft-focus.md) sends you here when the
-sheet carries no headline and no facts to act on; read this page whole before making one.
+its line. Nothing else lies over the photograph. [soft-focus.md](soft-focus.md) sends you here when the sheet
+carries no headline and no facts to act on; read this page whole before making one.
 
 **Contents:** Goal · 1. The thing, the words and the idea · 2. The photograph · 3. The blur and the ground · 4. The
 one thing dead centre · 5. The mark · 6. Type and words · 7. Render, check, measure · A set · Never · Deliver
@@ -42,8 +42,11 @@ tones and the grain, and the sheet of blurred candidates), `bare.css` (the type,
 ```bash
 node <kit>/print.mjs new <dir> --format poster
 cp <style>/bare.css <style>/bare.js <dir>/
-cp <style>/template/bare.html <dir>/piece.html          # the sheet is 1080 x 1350 (4:5)
+cp <style>/template/bare.html <dir>/piece.html
 ```
+
+Sizes in px on this page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the
+widths, and give `bare.py` the sheet at 2x as `--size`.
 
 Answer "Whose facts" in words-sets-checks.md first. Then write in `<dir>/notes.md`: the thing's own name, and two to
 five words that name what the eye will see (its colour, the blur, the moment), say what the thing is, or say its
@@ -177,13 +180,13 @@ words-sets-checks.md, "Words", holds for every line. This way's own:
 ### 7. Render, check, measure
 
 ```bash
-node <kit>/print.mjs render <dir>          # out/piece.png (2160 x 2700) and out/piece-phone.png
+node <kit>/print.mjs render <dir>          # out/piece.png (at 2x) and out/piece-phone.png
 ```
 
 1. At 330 px wide, name what the photograph is of. Cover the words: is it a photograph or a gradient?
 2. At phone size, read every word. A line you can't read sits on ground paler than L 0.70: choose another crop.
-3. Measure at 1080: the line's cap height 14 to 18 px; the centred thing's middle at 675 ± 7 px (A's group: 678);
-   the words' and the mark's ink at most 4% of the sheet; the ground's L p5 to p95 (step 3).
+3. Measure at 1080: the line's cap height 14 to 18 px; the centred thing's middle at 0.50 of the height, ± 0.005
+   (A's group: 0.502); the words' and the mark's ink at most 4% of the sheet; the ground's L p5 to p95 (step 3).
 4. At full size, crop the type: clean white edges, no grain on it, no shadow. A sweep, cropped at 4x across the
    streaks: some edges still sharp. Soft both ways means the photograph had no fine detail across the streaks:
    take one with sunlit leaves or thin branches, or shorten the sweep.

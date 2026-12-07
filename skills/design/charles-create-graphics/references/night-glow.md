@@ -1,8 +1,8 @@
 # Ethereal
 
 The ethereal look: a dark photograph built from several and graded to one hue, in which one subject gives off the
-only light and falls on what is nearest it, with a few words beside it small enough to whisper. A poster. Read it
-whole before making one.
+only light and falls on what is nearest it, with a few words beside it small enough to whisper. Read it whole
+before making one.
 
 **Contents:** Goal · 1. The line · 2. The ground · 3. The second scene · 4. The light, then texture · 5. The
 subject · 6. Type · 7. Render, check, measure · A set · Never · Deliver
@@ -35,8 +35,9 @@ first lines list every command), `night-glow.css` (the type voices, the ghost wo
 script and the marker the kit lacks, with their licences) and `template/poster.html`, a box of commented parts with
 no positions. The pictures are generated: [night-glow-pictures.md](night-glow-pictures.md) has their briefs and
 repairs, on top of [generated-pictures.md](generated-pictures.md). What every poster in the newer looks shares is in
-[words-sets-checks.md](words-sets-checks.md); this page points at it where it applies. Fractions in glow.py are of
-the 2x sheet, 2160 x 2880 px.
+[words-sets-checks.md](words-sets-checks.md); this page points at it where it applies. Sizes in px are CSS px on the
+template's canvas (on another sheet, scale them by the ratio of the widths), and fractions in glow.py are of the 2x
+sheet.
 
 ## Steps
 
@@ -66,8 +67,8 @@ write in `<dir>/notes.md`:
 
 ### 2. The ground
 
-Generate a night photograph with no light source in it (night-glow-pictures.md, "The ground"). A picture under
-2160 px wide goes soft on the 2x sheet: upscale it first. Then fit and grade it:
+Generate a night photograph with no light source in it (night-glow-pictures.md, "The ground"). A picture narrower
+than the 2x sheet goes soft on it: upscale it first. Then fit and grade it:
 
 ```bash
 python3 -I <style>/glow.py fit pic/ground-raw.png --out pic/ground-fit.png
