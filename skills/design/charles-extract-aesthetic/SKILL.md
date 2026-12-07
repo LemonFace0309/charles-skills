@@ -95,7 +95,8 @@ What did they give?
    every piece shares and the 3 that change most, before measuring anything. Why: thumbnails show what repeats, and
    a first impression written down early gets tested later instead of quietly confirmed.
 2. **The set's numbers.** `E set refs --json work/set.json`. Read across the rows: a column with a narrow
-   range is a candidate rule (every piece 3:4, near-black in all of them, 45 to 60% flat ground).
+   range is a candidate rule (near-black in all of them, 45 to 60% flat ground). A shared aspect is not: it is the
+   test sheet's shape (step 6).
 3. **Every piece**, at full size, then every surface that carries texture or small type at 3x to 8x (`grid` to find
    the boxes, then `zoom` and `probe`). Record it in `essence.json` → `pieces`, axis by axis
    ([references/looking.md](references/looking.md) has the axes and how to measure each).
@@ -177,6 +178,10 @@ picture.
 - `STYLE.md` is everything a maker reads. Its sections, and good and bad lines, are in
   [references/write-up.md](references/write-up.md). It stays under 150 lines. Why: a maker given a long guide
   averages it.
+- `STYLE.md` describes the look, never a format: every size and position is a share of the sheet, with no fixed
+  sheet, aspect, orientation or medium, so the look carries to any poster, screen or medium. The rounds still make
+  pieces at the set's own shape, and STYLE.md names that as the test sheet's shape. Why: a blind critic sorts pieces
+  by shape, so ours must match the originals' (blind-rounds.md, "The blind set").
 - Before round 1, STYLE.md answers every tell in blind-rounds.md's "Tells to answer before round 1" that the set
   contradicts, with the set's own numbers. Why: critics found those tells in the first rounds of every run, and each
   one found in a round costs that round.
