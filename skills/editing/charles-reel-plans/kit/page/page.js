@@ -332,12 +332,12 @@
       if (v.type === "video") {
         // The clip runs on the reel's clock from its line's start (syncClip), so it waits for play, pauses, seeks and
         // loops with the reel. "loop": false holds its last frame instead, for a clip timed to its line's words.
-        if (same) Object.assign(clip, { start: b.start, from: v.from || 0 });
+        if (same) Object.assign(clip, { start: b.start, from: v.from || 0, wait: v.wait || null });
         else {
           const vid = clipEls.get(v.src);
           vid.loop = v.loop !== false;
           visual.append(vid);
-          clip = { vid, src: v.src, start: b.start, from: v.from || 0 };
+          clip = { vid, src: v.src, start: b.start, from: v.from || 0, wait: v.wait || null };
           syncClip(true);
         }
       } else {
@@ -384,13 +384,18 @@
   });
   function syncClip(force = false) {
     if (!clip) return;
-    const { vid, start, from } = clip;
+    const { vid, start, from, wait } = clip;
     const d = vid.duration;
-    let want = Math.max(0, Math.min(t, LAST) - start + from);
+    // A clip with "wait" ([at, s], from the build) stops on its frame at `at` for s seconds, so the change it starts
+    // there lands on the word that names it, then plays on
+    let u = Math.min(t, LAST) - start + from;
+    const waiting = !!wait && u >= wait[0] && u < wait[0] + wait[1];
+    if (wait && u > wait[0]) u = Math.max(wait[0], u - wait[1]);
+    let want = Math.max(0, u);
     if (Number.isFinite(d) && d > 0) want = vid.loop ? want % d : Math.min(want, Math.max(0, d - 0.04));
     // Still while the music starts or a file loads, through the hold at the reel's end, and on its last frame when it
     // doesn't loop: play() on a clip that has run to its end starts it over from 0 (LAST, above)
-    const held = t >= LAST || (!vid.loop && Number.isFinite(d) && d > 0 && want >= Math.max(0, d - 0.04));
+    const held = t >= LAST || waiting || (!vid.loop && Number.isFinite(d) && d > 0 && want >= Math.max(0, d - 0.04));
     const run = playing && !buffering && waitingSince == null && !held;
     // one stopped on its last frame, or held through the reel's end, goes straight back onto the reel's clock when the
     // reel is before it again (at 2x the hold is shorter than the second between seeks, and its tail played on)

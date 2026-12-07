@@ -91,7 +91,9 @@ const state = (page) => page.evaluate(() => {
   let drift = null;
   const b = V.beats[i], vis = b && b.visual;
   if (el && el.tagName === "VIDEO" && vis && vis.type === "video" && Number.isFinite(el.duration) && el.duration > 0 && !el.paused) {
-    let want = Math.max(0, t - b.start + (vis.from || 0));
+    let u = t - b.start + (vis.from || 0);
+    if (vis.wait && u > vis.wait[0]) u = Math.max(vis.wait[0], u - vis.wait[1]);   // held on its change until its word
+    let want = Math.max(0, u);
     want = el.loop ? want % el.duration : Math.min(want, Math.max(0, el.duration - 0.04));
     const d = Math.abs(el.currentTime - want);
     drift = el.loop ? Math.min(d, el.duration - d) : d;

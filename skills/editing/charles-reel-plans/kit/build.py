@@ -130,6 +130,24 @@ def estimate(say, pace):
     return max(0.8, words / 3.3)
 
 
+BEAT_AFTER = 0.27          # charles-claude-editing: a list item ends on a beat of about 0.27 s, him still on the lens
+
+
+def word_offset(say, change, dur, pace):
+    """Seconds into its line where the word a visual's change names starts ("change": {"word", "occurrence"}), or None
+    when the line doesn't have it. An estimate until the edit aligns his take: the line's syllables spread evenly over
+    its length, less the beat a list item ends on."""
+    toks = [w.lower() for w in re.findall(r"[A-Za-z']+|\d+", say)]
+    want = [w.lower() for w in re.findall(r"[A-Za-z']+|\d+", str(change.get("word", "")))]
+    hits = [k for k in range(len(toks) - len(want) + 1) if want and toks[k:k + len(want)] == want]
+    n = int(change.get("occurrence", 1))
+    if len(hits) < n:
+        return None
+    total = syllables(say)
+    speech = max(0.0, dur - (BEAT_AFTER if pace == "list" else 0.0))
+    return speech * syllables(" ".join(toks[:hits[n - 1]])) / total if total else 0.0
+
+
 WEAK = {"a", "an", "the", "of", "to", "on", "in", "and", "or", "for", "at", "by", "with", "is", "it", "your", "my", "his",
         "her", "their", "our", "that", "this", "but", "so", "as", "from", "if"}
 
@@ -776,6 +794,8 @@ def assets_for(plan, vd, beats, groups, under_chin):
             plate = {"src": v["src"], "type": v["type"], "alpha": bool(v.get("alpha")), "aspect": round(w / hh, 3)}
             if v["type"] == "video" and src.exists():
                 d, at = clip_length(src), (v.get("from") or 0) + 0.7 * b["dur"]      # most of the way into its line
+                if v.get("wait"):           # held until its word: the line's last frame, after the change
+                    at = max(v["wait"][0], (v.get("from") or 0) + b["dur"] - 0.05 - v["wait"][1])
                 if d > 0 and at >= d:
                     at = at % d if v.get("loop", True) is not False else d - 0.05
                 p = poster_for(vd, src, at)
@@ -900,10 +920,30 @@ def build(vd):
                     v["what"] = sources(src.parent).get(src.name, {}).get("what", "")
             else:
                 v = None
+        # A clip whose change names a word ("change": {"word", "at"}): the change, `at` seconds into the clip, lands on
+        # that word's start. A flip holds its frame at `at` until the word ("wait": [at, seconds], which page.js plays);
+        # a loop ("period") starts where its change comes round on the word. Never earlier than the clip gets there.
+        change = None
+        if v and v.get("type") == "video" and isinstance(v.get("change"), dict):
+            ch, start_in = v["change"], float(v.get("from") or 0)
+            off = word_offset(b["say"], ch, dur, pace)
+            if off is None:
+                sys.exit(f"line {i + 1}: its visual's change names \"{ch.get('word')}\", which isn't in \"{b['say']}\" "
+                         f"(occurrence {ch.get('occurrence', 1)})")
+            at = float(ch.get("at", 0))
+            if ch.get("period"):
+                v["from"] = round((at - off) % float(ch["period"]), 3)
+                lands = off
+            else:
+                lands = max(off, at - start_in)
+                if lands - (at - start_in) > 0.001:
+                    v["wait"] = [round(at, 3), round(lands - (at - start_in), 3)]
+            change = {"word": ch.get("word"), "word_at": round(t + off, 3), "change_at": round(t + lands, 3)}
         beats.append({"start": round(t, 3), "dur": dur, "say": b["say"], "label": b.get("label"),
                       "number": b.get("number"), "row": row if b.get("number") is not None and is_list else None,
                       "cards": cards, "caption_explicit": explicit, "caption_y": b.get("caption_y"), "visual": v, "me": b.get("me"),
-                      "group": b.get("group"), "note": b.get("note", ""), "sfx": b.get("sfx", ""), "pace": pace})
+                      "group": b.get("group"), "note": b.get("note", ""), "sfx": b.get("sfx", ""), "pace": pace,
+                      "change": change})
         if b.get("number") is not None and is_list:
             row += 1
         t += dur
@@ -918,7 +958,8 @@ def build(vd):
     # clip that runs across lines, an explainer card that changes on a word (charles-explainers-assets).
     (vd / "build").mkdir(exist_ok=True)
     (vd / "build/times.json").write_text(json.dumps({"source": "cut" if cuts else "estimate", "total": total,
-        "beats": [{"i": i, "start": b["start"], "dur": b["dur"], "say": b["say"]} for i, b in enumerate(beats)]}, indent=1))
+        "beats": [{"i": i, "start": b["start"], "dur": b["dur"], "say": b["say"], **({"change": b["change"]} if b["change"] else {})}
+                  for i, b in enumerate(beats)]}, indent=1))
     lst = list_block(plan, beats) if is_list else None
     hook = hook_block(plan, beats, first_sentence_end(beats), lst["stop_at"] if lst else total)
     groups = groups_for(plan, vd, plan["beats"])
@@ -973,6 +1014,11 @@ def build(vd):
     for n, r in enumerate(player["references"], 1):
         if not r.get("why"):
             print(f"  references: {n} ({r.get('title')}) has no `why`: say what it gave this video")
+    changed = [b["change"] for b in beats if b["change"]]
+    if changed:
+        late = max(c["change_at"] - c["word_at"] for c in changed)
+        print(f"  changes on words: {len(changed)} clips, each starting its change 0-{late:.2f} s after its word's "
+              f"estimated start (build/times.json)")
     if ask:
         said = " / ".join(beats[i]["say"] for i in ask)
         print(f"  two cuts: Instagram's {total:.1f} s, and TikTok, YouTube and Facebook's {no_cta_total:.1f} s without the ask, "
