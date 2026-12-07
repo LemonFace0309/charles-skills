@@ -32,7 +32,7 @@ Rules that hold for all of them:
 ## On which look
 
 A finish goes through a shape the look already has as its own element: live type, or a picture placed on its own.
-Botanical, space age, Japanese Swiss, neo-Swiss and sports micrographics take any one finish the Choosing table
+Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster take any one finish the Choosing table
 allows. For the five looks below, this table says which finish and through what. A "never" stands even when it is
 asked for: say why in one line, and offer the row's own finish or the piece without one.
 

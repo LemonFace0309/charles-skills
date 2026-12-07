@@ -1,4 +1,4 @@
-# Bitmap editorial: the picture
+# Bitmap poster: the picture
 
 One photograph of the theme's most literal sign, printed as its own grainy tones in the tint's dark ink with a light
 screen laid over its darks, as if run through a cheap copier, and big enough to be cut by the trim. Read this at

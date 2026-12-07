@@ -1,6 +1,6 @@
-# One-hue anime
+# Duotone anime
 
-The one-hue anime look: a fan's print of a series they love. One drawn face and its name fight for the sheet, all
+The duotone anime look: a fan's print of a series they love. One drawn face and its name fight for the sheet, all
 in one hue's ink with a charcoal on one stock: an anime still or a manga panel of an original character, pushed
 through a hard cut into the sheet's inks and cropped hard, its silhouette breaking into the series' name, set in
 capitals as big as the sheet allows. A poster. Read it whole before making one.

@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, sports micrographics, hard tech, soft focus, magazine cover, American dynamism, tech spec, one-hue anime, torn portrait and editorial blocks among others, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, motion blur sports poster, hard tech, soft focus, magazine cover, American dynamism, duotone anime, torn paper poster and editorial brutalism among others, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -35,10 +35,10 @@ What object did they ask for?
     its own compose tree and type table at sheet size: [references/botanical-poster.md](references/botanical-poster.md).
   - A fusion is a cover poster too, 1080 x 1440 by default; its steps are in
     [references/fusion.md](references/fusion.md).
-  - A sports micrographics, tech spec or bitmap editorial poster's sheet is 1080 x 1350 (4:5), and its steps are
-    all in its own reference; it does not use poster.md.
-  - The five looks from hard tech to soft focus in step 2's table, halftone poem, night glow, one-hue anime, torn
-    portrait, editorial blocks, line and spectrum, and construction grid each state their own sheet (1080 x 1350,
+  - The motion blur sports poster, tech spec and bitmap poster looks print on 1080 x 1350 (4:5), and each carries
+    all its steps in its own reference; they do not use poster.md.
+  - The five looks from hard tech to soft focus in step 2's table, halftone poem, ethereal, duotone anime, torn
+    paper poster, editorial brutalism, line and spectrum, and visible grid each state their own sheet (1080 x 1350,
     1080 x 1440, 1080 x 1534, or the A-series 1240 x 1754 or 1080 x 1527) and carry all their steps in their own
     reference; they do not use poster.md.
 - **STAMP:** [references/stamp-steps.md](references/stamp-steps.md) makes the object (teeth, sets, grounds), with its
@@ -57,7 +57,7 @@ Match in two passes:
 | "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face; a stamp, a set or a poster | [botanical.md](references/botanical.md) |
 | "space age", NASA | space, the Moon, orbit, rockets, astronauts | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
 | "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts; a poster, a tutorial poster in steps or a stamp pair | [japanese-swiss.md](references/japanese-swiss.md) |
-| "micrographics", motion blur and a giant number, a sports data poster | sport, an athlete, a team, a race, match day | A sharp sports photograph on a slow shutter under the scene's one colour, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue | [sports-micrographics.md](references/sports-micrographics.md) |
+| "motion blur sports poster", "sports micrographics", "micrographics", motion blur and a giant number, a sports data poster | sport, an athlete, a team, a race, match day | A sharp sports photograph on a slow shutter under the scene's one colour, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue | [sports-micrographics.md](references/sports-micrographics.md) |
 | "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
 | "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
 | "magazine cover", a cover, a masthead, "Vogue-style", a fan edit | one person as the star: them, a friend, a band member | A full-bleed black-and-white portrait, one hot colour, a masthead as heavy and narrow as type gets set behind the head, the star's name, cover lines, an issue line and a barcode that scans | [magazine-cover.md](references/magazine-cover.md) |
@@ -65,14 +65,14 @@ Match in two passes:
 | "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain | none: by their words only | One real photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare) | [soft-focus.md](references/soft-focus.md) |
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour; a poster or a label stamp | [neo-swiss.md](references/neo-swiss.md) |
 | "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
-| "night glow", "ethereal", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
+| "ethereal", "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
 | "tech spec", "blueprint aesthetic", "schematic", a tech poster with a codename and its serial | a piece of technology issued as a product with a code: a vehicle, an engine, a chip, an instrument, a program or protocol, made-up or real | The thing's name stacked giant in a drawn stencil or techno face and its code giant elsewhere in a heavy grotesk, flat panels of one saturated accent crossing each other and the type, dozens of tiny capitals hung on the edges of things among small dot clusters and triangles, and depth behind: a pale ghost on white, a photograph of its world faded into grey, or a glow on near-black | [tech-spec.md](references/tech-spec.md) |
-| "bitmap", "1-bit", a dithered or photocopied photo, "a daily poster", a poster-a-day series | a festival, a holiday or a day of the year | One photograph of the theme's most literal sign printed as a grainy photograph in one pale tint's own dark ink, a light screen over its darks, cut by the trim, on cold white paper ruled edge to edge with pale hairlines that run across the picture and through the type, a second picture or layer, one worn headline crossing the picture, a soft light, and small worn notes in the designer's own voice | [bitmap-editorial.md](references/bitmap-editorial.md) |
-| "anime poster", "manga poster", "one-hue anime", a one-colour anime or manga print, a fan poster of an anime or manga series | an anime or manga series, or one of its characters | One drawn face of an original character (a manga panel in ink or an anime still) pushed through a hard cut into one hue and a charcoal and cropped hard, its silhouette breaking into the series' name, set in condensed capitals as big as the sheet allows in a face with its own character (a stencil, squared corners, worn edges), on the hue, charcoal grit or grey stock, one grain through every ink | [one-hue-anime.md](references/one-hue-anime.md) |
-| "torn portrait", torn paper, ripped, a torn or sliced portrait, a face in strips, a split face, a cut-up portrait | one person's face as the subject of a film, a book, a release or a show | One face, large and close, torn through the eyes and put back wrong (a strip of the same photograph laid back larger, torn bands, a split in two prints, a window or tiles), real torn paper at every tear (a grey core on one edge, a contact shadow under it), and the title in one deep ink laid into the damage | [torn-portrait.md](references/torn-portrait.md) |
-| "editorial blocks", "editorial brutalism", a poster tiled into blocks, a photo-grid programme poster, a club or festival poster in black-and-white blocks | an event with a programme of several parts: a club night with a line-up, a film or music festival, a season or series of dates, an exhibition told in several photographs | The sheet tiled edge to edge into hard rectangles: two or more black-and-white photographs of people or things seen close butt blocks of flat black type in one grotesk at the two ends of the scale, on neutral white paper with at most one clean accent ink, and one big move plays across the grid: the name's giant letters changing ink at the photographs' edges, or the name or date run from a photograph over its edge | [editorial-blocks.md](references/editorial-blocks.md) |
+| "bitmap poster", "bitmap editorial", "bitmap", "1-bit", a dithered or photocopied photo, "a daily poster", a poster-a-day series | a festival, a holiday or a day of the year | One photograph of the theme's most literal sign printed as a grainy photograph in one pale tint's own dark ink, a light screen over its darks, cut by the trim, on cold white paper ruled edge to edge with pale hairlines that run across the picture and through the type, a second picture or layer, one worn headline crossing the picture, a soft light, and small worn notes in the designer's own voice | [bitmap-editorial.md](references/bitmap-editorial.md) |
+| "duotone anime", "one-hue anime", "anime poster", "manga poster", a one-colour anime or manga print, a fan poster of an anime or manga series | an anime or manga series, or one of its characters | One drawn face of an original character (a manga panel in ink or an anime still) pushed through a hard cut into one hue and a charcoal and cropped hard, its silhouette breaking into the series' name, set in condensed capitals as big as the sheet allows in a face with its own character (a stencil, squared corners, worn edges), on the hue, charcoal grit or grey stock, one grain through every ink | [one-hue-anime.md](references/one-hue-anime.md) |
+| "torn paper poster", "torn portrait", torn paper, ripped, a torn or sliced portrait, a face in strips, a split face, a cut-up portrait | one person's face as the subject of a film, a book, a release or a show | One face, large and close, torn through the eyes and put back wrong (a strip of the same photograph laid back larger, torn bands, a split in two prints, a window or tiles), real torn paper at every tear (a grey core on one edge, a contact shadow under it), and the title in one deep ink laid into the damage | [torn-portrait.md](references/torn-portrait.md) |
+| "editorial brutalism", "editorial blocks", a poster tiled into blocks, a photo-grid programme poster, a club or festival poster in black-and-white blocks | an event with a programme of several parts: a club night with a line-up, a film or music festival, a season or series of dates, an exhibition told in several photographs | The sheet tiled edge to edge into hard rectangles: two or more black-and-white photographs of people or things seen close butt blocks of flat black type in one grotesk at the two ends of the scale, on neutral white paper with at most one clean accent ink, and one big move plays across the grid: the name's giant letters changing ink at the photographs' edges, or the name or date run from a photograph over its edge | [editorial-blocks.md](references/editorial-blocks.md) |
 | "line and spectrum", "Japanese geometric", geometric lines and colours, hairline fans, wire meshes, wireframe geometry on black, the rainbow in steps, a 1980s Japanese geometric poster | none: by their words only | One constructed object or scene in ruled hairlines of one weight and flat hard-edged inks on near-black or a drawn night sky, the spectrum laid down in printed steps round the printer's wheel through magenta to violet and blue, light graded off hard edges, halos and horizons, and the facts small in Japanese gothic with Latin capitals; no photograph | [line-and-spectrum.md](references/line-and-spectrum.md) |
-| "construction grid", "a visible grid", "show the grid", grid lines on the poster | architecture or design: a building, an exhibition of architecture or design, a lecture series at a school of architecture, design or engineering | The layout's own grid drawn on the sheet in the type's black or a paler grey: a few big square cells running off the trim, or a fine module grid the title is built from, with every word and photograph placed on its lines and cut by them; a light grotesk set solid, a greyed black-and-white photograph at most, one ink on white or pale grey paper | [construction-grid.md](references/construction-grid.md) |
+| "visible grid", "construction grid", "show the grid", grid lines on the poster | architecture or design: a building, an exhibition of architecture or design, a lecture series at a school of architecture, design or engineering | The layout's own grid drawn on the sheet in the type's black or a paler grey: a few big square cells running off the trim, or a fine module grid the title is built from, with every word and photograph placed on its lines and cut by them; a light grotesk set solid, a greyed black-and-white photograph at most, one ink on white or pale grey paper | [construction-grid.md](references/construction-grid.md) |
 
 Eleven pairs sit close. Decide them by what the sheet shows, never by mood:
 
@@ -88,40 +88,40 @@ Eleven pairs sit close. Decide them by what the sheet shows, never by mood:
   in the photograph's own colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone
   poem; a drawn face (a manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking
   into the series' name in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is
-  one-hue anime.
-- **A dark photograph in grain: space age or night glow?** One real archive photograph lit by its own world, with
+  duotone anime.
+- **A dark photograph in grain: space age or ethereal?** One real archive photograph lit by its own world, with
   the record's numbers set as its press set them, is space age; a scene built from several photographs, in which
-  one subject is the only light and falls on what is beside it, with small plain white type, is night glow.
+  one subject is the only light and falls on what is beside it, with small plain white type, is the ethereal look.
 - **A machine with its name and specs: hard tech or tech spec?** Hard tech shows one machine seen through, white
   shells on black with the joints that matter lit in one orange and leaders to mono data; tech spec never shows the
   inside: its name and its code are the two biggest things, the name stacked in a drawn face, over flat accent
   panels, a ghost or a glow and dozens of tiny capitals, on white, grey or black, with the machine as an elevation, a
   faded photograph of its world or a render in a cut window.
-- **One monochrome photograph and small type: neo-Swiss or bitmap editorial?** A photograph printed as grainy tones
+- **One monochrome photograph and small type: neo-Swiss or bitmap poster?** A photograph printed as grainy tones
   of one pale tint's own dark ink, with a light dot screen or scanlines over it, under pale hairlines ruled across
   the whole sheet and through the small type, with a worn headline crossing the picture and small notes scattered
-  through the fields, is bitmap editorial; a photograph kept in clean continuous tone or a grainy gradient, with one
+  through the fields, is a bitmap poster; a photograph kept in clean continuous tone or a grainy gradient, with one
   hot colour, a clean grotesk headline stating the one fact the picture proves and small type from the record on
   calm ground, is neo-Swiss.
-- **One face filling the sheet: magazine cover or torn portrait?** A magazine cover keeps the face whole, one uncut
-  full-bleed black-and-white portrait with a heavy masthead set behind the head, cover lines, an issue line and a
-  barcode; a torn portrait breaks the face through the eyes, puts the pieces back visibly wrong in torn paper with
-  its core and shadow, and lays its one-ink title into the break, with no masthead, issue line or barcode.
-- **Black-and-white photographs and a grotesk: neo-Swiss or editorial blocks?** Neo-Swiss sets one real photograph
-  by its shape, with air round a grotesk headline stating the one fact it proves; editorial blocks leaves no air: the
-  sheet is tiled edge to edge into rectangles, two or more photographs, or one photograph through several blocks,
-  butt blocks of type set at the two ends of the scale, and one move (the name's letters, or a giant date) crosses
-  the blocks' edges.
+- **One face filling the sheet: magazine cover or torn paper poster?** A magazine cover keeps the face whole, one
+  uncut full-bleed black-and-white portrait with a heavy masthead set behind the head, cover lines, an issue line and
+  a barcode; a torn paper poster breaks the face through the eyes, puts the pieces back visibly wrong in torn paper
+  with its core and shadow, and lays its one-ink title into the break, with no masthead, issue line or barcode.
+- **Black-and-white photographs and a grotesk: neo-Swiss or editorial brutalism?** "Brutalist" on its own is
+  neo-Swiss's word. Neo-Swiss sets one real photograph by its shape, with air round a grotesk headline stating the
+  one fact it proves; editorial brutalism leaves no air: the sheet is tiled edge to edge into rectangles, two or more
+  photographs, or one photograph through several blocks, butt blocks of type set at the two ends of the scale, and
+  one move (the name's letters, or a giant date) crosses the blocks' edges.
 - **Stepped spectrum: supergraphics or line and spectrum?** Supergraphics is one device of warm flat stripes at wall
   scale, running off the sheet, with no glow and no gradient, on cream or black card; line and spectrum runs the
   whole printer's wheel, through magenta, violet and blue to teal and green, as one part of a construction of ruled
   hairlines and flat solids on near-black or a drawn sky, with light glowing off hard edges and horizons, and its
   type stays small, in Japanese gothic with Latin capitals.
-- **A grid the type stands on: American dynamism or construction grid?** Both print one. Orange graph-paper lines on
+- **A grid the type stands on: American dynamism or visible grid?** Both print one. Orange graph-paper lines on
   every small cell of a cream sheet, behind everything, with giant condensed capitals, squared mono rows, a bar
   drawing and no photograph, is American dynamism; a few big cells (or a fine module grid with built letters) drawn
   in the type's black or a paler grey on white or pale grey paper, open at the trim, running through a light grotesk
-  set solid and over a greyed black-and-white photograph, with no second colour, is construction grid.
+  set solid and over a greyed black-and-white photograph, with no second colour, is the visible grid look.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -169,29 +169,29 @@ pages in your row, all in `references/`, and no others:
 | Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
 | Space age | space-age.md, poster.md | none yet: offer the poster |
 | Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
-| Sports micrographics | sports-micrographics.md, sports-micrographics-pictures.md | none: offer the poster |
+| Motion blur sports poster | sports-micrographics.md, sports-micrographics-pictures.md | none: offer the poster |
 | Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
 | Any of the five from hard tech to soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, magazine cover, soft focus) | none: offer the poster |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
 | Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
-| Night glow | night-glow.md, which sends you to night-glow-pictures.md at steps 2, 3 and 5, and words-sets-checks.md | none: offer the poster |
+| Ethereal | night-glow.md, which sends you to night-glow-pictures.md at steps 2, 3 and 5, and words-sets-checks.md | none: offer the poster |
 | Tech spec | tech-spec.md, which sends you to tech-spec-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
-| Bitmap editorial | bitmap-editorial.md, which sends you to bitmap-editorial-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
-| One-hue anime | one-hue-anime.md, which sends you to one-hue-anime-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
-| Torn portrait | torn-portrait.md, which sends you to torn-portrait-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
-| Editorial blocks | editorial-blocks.md, which sends you to editorial-blocks-pictures.md at step 4, and words-sets-checks.md | none: offer the poster |
+| Bitmap poster | bitmap-editorial.md, which sends you to bitmap-editorial-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
+| Duotone anime | one-hue-anime.md, which sends you to one-hue-anime-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
+| Torn paper poster | torn-portrait.md, which sends you to torn-portrait-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
+| Editorial brutalism | editorial-blocks.md, which sends you to editorial-blocks-pictures.md at step 4, and words-sets-checks.md | none: offer the poster |
 | Line and spectrum | line-and-spectrum.md and words-sets-checks.md | none: offer the poster |
-| Construction grid | construction-grid.md, which sends you to construction-grid-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
+| Visible grid | construction-grid.md, which sends you to construction-grid-pictures.md at step 3, and words-sets-checks.md | none: offer the poster |
 | Soft focus, the bare way | soft-focus.md's opening tree, then soft-focus-bare.md, which sends you to soft-focus-bare-pictures.md at step 2, and words-sets-checks.md | none: offer the poster |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A hard tech, magazine cover, halftone poem, night glow, tech spec, bitmap editorial, one-hue anime,
-torn portrait or construction grid piece whose picture must be generated adds generated-pictures.md.
+takes the finish. A hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap poster, duotone anime,
+torn paper poster or visible grid piece whose picture must be generated adds generated-pictures.md.
 
 Walk them in one of three orders:
 
-- **One page, first step to last:** a neo-Swiss or sports micrographics poster (sports reads its pictures page at
+- **One page, first step to last:** a neo-Swiss poster or a motion blur sports poster (which reads its pictures page at
   its step 2), and a stamp with no look (stamp-steps.md, with their artwork as the picture). A poster whose row ends
   in words-sets-checks.md is walked the same way, with that page read in three places: "Whose facts" before the
   look's first step, "Words", "Small type" and "A set" when the look's page sets type, and "Render and check" and
@@ -222,12 +222,12 @@ any reference image.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
 - **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Ten looks may use a generated picture, each only as its pictures page allows: sports micrographics'
-  photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, night glow's
-  ground, second scene and subject, tech spec's line drawing or render, bitmap editorial's photograph, one-hue
-  anime's drawing of an original character, torn portrait's photograph of an invented person, and construction
-  grid's photograph, only when neither the person's own nor an open-licence one fits. Say so in the line that
-  delivers the piece.
+  exists.** Ten looks may use a generated picture, each only as its pictures page allows: a motion blur sports
+  poster's photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, an
+  ethereal poster's ground, second scene and subject, tech spec's line drawing or render, a bitmap poster's
+  photograph, duotone anime's drawing of an original character, a torn paper poster's photograph of an invented
+  person, and a visible grid poster's photograph, only when neither the person's own nor an open-licence one fits.
+  Say so in the line that delivers the piece.
 
 # Deliver
 

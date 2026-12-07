@@ -1,6 +1,6 @@
-# Editorial blocks
+# Editorial brutalism
 
-The editorial blocks look, also called editorial brutalism: a programme for a club night, a show or a festival, cut
+The editorial brutalism look: a programme for a club night, a show or a festival, cut
 into hard rectangles. Black-and-white photographs butt blocks of flat black type in one grotesk on white paper,
 nothing is decorated, and one big move, made with the name or the main picture, plays across the grid. A poster.
 Read it whole before making one.

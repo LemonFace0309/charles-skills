@@ -1,6 +1,6 @@
-# Night glow: the pictures
+# Ethereal: the pictures
 
-The pictures a night glow sheet is built from: a night photograph for the ground, a second scene laid over it, and
+The pictures an ethereal sheet is built from: a night photograph for the ground, a second scene laid over it, and
 the subject that gives off the light. Read this at steps 2, 3 and 5 of [night-glow.md](night-glow.md). The tool is
 `<style>/glow.py` (python3 with Pillow and NumPy; `<style>` is the skill's `style/night-glow/` folder), and every
 position it takes is a fraction of the sheet, read off `node <kit>/print.mjs grid <picture>`.

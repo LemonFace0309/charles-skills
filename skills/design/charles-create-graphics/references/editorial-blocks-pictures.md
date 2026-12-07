@@ -1,6 +1,6 @@
-# Finding and preparing photographs (editorial blocks)
+# Finding and preparing photographs (editorial brutalism)
 
-Every picture on an editorial blocks sheet is a real black-and-white photograph of people or things seen close: a
+Every picture on an editorial brutalism sheet is a real black-and-white photograph of people or things seen close: a
 face, hands, a figure, a machine, one object, caught in the act. It is the person's own, or a public domain or CC0
 archive photograph: `<kit>/print.mjs source ...` searches, downloads, refuses anything that is not public domain or
 CC0, and writes the credit to `sources.json` beside the file. Never a generated picture. Why: every one the rounds

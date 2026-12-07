@@ -1,6 +1,6 @@
-# Sports micrographics
+# Motion blur sports poster
 
-The sports micrographics look: a sharp sports photograph from a strong angle, put on a slow shutter and under one
+The motion blur sports poster look: a sharp sports photograph from a strong angle, put on a slow shutter and under one
 colour, one giant numeral, and small light marks in tight blocks, each mark drawn from a number of the sport. A
 poster. Read it whole before making one.
 

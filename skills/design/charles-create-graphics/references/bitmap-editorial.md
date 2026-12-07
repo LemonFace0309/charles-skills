@@ -1,6 +1,6 @@
-# Bitmap editorial
+# Bitmap poster
 
-The bitmap editorial look: a scrappy page from a designer's daily poster notebook. One photograph run through a
+The bitmap poster look: a scrappy page from a designer's daily poster notebook. One photograph run through a
 cheap copier in one tinted ink, pinned to a pale ruled sheet with a headline and a scatter of small notes, the whole
 sheet handled, dusty and lit. Nothing on it is crisp, not even the small type. A poster. Read it whole before making
 one.

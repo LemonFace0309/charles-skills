@@ -29,7 +29,7 @@ card of BOTH looks: this is the one case where two looks are read for one piece.
 ## What each look gives
 
 A fusion takes the hero picture from one look and the system (sheet, faces, small type, marks) from the other
-(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and sports micrographics can give either. The five
+(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster can give either. The five
 below give what this table says, read from the look's own page for that part only. Their pages are written for
 their own sheets (1080 x 1440 or 1240 x 1754); on the 1080 x 1440 cover, scale an A-series number by 0.87.
 

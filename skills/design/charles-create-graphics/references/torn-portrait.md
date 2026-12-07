@@ -1,6 +1,6 @@
-# Torn portrait
+# Torn paper poster
 
-The torn portrait look: one face, large and close, torn through the eyes and put back wrong, so the viewer looks
+The torn paper poster look: one face, large and close, torn through the eyes and put back wrong, so the viewer looks
 twice. One photograph, one break, real paper at every tear (its grey core, its shadow), and the title in one deep ink
 laid into the damage. A poster. Read it whole before making one.
 

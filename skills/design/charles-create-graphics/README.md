@@ -43,21 +43,21 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Space age | One of NASA's own photographs in grain on black or bone paper, with one second ink taken from the subject |
 | Japanese Swiss | A red sun behind a real black-and-white photograph or ink painting, with true vertical Japanese |
 | Neo-Swiss | A real monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
-| Sports micrographics | An athlete on a slow shutter, one giant number, and small technical marks you can check |
+| Motion blur sports poster | An athlete on a slow shutter, one giant number, and small technical marks you can check |
 | Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | A black-and-white portrait with one hot colour, the masthead behind the head, and a barcode that scans |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
 | Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
 | Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
-| Night glow | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
+| Ethereal | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
 | Tech spec | A machine's or a program's datasheet as a poster: its name and code set giant over flat panels of one bright colour, with dozens of tiny capitals |
-| Bitmap editorial | A poster a day: one photograph printed grainy in a pale tint's own dark ink, pale grid lines running through everything, one worn headline across the picture and small notes |
-| One-hue anime | An anime or manga fan print in one colour and a charcoal: one drawn face breaking into the series' name, set as big as the sheet, for a series of your own or one it makes up |
-| Torn portrait | A film, book or festival poster: one face torn through the eyes and put back wrong in real torn paper, with the title in one deep colour laid into the tear |
-| Editorial blocks | A club night, festival or show programme cut into hard rectangles: black-and-white photographs (yours, or real archive ones) butting blocks of flat black type, with the name or the date breaking across the grid |
+| Bitmap poster | A poster a day: one photograph printed grainy in a pale tint's own dark ink, pale grid lines running through everything, one worn headline across the picture and small notes |
+| Duotone anime | An anime or manga fan print in one colour and a charcoal: one drawn face breaking into the series' name, set as big as the sheet, for a series of your own or one it makes up |
+| Torn paper poster | A film, book or festival poster: one face torn through the eyes and put back wrong in real torn paper, with the title in one deep colour laid into the tear |
+| Editorial brutalism | A club night, festival or show programme cut into hard rectangles: black-and-white photographs (yours, or real archive ones) butting blocks of flat black type, with the name or the date breaking across the grid |
 | Line and spectrum | A 1980s Japanese event poster with no photograph: one construction of fine ruled lines and flat inks glowing on near-black, the spectrum in printed steps, and the facts small in Japanese with Latin capitals |
-| Construction grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
+| Visible grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
 
 ## Examples
 
@@ -91,11 +91,11 @@ Space age: NASA's own photographs, one second ink taken from the subject. Both w
 skill, and each ranked first of six with a blind judge.
 
 <p align="center">
-<img src="examples/banking.jpg" width="40%" alt="A sports micrographics poster: a track cyclist leaning into the boards under amber light, 42° in giant type behind his helmet, and small marks for the velodrome's coordinates on a globe, the banking on a protractor and the 250 m lap">
-<img src="examples/epee.jpg" width="40%" alt="A sports micrographics poster: an épée fencer lunging in a dark green hall, 750 in giant type for the grams of force that score a touch, with the weapon's figures, the piste to scale and a barcode in small marks">
+<img src="examples/banking.jpg" width="40%" alt="A motion blur sports poster: a track cyclist leaning into the boards under amber light, 42° in giant type behind his helmet, and small marks for the velodrome's coordinates on a globe, the banking on a protractor and the 250 m lap">
+<img src="examples/epee.jpg" width="40%" alt="A motion blur sports poster: an épée fencer lunging in a dark green hall, 750 in giant type for the grams of force that score a touch, with the weapon's figures, the piste to scale and a barcode in small marks">
 </p>
 
-Sports micrographics: one giant number from the sport's own rules, and small marks you can check. These two
+Motion blur sports posters: one giant number from the sport's own rules, and small marks you can check. These two
 photographs are generated, the one picture the skill may make, because free sports photographs are rare; the motion
 blur and the matte, one-colour grade are made in code.
 
@@ -144,7 +144,7 @@ held to, and from Kyle Anthony Miller, helloHEX, jurree, Waliz B. Lan, Mathias J
 designers of the other posters on a blurred photograph, Muse Designer, Lusso, Easya, Goodmanprotocol, Namduhang Limbu,
 the unknown maker of the Visual Study tech posters, Kirill Luc, Victoria Angel, Bluespring Studios, Aether,
 omietkaaaa, sushiblayder, passingspiritz, shaurya.designs, ice9cassis, the unknown makers of the other anime fan
-posters, Emre Unayli, reni.design, Chaebiely2k, the unknown designers of the other torn-portrait film, festival, book
+posters, Emre Unayli, reni.design, Chaebiely2k, the unknown designers of the other torn-paper film, festival, book
 and fan posters, Heimann und Schwantes, Raffinerie AG für Gestaltung, Sascia Reibel, Anna Cairns, Studio Flux, Bureau
 David Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the unknown designers of the other club and
 event posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran

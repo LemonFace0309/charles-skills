@@ -1,6 +1,6 @@
-# Torn portrait: the picture
+# Torn paper poster: the picture
 
-The one photograph a torn portrait is cut from: one face, close, that every piece of the collage is torn from, so
+The one photograph a torn paper poster is cut from: one face, close, that every piece of the collage is torn from, so
 the pieces line up. Read this at step 2 of [torn-portrait.md](torn-portrait.md). The tears, the second print (one
 ink, a dot screen, black and white against colour), the high-key print and the softness are made afterwards by
 `<style>/tear.py`; the picture brings only its own kind of photograph.

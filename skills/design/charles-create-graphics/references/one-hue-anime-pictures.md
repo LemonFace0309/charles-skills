@@ -1,4 +1,4 @@
-# One-hue anime: the picture
+# Duotone anime: the picture
 
 One drawn picture of an original character, pushed through a hard cut into the sheet's inks: manga ink as one solid
 ink whose hatching merges into masses, with a dot screen in the half-tones, or a cel still in hard bands from the

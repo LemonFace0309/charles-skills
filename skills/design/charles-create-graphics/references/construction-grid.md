@@ -1,6 +1,6 @@
-# Construction grid
+# Visible grid
 
-The construction grid look: a sheet that shows the grid it was laid out on. A few big square cells drawn in lines
+The visible grid look: a sheet that shows the grid it was laid out on. A few big square cells drawn in lines
 that run off the trim, or a fine module grid the letters are built from, and every word and picture placed by those
 lines and cut by them: a working drawing you could check with a ruler, calm, architectural, a little severe. One ink
 on white or pale grey paper, a greyed photograph at most. A poster. Read it whole before making one.

@@ -1,4 +1,4 @@
-# Construction grid: the picture
+# Visible grid: the picture
 
 One black-and-white photograph of the subject's own world, greyed back until black type and black lines read across
 it, so it is a field of the grid and not a picture on it. Read this at step 3 of

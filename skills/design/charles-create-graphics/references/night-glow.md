@@ -1,6 +1,6 @@
-# Night glow
+# Ethereal
 
-The night glow look: a dark photograph built from several and graded to one hue, in which one subject gives off the
+The ethereal look: a dark photograph built from several and graded to one hue, in which one subject gives off the
 only light and falls on what is nearest it, with a few words beside it small enough to whisper. A poster. Read it
 whole before making one.
 

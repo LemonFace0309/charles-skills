@@ -1,4 +1,4 @@
-# Sports micrographics: the photograph
+# Motion blur sports poster: the photograph
 
 Where the frame comes from, and the three moves that make it this look's picture: the crop, the slow shutter, the
 one colour. Read it at step 2 of [sports-micrographics.md](sports-micrographics.md).

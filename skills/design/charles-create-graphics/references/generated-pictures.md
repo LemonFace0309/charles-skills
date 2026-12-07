@@ -1,8 +1,8 @@
 # A generated picture
 
 For the looks whose pictures page allows one: hard tech's machine and a magazine cover's portrait.
-That page gives the look's own brief and its own repairs; this page is the rules they share. (Sports micrographics'
-pictures page carries its own brief for an athlete.)
+That page gives the look's own brief and its own repairs; this page is the rules they share. (The motion blur sports
+poster's pictures page carries its own brief for an athlete.)
 
 ## When
 
