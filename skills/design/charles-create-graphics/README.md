@@ -6,7 +6,7 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in fifteen looks, from a botanical plate to a magazine cover: real pictures, live type,
+Posters and postage stamps in sixteen looks, from a botanical plate to a magazine cover: real pictures, live type,
 true words, and foil when you want it.
 
 ```bash
@@ -18,7 +18,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look of the fifteen below. Name a look and you get that
+- Reads your request, or a reference image, and picks one look of the sixteen below. Name a look and you get that
   look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp. A botanical, space age or Japanese Swiss poster is a cover: the subject fills the
@@ -54,6 +54,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Tech spec | A machine's or a program's datasheet as a poster: its name and code set giant over flat panels of one bright colour, with dozens of tiny capitals |
 | Bitmap editorial | A poster a day: one photograph printed grainy in a pale tint's own dark ink, pale grid lines running through everything, one worn headline across the picture and small notes |
 | One-hue anime | An anime or manga fan print in one colour and a charcoal: one drawn face breaking into the series' name, set as big as the sheet, for a series of your own or one it makes up |
+| Torn portrait | A film, book or festival poster: one face torn through the eyes and put back wrong in real torn paper, with the title in one deep colour laid into the tear |
 
 ## Examples
 
@@ -138,8 +139,9 @@ you.
 Inspiration from Alex Socoloff ([produx.design](https://produx.design)), whose posters and stamps are the bar it's
 held to, and from Kyle Anthony Miller, helloHEX, Muse Designer, Lusso, Easya, Goodmanprotocol, Namduhang Limbu, the
 unknown maker of the Visual Study tech posters, Kirill Luc, Victoria Angel, Bluespring Studios, Aether, omietkaaaa,
-sushiblayder, passingspiritz, shaurya.designs, ice9cassis and the unknown makers of the other anime fan posters, plus
-my own ideas. It takes the art direction, never anyone's pictures or words.
+sushiblayder, passingspiritz, shaurya.designs, ice9cassis, the unknown makers of the other anime fan posters, Emre
+Unayli, reni.design, Chaebiely2k and the unknown designers of the other torn-portrait film, festival, book and fan
+posters, plus my own ideas. It takes the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's
 photograph of Sakurajima, 2026 (both CC0, Wikimedia Commons). Jet Lowe's "View looking E at Manhattan Tower with
