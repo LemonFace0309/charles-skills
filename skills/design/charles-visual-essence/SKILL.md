@@ -59,6 +59,9 @@ after it. A run whose lead agent held all its rounds spent more on that lead tha
   variable. Why: a run that stops for an answer nobody gives holds its agents for hours.
 - **Parallel runs share one usage limit.** Eight long-lived runs at once have spent a five-hour limit in two hours:
   give each run one maker or one pair of critics at a time, and add runs while the limit holds.
+- **A usage limit stops every agent at once,** each with its files and conversation intact. Resume each one by
+  messaging it rather than starting it again, and plan against the weekly limit as well as the five-hour one. Why: a
+  restarted agent pays again for everything it had done, and a batch of runs can spend a week's limit overnight.
 
 ## 1. Gather the set
 
@@ -217,6 +220,20 @@ rounds, more only when the person asks. Then the person is the last critic: show
 the size they'll meet them, ask what still gives ours away, fix that and run one more round. Their verdict outranks a
 PASS. Why: blind critics catch defects well and predict taste badly, and the person's eye is the finest test the
 climb has.
+
+**What ships** is a guide a round tested, never the live `STYLE.md`, which holds the last climb's fixes untested. A
+run stopped from outside (a usage limit, a deadline) ships the same way, from the rounds it scored:
+
+```
+Which guide ships?
+├── One best round (score's beats_best in rounds/log.jsonl) → its frozen rounds/rN/STYLE.md
+├── Two rounds tie on both gaps → the later one, when its fixes answer what gave the earlier round's pieces away.
+│     score gives a tie to the earlier round, but the later guide carries the fixes the critics asked for
+├── Two parts proven in different rounds that don't touch each other (the layout in one, where the pictures come
+│     from in the next) → combine them, and write in LOG.md which round proved each
+└── A rule the set's own count contradicts → recount it in the set and fix it, as blind-rounds.md's Climbing says,
+      and mark it untested in what you deliver
+```
 
 - **What gave ours away is the climb's direction.** A tell the same-hand critic names on 2 or more of ours, or in 2
   rounds, becomes a fix in STYLE.md: a step with a number and a why, never a rule about one subject. A tell on one
