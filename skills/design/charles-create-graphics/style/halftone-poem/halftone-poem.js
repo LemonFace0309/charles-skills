@@ -1,5 +1,6 @@
-/* Halftone poem: lines the word's screen up with the sheet, and the checks the render prints. Copy it beside piece.html
-   with halftone-poem.css and load it after /kit/lib/fit.js, so the word is fitted before its screen is placed.
+/* Halftone poem: pads the word's box out to its ink and lines the word's screen up with the sheet, and the checks the
+   render prints. Copy it beside piece.html with halftone-poem.css and load it after /kit/lib/fit.js, so the word is
+   fitted before its screen is placed.
 
    The checks (lines after the kit's own in `print.mjs render`):
      check: halftone-poem: word ...     its capitals, the width of its ink, its cap tops and baseline (fractions of the height)
@@ -59,6 +60,28 @@
     document.body.appendChild(svg);
   }
 
+  // The word's box takes in all its ink. The screen is painted only inside the box (background-clip: text), and a
+  // tracked word's box stops short of its ink: the tracking comes off after the last letter too, so at -0.073 em
+  // SWAY's box ended 31 px before the Y's arm and BASK's (-0.083 em) 36 px before the K's serifs, both cut flat; a Q's
+  // tail hangs 35 px below the line box. So the box is padded out to the ink on every side, with the stroke tallen()
+  // adds and 2 px of edge, and pulled back by as much, so the letters stay where fit.js put them. Whole px, so the
+  // screen keeps its place on the sheet. tallen() runs it before it reads the box's offsets, so it and align() take the
+  // padded box.
+  function bleed(el, wt) {
+    Object.assign(el.style, { padding: '0px', marginLeft: '0px', marginTop: '0px' });
+    const cs = getComputedStyle(el), pen = document.createElement('canvas').getContext('2d');
+    pen.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    pen.letterSpacing = cs.letterSpacing;
+    pen.fontKerning = cs.fontKerning === 'none' ? 'none' : 'normal';
+    const text = el.textContent.trim(), m = pen.measureText(cs.textTransform === 'uppercase' ? text.toUpperCase() : text);
+    const w = parseFloat(cs.width), h = parseFloat(cs.height), o = wt / 2 + 2;
+    const drop = (h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;   // the baseline in the box
+    const [l, r, t, b] = [m.actualBoundingBoxLeft + o, m.actualBoundingBoxRight + o - w, m.actualBoundingBoxAscent + o - drop,
+      drop + m.actualBoundingBoxDescent + o - h].map((v) => Math.max(0, Math.ceil(v)));
+    Object.assign(el.style, { padding: `${t}px ${r}px ${b}px ${l}px`, marginLeft: `${-l}px`, marginTop: `${-t}px` });
+    el.dataset.hpPad = `${l},${r},${t},${b}`;
+  }
+
   // The set's longer words keep their capitals a quarter of the width tall or more: their letters are drawn narrower
   // than a four-letter word's. Fitted to the width, a long word in this face comes out short (GATHER: 18% of the
   // width), so a word whose capitals are under data-min-cap (0.25) of the width is drawn taller from its cap tops,
@@ -75,8 +98,9 @@
     document.querySelectorAll('.hp-word').forEach((el) => {
       const f = log[el.id || `fit${fits.indexOf(el)}`]; if (!f) return;
       const min = parseFloat(el.dataset.minCap || 0.25) * W, tall = parseFloat(el.dataset.tall || 0.26) * W;
-      const a = f.cap < min ? tall / f.cap : 1, top = f.base - f.cap, y0 = top - el.offsetTop;
-      const wt = (a - 1) * FACE_STEM * f.cap, t = (wt / 2) * a;
+      const a = f.cap < min ? tall / f.cap : 1, wt = (a - 1) * FACE_STEM * f.cap, t = (wt / 2) * a;
+      bleed(el, wt);
+      const top = f.base - f.cap, y0 = top - el.offsetTop;
       Object.assign(el.dataset, { hpA: a.toFixed(4), hpY0: y0.toFixed(2), hpWt: wt.toFixed(2), hpT: t.toFixed(2),
         hpCap: ((f.cap + wt) * a).toFixed(2), hpBase: (top + (f.cap + wt) * a).toFixed(2) });
       el.style.transformOrigin = `0px ${y0.toFixed(2)}px`;
@@ -148,7 +172,8 @@
     // the set packs its letters until neighbouring serifs nearly touch: read solves the tracking that does it
     // (a stroked word's letters each grow by half the stroke a side, so its packing counts the stroke too)
     const tr = parseFloat(el.dataset.track || 0), packed = tr - (f.size ? wt / f.size : 0);
-    out.push(`check: halftone-poem: word tracked ${tr} em${wt > 0 ? `, packed like ${packed.toFixed(4)} em with its stroke` : ''}`);
+    const pad = (el.dataset.hpPad || '0,0,0,0').split(',');
+    out.push(`check: halftone-poem: word tracked ${tr} em${wt > 0 ? `, packed like ${packed.toFixed(4)} em with its stroke` : ''}; its box padded out to its ink by ${pad[0]} px left, ${pad[1]} right, ${pad[3]} below, so the screen reaches every edge`);
     if (!(packed <= -0.015)) out.push(`PROBLEM halftone-poem: the word is set at ${tr} em, near the face's own spacing, so its letters stand apart: the set packs them until neighbouring serifs nearly touch. Give it the data-track read --word prints`);
 
     if (!st.matte) out.push('PROBLEM halftone-poem: no pic/matte.png: the subject cannot pass in front of the word without it');

@@ -23,7 +23,9 @@ print-canvas { font-synthesis: none; }
 .hp-behind { position: absolute; inset: 0; -webkit-mask: var(--backdrop) 0 0 / 100% 100% no-repeat; mask: var(--backdrop) 0 0 / 100% 100% no-repeat; }
 
 /* the word: one giant capital word, its ink fitted by /kit/lib/fit.js, filled with the screen (--screen: screen.webp),
-   which halftone-poem.js lines up with the sheet */
+   which halftone-poem.js lines up with the sheet. The screen paints only inside the word's box, so halftone-poem.js
+   also pads the box out to the letters' ink (tight tracking ends it short of the last letter): give the word no
+   padding or margin of its own */
 .hp-word { font-family: "DM Serif Display"; font-weight: 400; text-transform: uppercase; white-space: nowrap;
   color: var(--ink); background-image: var(--screen); background-repeat: no-repeat;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
