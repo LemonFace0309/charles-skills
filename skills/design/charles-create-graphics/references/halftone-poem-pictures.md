@@ -56,6 +56,16 @@ for light and film: the warm sun is the scene's own light, and the critics' tell
   (`--name sheet2`): a request whose picture exists is skipped.
 - Never shade, dusk or dark water, in either.
 
+An example of wording that worked: the ORIGINAL of a finished sheet, white cosmos before a red wall (GPT Image 2.6 at
+1536 x 2048, quality high). Read it for how the slots fill, not as a template to copy word for word:
+
+> A colour photograph in natural daylight. White cosmos flowers on thin green stems rise from the bottom edge of the
+> frame: a loose handful of seven or eight blooms, white petals with small yellow centres, the tallest two or three in
+> the middle of the frame with their tops about a third of the way down, the others lower and to either side at
+> different heights. A plain red painted wall fills the whole frame behind and above them, sunlit, one strong warm
+> red, nothing else on it. Frontal and close in, normal-to-long lens, the wall soft and a little out of focus. No
+> text, no frame.
+
 ## Repairs
 
 - **The subject lands too high or too low.** Image models ignore the place asked: takes came back with the top 0.16

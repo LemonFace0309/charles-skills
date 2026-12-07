@@ -56,6 +56,16 @@ in these words, filled in:
 Never ask for a collage, tears or a poster: tear.py makes every treatment, and the word "poster" brings a layout
 with it.
 
+An example of wording that worked: a flash snapshot of an invented dancer for a finished sheet (GPT Image 2.6 at
+1856 x 2624, quality high). Read it for how the slots fill, not as a template to copy word for word:
+
+> A 1990s flash snapshot, shot on 35 mm film, of a male dancer in his late twenties, lean, black hair cropped close
+> and wet with sweat, a small scar through his right eyebrow and a narrow gap between his front teeth, a faded grey
+> cotton vest of the period with its neck cut wide, head and shoulders, close: the face fills about two thirds of the
+> frame's width, the top of the head just cut. Three-quarter, laughing and out of breath, glancing sideways, a hard
+> key from the upper left, on-camera flash. The film's own grain, a little softness, natural skin. No text, numbers,
+> logos or watermarks.
+
 ## Repairs
 
 Check it at 780 wide, then its eyes, ears, teeth and hair in full-size crops, and count what has a count

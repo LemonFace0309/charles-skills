@@ -79,6 +79,14 @@ Round 4's phone needed "far behind it so that no shadow falls on the ground": wi
 cast shadow. Never ask for dots, grain, dither, a halftone or a poster: `bitmap.py` does all of that, and a baked-in
 screen can't be printed again.
 
+The phone's whole request, as an example of wording that worked (GPT Image 2.6 at 1080 x 1440, quality high), not a
+template to copy word for word:
+
+> A black-and-white photograph of a hand holding up a smartphone with a blank black screen facing the camera, the
+> phone in the upper half of the frame and the bare wrist and forearm rising from the bottom edge of the frame, hard
+> daylight from one side, deep shadows on the hand, the subject alone on a plain white ground far behind it so that no
+> shadow falls on the ground, no text, numbers, logos or watermarks anywhere.
+
 ## Repairs
 
 - **`--white` cuts only a ground lighter than the subject in grey.** Where a coloured ground is as dark as the

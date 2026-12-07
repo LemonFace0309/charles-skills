@@ -98,6 +98,14 @@ The render's brief: "a close three-quarter studio photograph of <the object> on 
 upper left, deep blacks, crisp specular highlights, shallow depth of field". Ask for it plain: the grain, the glow and
 the cut are made in code.
 
+An example of wording that worked, for a finished sheet's made-up headset (GPT Image 2.6 at 1920 x 1280, quality
+high). Read it for how the object fills the brief, its visible parts named in brackets, not as a template to copy word
+for word:
+
+> A close three-quarter studio photograph of a virtual-reality headset seen from its lens side (two large round glass
+> lenses set in a slim matte-black visor, a soft fabric face cushion, a woven head strap; no logo, no lettering) on
+> pure black, one hard light from the upper left, deep blacks, crisp specular highlights, shallow depth of field.
+
 ```html
 <div class="window lit" style="left:300px;top:260px;width:480px;height:760px;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)">
   <img src="pic/render.jpg" alt="">

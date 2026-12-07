@@ -98,6 +98,18 @@ wide panel), ask for the plain drawing, sharp, and make the hue, the cut, the sc
 - Who is described in your own words: an original character, never a real series' character, a studio's design or
   a living artist's name.
 
+An example of wording that worked: manga ink for a finished sheet, an invented boxer (GPT Image 2.6 at 1248 x 1760,
+quality high). Read it for how the slots fill, not as a template to copy word for word:
+
+> One manga panel drawn in black ink on white paper: a skinny sixteen-year-old boxer with wild spiky black hair and a
+> sticking plaster across the bridge of his nose, shouting with his mouth wide open as he throws a straight right
+> punch at the viewer, the big boxing glove foreshortened in the lower left foreground, both fierce eyes glaring over
+> it, sweat on his brow; close on the face and the glove, cut at the chest, seen from slightly below, one hard light
+> from the left, the far side of the face in solid black shadow; dip-pen lines of varying weight, cross-hatching, flat
+> grey tone areas, the hair solid black with white highlights; the whole head inside the frame with space above it, on
+> a plain flat mid-grey backdrop. Sharp, no blur, no grain, no glow. No text, speech bubbles, sound effects, panel
+> borders, numbers, logos, symbols or watermarks anywhere.
+
 Count fingers, eyes and ears before you keep it, as generated-pictures.md says.
 
 ## Repairs

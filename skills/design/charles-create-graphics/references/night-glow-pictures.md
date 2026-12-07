@@ -47,6 +47,21 @@ brief never asks for them (generated-pictures.md).
   Sharp focus on the edges: every finger, the strands of hair and the hem crisp against the white. A real
   photograph, not an illustration."
 
+An example of wording that worked: the ground of a false-colour map, from the one finished sheet a blind critic took
+for the designer's (GPT Image 2.6 at 1080 x 1440, quality high, upscaled before `fit`). Read it for how the scene, the
+camera's height, the lens and the light fill in, not as a template to copy word for word:
+
+> A photograph taken at night on a bare mountain top. A walker stands with their back to the camera in the middle of
+> the frame, seen from the thighs up, looking out over the land far below; both hands are clasped on top of their head
+> with the elbows out wide, the way someone stands when they finally stop and take it all in. They wear a pale cream
+> windbreaker, a pale cream knitted hat and a small pale canvas rucksack, with dark trousers. One soft light from
+> right beside the camera falls on their back, so the hat, jacket and rucksack are bright and evenly lit; that light
+> reaches nothing else. Beyond and far below them, ridge after ridge of dark mountains fades into the distance with
+> thin mist lying in the valleys, under a plain dark overcast night sky. The land is lit only by faint ambient light:
+> very dark, but the ridges still show detail. No moon, no stars, no town lights, no lamps, nothing else bright.
+> Camera at shoulder height straight behind the walker, 35 mm lens. The top fifth of the frame is plain dark sky. No
+> text.
+
 ## Repairs
 
 After generated-pictures.md's count, in its order (crop, fade, paint, generate again):
