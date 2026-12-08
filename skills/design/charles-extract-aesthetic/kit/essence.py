@@ -64,7 +64,8 @@ score    a round's two critics against the key. The ranking critic (--rank best 
          critic (--caught, the letters it picked as not by the designer) has two controls: every weak piece caught, and
          under half the real pieces accused; essence holds if the share of ours caught <= the share of real accused.
          VOID if a control failed (run one new same-hand critic); PASS if quality and essence both hold; INCOMPLETE
-         with one critic only. With --log it compares the round with the best earlier one: essence gap, then rank gap.
+         with one critic only. With --log it compares the round with the best earlier one: a PASS first, then the
+         smaller share of ours caught, then the smaller rank gap.
 page     <work-dir>/essence.json -> <work-dir>/page/index.html and page/img/ (opens from disk, no network).
 check    validates <work-dir>/essence.json, prints every problem and exits 1 if there are any.
 
