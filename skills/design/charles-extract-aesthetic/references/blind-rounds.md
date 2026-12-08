@@ -10,7 +10,7 @@ tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in
 
 1. `cp STYLE.md rounds/rN/STYLE.md`.
 2. Launch the maker with the brief below. Wait for its pieces and its report.
-3. `E blind --real <4 to 6 refs> --ours <its pieces> --weak naive/n1.png naive/n2.png --out rounds/rN/blind
+3. `E blind --real <4 to 6 refs> --ours <its pieces> --weak <the weak control, below> --out rounds/rN/blind
    --key keys/rN.json`, with `--match` when the originals are web or reel copies.
 4. Launch both critics at once, each with its prompt below.
 5. `E score --key keys/rN.json --rank "<letters, best first>" --called "<letter>=<call> ..." --caught "<letters>"
@@ -76,13 +76,18 @@ be a new folder, and a VOID's new critic reads the same one.
   others lack. Make ours at the set's aspect, so cropping doesn't crop them more than the originals. Why: a critic
   will sort by any difference it can see, including the shape.
 - **File history.** When the originals are web or reel copies (resized, recompressed, softened), add `--match`: ours
-  and the naive pieces are shrunk to the originals' median size and saved once as JPEG at quality 80
+  and the weak pieces are shrunk to the originals' median size and saved once as JPEG at quality 80
   (`--match-quality`) before the shared crop and resize. When they are stills from a reel, add `--match-video 28`:
   ours first pass once through H.264 in 4:2:0, as a reel stores a poster, which softens edges and smears colour the
   way a resize and a JPEG save don't. Use the originals themselves, never their upscales. Why: a critic sorts by
   file quality when it differs, and a round spent on that says nothing about the guide.
-- **The weak control** is the naive pieces from step 4 of SKILL.md. They stay the same in every round, so the
-  same-hand critic's eye is measured on a known answer: it must catch both.
+- **The weak control** is two pieces known not to be the designer's, so the same-hand critic's eye is measured on a
+  known answer: it must catch both.
+  - Round 1: two pieces from an older guide for the same look, when one exists (another skill's earlier examples of
+    it). A new look has none, so its round 1 PASS counts only when round 2 passes too: nothing has shown yet that
+    its critic can see the look.
+  - From round 2: the two of ours from earlier rounds whose same-hand critic named the most tells. Why: pieces a
+    critic already caught prove the next critic's eye, and no piece is made only for the control.
 
 ## The same-hand critic
 
@@ -148,10 +153,10 @@ colour is"). Never point at which pieces are which. If the replacement is VOID t
 
 `score` checks the same-hand critic's two controls, then two tests:
 
-- **VOID** when a control fails: the same-hand critic missed a naive piece or accused half the real pieces or more.
+- **VOID** when a control fails: the same-hand critic missed a weak piece or accused half the real pieces or more.
   It can't see the look, so the round says nothing about ours yet.
 - **The ranking critic has no control.** A capable copy made from one line often out-ranks a set's weaker originals,
-  and many published originals are partly generated, so a quality critic who ranks a naive piece high or calls an
+  and many published originals are partly generated, so a quality critic who ranks a weak piece high or calls an
   original generated may be right. Voiding it for that threw away nearly every ranking in the runs that did.
 - **Essence** holds when the share of ours the same-hand critic caught is no more than the share of real pieces it
   accused (the essence gap, 0 or less).
@@ -193,5 +198,6 @@ grows a rule per round gets worse, because every rule spends the maker's attenti
   limit (SKILL.md, "Run it in short steps").
 - Before spending more than $5 on image generation in one round, tell the person and wait.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
-- Run makers on the model the person will make the real pieces with, and record it per round, because a guide that
-  passes on one model can fail on another.
+- Run makers on the model the person will make the real pieces with, and record the model and the effort per round,
+  because a guide that passes on one model can fail on another. High effort is enough while climbing. The round
+  after a PASS confirms the guide, so it runs at the effort the person will use.

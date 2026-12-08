@@ -22,8 +22,8 @@ colour critique of one piece is charles-color-analysis'.
 `<skill>` is this folder and `<kit>` is `<skill>/kit` (`<kit>/README.md` lists every command). `E` below means
 `python3 -I <kit>/essence.py`, written out in full in each command. Work in `essence/<slug>/` in the current project,
 or where the person or the project's instructions say: `refs/` (the set), `work/` (sheets, crops, measurements),
-`naive/`, `essence.json` (the one data file), `STYLE.md`, `page/`, `rounds/`, `keys/` and `LOG.md` (one line per
-decision, with the time).
+`essence.json` (the one data file), `STYLE.md`, `page/`, `rounds/`, `keys/` and `LOG.md` (one line per decision,
+with the time).
 
 # Steps
 
@@ -34,8 +34,8 @@ What do they want?
 │     → THE FULL RUN: all seven steps
 └── Only to know what it is: its name, its effects, why it works ("what's this style called", "break down this vibe")
       → THE BREAKDOWN: steps 1 to 3, then the rules as what holds in at least 80% of the set, each with its number
-        (step 4, items 3 and 4, without naive pieces), then `E check` and `E page`. No STYLE.md and no rounds. Mark
-        the rules "measured, not tested", and end by offering the full run
+        (step 4, items 1 to 3), then `E check` and `E page`. No STYLE.md and no rounds. Mark the rules "measured,
+        not tested", and end by offering the full run
 ```
 
 Why the split: the rounds cost an hour or more of agents, and only someone making pieces needs them. For them the
@@ -66,20 +66,39 @@ after it. A run whose lead agent held all its rounds spent more on that lead tha
 
 ## 1. Gather the set
 
+The pieces the person gave are the set. Gather more only while it has fewer than 12, and only by searching for the
+look, never by reading one maker's posts.
+
 ```
 What did they give?
-├── A creator, an account or posts → their finished pieces, newest and most shared first. X posts:
-│     E fetch <post-url>... --out refs. Other sites: save full-size files through a browser, or ask for them
-├── A board or a mixed folder (Pinterest, Are.na, Cosmos, screenshots) → only the pieces that share one look.
-│     Split a mixed board into one set per look and ask which to do first
+├── Pieces: files, posts, a board or a folder → those pieces. X posts: E fetch <post-url>... --out refs. Other
+│     sites: save the full-size files through a browser, or ask for them. A board or folder that mixes looks: keep
+│     only the pieces that share one look; split a mixed board into one set per look and ask which to do first
+├── A creator or an account, to study their own look → the finished pieces on the account's main page, newest and
+│     most shared first, at most 30. Never its archive, replies or deleted posts
 ├── A website or an app → each distinct screen at 1440x900 and 390x844, and site.js's digest of each
 │     (references/looking.md, "Websites")
 ├── A video → a still at every cut (E frames <video> --scenes 0.3 --out refs/frames) and each shot's length
-├── One image → say that the essence of one piece is mostly that piece, and ask for 7 more by the same maker or in
-│     the same look. Without them, go on and mark every rule "from one piece"
-└── Only a look's name ("Y2K chrome") → its canonical pieces from primary sources (the makers' own sites, museum
-      collections, archives), each with its source. Never a mood board of copies
+└── One image, or only a look's name ("grainy gradient poster") → search for the look (below). A look with a
+      history (Swiss style, Bauhaus) takes its canonical pieces from museum collections first, each with its
+      source, because a search returns today's copies of it
 ```
+
+**Fewer than 12 pieces: search for the look.**
+
+1. `E search "<the look's name>" --out work/search/<words>`, then again with the words for what it looks like
+   ("blurred sprinter poster"). It searches Cosmos signed out and saves every result at full size, with a sheet.
+   Pinterest shows no pins to a script: search it only in a browser the session already has, signed out, and never
+   make a script pass for a browser. Why: a site that turns scripts away has said no.
+2. Look once at each `sheet.jpg`, and keep only finished pieces in the same look: posters, covers, stamps. Never
+   wallpapers, textures, mockups, inspiration packs or photographs that only share a subject.
+3. Copy each piece you keep into `refs/`, with its `refs.json` entry from `search.json`.
+4. Stop at 12 pieces or 20 minutes, whichever comes first, and write each search in LOG.md with how many pieces it
+   gave.
+
+Why search and not the maker: the person wants the look of the pieces in front of them, and a look shows in many
+makers' work. A set from many hands also keeps one maker's habits out of the rules. One run read a single maker's
+archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to its 4 pieces.
 
 - 12 to 30 pieces, never fewer than 8 without saying so. Why: an aesthetic is what repeats, and below 8 a rule can't
   be told apart from one piece's subject.
@@ -124,17 +143,13 @@ What did they give?
 - **Each effect** by its key in `<kit>/vocab.json`. One the vocabulary lacks goes in `essence.json` → `terms`, with
   a definition naming a real example and a test you can run at zoom.
 
-## 4. Find the rules: make the naive versions and compare
+## 4. Find the rules: count what every piece does
 
-1. **Make 2 naive pieces** on subjects the set doesn't have, before writing a single rule, and save them to `naive/`:
-   - **n1**, from one line: "a <medium> in the <look's name> style about <subject>", and nothing else;
-   - **n2**, from a description written by looking at one real piece once (composition, camera angle, light, colour,
-     texture, style), with the subject swapped.
+Write the rules straight from the tags. No test copies come first: round 1 is the comparison, because its critics
+name what a maker still gets wrong with the guide in hand, which is what the climb fixes. Copies made before any rule
+cost one run 75 minutes.
 
-   Make each as well as the medium allows: code for type and layout, an image model for pictures. Why: these are the
-   two ways people usually copy a look, and an essence is worth writing only where it beats both.
-2. **Compare.** Each naive piece beside the real piece nearest to it, same width, at feed size and at 3x. List every
-   difference in this order:
+1. **Count each decision across the set,** from the tags and the wall, in this order:
    1. the largest type's size and weight;
    2. type spacing (tracking, leading);
    3. ink and colour: the values, how many colours, where the accent repeats;
@@ -143,22 +158,21 @@ What did they give?
    6. edges, rules and marks;
    7. texture;
    8. the idea.
-3. **Keep a difference as a rule** when it holds in at least 80% of the set (count it: "17 of 20") and a naive piece
-   got it wrong. Delete what the naive pieces already got right: it costs the maker attention and changes nothing.
-   Why: the decisions that make a look are the ones a capable model misses, and everything else it already knows.
-4. **Write each rule as one line with a number and a why.**
+2. **Keep a decision as a rule** when it holds in at least 80% of the set (count it: "17 of 20"). Then delete every
+   rule a good designer follows anyway ("the type is legible", "one focal point"): it costs the maker attention and
+   changes nothing. Why: the decisions that make a look are the ones a capable model misses, and everything else it
+   already knows.
+3. **Write each rule as one line with a number and a why.**
    - Colour: OKLCH and hex with its share.
    - Type: size as a share of the canvas width, tracking in em.
    - Layout: shares and relations ("the subject sits in the lower third; 55% of the canvas is empty ground"),
      never coordinates.
    - Texture: as a recipe (grain σ 4/255 with clumping 0.6, on the darks only).
 
-   Why: a rule without a number is read back as an adjective, and adjectives are how the naive pieces came out naive.
-5. **What changes from piece to piece** goes in `variables`, with its range and what decides it (the subject, the
+   Why: a rule without a number is read back as an adjective, and adjectives are how copies come out generic.
+4. **What changes from piece to piece** goes in `variables`, with its range and what decides it (the subject, the
    idea). Why: rules taken from one piece make every new piece that piece, and three of ours that read as one
    template is the commonest way a round fails.
-
-Keep the naive pieces: they are the same-hand critic's control in every blind round (step 7).
 
 ## 5. Split essence from subject
 
@@ -199,8 +213,9 @@ word, the scoring and the record.
 2. **A maker:** a fresh agent that gets only the frozen `STYLE.md`, the kit, and 3 subjects in a person's words, of
    the same kind as the set's but never one it had, chosen to span `variables` (a dark piece and a pale one, say). It
    makes the pieces and reports what in `STYLE.md` was unclear, wrong or missing, by heading.
-3. `E blind --real <4 to 6 refs> --ours <the maker's pieces> --weak naive/n1.png naive/n2.png --out rounds/rN/blind
-   --key keys/rN.json`, adding `--match` when the originals are web or reel copies
+3. `E blind --real <4 to 6 refs> --ours <the maker's pieces> --weak <the weak control> --out rounds/rN/blind
+   --key keys/rN.json`, adding `--match` when the originals are web or reel copies. The weak control is two pieces
+   known not to be the designer's (blind-rounds.md, "The blind set")
 4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
    - **the same-hand critic** tests the essence: told that most pieces are by one designer and some are copies, it
      picks the copies and says exactly what gave each away;
@@ -213,7 +228,7 @@ word, the scoring and the record.
 
 ```
 What did score say?
-├── VOID: the same-hand critic missed a naive piece or accused half the originals or more
+├── VOID: the same-hand critic missed a weak piece or accused half the originals or more
 │     → it can't see the look. Run one new same-hand critic on the same folder, its prompt pointed at the essence's
 │       rules. A second VOID: score the round with the ranking critic alone (INCOMPLETE), climb from both critics'
 │       notes, and go on. The person sees the best round at the end, never between rounds

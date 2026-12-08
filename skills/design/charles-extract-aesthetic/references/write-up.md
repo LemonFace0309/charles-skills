@@ -14,7 +14,7 @@ Feels: <one line: what a viewer feels, and why>
 
 ## The rules
 1. <one line, with a number>. Why: <one clause>.
-   (3 to 8 rules, each one a naive version got wrong)
+   (3 to 8 rules, each held by at least 80% of the set)
 
 ## What changes per piece
 - <the variable>: <its range>. Decided by <the subject / the idea / the format>.
@@ -32,14 +32,14 @@ Feels: <one line: what a viewer feels, and why>
   the measured camera, light, lens, grade and texture, never from the look's or the maker's name.
 
 ## Avoid
-- <a tell the naive versions showed>, and what to do instead.
+- <a tell a critic caught, or one from blind-rounds.md's list that the set contradicts>, and what to do instead.
 
 ## Never
 - The source's name, logo, words, watermark or pictures. Never a reference image given to an image model.
 ```
 
 - **The rules are the essence, not a description.** Each one is a decision a capable model gets wrong (SKILL.md,
-  step 4). A rule the naive pieces already followed is deleted.
+  step 4). A rule any good designer follows anyway is deleted.
 - **"How to make one" is a process, not a layout.** Every position is read off this piece's own picture and idea.
   Why: a guide with positions in it produces one layout, and three of those side by side read as a template.
 - **Picture prompts come from measurements:** "shot from knee height on a long lens, one hard light from the left,
@@ -67,13 +67,13 @@ lineage[] {text, url}              neighbours[] {name, difference}
 refs[] {id, file, source, maker, date, note}
 pieces[] {id, looks[] {look, role, why}, axes {picture, camera, light, colour, type, layout, texture, marks, idea},
           effects[] {fx, where, box, scale, seen, probe}, checked {fx: "absent: … | present: …"}}
-rules[] {rule, why, holds, naive, evidence[] {ref, box, scale}}
+rules[] {rule, why, holds, evidence[] {ref, box, scale}}
 variables[] {what, range, driven_by}
 palette[] {role, hex, oklch, share, where}
 type[] {role, face, swap, weight, size, tracking, case, sample}
 effects[] {fx, on, recipe, evidence[]}     not_found[] {fx, text}
 moves[] {name, how, examples[]}            keep[], swap[]
-naive[] {id, file, brief, beside}          avoid[] {tell, seen_in}
+avoid[] {tell, seen_in}
 rounds[] {n, verdict, caught, ours_mean, real_mean, controls, notes, sheet}
 terms {fx: {name, def, test}}
 ```
@@ -87,7 +87,7 @@ A box is `[x0, y0, x1, y1]` in fractions of the image. `holds` is a count ("17 o
 - the rules with their crops, and the palette as a strip by share;
 - the type, the effects with their crops and definitions, and what was looked for and not found;
 - what changes, the moves, keep and swap;
-- naive against real, the rounds, and a glossary.
+- what to avoid, the rounds, and a glossary.
 
 Read it as the person will, top to bottom, at phone width too. It shows the source's pieces, so it stays local or is
 published privately to the person who asked. Never publish it publicly.

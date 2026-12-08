@@ -2,6 +2,7 @@
 """Visual essence kit: measure what makes a set of images look like itself, then test the description blind.
 
   python3 -I essence.py fetch <x-status-url | post-id | image-url>... --out DIR
+  python3 -I essence.py search "<the look's name, or what it looks like>" --out DIR [--n 40] [--min 800]
   python3 -I essence.py frames <video> --out DIR [--fps 2] [--scenes 0.3]
   python3 -I essence.py sheet <img-or-folder>... --out FILE [--cols N] [--width 2400] [--labels]
   python3 -I essence.py grid <img> --out FILE [--step 100]
@@ -27,7 +28,11 @@ fetch    X/Twitter posts by URL or id through the syndication API (token=a, else
          the quoted post's media as q<quoted-id>-<n>.*. Other http(s) URLs are saved as they are. One entry per file
          goes into DIR/refs.json (re-fetching a file replaces its entry); DIR/.gitignore keeps the images out of git.
          1 s between requests; stops on HTTP 429.
-frames   one frame every 1/fps s, or with --scenes T the first frame plus each frame whose scene score is above T
+search   Cosmos's public search, signed out, in headless Chrome: each result's full-size file in the order shown
+         (cosmos-01.jpg...), skipping videos and files under --min px on the long side; DIR/search.json (file, source,
+         page, note) and DIR/sheet.jpg to choose from. Pinterest answers automated searches with no pins, so it isn't
+         searched. Nothing joins the set by itself: copy the pieces you choose into refs/ with their refs.json entries.
+frames  one frame every 1/fps s, or with --scenes T the first frame plus each frame whose scene score is above T
          (--fps unused then), with each kept frame's time.
 sheet    contact sheet: every tile keeps its aspect inside equal cells; --labels writes the file stem under it.
 grid     the image with lines every --step px (cyan x, magenta y) and their pixel values, for picking boxes.
@@ -355,6 +360,52 @@ def cmd_fetch(a):
     print(f"refs: {log} ({len(refs)} entries)")
     if failed:
         sys.exit(1)
+
+
+def cmd_search(a):
+    exe = chrome()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / ".gitignore").write_text("*\n!.gitignore\n!search.json\n")
+    page = "https://www.cosmos.so/search/elements/" + urllib.parse.quote(a.query)
+    with tempfile.TemporaryDirectory() as profile:
+        dom = subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", "--window-size=1280,2400",
+                              f"--virtual-time-budget={a.wait}", "--dump-dom", page],
+                             capture_output=True, text=True, timeout=300).stdout
+    found, seen = [], set()
+    for tile in dom.split('data-elt-id="')[1:]:
+        img = re.search(r'<img[^>]*data-testid="element-image-img"[^>]*>', tile)
+        uid = img and re.search(r"cdn\.cosmos\.so/([0-9a-f-]{36})", img.group(0))
+        if uid and uid.group(1) not in seen:
+            seen.add(uid.group(1))
+            alt = re.search(r'alt="([^"]*)"', img.group(0))
+            found.append((tile.split('"', 1)[0], uid.group(1), html.unescape(alt.group(1)) if alt else ""))
+    if not found:
+        raise ValueError(f"{page} showed no results: try other words, or a longer --wait")
+    print(f"{page}: {len(found)} results, downloading up to {a.n}")
+    rows = []
+    for eid, uid, note in found[:a.n]:
+        url = f"https://cdn.cosmos.so/{uid}"
+        try:
+            data, _ = get(url)
+            im = Image.open(io.BytesIO(data))
+        except (urllib.error.URLError, OSError) as e:
+            print(f"  skipped {url}: {e}")
+            continue
+        if max(im.size) < a.min:
+            print(f"  skipped {url}: {im.width}x{im.height}, under {a.min} px on its long side")
+            continue
+        name = f"cosmos-{len(rows) + 1:02d}." + {"PNG": "png", "WEBP": "webp", "GIF": "gif"}.get(im.format, "jpg")
+        (out / name).write_bytes(data)
+        rows.append({"file": name, "source": url, "page": f"https://www.cosmos.so/e/{eid}", "search": page,
+                     "size": list(im.size), "note": note})
+        print(f"  {out / name}  {im.width}x{im.height}")
+    (out / "search.json").write_text(json.dumps({"query": a.query, "results": rows}, indent=1, ensure_ascii=False) + "\n")
+    if rows:
+        cols = math.ceil(math.sqrt(len(rows)))
+        ims = [load(out / r["file"], (2 * 2400 // cols,) * 2) for r in rows]
+        sheet = contact(ims, [Path(r["file"]).stem for r in rows], cols, 2400, max(14, 2400 // cols // 16))
+        print(f"sheet: {save(sheet, out / 'sheet.jpg')} ({len(rows)} pieces); list: {out / 'search.json'}")
 
 
 # frames, sheet, grid, zoom --------------------------------------------------------------------------------------------
@@ -1130,7 +1181,10 @@ def cmd_page(a):
         + f'</div><p class="soft">Brief: {esc(n.get("brief", ""))}</p></div>' for n in e.get("naive", []))
     avoid = "".join(f'<li>{esc(v["tell"])}' + (f' <span class="soft mono">seen in {esc(v["seen_in"])}</span>' if v.get("seen_in") else "")
                     + "</li>" for v in e.get("avoid", []))
-    section("Naive against real", naive + (f'<h4>Avoid</h4><ul class="plain">{avoid}</ul>' if avoid else ""))
+    if naive:  # runs from before 8 Dec 2026 made naive copies first; newer runs have only the list
+        section("Naive against real", naive + (f'<h4>Avoid</h4><ul class="plain">{avoid}</ul>' if avoid else ""))
+    elif avoid:
+        section("Avoid", f'<ul class="plain">{avoid}</ul>')
 
     rounds = e.get("rounds", [])
     section("Rounds", table(["round", "verdict", "caught", "ours mean", "real mean", "controls", "notes"], [
@@ -1254,6 +1308,12 @@ def main():
     s = sub.add_parser("fetch", help="download X/Twitter media or plain image URLs, logging refs.json")
     s.add_argument("items", nargs="+", metavar="url-or-id")
     s.add_argument("--out", required=True)
+    s = sub.add_parser("search", help="download a signed-out Cosmos search's results, with a sheet to choose from")
+    s.add_argument("query")
+    s.add_argument("--out", required=True)
+    s.add_argument("--n", type=int, default=40, help="results to download, in the order shown")
+    s.add_argument("--min", type=int, default=800, help="skip files under this many px on the long side")
+    s.add_argument("--wait", type=int, default=12000, help="virtual time budget in ms")
     s = sub.add_parser("frames", help="frames from a video")
     s.add_argument("video")
     s.add_argument("--out", required=True)
