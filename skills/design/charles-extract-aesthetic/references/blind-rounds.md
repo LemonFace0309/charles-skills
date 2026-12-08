@@ -36,6 +36,9 @@ line.
   in flat pure white or black. STYLE.md says where each light falls, and that every surface keeps the sheet's grain.
 - **Parts kept apart.** Every element in its own cell or box, or grid lines that stop short of the text, where the
   originals overlap and collide their parts. STYLE.md says what overlaps what, and by how much.
+- **A flat grade.** One tint laid evenly over the picture, where the originals' light has a source in the frame and
+  falls off across the ground. STYLE.md says where the light sits and how far it falls off, with the lightness of the
+  darkest 1% and of the median as measured on the set.
 - **A picture cleaner than the set's.** A generated picture sharper, more saturated and more even than the set's
   film, print or scan. STYLE.md gives the picture's surface as measured on the originals (grain, halation,
   softness, colour cast) and the prompt words that get it.
@@ -184,16 +187,21 @@ What is it?
 Why the counting: the guide is the hypothesis, the round is the test, and a fix for one piece is noise. A guide that
 grows a rule per round gets worse, because every rule spends the maker's attention.
 
-Then set the next round's maker effort, and write it in LOG.md:
+Then set how the next round's makers work, and write it in LOG.md:
 
 ```
-What gave 2 or more of ours away?
-├── Slips: something STYLE.md already says, done wrong, or a typo, a broken letter, a smudged mark → max effort
-└── Gaps: something STYLE.md left open or got wrong → high effort, and the time goes into the climb
+How did this round go?
+├── A PASS, or the same-hand critic caught at most 1 of ours → the person's own setup from here on: max effort and
+│     the best image model, even where they are slower
+├── 2 or more of ours given away by slips: something STYLE.md already says, done wrong, or a typo, a broken
+│     letter, a smudged mark → max effort
+└── 2 or more given away by gaps: something STYLE.md left open or got wrong → high effort, and the time goes into
+      the climb
 ```
 
-Why: a slip is the maker's, and more effort catches it. A gap is the guide's, and a maker at max follows a wrong
-guide just as faithfully. In two runs whose makers all ran at max, the critics caught all three of ours in every
+Why: near the bar, the rounds decide what ships, so they show the guide at full strength, as the person will use
+it. A slip is the maker's, and more effort catches it. A gap is the guide's, and a maker at max follows a wrong
+guide just as faithfully: in two runs whose makers all ran at max, the critics caught all three of ours in every
 round, and every time on the guide's decisions.
 
 ## The record
@@ -211,6 +219,5 @@ round, and every time on the guide's decisions.
 - Before spending more than $5 on image generation in one round, tell the person and wait.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
 - Run makers on the model the person will make the real pieces with, and record the model and the effort per round,
-  because a guide that passes on one model can fail on another. Makers run at high effort while climbing, and at max
-  after a round lost to slips (Climbing). The round after a PASS confirms the guide, so it runs at the effort the
-  person will use.
+  because a guide that passes on one model can fail on another. How hard they work is set at the end of each climb
+  (Climbing): high, max after slips, and the person's own setup once a round comes close.

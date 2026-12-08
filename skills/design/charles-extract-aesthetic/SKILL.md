@@ -199,6 +199,16 @@ picture.
 - Before round 1, STYLE.md answers every tell in blind-rounds.md's "Tells to answer before round 1" that the set
   contradicts, with the set's own numbers. Why: critics found those tells in the first rounds of every run, and each
   one found in a round costs that round.
+- **A check script** in the style folder measures a rendered piece the way the tags measured the set, and prints a
+  PROBLEM line for every number outside the set's range: the grade (the darkest 1%, the median, the chroma of the
+  lights), the grain on each surface, and every size STYLE.md gives. Every original passes it, and STYLE.md tells
+  the maker to run it before saving. Why: a tell a number can catch costs one command, and a critic costs a round.
+- **One proof before round 1.** A fresh maker makes one piece from the finished guide, with the round maker's brief
+  and one new subject. Put it beside the originals at the same width and at phone size, and list every difference in
+  step 4's order. Fix each one the guide caused or left open, with its number, and add a check line for each one a
+  number can catch. The proof is not a round and never counts as one. Why: the first rounds of the runs that led to
+  this step failed on what one side-by-side look shows (a grade laid flat over the picture, grain sitting on the
+  type, small type set as tables), and a proof costs minutes where a round costs an hour.
 - `E check essence/<slug>`, then `E page essence/<slug>`. Open `page/index.html` and read it as the person will.
   Fix what's wrong in `essence.json` and rebuild, never in the HTML. Why: one data file drives every section, so a
   fix there can't leave two sections disagreeing.
