@@ -17,6 +17,7 @@
                               [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match [--match-video CRF]]
   python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f"
                               [--log FILE]
+  python3 -I essence.py reply <agent-output-file>
   python3 -I essence.py page <work-dir>
   python3 -I essence.py check <work-dir>
 
@@ -66,6 +67,9 @@ score    a round's two critics against the key. The ranking critic (--rank best 
          VOID if a control failed (run one new same-hand critic); PASS if quality and essence both hold; INCOMPLETE
          with one critic only. With --log it compares the round with the best earlier one: a PASS first, then the
          smaller share of ours caught, then the smaller rank gap.
+reply    the final reply of an agent that starts none of its own, read from its transcript (the output path its launch
+         returned): prints its last message and exits 0 once it has finished, prints nothing and exits 1 until then.
+         Wait in Monitor with: until E reply <path> > <file>; do sleep 30; done
 page     <work-dir>/essence.json -> <work-dir>/page/index.html and page/img/ (opens from disk, no network).
 check    validates <work-dir>/essence.json, prints every problem and exits 1 if there are any.
 
@@ -894,6 +898,29 @@ def cmd_blind(a):
     print(f"sheet: {out / 'sheet.jpg'}\nkey: {key} (keep it away from the critic)")
 
 
+def cmd_reply(a):
+    """An agent's final reply from its transcript. A step waits on this, never on a notification (which can reach the
+    session above it) or on a report file (a subagent's Write of one can be refused)."""
+    p = Path(a.transcript)
+    entries = []
+    if p.exists():
+        for line in p.read_text(errors="replace").splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(e, dict) and e.get("type") == "assistant" and isinstance(e.get("message"), dict):
+                entries.append(e["message"])
+    if not entries:
+        sys.exit(1)
+    last = [m for m in entries if m.get("id") == entries[-1].get("id")] if entries[-1].get("id") else entries[-1:]
+    blocks = [b for m in last for b in (m.get("content") if isinstance(m.get("content"), list) else [])]
+    text = "".join(b.get("text", "") for b in blocks if b.get("type") == "text").strip()
+    if last[-1].get("stop_reason") != "end_turn" or any(b.get("type") == "tool_use" for b in blocks) or not text:
+        sys.exit(1)
+    print(text)
+
+
 def cmd_score(a):
     key = json.loads(Path(a.key).read_text())
     role = {k: v["role"] for k, v in key["letters"].items()}
@@ -1391,6 +1418,8 @@ def main():
     s.add_argument("--called", help="the ranking critic's calls, like a=hand b=templated")
     s.add_argument("--caught", help="the same-hand critic's picks, like \"b f\", or none")
     s.add_argument("--log")
+    s = sub.add_parser("reply", help="an agent's final reply, read from its transcript once it has finished")
+    s.add_argument("transcript", help="the output path the agent's launch returned")
     s = sub.add_parser("page", help="essence.json -> page/index.html")
     s.add_argument("work_dir", metavar="work-dir")
     s = sub.add_parser("check", help="validate essence.json")

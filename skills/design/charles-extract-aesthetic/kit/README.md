@@ -16,6 +16,7 @@
 - `site <digest.json>`: reading a page's type styles, colours, radii, shadows, motion and variables from `site.js`'s JSON.
 - `blind --real <img>... --ours <img>... [--weak <img>...] --out DIR --key FILE [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match [--match-video CRF]]`: before each critic round. With `--match`, ours and the weak pieces first get the originals' size and one JPEG save, for originals that are web or reel copies; `--match-video 28` adds one pass through H.264 in 4:2:0 first, for stills from a reel. Writes lettered images of one size and aspect with no metadata, phone copies and a sheet, and keeps the key out of the critic's folder.
 - `score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f" [--log FILE]`: after both critics answer. Checks the same-hand critic's two controls, measures quality (rank gap, and ours called generated or templated no more often than the originals) and essence (ours caught against real accused), gives PASS, FAIL, VOID or INCOMPLETE, and with `--log` says whether the round beat the best one so far.
+- `reply <agent-output-file>`: an agent's final reply, read from its transcript (the output path its launch returned) once it has finished; exits 1 until then. A round waits on it in Monitor, never on a notification.
 - `page <work-dir>`: turning `essence.json` into the page people read, with crops cut from the evidence boxes.
 - `check <work-dir>`: before `page` and before sharing, to list every problem in `essence.json`.
 

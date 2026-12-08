@@ -52,10 +52,10 @@ after it. A run whose lead agent held all its rounds spent more on that lead tha
   that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
   replies in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads
   where the run stands instead of remembering it.
-- **Wait on files, never on replies.** Every agent a step starts saves its work to a file (a maker its piece and its
-  report, a critic its answer), and the step waits for those files with an until-loop (Monitor). Why: a reply can
-  reach the session above the agent that asked for it, and rounds have waited on answers that had already arrived
-  there.
+- **Wait on disk, never on notifications.** A step waits in Monitor for what its agents leave: a maker's piece, and
+  each agent's reply, which `E reply <its output file>` prints once the agent has finished (blind-rounds.md, "A
+  round"). Why: a finished agent's notification can reach the session above the one that started it, rounds have
+  waited on replies that had already arrived there, and a subagent's Write of a report file can be refused.
 - **Time every step** in LOG.md, start and end. A guide written from finished tags has taken 14 minutes, a round with
   makers at high effort 20 to 30, and a round at max about an hour. A step past twice that: look for a stalled agent
   first (blind-rounds.md, "A round"). Never cut a step short to make a time. Why: the times are for planning and for

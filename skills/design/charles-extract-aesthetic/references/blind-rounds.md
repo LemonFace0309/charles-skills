@@ -10,10 +10,10 @@ tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in
 
 1. `cp STYLE.md rounds/rN/STYLE.md`, and copy the run's style folder beside it when it has one.
 2. Launch three makers at once with the brief below, one subject each, each with a different layout from STYLE.md
-   and its own `variables`. Wait for the three pieces and reports.
+   and its own `variables`. Wait for the three pieces and replies (below).
 3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control, below> --out rounds/rN/blind
    --key keys/rN.json`, with `--match` when the originals are web or reel copies.
-4. Launch both critics at once, each with its prompt below. Wait for their two answer files.
+4. Launch both critics at once, each with its prompt below. Wait for their two replies (below).
 5. `E score --key keys/rN.json --rank "<letters, best first>" --called "<letter>=<call> ..." --caught "<letters>"
    --log rounds/log.jsonl`.
 6. Climb (below). Add the round to `essence.json` → `rounds`, and rebuild the page.
@@ -21,11 +21,18 @@ tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in
 Pick the real pieces for step 3 from the set's strongest, across its range (`variables`), and never only the ones
 nearest ours. Why: a critic shown only the plainest originals passes anything.
 
-**Waiting.** Watch for the files with an until-loop (Monitor), never for a reply. Drop a maker only when its output
-file (the path its launch returned, a link: time it with `stat -L`, or a plain `stat` gives the launch time) and its
-folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces you have, and write which in LOG.md. Why: makers at max effort have taken
-up to 47 minutes for one piece and sat up to 13 minutes in one thought, and a fixed 30-minute wait once dropped two
-working makers and left the round one piece to judge.
+**Waiting.** Never wait on an agent's notification: it can reach the session above you instead. Wait in Monitor on
+what the agent leaves on disk: a maker's piece, and each agent's reply, which `E reply <its output file>` (the path
+its launch returned) prints once the agent has finished:
+`until E reply <path> > rounds/rN/<the reply's file>; do sleep 30; done`. A maker's reply goes in
+`maker/<subject>/report.md`, a critic's in `critic-same-hand.md` or `critic-ranking.md`. Never ask an agent to write
+its reply to a file itself: a subagent's Write of a report file can be refused.
+
+Drop a maker only when its output file (a link: time it with `stat -L`, or a plain `stat` gives the launch time) and
+its folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces
+you have, and write which in LOG.md. Why: makers at max effort have taken up to 47 minutes for one piece and sat up to
+13 minutes in one thought, and a fixed 30-minute wait once dropped two working makers and left the round one piece to
+judge.
 
 ## Tells to answer before round 1
 
@@ -65,12 +72,10 @@ A fresh agent with no context. Give it this, filled in, and nothing else:
 > folder in `<work>`, and don't start other agents. Check your work at the smallest size that answers the question: a
 > 780-wide copy for layout, a crop for texture and small type, the full size only to measure.
 >
-> When you're done, write `<work>/rounds/rN/maker/<subject>/report.md` with:
+> When you're done, reply with:
 > 1. the piece's path;
 > 2. every place STYLE.md was unclear, contradicted itself, or left you guessing, with its heading;
 > 3. anything a tool got wrong.
->
-> Then reply with the same three points.
 
 Subjects come in a person's words, of the same kind as the set's (another company when the set is company posters,
 another album when it's covers), never one the set had, and new every round. Why: a maker that has seen the refs
@@ -118,7 +123,7 @@ It tests the essence. Fill in N, the medium and the paths, and change nothing el
 >
 > Rules: look only at those files. Don't open any other file or folder, search the disk or start other agents. For a
 > closer look at a detail, you may crop a region with `python3 -I` and Pillow into `<the blind folder>-crops/` and
-> read the crop. Write nothing else but your answer. Finish in one pass.
+> read the crop. Write nothing else. Finish in one pass.
 >
 > 1. In three sentences, what does this designer's work have in common: the decisions every one of their pieces
 >    makes?
@@ -128,7 +133,7 @@ It tests the essence. Fill in N, the medium and the paths, and change nothing el
 >    type), and what the designer would have done instead.
 > 4. For each piece you didn't list but hesitated over, say what made you hesitate.
 >
-> Save your answers only, under 600 words, to `<work>/rounds/rN/critic-same-hand.md`. Then reply with the same text.
+> Reply with your answers only, under 600 words.
 
 Its letters from question 2 go into `--caught` ("none" when it lists none). Its answer to question 1 is a second
 reading of the essence: a decision it names that `STYLE.md` lacks is a candidate rule, counted in the set like any
@@ -145,7 +150,7 @@ It tests the quality. Fill in N, the medium and the paths, and change nothing el
 >
 > Rules: look only at those files. Don't open any other file or folder, search the disk or start other agents. For a
 > closer look at a detail, you may crop a region with `python3 -I` and Pillow into `<the blind folder>-crops/` and
-> read the crop. Write nothing else but your answer. Finish in one pass.
+> read the crop. Write nothing else. Finish in one pass.
 >
 > 1. Rank them from strongest to weakest for craft and wow, as finished pieces a top studio would publish. Give one
 >    ranking, no ties, with one or two sentences on each.
@@ -156,16 +161,16 @@ It tests the quality. Fill in N, the medium and the paths, and change nothing el
 > 4. Which would you guess a top human designer made?
 > 5. For the two you ranked lowest: what exactly would have to change for each to rank first?
 >
-> Be as hard on all of them as on your own studio's work. Save your answers only, under 700 words, to
-> `<work>/rounds/rN/critic-ranking.md`. Then reply with the same text.
+> Be as hard on all of them as on your own studio's work. Reply with your answers only, under 700 words.
 
 Its ranking goes into `--rank` (letters, best first), and its third answer into `--called` (`a=hand b=generated
 c=templated d=cannot`).
 
 When `score` calls the same-hand critic VOID, one replacement gets the same prompt plus one sentence pointing at the
 essence's rules as qualities to look at ("Look especially at how each handles empty space and how small the accent
-colour is"), and saves to `critic-same-hand-2.md`. Never point at which pieces are which. If the replacement is VOID
-too, run `score` with `--rank` alone (INCOMPLETE), climb from both critics' notes, and go on to the next round.
+colour is"), and its reply goes in `critic-same-hand-2.md`. Never point at which pieces are which. If the replacement
+is VOID too, run `score` with `--rank` alone (INCOMPLETE), climb from both critics' notes, and go on to the next
+round.
 
 ## Scoring
 
