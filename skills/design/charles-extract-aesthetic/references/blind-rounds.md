@@ -22,8 +22,8 @@ Pick the real pieces for step 3 from the set's strongest, across its range (`var
 nearest ours. Why: a critic shown only the plainest originals passes anything.
 
 **Waiting.** Watch for the files with an until-loop (Monitor), never for a reply. Drop a maker only when its output
-file (the path its launch returned) and its folder have both gone 20 minutes unchanged, or 90 minutes after its
-launch. Then stop it, go on with the pieces you have, and write which in LOG.md. Why: makers at max effort have taken
+file (the path its launch returned, a link: time it with `stat -L`, or a plain `stat` gives the launch time) and its
+folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces you have, and write which in LOG.md. Why: makers at max effort have taken
 up to 47 minutes for one piece and sat up to 13 minutes in one thought, and a fixed 30-minute wait once dropped two
 working makers and left the round one piece to judge.
 
