@@ -44,7 +44,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Space age | One of NASA's own photographs in grain on black or bone paper, with one second ink taken from the subject |
 | Japanese Swiss | A red sun behind a real black-and-white photograph or ink painting, with true vertical Japanese |
 | Neo-Swiss | A real monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
-| Motion blur sports poster | An athlete on a slow shutter, one giant number, and small technical marks you can check |
+| Motion blur sports poster | An athlete smeared by a slow shutter and graded into one quiet colour, filed like lab equipment in small white paperwork: a giant number, a spec column or a form |
 | Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | One person's studio portrait made strange by one treatment, like a dot screen or a blur, and shown again in sharp framed windows, with a giant title across it and one deep colour on the frames, tabs and stars |

@@ -57,7 +57,7 @@ Match in two passes:
 | "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face | [botanical.md](references/botanical.md) |
 | "space age", NASA | space, the Moon, orbit, rockets, astronauts | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
 | "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts | [japanese-swiss.md](references/japanese-swiss.md) |
-| "motion blur sports poster", "sports micrographics", "micrographics", motion blur and a giant number, a sports data poster | sport, an athlete, a team, a race, match day | A sharp sports photograph on a slow shutter under the scene's one colour, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue | [sports-micrographics.md](references/sports-micrographics.md) |
+| "motion blur sports poster", "sports micrographics", "micrographics", a blurred athlete with a big number or a spec column, a sports data poster | sport, an athlete, a team, a race, match day | One athlete smeared by a slow shutter along its travel, graded into one quiet colour over lifted blacks with no lit face, filed like equipment in small white paperwork printed into the photograph on all four margins: a giant numeral in a top or bottom corner, one mono column, or a form on a black scrim | [sports-micrographics.md](references/sports-micrographics.md) |
 | "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
 | "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
 | "magazine cover", a cover, a designed cover with framed windows, tabs and sparkles | one person as the star: them, a friend, a client | One person's polished studio portrait run through one heavy treatment (a dot screen, black and white, a duotone, a blur) and shown again in clean, hard-edged windows, eye strips or framed insets, one deep hue on frames, tabs and sparkles, a giant title crossing it all and a few slogans: a cover laid out by hand, never a newsstand's | [magazine-cover.md](references/magazine-cover.md) |
@@ -76,7 +76,7 @@ Match in two passes:
 | "second world", 第二世界, "photo doodle", a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like a horizon, set on one as a wide low sun or swelling in from an edge, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral that the light cuts, slices or swallows | [grain-gradient.md](references/grain-gradient.md) |
 
-Thirteen pairs sit close. Decide them by what the sheet shows, never by mood:
+Fourteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -136,6 +136,12 @@ Thirteen pairs sit close. Decide them by what the sheet shows, never by mood:
   three hues round one red or magenta core that is the whole picture, bowed like a horizon, set on a horizon as a
   sun or swelling in from an edge, falling into a calm ground under a didone, a mincho or a light grotesk set small,
   is grainy gradient.
+- **A slow-shutter photograph under small white type: soft focus or motion blur sports poster?** Nature thrown out of
+  focus, or swept by a slow shutter in daylight, with one small white mark or caption dead centre, is soft focus, the
+  bare way; one athlete in the move, smeared along its travel and graded into one quiet colour, filed as equipment by
+  small white paperwork on all four margins round a giant numeral, a mono column or a form on a black scrim, is a
+  motion blur sports poster. Tiny capitals hung on a product's giant name over flat accent panels, never on a
+  photograph's margins, are tech spec.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -183,7 +189,7 @@ pages in your row, all in `references/`, and no others:
 | Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
 | Space age | space-age.md, poster.md | space-age.md, stamp-steps.md, stamp.md |
 | Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
-| Motion blur sports poster | sports-micrographics.md, sports-micrographics-pictures.md | sports-micrographics.md, sports-micrographics-pictures.md, stamp-steps.md, stamp.md |
+| Motion blur sports poster | sports-micrographics.md, which sends you to sports-micrographics-pictures.md at step 2, and words-sets-checks.md | sports-micrographics.md and its pictures page, stamp-steps.md, stamp.md |
 | Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
 | Hard tech, American dynamism, supergraphics or soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
 | Magazine cover | magazine-cover.md, which sends you to magazine-cover-pictures.md at step 3, and words-sets-checks.md | magazine-cover.md and its pictures page, stamp-steps.md, stamp.md |
@@ -203,16 +209,17 @@ pages in your row, all in `references/`, and no others:
 | Grainy gradient | grain-gradient.md and words-sets-checks.md | grain-gradient.md, stamp-steps.md, stamp.md |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap poster, duotone anime,
-torn paper poster, visible grid or second world piece whose picture must be generated adds generated-pictures.md.
+takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
+poster, duotone anime, torn paper poster, visible grid or second world piece whose picture must be generated adds
+generated-pictures.md.
 
 Walk them in one of three orders:
 
-- **One page, first step to last:** a neo-Swiss poster or a motion blur sports poster (which reads its pictures page at
-  its step 2), and a stamp with no look (stamp-steps.md, with their artwork as the picture). A poster whose row ends
-  in words-sets-checks.md is walked the same way, with that page read in three places: "Whose facts" before the
-  look's first step, "Words", "Small type" and "A set" when the look's page sets type, and "Render and check" and
-  "Deliver" last. The look's page reads its pictures page at the step that names it.
+- **One page, first step to last:** a neo-Swiss poster, and a stamp with no look (stamp-steps.md, with their artwork
+  as the picture). A poster whose row ends in words-sets-checks.md is walked the same way, with that page read in
+  three places: "Whose facts" before the look's first step, "Words", "Small type" and "A set" when the look's page
+  sets type, and "Render and check" and "Deliver" last. The look's page reads its pictures page at the step that
+  names it.
 - **The look, then the format, then the look:** every other poster in one look, and every stamp in a look.
   1. The look's page: the subject, the picture and its preparation.
   2. The format's page: for a poster, poster.md's sheet, peak, presence and meeting, with the look's poster steps

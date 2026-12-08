@@ -1,4 +1,7 @@
-/* Sports micrographics: the components. A piece loads this after /kit/lib/print.js, as style.js in its own folder.
+/* Motion blur sports poster: the components, with Martian Mono at width 112.5% (the set's wide, squared mono) and
+   Geist (grotesk), the set's two voices.
+
+   Sports micrographics: the components. A piece loads this after /kit/lib/print.js, as style.js in its own folder.
 
    Every component is a <print-orn name="mg-..."> drawn in the current colour from DATA: a dial shows the value you
    give it, a globe is turned to the latitude and longitude you give it, a pool has the lanes you count. Nothing here
@@ -14,14 +17,16 @@
                 mg-ring      type set round a ring, a figure in its middle: text [value unit start]
                 mg-angle     a protractor: deg [also max ticks]
                 mg-polar     values round a circle: values [mode=rays|curve from rings]
-                mg-globe     a wire globe turned to a place, the place marked: lat lon
+                mg-globe     an upright wire globe turned to a place's meridian: lat lon [mark=1 step]
    CHARTS       mg-bars      one bar a value, one of them solid: values [min max hl labels labels2 rowlabels mode]
                 mg-wave      a curve on an axis: data | fn=sine|fly|pedal|pulse [cycles at]
                 mg-ruler     a scale with a marker on it: min max step major [at unit vertical]
-                mg-count     n cells, k of them solid: n k [shape=box|dot|bar|slash labels]
-                mg-phases    a line of stages, one current: labels at [mode=line|list]
+                mg-count     n cells, k of them solid: n k [shape=box|dot|bar|slash labels]: never as a meter (the
+                             set's meters are hatching: mg-hatch; a row of square cells was caught twice)
+                mg-phases    a line of stages, one current: labels at [mode=line|list] (list: round markers)
    PLANS        mg-venue     a plan drawn to scale: kind=pool|velodrome|piste|track|court [lane at ...]
-                mg-pose      a figure as joints and links: points links
+                mg-pose      a figure as joints and links (a diagram): points links. Never a pictogram
+                mg-figure    a pictogram: a FILLED figure from 11 joints, tapered limbs: joints [tool]
    LETTERING    mg-kv        keys left, values right, on one measure: rows w [head lead=dots|none]
                 mg-lines     a solid block of mono lines: lines [w]
                 mg-table     a ruled table: rows w [head split]
@@ -39,7 +44,7 @@
    edges sit exactly on the margin) and the ink for light marks on a photograph (.mg). */
 (function () {
   const P = window.Print, O = (P.orn = P.orn || {});
-  const MONO = "'Martian Mono', 'JetBrains Mono', ui-monospace, monospace";
+  const MONO = "'Martian Mono', ui-monospace, monospace";
   const f = (n) => String(Math.round(n * 100) / 100);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const list = (v) => (v == null ? [] : String(v).split('|').map((s) => s.trim()));
@@ -50,9 +55,9 @@
   const svg = (w, h, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${f(w)}" height="${f(h)}" viewBox="0 0 ${f(w)} ${f(h)}" fill="none" stroke="currentColor" overflow="visible" ${extra}>${body}</svg>`;
 
   /* ---- lettering inside a component, measured, so blocks close on both edges ----
-     Martian Mono by default. <html data-mg-face="grot"> sets every part of the piece in Archivo capitals instead (a
+     Martian Mono by default. <html data-mg-face="grot"> sets every part of the piece in Geist capitals instead (a
      second piece of a set, so the pieces do not share one small face). */
-  const GROT = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
+  const GROT = "'Geist', 'Helvetica Neue', Arial, sans-serif";
   const grot = () => document.documentElement.dataset.mgFace === 'grot';
   const fam = () => (grot() ? GROT : MONO);
   const metr = {};
@@ -67,9 +72,9 @@
     }
     return metr[wdth];
   }
-  let CAP = 0.8;                                // the face's cap height, in em (Martian Mono 0.8, Archivo 0.69)
+  let CAP = 0.80;                               // the face's cap height, in em (Martian Mono 0.80, Geist 0.71)
   const LS = () => (grot() ? 0.045 : 0);        // capitals in a grotesk are let out a little
-  const tw = (s, size, wdth = 75, ls = 0, weight = 500) => {
+  const tw = (s, size, wdth = 112.5, ls = 0, weight = 500) => {
     s = String(s);
     if (!grot()) return s.length * size * (advance(wdth) + ls) - size * ls;
     mctx = mctx || document.createElement('canvas').getContext('2d');
@@ -77,7 +82,7 @@
     return (mctx.measureText(s).width * size) / 100 + (s.length - 1) * size * (ls + LS());
   };
   const txt = (x, y, s, o = {}) => {
-    const { size = 12, weight = 500, wdth = 75, anchor = 'start', ls = 0, rot = 0, extra = '' } = o;
+    const { size = 12, weight = 500, wdth = 112.5, anchor = 'start', ls = 0, rot = 0, extra = '' } = o;
     const g = grot(), w = g ? Math.min(900, weight + 100) : weight, sp = ls + LS();
     // an end- or middle-anchored line carries its last letter's spacing: take it back so the ink ends on the edge
     const dx = sp && anchor !== 'start' ? ` dx="${f((anchor === 'end' ? 1 : 0.5) * sp * size)}"` : '';
@@ -148,7 +153,7 @@
     const len = 2 * Math.PI * rt, text = String(o.text || '');
     let b = `<circle cx="${f(c)}" cy="${f(c)}" r="${f(c - sw / 2)}" stroke-width="${sw}"/><circle cx="${f(c)}" cy="${f(c)}" r="${f(rt - fs * 0.62)}" stroke-width="${f(sw * 0.8)}"/>`;
     b += `<defs><path id="${id}" d="M${f(x0)} ${f(y0)}A${f(rt)} ${f(rt)} 0 1 1 ${f(xm)} ${f(ym)}A${f(rt)} ${f(rt)} 0 1 1 ${f(x0)} ${f(y0)}"/></defs>`;
-    b += `<text font-size="${f(fs)}" fill="currentColor" stroke="none" xml:space="preserve" style="font-family:${fam()};font-weight:${o.weight ?? 500};font-stretch:${o.wdth ?? 75}%;white-space:pre"><textPath href="#${id}" textLength="${f(len - fs * 0.5)}" lengthAdjust="spacing">${esc(text)}</textPath></text>`;
+    b += `<text font-size="${f(fs)}" fill="currentColor" stroke="none" xml:space="preserve" style="font-family:${fam()};font-weight:${o.weight ?? 500};font-stretch:${o.wdth ?? 112.5}%;white-space:pre"><textPath href="#${id}" textLength="${f(len - fs * 0.5)}" lengthAdjust="spacing">${esc(text)}</textPath></text>`;
     if (o.value != null) {
       const vs = o.vfont ?? s * 0.27, us = o.ufont ?? fs * 1.05, has = o.unit != null && o.unit !== '';
       b += txt(c, c + vs * CAP / 2 - (has ? us * 0.75 : 0), o.value, { size: vs, weight: 800, wdth: o.vwdth ?? 87.5, anchor: 'middle', ls: -0.02 });
@@ -193,10 +198,11 @@
     return svg(s, s, b);
   };
 
-  // A wire globe turned so that lat, lon faces you, with the place marked. size = diameter.
+  // A wire globe standing upright (its axis vertical, as the set's globes stand), turned in longitude so the place's
+  // meridian faces you: lat lon. No pin unless mark="1" (the set's globes carry none). size = diameter.
   O['mg-globe'] = (o) => {
     const s = o.size, sw = o.stroke, c = s / 2, R = c - sw / 2, lat = o.lat ?? 0, lon = o.lon ?? 0;
-    const p0 = rad(o.clat ?? lat * 0.55), l0 = rad(o.clon ?? lon - 22);
+    const p0 = rad(o.clat ?? 0), l0 = rad(o.clon ?? lon);
     const proj = (la, lo) => { const p = rad(la), l = rad(lo) - l0, cc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l); return [c + R * Math.cos(p) * Math.sin(l), c - R * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)), cc]; };
     const line = (pts) => { let d = '', pen = false; for (const [x, y, v] of pts) { if (v < 0) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${f(x)} ${f(y)}`; pen = true; } return d; };
     let d = '';
@@ -204,7 +210,7 @@
     for (let la = -60; la <= 60; la += o.step ?? 30) { const pts = []; for (let lo = -180; lo <= 180; lo += 5) pts.push(proj(la, lo)); d += line(pts); }
     const [mx, my] = proj(lat, lon);
     let b = `<circle cx="${f(c)}" cy="${f(c)}" r="${f(R)}" stroke-width="${sw}"/><path d="${d}" stroke-width="${f(sw * 0.8)}"/>`;
-    b += `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(s * 0.028)}" fill="currentColor" stroke="none"/><circle cx="${f(mx)}" cy="${f(my)}" r="${f(s * 0.075)}" stroke-width="${f(sw * 1.2)}"/>`;
+    if (o.mark === '1' || o.mark === 1) b += `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(s * 0.028)}" fill="currentColor" stroke="none"/>`;
     return svg(s, s, b);
   };
 
@@ -298,9 +304,10 @@
       L.forEach((lab, i) => {
         const y = i * lh + fs * CAP, cy = y - fs * CAP / 2, on = i + 1 === at;
         b += txt(0, y, String(i + 1).padStart(2, '0'), { size: fs, weight: 400 }) + txt(fs * 2.2, y, lab, { size: fs, weight: on ? 800 : 500 });
-        if (on) b += `<rect x="${f(w - m)}" y="${f(cy - m / 2)}" width="${f(m)}" height="${f(m)}" fill="currentColor" stroke="none"/>`;
-        else if (i + 1 < at) b += `<circle cx="${f(w - m / 2)}" cy="${f(cy)}" r="${f(m * 0.2)}" fill="currentColor" stroke="none"/>`;
-        else b += `<rect x="${f(w - m + sw / 2)}" y="${f(cy - m / 2 + sw / 2)}" width="${f(m - sw)}" height="${f(m - sw)}" stroke-width="${sw}"/>`;
+        const cx = w - m / 2, rr = m / 2 - sw / 2;   // round markers, as the set's state list has them
+        if (on) b += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr)}" stroke-width="${sw}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr * 0.48)}" fill="currentColor" stroke="none"/>`;
+        else if (i + 1 < at) b += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(m / 2)}" fill="currentColor" stroke="none"/>`;
+        else b += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rr)}" stroke-width="${sw}"/>`;
         if (on) b += `<path d="M${f(fs * 2.2 + tw(lab, fs, 75, 0, 800) + fs * 0.7)} ${f(cy)}H${f(w - m - fs * 0.7)}" stroke-width="${f(sw * 0.8)}"/>`;
       });
       return svg(w, (n - 1) * lh + fs * CAP + 1, b);
@@ -396,13 +403,39 @@
     return svg(w, h, b);
   };
 
+  // A pictogram, as a sign painter draws one: a FILLED figure with tapered limbs, round ends and a solid head, never a
+  // stick figure of circles and bars. size = height, w = width (size). joints="x,y;..." (0..1 of the box), 11 in this
+  // order: 0 head, 1 neck, 2 hip, 3-4 elbow and hand, 5-6 the other elbow and hand, 7-8 knee and foot, 9-10 the other
+  // knee and foot. tool="x,y,x,y" adds an implement (a pole, a paddle, a ski) as a bar. Set three of them in a row,
+  // successive phases of one move, on one baseline, with no rules between them.
+  O['mg-figure'] = (o) => {
+    const h = o.size, w = o.w ?? h;
+    const P = String(o.joints || '').split(';').map((p) => p.split(',').map(parseFloat)).filter((p) => p.length === 2 && !p.some(isNaN)).map(([x, y]) => [x * w, y * h]);
+    if (P.length < 11) return svg(w, h, '');
+    const limb = (A, B, ra, rb) => {
+      const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      return `<path d="M${f(A[0] + nx * ra)} ${f(A[1] + ny * ra)}L${f(B[0] + nx * rb)} ${f(B[1] + ny * rb)}L${f(B[0] - nx * rb)} ${f(B[1] - ny * rb)}L${f(A[0] - nx * ra)} ${f(A[1] - ny * ra)}Z"/>` +
+        `<circle cx="${f(A[0])}" cy="${f(A[1])}" r="${f(ra)}"/><circle cx="${f(B[0])}" cy="${f(B[1])}" r="${f(rb)}"/>`;
+    };
+    const k = h * (o.weight ?? 1);
+    let b = limb(P[1], P[2], 0.084 * k, 0.066 * k);                                      // the torso, shoulders to hips
+    b += limb(P[1], P[3], 0.046 * k, 0.038 * k) + limb(P[3], P[4], 0.037 * k, 0.028 * k);  // the arms
+    b += limb(P[1], P[5], 0.046 * k, 0.038 * k) + limb(P[5], P[6], 0.037 * k, 0.028 * k);
+    b += limb(P[2], P[7], 0.064 * k, 0.048 * k) + limb(P[7], P[8], 0.047 * k, 0.031 * k);  // the legs
+    b += limb(P[2], P[9], 0.064 * k, 0.048 * k) + limb(P[9], P[10], 0.047 * k, 0.031 * k);
+    b += `<circle cx="${f(P[0][0])}" cy="${f(P[0][1])}" r="${f(0.076 * k)}"/>`;              // the head, apart from the neck
+    const t = nums(o.tool);
+    if (t.length === 4) b += limb([t[0] * w, t[1] * h], [t[2] * w, t[3] * h], 0.016 * k, 0.016 * k);
+    return svg(w, h, `<g fill="currentColor" stroke="none">${b}</g>`);
+  };
+
   /* ---- lettering ---- */
 
   // Keys flush left, values flush right, on one measure: rows="LANE=04|WATER=26.0 °C". head is a heavier line over a
   // rule. lead="dots" runs leaders between key and value. w = the measure; font = the size.
   O['mg-kv'] = (o) => {
     const rows = list(o.rows).map((r) => { const i = r.indexOf('='); return i < 0 ? [r, ''] : [r.slice(0, i).trim(), r.slice(i + 1).trim()]; });
-    const w = o.w ?? 240, fs = o.font ?? 11, sw = o.stroke, lh = fs * (o.lh ?? 1.5), wd = o.wdth ?? 75, lead = o.lead || 'none';
+    const w = o.w ?? 240, fs = o.font ?? 11, sw = o.stroke, lh = fs * (o.lh ?? 1.5), wd = o.wdth ?? 112.5, lead = o.lead || 'none';
     let b = '', y = 0;
     if (o.head) { const hs = o.headfont ?? fs; b += txt(0, hs * CAP, o.head, { size: hs, weight: 800, wdth: o.headwdth ?? wd }); if (o.note) b += txt(w, hs * CAP, o.note, { size: fs, weight: 400, wdth: wd, anchor: 'end' }); y = hs * CAP + fs * 0.75; b += `<path d="M0 ${f(y)}H${f(w)}" stroke-width="${f(sw * 1.3)}"/>`; y += fs * 0.55; }
     rows.forEach(([k, v], i) => {
@@ -417,7 +450,7 @@
   // A solid block of lines: lines="FIRST|SECOND|THIRD". With w, every line is spaced out to that measure (keep the
   // lines within two characters of each other, or the spacing shows). bold="1" sets the first line heavy.
   O['mg-lines'] = (o) => {
-    const L = list(o.lines), fs = o.font ?? 11, lh = fs * (o.lh ?? 1.22), wd = o.wdth ?? 75, w = o.w ?? Math.max(...L.map((s, i) => tw(s, fs, wd, 0, i === 0 && o.bold ? 800 : o.weight ?? 500)));
+    const L = list(o.lines), fs = o.font ?? 11, lh = fs * (o.lh ?? 1.22), wd = o.wdth ?? 112.5, w = o.w ?? Math.max(...L.map((s, i) => tw(s, fs, wd, 0, i === 0 && o.bold ? 800 : o.weight ?? 500)));
     let b = '';
     L.forEach((s, i) => { b += txt(o.align === 'end' ? w : 0, i * lh + fs * CAP, s, { size: fs, weight: i === 0 && o.bold ? 800 : o.weight ?? 500, wdth: wd, anchor: o.align === 'end' ? 'end' : 'start', extra: o.w && o.justify ? `textLength="${f(w)}" lengthAdjust="spacing"` : '' }); });
     return svg(w, (L.length - 1) * lh + fs * CAP + 1, b);
@@ -427,7 +460,7 @@
   // column's share of the width (0.4).
   O['mg-table'] = (o) => {
     const rows = list(o.rows).map((r) => { const i = r.indexOf('='); return i < 0 ? [r, ''] : [r.slice(0, i).trim(), r.slice(i + 1).trim()]; });
-    const w = o.w ?? 220, fs = o.font ?? 11, sw = o.stroke, rh = o.row ?? fs * 2.1, split = (o.split ?? 0.4) * w, pad = fs * 0.75, wd = o.wdth ?? 75;
+    const w = o.w ?? 220, fs = o.font ?? 11, sw = o.stroke, rh = o.row ?? fs * 2.1, split = (o.split ?? 0.4) * w, pad = fs * 0.75, wd = o.wdth ?? 112.5;
     const hh = o.head ? rh : 0, H = hh + rows.length * rh; let b = '';
     if (o.head) b += knock(`<rect x="0" y="0" width="${f(w)}" height="${f(hh)}"/>`, txt(pad, hh / 2 + fs * CAP / 2, o.head, { size: fs, weight: 800, wdth: wd }).replace(/currentColor/g, '#000') + (o.note ? txt(w - pad, hh / 2 + fs * CAP / 2, o.note, { size: fs, weight: 500, wdth: wd, anchor: 'end' }).replace(/currentColor/g, '#000') : ''));
     b += `<rect x="${f(sw / 2)}" y="${f(sw / 2)}" width="${f(w - sw)}" height="${f(H - sw)}" stroke-width="${sw}"/><path d="M${f(split)} ${f(hh)}V${f(H)}" stroke-width="${sw}"/>`;
@@ -541,7 +574,7 @@
      data-ink-h (or data-ink-w) is the height (or width) of the figures' own ink in px. The element becomes exactly
      that box, so left/top/right/bottom place the INK on the margin, not a line box with its side bearings. The cut is
      the element's own font-weight and font-stretch (.numeral.x compressed, .numeral.w wide). The figures are drawn
-     from data-text (micro.css), so the render's type checks, which measure line boxes, leave them alone. */
+     from data-text (sports.css), so the render's type checks, which measure line boxes, leave them alone. */
   function fitNumerals() {
     const ctx = document.createElement('canvas').getContext('2d');
     const KW = [[56, 'ultra-condensed'], [69, 'extra-condensed'], [81, 'condensed'], [94, 'semi-condensed'], [106, 'normal'], [119, 'semi-expanded'], [1e9, 'expanded']];
@@ -586,11 +619,11 @@
   /* One line weight for the whole piece: <html data-mg-weight="1.3"> multiplies every part's stroke (1.25 by 1.3 is
      1.6 px, the weight that still shows when a 1080 px sheet is seen 330 px wide). */
   const weight = () => parseFloat(document.documentElement.dataset.mgWeight || '1') || 1;
-  for (const k of Object.keys(O)) { if (!k.startsWith('mg-')) continue; const fn = O[k]; O[k] = (o) => { CAP = grot() ? 0.69 : 0.8; return fn(Object.assign({}, o, { stroke: o.stroke * weight() })); }; }
+  for (const k of Object.keys(O)) { if (!k.startsWith('mg-')) continue; const fn = O[k]; O[k] = (o) => { CAP = grot() ? 0.71 : 0.73; return fn(Object.assign({}, o, { stroke: o.stroke * weight() })); }; }
 
   P.extend(async () => { installInk(); });
   // The numerals are fitted once the faces are in. print.js sends `print-ready` in the same task that marks the page
   // ready, so this runs before the renderer takes its picture.
-  document.addEventListener('print-ready', () => { try { fitNumerals(); } catch (e) { console.error('micro.js: numeral: ' + e.message); } });
+  document.addEventListener('print-ready', () => { try { fitNumerals(); } catch (e) { console.error('marks.js: numeral: ' + e.message); } });
   window.Micro = { advance, tw, fitNumerals };
 })();
