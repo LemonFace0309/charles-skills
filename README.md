@@ -131,6 +131,7 @@ Each drop goes deep on a single craft.
 | --- | --- |
 | [charles-eli14](skills/qol/charles-eli14/) | You want something explained clearly, the way a great teacher would explain it to a sharp 14-year-old |
 | [charles-learn-anything](skills/qol/charles-learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
+| [charles-review-artifact](skills/qol/charles-review-artifact/) | An agent finished some work and you want to check it on one page, with each change recorded in the real app |
 | [charles-storage-cleanup](skills/qol/charles-storage-cleanup/) | Your Mac is out of space and you want to know what's safe to delete |
 
 ## Credits
