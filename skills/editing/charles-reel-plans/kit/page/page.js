@@ -198,7 +198,7 @@
     me.append(meVid);
     // one placement for the whole loop: his eyes and chin land on the green screen's, his face centred on its x
     Object.assign(me.style, { left: px(Math.round(GS.x - S.centre_x * k)), top: px(Math.round(GS.eye_y - S.eye_y * k)),
-      width: px(Math.round(S.size[0] * k)), height: px(Math.round(S.size[1] * k)), filter: GS.shadow || "" });
+      width: px(Math.round(S.size[0] * k)), height: px(Math.round(S.size[1] * k)) });
     meVid.addEventListener("loadedmetadata", () => syncMe(true));
     meVid.addEventListener("error", () => { meVid = null; drawnMe(); });   // the files aren't there: draw him instead
   } else if (GS) drawnMe();
@@ -251,7 +251,9 @@
     switch (v.place) {
       case "screen": return { x: 0, y: 0, w: 1080, h: 1920, fit: "cover" };
       case "split": { const seam = v.seam || 936; return v.side === "bottom" ? { x: 0, y: seam, w: 1080, h: 1920 - seam, fit: "cover", panel: true } : { x: 0, y: 0, w: 1080, h: seam, fit: "cover", panel: true }; }
-      case "spotlight": return { x: 120, y: SAFE_TOP + 30, w: 840, h: capY - 90 - SAFE_TOP - 30, fit: "contain" };
+      // build.py places it by the editing skill's rule, from the asset's own size: its middle at y 960, the line's
+      // captions moved down under it when it needs them to (spotlight_box)
+      case "spotlight": { const [x, y, w, hh] = v.box; return { x, y, w, h: hh, fit: "contain" }; }
       case "above": return zone(SAFE_TOP, eye, 900, 442);   // the edit's card over his face (reel-spec's card_above_face shows 900x442)
       case "below": return zone(eye + (R.chin || 250), capY - 40);   // between his chin and the captions
       case "bottom": return zone(capY + 45, SAFE_BOTTOM);

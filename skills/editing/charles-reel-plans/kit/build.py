@@ -253,6 +253,37 @@ def hook_block(plan, beats, until_default, length_for_sub):
             "until": hk.get("until", until_default)}
 
 
+SPOT_W = 840                                      # the spotlight's widest asset
+SPOT_MIDDLE = SPEC["frame"]["height"] // 2        # where its middle sits: the screen's centre
+CAPTION_LOWEST = 1450                             # how far down the captions move to make room under it
+
+
+def media_size(path):
+    """An image's or a clip's own (w, h), or None when it can't be read."""
+    if path.suffix.lower() in VID:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0:s=x", str(path)], capture_output=True, text=True)
+        w, _, h = r.stdout.strip().partition("x")
+        return (int(w), int(h)) if w.isdigit() and h.isdigit() else None
+    with Image.open(path) as im:
+        return im.size
+
+
+def spotlight_box(size, caption_y, half, fixed=False):
+    """A spotlight asset's box and the captions' y while it's up, by charles-claude-editing's rule for the graphic a moment
+    is about (General, Safe area): contained in 840 wide by the room from 30 px under the header to 90 px over the
+    captions, its middle at y 960; if its bottom comes within 40 px of the captions, they move down, as far as centre
+    y 1450, and an asset still too tall sits as low as they allow. Why: a graphic high on the screen makes the eyes climb.
+    size is the asset's own (w, h), or None (it fills the room); half is the captions' half height; fixed keeps them at
+    caption_y (a line that sets its own). Returns ((x, y, w, h), the captions' y)."""
+    most = caption_y - 90 - SAFE_TOP - 30
+    k = min(SPOT_W / size[0], most / size[1]) if size else 1
+    w, h = (round(size[0] * k), round(size[1] * k)) if size else (SPOT_W, most)
+    lo = h - h // 2                                  # its middle to its bottom
+    cap = caption_y if fixed else max(caption_y, min(SPOT_MIDDLE + lo + 40 + half, CAPTION_LOWEST))
+    return ((W - w) // 2, min(SPOT_MIDDLE, cap - half - 40 - lo) - h // 2, w, h), cap
+
+
 def box(v, caption_y, eye, under_chin):
     """The box page.js draws a visual in, on the 1080x1920 grid (x, y, w, h)."""
     def zone(z0, z1, w=780, most=430):
@@ -264,8 +295,8 @@ def box(v, caption_y, eye, under_chin):
     if place == "split":
         seam = v.get("seam", 936)
         return (0, seam, 1080, 1920 - seam) if v.get("side") == "bottom" else (0, 0, 1080, seam)
-    if place == "spotlight":
-        return (120, SAFE_TOP + 30, 840, caption_y - 90 - SAFE_TOP - 30)
+    if place == "spotlight":            # build() places it from the asset's own size (spotlight_box)
+        return tuple(v["box"]) if v.get("box") else spotlight_box(None, caption_y, round(CAPTION_SIZE / 2))[0]
     if place == "above":                # the edit's card over his face: reel-spec's 1280x630 card_above_face shows 900x442
         return zone(SAFE_TOP, eye, 900, 442)
     if place == "below":                # between his chin and the captions
@@ -281,12 +312,12 @@ def box(v, caption_y, eye, under_chin):
 
 # TikTok's green screen (a line with "me": "front"): the line's visual fills the frame and he stands in front of it at the
 # bottom, cut out of his background, large, his shoulders and chest running off the bottom edge. His eyes, chin and face
-# centre land here on the 1080x1920 grid; the shadow and grade sit him on the content. These are the numbers of the
-# "this to this" tutorials' steps screen (claude-editing's videos/this-to-this/kit/LAYOUT.md, where each is explained):
-# his chin 25 px above Instagram's name and caption, his head a quarter of the frame. A plan can override any of them in
-# plan.json's "greenscreen".
-GREENSCREEN = {"eye_y": 1245, "chin_y": 1475, "x": 540, "shadow": "drop-shadow(28px 22px 20px rgba(0,0,0,.26))",
-               "filter": "sepia(0.12) saturate(1.04)"}
+# centre land here on the 1080x1920 grid, and a grade warms him to the content. His matte goes on as it comes, with no
+# shadow, softening or glow on or around him: TikTok's green screen adds none, and the edit copies what the page shows.
+# These are the numbers of the "this to this" tutorials' steps screen (claude-editing's
+# videos/this-to-this/kit/LAYOUT.md, where each is explained): his chin 25 px above Instagram's name and caption, his head
+# a quarter of the frame. A plan can override any of them in plan.json's "greenscreen".
+GREENSCREEN = {"eye_y": 1245, "chin_y": 1475, "x": 540, "filter": "sepia(0.12) saturate(1.04)"}
 HAIR_OVER_EYES = 225          # the top of his hair above his eyes at that size (the stand-in measures 227)
 STANDIN = Path("tools/standin/cutout")   # where his repository keeps the stand-in loop (cutout.webm and meta.json)
 
@@ -943,9 +974,17 @@ def build(vd):
                 if lands - (at - start_in) > 0.001:
                     v["wait"] = [round(at, 3), round(lands - (at - start_in), 3)]
             change = {"word": ch.get("word"), "word_at": round(t + off, 3), "change_at": round(t + lands, 3)}
+        # a spotlight asset sits by the rule (spotlight_box), and the line's captions move down under it when it needs them to
+        line_cap = b.get("caption_y")
+        if v and v["place"] == "spotlight":
+            src = vd / v["file"]
+            base = line_cap or plan.get("caption_y", CAPTION_HOME)
+            v["box"], cap = spotlight_box(media_size(src) if src.exists() else None, base,
+                                          round(plan.get("caption_size", CAPTION_SIZE) / 2), fixed=line_cap is not None)
+            line_cap = cap if cap != base else line_cap
         beats.append({"start": round(t, 3), "dur": dur, "say": b["say"], "label": b.get("label"),
                       "number": b.get("number"), "row": row if b.get("number") is not None and is_list else None,
-                      "cards": cards, "caption_explicit": explicit, "caption_y": b.get("caption_y"), "visual": v, "me": b.get("me"),
+                      "cards": cards, "caption_explicit": explicit, "caption_y": line_cap, "visual": v, "me": b.get("me"),
                       "group": b.get("group"), "note": b.get("note", ""), "sfx": b.get("sfx", ""), "pace": pace,
                       "change": change})
         if b.get("number") is not None and is_list:

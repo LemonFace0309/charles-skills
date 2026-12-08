@@ -1,7 +1,7 @@
 """Burn his captions and the hook title into a reel, drawn the way reelkit draws them, in any folder.
 
 Captions: Helvetica Neue Bold, 66 px on the 1080x1920 grid, white with a 3 px black outline and a soft shadow, sentence
-case, 2-3 words a line, centred at reel-spec.json's caption line (y 1380), no animation. Lines break at sentence ends
+case, curly apostrophes (’), 2-3 words a line, centred at reel-spec.json's caption line (y 1380), no animation. Lines break at sentence ends
 first, then at commas, joins and pauses, and not after "the", "to" or "and" when a better break exists. A caption comes
 up on its first word (a line's first caption on the frame its cut opens) and stays until the next one, or 0.35 s past
 its last word where he stops. --keyword writes the comment keyword in caps inside curly quotes, the word and its quotes
@@ -278,6 +278,12 @@ def mark_keyword(toks, keywords, say):
             toks[i] = quote_caps(toks[i])
 
 
+def curly(text):
+    """Every apostrophe in a caption as the curly ’. The keyword's quotes are curly (“SCREENSHOTS”), so a straight one
+    beside them ("I'll") reads as a different typeface's."""
+    return text.replace("'", "\u2019")
+
+
 def censor(text, extra):
     def keep_case(rep):                            # FOMO -> F*MO, Suicide -> S*****e, suicide -> s*****e
         return lambda m: rep.upper() if m.group(0).isupper() and len(m.group(0)) > 1 else \
@@ -353,7 +359,7 @@ def build_captions(words, kept, dur, face, y, keywords, extra, fps, say):
         ci = first.get("clip")
         if kept and ci is not None and (idx[0] == 0 or words[idx[0] - 1].get("clip") != ci) and start - kept[ci]["cut_start"] <= 0.25:
             start = kept[ci]["cut_start"]          # a line's first caption comes up on the frame its shot does
-        text = re.sub(r"[\s.,;:\u2026\u2014\u2013-]+$", "", censor(" ".join(words[k]["word"] for k in idx), extra))
+        text = curly(re.sub(r"[\s.,;:\u2026\u2014\u2013-]+$", "", censor(" ".join(words[k]["word"] for k in idx), extra)))
         caps.append({"start": max(0.0, start), "end": last["end"] + HOLD, "text": text,
                      "words": [[words[k]["word"], round(words[k]["start"], 3), round(words[k]["end"], 3)] for k in idx]})
     return finish_times(caps, dur, fps)
@@ -392,7 +398,7 @@ def read_captions(path, keywords, extra, dur, fps, say):
     k = 0
     for c in caps:
         n = len(c["text"].split(" "))
-        c["text"] = censor(" ".join(toks[k:k + n]), extra)
+        c["text"] = curly(censor(" ".join(toks[k:k + n]), extra))
         k += n
     return finish_times(caps, dur, fps)
 
