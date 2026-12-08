@@ -21,8 +21,8 @@
    draws a square bracket as tall as the capitals (data-bw, data-bt, data-bg on the stack: its width, stroke and gap).
 
    A canvas takes only the named widths (50, 62.5, 75, 87.5, 100, 112.5, 125, 150%), so a width between two is measured
-   at both and interpolated. What was placed is written to <html data-fit> as JSON (size, cap height, baseline), for
-   checking a margin by measurement. The render's "type overlaps" lines compare line boxes, which are taller than a
+   at both and interpolated. What was placed is written to <html data-fit> as JSON (size, cap height, baseline and
+   where the ink ends on the right), for checking a margin by measurement. The render's "type overlaps" lines compare line boxes, which are taller than a
    fitted line's ink: check those by eye before moving anything. */
 (() => {
   const STEP = { 50: 'ultra-condensed', 62.5: 'extra-condensed', 75: 'condensed', 87.5: 'semi-condensed', 100: 'normal', 112.5: 'semi-expanded', 125: 'expanded', 150: 'extra-expanded' };
@@ -42,7 +42,8 @@
     for (const k of ['actualBoundingBoxLeft', 'actualBoundingBoxRight', 'actualBoundingBoxAscent', 'actualBoundingBoxDescent', 'fontBoundingBoxAscent', 'fontBoundingBoxDescent']) out[k] = A[k] + (B[k] - A[k]) * f;
     return out;
   }
-  // Place one line. Returns { size, cap, base }: the font size, the capitals' height and the baseline's y.
+  // Place one line. Returns { size, cap, base, right }: the font size, the capitals' height, the baseline's y and the
+  // x where its ink ends.
   function place(el, x, w, y, mid) {
     const text = cs(el).textTransform === 'uppercase' ? el.textContent.toUpperCase() : el.textContent;
     const m = measure(el, text), c = measure(el, el.dataset.cap || 'H');
@@ -57,7 +58,7 @@
     if (el.dataset.size && el.dataset.align === 'center') left = x + w / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) * k / 2;
     Object.assign(el.style, { position: 'absolute', whiteSpace: 'nowrap', lineHeight: '1', fontSize: `${size.toFixed(3)}px`, letterSpacing: `${el.dataset.track || 0}em`,
       left: `${left.toFixed(2)}px`, top: `${(top + cap - drop).toFixed(2)}px` });
-    return { size, cap, base: top + cap };
+    return { size, cap, base: top + cap, right: left + m.actualBoundingBoxRight * k };
   }
   const cs = (el) => getComputedStyle(el);
   const num = (el, k, d = null) => (el.dataset[k] != null ? parseFloat(el.dataset[k]) : d);
@@ -98,7 +99,7 @@
         }
       });
       st.closest('print-canvas').style.setProperty(`--${st.id}-end`, `${base.toFixed(2)}px`);
-      log[st.id] = rows.map((r, i) => ({ size: +r.size.toFixed(1), cap: +r.cap.toFixed(1), base: +r.base.toFixed(1), track: st.children[i].dataset.track }));
+      log[st.id] = rows.map((r, i) => ({ size: +r.size.toFixed(1), cap: +r.cap.toFixed(1), base: +r.base.toFixed(1), right: +r.right.toFixed(1), track: st.children[i].dataset.track }));
     });
     document.querySelectorAll('.fit').forEach((el, i) => {
       let y = num(el, 'y');
@@ -106,7 +107,7 @@
         const c = measure(el, el.dataset.cap || 'H'); y = log[el.dataset.baseof].base - (c.actualBoundingBoxAscent * parseFloat(el.dataset.size)) / S0;
       }
       const r = place(el, num(el, 'x'), num(el, 'w'), y, num(el, 'mid'));
-      log[el.id || `fit${i}`] = { size: +r.size.toFixed(1), cap: +r.cap.toFixed(1), base: +r.base.toFixed(1) };
+      log[el.id || `fit${i}`] = { size: +r.size.toFixed(1), cap: +r.cap.toFixed(1), base: +r.base.toFixed(1), right: +r.right.toFixed(1) };
     });
     document.documentElement.dataset.fit = JSON.stringify(log);
   }

@@ -8,10 +8,11 @@
      <ad-wave w h cycles stroke>                 a sine wave, cut square at both ends so it meets its axis labels
 
    The grid check (lines after the kit's own in `print.mjs render`):
-     check: grid ...      every .at block's cells, each fitted block's first cap line and last baseline in cells,
-                          the distinct left edges of text, the gap after a name on its tag
-     PROBLEM grid ...     a block off the half-cell, a fitted block that starts or ends off a cell line, two text
-                          edges that miss each other by a few px, a tag with empty orange after its name */
+     check: grid ...      every .at block's cells, each fitted block's first cap line, last baseline and where its
+                          widest line's ink ends, the distinct left edges of text, the gap after a name on its tag
+     PROBLEM grid ...     a block off the half-cell, a fitted block that starts or ends off a cell line or runs into
+                          the right margin, two text edges that miss each other by a few px, a tag with empty orange
+                          after its name */
 (() => {
   let uid = 0;
   const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;overflow:visible">${body}</svg>`;
@@ -58,8 +59,11 @@
       const v = fit[id]; if (!v) continue;
       const rows = Array.isArray(v) ? v : [v], top = rows[0].base - rows[0].cap, base = rows[rows.length - 1].base;
       const giant = rows[0].cap >= 2 * u, centred = el.dataset.mid != null || el.dataset.baseof != null;   // a line centred in a panel is held by the panel's own cells
-      out.push(`check: grid: fitted ${Array.isArray(v) ? 'stack' : 'line'} "${id}": capitals ${f2(cells(rows[0].cap))} cells tall (${rows[0].cap} px at size ${rows[0].size}), top on line ${f2(cells(top))}, last baseline on line ${f2(cells(base))}${rows[0].track != null ? `, tracking ${rows.map((r) => r.track).join(' and ')} em` : ''}`);
-      const sized = el.dataset.size != null, to = (v) => f2(Math.round(v / u) * u - v);   // px to the nearest cell line, signed
+      const ends = Math.max(...rows.map((r) => (r.right == null ? -Infinity : r.right)));                // where the widest line's ink ends
+      out.push(`check: grid: fitted ${Array.isArray(v) ? 'stack' : 'line'} "${id}": capitals ${f2(cells(rows[0].cap))} cells tall (${rows[0].cap} px at size ${rows[0].size}), top on line ${f2(cells(top))}, last baseline on line ${f2(cells(base))}${rows[0].track != null ? `, tracking ${rows.map((r) => r.track).join(' and ')} em` : ''}${Number.isFinite(ends) ? `, ink ends at x = ${f2(ends)} (the right margin is at ${f2(W - u)})` : ''}`);
+      // sized: one size set on the stack, or on every one of its lines (grotesk lines), so the capitals' top is placed too
+      const sized = el.dataset.size != null || (el.classList.contains('stack') && [...el.children].filter((c) => c.tagName !== 'I').every((c) => c.dataset.size != null)), to = (v) => f2(Math.round(v / u) * u - v);   // px to the nearest cell line, signed
+      if (giant && !centred && ends > W - u + 1) out.push(`PROBLEM grid: the giant type "${id}" runs ${f2(ends - (W - u))} px into the right margin (its ink ends at ${f2(ends)} px). ${sized ? 'Make its capitals half a cell shorter (a smaller data-size), or break its lines again.' : 'Narrow its data-w to the 22 cells between the margins.'}`);
       if (giant && !centred && sized && off(top, u) > 1) out.push(`PROBLEM grid: the giant type "${id}" starts ${f2(off(top, u))} px off a cell line (its capitals' top is at ${f2(top)} px). Move data-y by ${to(top)} px.`);
       if (giant && !centred && sized && off(top, u) <= 1 && off(base, u) > 1) out.push(`PROBLEM grid: the giant type "${id}" ends ${f2(off(base, u))} px off a cell line (its last baseline is at ${f2(base)} px). Change data-size until its capitals are a whole number of half-cells tall, so capitals plus gaps add up to whole cells.`);
       if (giant && !centred && !sized && off(base, u) > 1) out.push(`PROBLEM grid: the giant line "${id}" is sized by its width, so its baseline is what sits on the grid, and it is ${f2(off(base, u))} px off a cell line (at ${f2(base)} px). Move data-y by ${to(base)} px.`);

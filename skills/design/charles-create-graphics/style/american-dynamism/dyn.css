@@ -45,13 +45,16 @@ print-canvas.dark .scan { display: none; }      /* the weave is the dark sheet's
 /* a plain panel of the ground's own colour, cut out of the grid so type or a drawing stands on clean stock */
 .pan { background: var(--ground); }
 
-/* ---- type: five voices, a sheet uses three ---- */
+/* ---- type: six voices, a sheet uses three ---- */
 /* giant, form 1: condensed black capitals, set in a .stack with drawn brackets (fit.js) */
 .cn { font-family: "Archivo"; font-stretch: 75%; font-weight: 900; text-transform: uppercase; font-kerning: none; }
 /* giant, form 2: extended black numerals, as wide as their panel (a .fit with data-cap="0") */
 .xb { font-family: "Archivo"; font-stretch: 125%; font-weight: 900; }
 /* giant, form 3: a condensed serif in upper and lower case, one line (a .stack of one line) */
 .np { font-family: "Roboto Serif"; font-stretch: 50%; font-weight: 500; }
+/* giant, form 4: the name plate's bold tight grotesk set giant, upper and lower case, two lines flush left
+   (a .stack whose every line carries one data-size and data-track="-0.045") */
+.gk { font-family: "Archivo"; font-stretch: 100%; font-weight: 800; }
 /* the name plate: bold, tight, upper and lower case */
 .nm { font-family: "Archivo"; font-stretch: 100%; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
 /* a job-ticket line: squared mono capitals, tracked. Units keep their case: wrap them in <span class="unit"> */
