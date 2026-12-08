@@ -18,7 +18,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Gives the hard ideas a small demo you can play with, which changes on the exact word the narrator says
 - Hangs every idea on a real-life example, sets the stand-out facts apart, ends each step with dot jots, and gives you an acronym or a phrase when there's a set to remember
 - Checks every stand-out fact and real-world number against a source, and lists the sources at the end, so you can check them too
-- Reads it all in a natural voice at 0.75x to 2x, with Space to pause and the arrow keys to move between steps
+- Explains it the way a good science explainer talks, in the field's own vocabulary and never dumbed down, then sweeps every line for the habits that make narration sound AI-written
+- Reads it all aloud at 0.75x to 2x, in a natural voice with a fal.ai key or your browser's own voice without one, with Space to pause and the arrow keys to move between steps
 
 Every choice comes from learning research (pre-training, segmenting, predicting before the reveal, quizzing with
 feedback, changing the picture on the word). `references/learning.md` has the numbers and the sources.
@@ -47,3 +48,8 @@ the audio files small.
 ## Pairs with
 
 [charles-eli14](../charles-eli14/) when you want a short answer in the chat instead of a lesson.
+
+## Credits
+
+My own ideas, with inspiration from Hank Green's way of explaining and Emil Kowalski's writing skills
+([aiforui.dev](https://aiforui.dev)).

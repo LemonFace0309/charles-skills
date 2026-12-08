@@ -1,12 +1,12 @@
 ---
 name: charles-learn-anything
-description: "Builds a short interactive lesson that opens in Chrome: one idea per screen on a real example, key terms first, a predict-first question, small demos that change on the narrator's word, quick checks and a read-along voice. Takes about ten minutes; the voice costs a few cents. Use when someone wants to properly learn a topic (\"teach me X\", \"make me a lesson\"). A quick answer goes to charles-eli14."
+description: "Builds a short interactive lesson that opens in Chrome: one idea per screen on a real example, the field's own terms first, a predict-first question, demos that change on the narrator's word, quick checks and a read-along voice (a few cents, or the browser's for free). Use when someone wants to properly learn a topic (\"teach me X\", \"make me a lesson\"). A quick answer goes to charles-eli14."
 compatibility: "Python 3 (standard library only) and Google Chrome. Optional: FAL_KEY for a natural Kokoro voice from fal.ai, about $0.02 per 1,000 characters (without it the page uses the browser's own voice for free), and ffmpeg to keep the audio files small."
 ---
 
 # Goal
 
-In 4 to 6 minutes of narration, the learner understands one topic well enough to explain it and get the quiz right. The lesson is a page on their computer that opens in Chrome. Building it takes about 10 minutes of your time: the kit already does the page, the player and the voice, so you only write the lesson and at most a few small demos.
+In 4 to 6 minutes of narration, the learner understands one topic well enough to explain it in the field's own terms and get the quiz right. The lesson is a page on their computer that opens in Chrome. Building it takes about 10 minutes of your time: the kit already does the page, the player and the voice, so you only write the lesson and at most a few small demos.
 
 Lessons live in `~/Learn/<topic-slug>/`: `lesson.json`, optionally `widgets.js` (the demos) and `assets/` (images). `examples/anti-aliasing/` is a complete lesson to copy from.
 
@@ -26,11 +26,11 @@ Why: a lesson that tries to cover a field teaches none of it. One layer learned 
 
 Why: engagement with lesson videos falls off past 6 minutes, and short segments the learner moves through beat one long stream (segmenting, d 0.67). Titles that state the idea work as a summary on their own.
 
-## 3. Pick 2 to 4 key terms
+## 3. Pick 3 to 6 key terms, the field's own
 
-Put the terms the lesson can't do without in `terms`, each defined in one plain sentence. The intro screen shows them with the outline before step 1.
+Put the terms the lesson can't do without in `terms`, each defined in one plain sentence. Take the words people in the field use in their docs, papers and meetings, long words and acronyms included, never a homemade name for the same thing. The intro screen shows them with the outline before step 1.
 
-Why: learning the names of the parts first frees attention for how they work (pre-training, d 0.78), and an outline up front tells them where it's going (signaling, d 0.70).
+Why: the point is to understand the field and keep up when people in it talk, and a term met once in context is one the learner recognises everywhere after. Learning the names of the parts first also frees attention for how they work (pre-training, d 0.78), and an outline up front tells them where it's going (signaling, d 0.70).
 
 ## 4. Choose each step's visual
 
@@ -67,18 +67,19 @@ What will the learner recognise?
 
 Why: an idea tied to something the learner already knows has somewhere to attach, and the example is what they remember first and rebuild the idea from ("the wagon wheels"). Illustrative examples help people learn abstract concepts, and an abstract statement on its own is the first thing forgotten.
 
-## 6. Write the narration like a great teacher talking
+## 6. Write the narration the way a great explainer talks
 
-The `say` text is both read aloud and shown with each word lit as it's spoken.
+The `say` text is both read aloud and shown with each word lit as it's spoken. Write it the way an expert who loves the subject would explain it to a smart friend who's new to the field. Then sweep it for the tells and read it aloud, both as `references/voice.md` says.
 
 - The step's point is its first sentence.
-- Bold a technical word the first time it's used (`**coverage**`), at most 3 a step, and define it in the same sentence. The 2 to 4 the whole lesson depends on also go in `terms`, which shows their definitions when someone taps them. Why: bold marks what's new, and when everything is bold nothing is.
+- Use the field's vocabulary at full strength. Bold a term the first time it's used (`**coverage**`), at most 3 a step, and define it in the same sentence in plain words. After that, use the term every time, never a synonym. The 3 to 6 the whole lesson depends on also go in `terms`, which shows their definitions when someone taps them. Why: a term explained once and then used is how the learner gets fluent in it, and bold marks what's new, so when everything is bold nothing is.
+- Never simplify the idea itself. Keep the real mechanism, the real numbers and the caveat an expert would add, and make the path to them clear instead, one step of reasoning per sentence. Why: a watered-down version has to be unlearned later, and an adult who feels talked down to stops trusting the lesson.
+- "You", contractions and full spoken sentences, most of them 12 to 30 words, chained with "so", "because" and "which means". Why: chained sentences say the reasoning out loud, and runs of clipped fragments are what AI narration sounds like.
 - Never point at anything the learner hasn't seen.
 - At most one analogy in the lesson, two only if two ideas are genuinely abstract. Map it, say where it breaks, then go back to the real thing.
-- Write for the ear: no symbols ("→", "≥", "e.g.", "vs."), no code, no parentheses doing real work, and every abbreviation spelled out the first time, unless the full name explains nothing (for ISO, say what it does instead). Leave out names the voice will likely mispronounce. Why: whatever only works on the page sounds broken when the voice reads it.
-- "You", short sentences, no "simply", "just" or "obviously".
+- Write for the ear: no symbols ("→", "≥", "e.g.", "vs."), no code, no parentheses doing real work, and every abbreviation spelled out the first time, unless the full name explains nothing (for ISO, say what it does instead). Keep every technical term however hard it is to say, and leave out only side names the voice would likely mangle. Why: whatever only works on the page sounds broken when the voice reads it.
 
-Why: a conversational style with "you" helps people learn (personalization, d 1.00), and the voice reads exactly what's written.
+Why: a conversational style with "you" helps people learn (personalization, d 1.00), and the voice reads exactly what's written, so every tell on the page is a tell in the learner's ears.
 
 ## 7. Make it stick
 
@@ -125,13 +126,25 @@ python3 <skill>/kit/build.py ~/Learn/<topic-slug> --open
 
 `<skill>` is this skill's folder, the one holding this SKILL.md.
 
-- The voice: Kokoro on fal.ai when `FAL_KEY` is in the environment or a `.env` (in the lesson folder, the folder you run from, or your home folder). It sounds natural and costs about $0.02 per 1,000 characters, so about $0.12 for a 900-word lesson, and every sentence is cached, so a rebuild only pays for what changed. Without a key, the page reads with the browser's own voice for free, which sounds more robotic. Never pay for a voice the user didn't ask for.
+- The voice:
+
+  ```
+  Which voice?
+  ├── The user asked for no generated voice → add --tts none: the browser's own voice reads the page
+  ├── FAL_KEY in the environment or a .env (the lesson folder, the folder you run from, or home)
+  │   → the default picks Kokoro on fal.ai: natural, about $0.12 for a 900-word lesson, and every sentence is
+  │     cached, so a rebuild pays only for what changed
+  └── Anything else, an ElevenLabs or other provider's key included (the kit has no engine for them)
+      → the default falls back to the browser's own voice: free, and more robotic
+  ```
+
+  Never stop the build to ask for a key, sign up for a provider or install a voice. Why: the lesson is what they asked for and the voice only changes how it sounds, so a lesson in the browser's voice today beats one waiting on a key.
 - Fix every error the build prints. It checks steps, questions, demo names and sources, and lists every source it found.
 - Then open every step once with the audio muted and confirm the demo draws, its controls work, each cue lands on its word and the predict step unblurs after an answer. Why: a broken demo in step 2 ends the lesson.
 
 # Deliver
 
-The page open in Chrome, and in the chat: where it is (`~/Learn/<topic-slug>/build/index.html`), how long it is ("6 steps, about 4 minutes at 1x"), what the voice cost, and the shortcuts (Space plays and pauses, the arrow keys move between steps, [ and ] change the speed). Never paste the lesson into the chat.
+The page open in Chrome, and in the chat: where it is (`~/Learn/<topic-slug>/build/index.html`), how long it is ("6 steps, about 4 minutes at 1x"), which voice reads it and what it cost, and the shortcuts (Space plays and pauses, the arrow keys move between steps, [ and ] change the speed). Never paste the lesson into the chat.
 
 # lesson.json
 
