@@ -5,20 +5,27 @@ The ranking critic · Scoring · Climbing · The record · Limits
 
 ## A round
 
-New maker, new subjects, new critics, every time. The frozen `STYLE.md` in `rounds/rN/` is the only thing being
+New makers, new subjects, new critics, every time. The frozen `STYLE.md` in `rounds/rN/` is the only thing being
 tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in short steps").
 
-1. `cp STYLE.md rounds/rN/STYLE.md`.
-2. Launch the maker with the brief below. Wait for its pieces and its report.
-3. `E blind --real <4 to 6 refs> --ours <its pieces> --weak <the weak control, below> --out rounds/rN/blind
+1. `cp STYLE.md rounds/rN/STYLE.md`, and copy the run's style folder beside it when it has one.
+2. Launch three makers at once with the brief below, one subject each, each with a different layout from STYLE.md
+   and its own `variables`. Wait for the three pieces and reports.
+3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control, below> --out rounds/rN/blind
    --key keys/rN.json`, with `--match` when the originals are web or reel copies.
-4. Launch both critics at once, each with its prompt below.
+4. Launch both critics at once, each with its prompt below. Wait for their two answer files.
 5. `E score --key keys/rN.json --rank "<letters, best first>" --called "<letter>=<call> ..." --caught "<letters>"
    --log rounds/log.jsonl`.
 6. Climb (below). Add the round to `essence.json` → `rounds`, and rebuild the page.
 
 Pick the real pieces for step 3 from the set's strongest, across its range (`variables`), and never only the ones
 nearest ours. Why: a critic shown only the plainest originals passes anything.
+
+**Waiting.** Watch for the files with an until-loop (Monitor), never for a reply. Drop a maker only when its output
+file (the path its launch returned) and its folder have both gone 20 minutes unchanged, or 90 minutes after its
+launch. Then stop it, go on with the pieces you have, and write which in LOG.md. Why: makers at max effort have taken
+up to 47 minutes for one piece and sat up to 13 minutes in one thought, and a fixed 30-minute wait once dropped two
+working makers and left the round one piece to judge.
 
 ## Tells to answer before round 1
 
@@ -50,22 +57,29 @@ Why: each of these, found by a critic, cost a whole round to learn.
 
 A fresh agent with no context. Give it this, filled in, and nothing else:
 
-> Make <N> <medium: posters / screens / photographs / ...> at <size>, one about each of these: <subject 1>, <subject
-> 2>, <subject 3>. Follow `<work>/rounds/rN/STYLE.md` exactly. It's the only guide you have. Tools: <the kit's path,
-> and the image model or renderer STYLE.md names>. Write only in `<work>/rounds/rN/maker/`, and save each finished
-> piece there as `<subject>.png` at full size. Don't open any other file or folder in `<work>`, and don't start other
-> agents. Check your work at the smallest size that answers the question: a 780-wide copy for layout, a crop for
-> texture and small type, the full size only to measure.
+> Make one <medium: poster / screen / photograph / ...> at <size>, about this: <the subject>. Use STYLE.md's <layout>
+> layout, with <the variables it takes: a pale grade, a figure seen from above, ...>. Follow
+> `<work>/rounds/rN/STYLE.md` exactly. It's the only guide you have. Tools: <the kit's path, and the image model or
+> renderer STYLE.md names>. Keep your working files in `<work>/rounds/rN/maker/<subject>/`, and save the finished
+> piece as `<work>/rounds/rN/maker/<subject>.png` at full size. Write nowhere else, don't open any other file or
+> folder in `<work>`, and don't start other agents. Check your work at the smallest size that answers the question: a
+> 780-wide copy for layout, a crop for texture and small type, the full size only to measure.
 >
-> When you're done, reply with:
-> 1. the paths of the pieces;
+> When you're done, write `<work>/rounds/rN/maker/<subject>/report.md` with:
+> 1. the piece's path;
 > 2. every place STYLE.md was unclear, contradicted itself, or left you guessing, with its heading;
 > 3. anything a tool got wrong.
+>
+> Then reply with the same three points.
 
 Subjects come in a person's words, of the same kind as the set's (another company when the set is company posters,
 another album when it's covers), never one the set had, and new every round. Why: a maker that has seen the refs
 copies them, one that has made a subject before remembers it, and a subject of another kind gives ours away by
 itself.
+
+Give the three makers three different layouts from STYLE.md, and spread `variables` across them (a dark piece and a
+pale one, say). Why: no maker sees the other two, so only the round agent can keep three pieces off one grid (Tells,
+"One template").
 
 ## The blind set
 
@@ -104,7 +118,7 @@ It tests the essence. Fill in N, the medium and the paths, and change nothing el
 >
 > Rules: look only at those files. Don't open any other file or folder, search the disk or start other agents. For a
 > closer look at a detail, you may crop a region with `python3 -I` and Pillow into `<the blind folder>-crops/` and
-> read the crop. Write nothing else. Finish in one pass.
+> read the crop. Write nothing else but your answer. Finish in one pass.
 >
 > 1. In three sentences, what does this designer's work have in common: the decisions every one of their pieces
 >    makes?
@@ -114,7 +128,7 @@ It tests the essence. Fill in N, the medium and the paths, and change nothing el
 >    type), and what the designer would have done instead.
 > 4. For each piece you didn't list but hesitated over, say what made you hesitate.
 >
-> Reply with your answers only, under 600 words.
+> Save your answers only, under 600 words, to `<work>/rounds/rN/critic-same-hand.md`. Then reply with the same text.
 
 Its letters from question 2 go into `--caught` ("none" when it lists none). Its answer to question 1 is a second
 reading of the essence: a decision it names that `STYLE.md` lacks is a candidate rule, counted in the set like any
@@ -131,7 +145,7 @@ It tests the quality. Fill in N, the medium and the paths, and change nothing el
 >
 > Rules: look only at those files. Don't open any other file or folder, search the disk or start other agents. For a
 > closer look at a detail, you may crop a region with `python3 -I` and Pillow into `<the blind folder>-crops/` and
-> read the crop. Write nothing else. Finish in one pass.
+> read the crop. Write nothing else but your answer. Finish in one pass.
 >
 > 1. Rank them from strongest to weakest for craft and wow, as finished pieces a top studio would publish. Give one
 >    ranking, no ties, with one or two sentences on each.
@@ -142,15 +156,16 @@ It tests the quality. Fill in N, the medium and the paths, and change nothing el
 > 4. Which would you guess a top human designer made?
 > 5. For the two you ranked lowest: what exactly would have to change for each to rank first?
 >
-> Be as hard on all of them as on your own studio's work. Reply with your answers only, under 700 words.
+> Be as hard on all of them as on your own studio's work. Save your answers only, under 700 words, to
+> `<work>/rounds/rN/critic-ranking.md`. Then reply with the same text.
 
 Its ranking goes into `--rank` (letters, best first), and its third answer into `--called` (`a=hand b=generated
 c=templated d=cannot`).
 
 When `score` calls the same-hand critic VOID, one replacement gets the same prompt plus one sentence pointing at the
 essence's rules as qualities to look at ("Look especially at how each handles empty space and how small the accent
-colour is"). Never point at which pieces are which. If the replacement is VOID too, run `score` with `--rank` alone
-(INCOMPLETE), climb from both critics' notes, and go on to the next round.
+colour is"), and saves to `critic-same-hand-2.md`. Never point at which pieces are which. If the replacement is VOID
+too, run `score` with `--rank` alone (INCOMPLETE), climb from both critics' notes, and go on to the next round.
 
 ## Scoring
 
@@ -167,8 +182,9 @@ colour is"). Never point at which pieces are which. If the replacement is VOID t
   called generated or templated no more often than the real pieces, and none of ours is last among real and ours.
 - **PASS** when both hold, **FAIL** otherwise, and **INCOMPLETE** when the round has only one critic's answer.
 
-With `--log`, `score` also says whether the round beat the best one so far: a smaller essence gap first, then a
-smaller rank gap.
+With `--log`, `score` also says whether the round beat the best one so far: a PASS before a FAIL, then the smaller
+share of ours caught, then the smaller rank gap. Why not the essence gap: when the critic catches all of ours, that
+gap moves only with how many originals it also accused, which measures the critic, not ours.
 
 ## Climbing
 
@@ -210,12 +226,13 @@ round, and every time on the guide's decisions.
   beat the best round.
 - `essence.json` → `rounds` holds one entry per round: n, verdict, caught ("1 of 3 ours, 0 of 5 real"), ours' mean
   rank, real's mean rank, controls, notes and sheet, so the page shows the climb.
-- `LOG.md` gets one line per round: what gave ours away, what changed in STYLE.md, and the maker's model.
+- `LOG.md` gets one line per round: what gave ours away, what changed in STYLE.md, the makers' model and effort,
+  and the round's start and end times.
 
 ## Limits
 
-- One maker per run at a time, and a round's two critics at once. How many runs go in parallel is set by the usage
-  limit (SKILL.md, "Run it in short steps").
+- One round per run at a time: its three makers at once, then its two critics at once. How many runs go in parallel
+  is set by the usage limit (SKILL.md, "Run it in short steps").
 - Before spending more than $5 on image generation in one round, tell the person and wait.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
 - Run makers on the model the person will make the real pieces with, and record the model and the effort per round,

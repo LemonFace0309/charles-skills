@@ -49,9 +49,17 @@ everything it has seen again at every step, so one that lives through all the ro
 after it. A run whose lead agent held all its rounds spent more on that lead than on all its makers and critics.
 
 - **No agent outlives its step.** The study (steps 1 to 6) is one agent. Each round of step 7 is one fresh round agent
-  that freezes the guide, launches the maker, builds the blind set, launches both critics, scores, climbs, and replies
-  in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads where
-  the run stands instead of remembering it.
+  that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
+  replies in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads
+  where the run stands instead of remembering it.
+- **Wait on files, never on replies.** Every agent a step starts saves its work to a file (a maker its piece and its
+  report, a critic its answer), and the step waits for those files with an until-loop (Monitor). Why: a reply can
+  reach the session above the agent that asked for it, and rounds have waited on answers that had already arrived
+  there.
+- **Time every step** in LOG.md, start and end. A guide written from finished tags has taken 14 minutes, a round with
+  makers at high effort 20 to 30, and a round at max about an hour. A step past twice that: look for a stalled agent
+  first (blind-rounds.md, "A round"). Never cut a step short to make a time. Why: the times are for planning and for
+  seeing a stall, and a step cut short costs a round.
 - **Look at the smallest image that answers the question:** the phone copy for layout and hierarchy, a crop for
   texture and small type, a full-size file only to measure. Never open a sheet to check one piece, or an image to see
   that it exists. Why: every image stays in the conversation and is paid for again at every later step.
@@ -59,7 +67,8 @@ after it. A run whose lead agent held all its rounds spent more on that lead tha
 - **Nothing that waits for a person:** no prompts, logins or approvals, and never delete a path built from a
   variable. Why: a run that stops for an answer nobody gives holds its agents for hours.
 - **Parallel runs share one usage limit.** Eight long-lived runs at once have spent a five-hour limit in two hours:
-  give each run one maker or one pair of critics at a time, and add runs while the limit holds.
+  give each run one round's agents at a time (its three makers, then its two critics), and add runs while the limit
+  holds.
 - **A usage limit stops every agent at once,** each with its files and conversation intact. Resume each one by
   messaging it rather than starting it again, and plan against the weekly limit as well as the five-hour one. Why: a
   restarted agent pays again for everything it had done, and a batch of runs can spend a week's limit overnight.
@@ -219,11 +228,14 @@ Each round tests the frozen guide on new subjects with two blind critics, and wh
 fix. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, both critics' prompts word for
 word, the scoring and the record.
 
-1. Freeze `STYLE.md`: copy it to `rounds/rN/STYLE.md`, and that copy is what the maker reads.
-2. **A maker:** a fresh agent that gets only the frozen `STYLE.md`, the kit, and 3 subjects in a person's words, of
-   the same kind as the set's but never one it had, chosen to span `variables` (a dark piece and a pale one, say). It
-   makes the pieces and reports what in `STYLE.md` was unclear, wrong or missing, by heading.
-3. `E blind --real <4 to 6 refs> --ours <the maker's pieces> --weak <the weak control> --out rounds/rN/blind
+1. Freeze `STYLE.md`: copy it to `rounds/rN/STYLE.md`, and that copy is what the makers read.
+2. **Three makers at once, one piece each:** fresh agents, each given only the frozen `STYLE.md`, the kit, one
+   subject in a person's words (of the same kind as the set's, never one it had), and the layout and `variables` its
+   piece takes, so the three span the set (a dark piece and a pale one, say). Each saves its piece and reports what
+   in `STYLE.md` was unclear, wrong or missing, by heading. Why: a round takes as long as its slowest piece instead of
+   three pieces in a row (20 to 45 minutes a round against 66 to 90 with one maker), and a maker that can't see the
+   other two can't spread the round across the set by itself.
+3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control> --out rounds/rN/blind
    --key keys/rN.json`, adding `--match` when the originals are web or reel copies. The weak control is two pieces
    known not to be the designer's (blind-rounds.md, "The blind set")
 4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
@@ -258,7 +270,8 @@ run stopped from outside (a usage limit, a deadline) ships the same way, from th
 ```
 Which guide ships?
 ├── One best round (score's beats_best in rounds/log.jsonl) → its frozen rounds/rN/STYLE.md
-├── Two rounds tie on both gaps → the later one, when its fixes answer what gave the earlier round's pieces away.
+├── Two rounds tie in score's order (blind-rounds.md, "Scoring") → the later one, when its fixes answer what gave the
+│     earlier round's pieces away.
 │     score gives a tie to the earlier round, but the later guide carries the fixes the critics asked for
 ├── Two parts proven in different rounds that don't touch each other (the layout in one, where the pictures come
 │     from in the next) → combine them, and write in LOG.md which round proved each

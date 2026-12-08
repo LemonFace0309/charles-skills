@@ -971,15 +971,24 @@ def cmd_score(a):
     if a.log:
         log = Path(a.log)
         past = [json.loads(l) for l in log.read_text().splitlines() if l.strip()] if log.exists() else []
-        scored = lambda e: e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
-        best = min((e for e in past if scored(e)), key=lambda e: (e["essence_gap"], e.get("rank_gap") or 0), default=None)
         entry.update(roles={x: role[x] for x in sorted(role)}, controls=controls, verdict=v)
-        if v in ("PASS", "FAIL") and essence_gap is not None:
-            mine = (essence_gap, rank_gap or 0)
-            better = best is None or mine < (best["essence_gap"], best.get("rank_gap") or 0)
+
+        # The best round: a PASS first, then the smallest share of ours caught, then the rank gap. Not the essence gap
+        # first: when the critic catches all of ours, that gap moves only with the originals it also accused, which
+        # measures the critic, not ours.
+        def standing(e):
+            n = sum(r == "ours" for r in (e.get("roles") or {}).values())
+            share = e["ours_caught"] / n if n and e.get("ours_caught") is not None else e["essence_gap"]
+            return (e["verdict"] != "PASS", share, e.get("rank_gap") or 0, e["essence_gap"])
+
+        scored = lambda e: e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
+        best = min((e for e in past if scored(e)), key=standing, default=None)
+        if scored(entry):
+            better = best is None or standing(entry) < standing(best)
             entry["beats_best"] = better
             print("beats the best round so far: " + ("yes" if better else
-                  f"no (best: essence gap {best['essence_gap']:+.2f}, rank gap {(best.get('rank_gap') or 0):+.2f}, {best['key']})"))
+                  f"no (best: {best['verdict']}, ours caught {best.get('ours_caught')}, rank gap "
+                  f"{(best.get('rank_gap') or 0):+.2f}, {best['key']})"))
         log.parent.mkdir(parents=True, exist_ok=True)
         with open(log, "a") as f:
             f.write(json.dumps(entry) + "\n")
