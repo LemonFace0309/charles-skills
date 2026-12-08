@@ -184,6 +184,18 @@ What is it?
 Why the counting: the guide is the hypothesis, the round is the test, and a fix for one piece is noise. A guide that
 grows a rule per round gets worse, because every rule spends the maker's attention.
 
+Then set the next round's maker effort, and write it in LOG.md:
+
+```
+What gave 2 or more of ours away?
+├── Slips: something STYLE.md already says, done wrong, or a typo, a broken letter, a smudged mark → max effort
+└── Gaps: something STYLE.md left open or got wrong → high effort, and the time goes into the climb
+```
+
+Why: a slip is the maker's, and more effort catches it. A gap is the guide's, and a maker at max follows a wrong
+guide just as faithfully. In two runs whose makers all ran at max, the critics caught all three of ours in every
+round, and every time on the guide's decisions.
+
 ## The record
 
 - `rounds/log.jsonl`, written by `score --log`, holds every round's verdict, both gaps, the controls and whether it
@@ -199,5 +211,6 @@ grows a rule per round gets worse, because every rule spends the maker's attenti
 - Before spending more than $5 on image generation in one round, tell the person and wait.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
 - Run makers on the model the person will make the real pieces with, and record the model and the effort per round,
-  because a guide that passes on one model can fail on another. High effort is enough while climbing. The round
-  after a PASS confirms the guide, so it runs at the effort the person will use.
+  because a guide that passes on one model can fail on another. Makers run at high effort while climbing, and at max
+  after a round lost to slips (Climbing). The round after a PASS confirms the guide, so it runs at the effort the
+  person will use.
