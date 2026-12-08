@@ -1,263 +1,301 @@
 # Magazine cover
 
-The magazine cover look: one person in black and white, caught and not posed, one hot colour doing one job, a
-masthead as heavy and narrow as type gets set behind the head, and a magazine's own furniture. Read it whole before
+The magazine cover look: one person's polished studio portrait run through one heavy treatment and shown again
+inside clean, hard-edged boxes, one deep colour repeated on frames, tabs and marks, every part pushed to the edges
+and overlapping. A cover laid out by hand in a design app, never one printed for a newsstand. Read it whole before
 making one.
 
-**Contents:** Goal · 1. The issue and its one story · 2. The portrait · 3. The colour and its one job · 4. Compose
-from the portrait · 5. Words · 6. Alternate covers · 7. Render and check · Never · Deliver
+**Contents:** Goal · 1. Whose cover, and the words · 2. The build · 3. The photograph · 4. The base and the device ·
+5. The hue · 6. Type · 7. Edges, marks and overlaps · 8. Render, check, measure · A set · Never · Deliver
 
 ## Goal
 
-A cover someone would pick up: the cover star fills it, the title runs margin to margin behind their head, and
-every piece of furniture a real cover carries is there and true (the title, the issue and its date, the star's
-name, one line saying what happened, a barcode that scans). It is judged on a phone beside real covers and the best
-fan-made ones, and it fails in four ways:
+A cover a designer lays out for one person: their portrait made strange by one treatment, cut into windows, strips
+or insets, a giant title crossing it, one deep colour on every frame and tab, and very few words. It is judged on a
+phone beside covers of that kind. In the round that proved this guide, a critic who knew only that some of eleven
+covers were copies picked out all three of ours and accused none of the six originals, and a critic ranking all
+eleven for craft placed ours second, third and fourth, above every original, but called all three generated. No
+round passed: in all four, all three copies were picked out. Critics found them in these ways:
 
-- **A captioned photograph.** The title in front of the head, no issue line, no barcode: a poster, not a cover.
-- **A lookbook page.** A full figure with "a thumbnail-sized face" in "a mostly white field".
-- **A generated face.** Posed, symmetrical, evenly lit; an earring that is a shapeless blob; cloth melting into
-  lumps under the hair.
-- **The stock alternate-cover kit.** A centred head under a pink title with a "No." sticker, five slogans, a band
-  of colour over the eyes.
+- **A photograph barely touched.** One thin device on a near-straight photograph (a hairline diamond on grey, a
+  grid over a clean portrait, a dot screen boxed round the legs) read as untouched. Every original reworks its
+  photograph, and the rework shows on a phone.
+- **A generated photograph.** Grey, soft, even light with airbrushed skin; a held thing melting into the hair; a
+  cuff melting into a hand; flat white cloth with no folds.
+- **Neat parts.** Every label in one bold geometric sans; words centred in padded cells; one inset all round; a full
+  lattice of rules; labels boxed neatly into the corners. The originals' parts collide, overlap and run off the
+  edges, and their small lines change style from line to line.
+- **Marks no original has.** The title outlined where it crosses the head; barcode bars with no digits; a fat
+  four-point star ("almost diamonds"); a blurred ghost behind a sharp cut-out for motion. The originals keep the
+  title solid where a head crosses it, print tiny digits under their bars, draw needle-thin sparkles, and drag their
+  one motion cover sideways from a cut.
 
-`<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command and component). This look's own parts
-are in the skill's `style/magazine-cover/` folder (`<style>` below): `cover.css` (the photograph's layers, the type,
-the barcode's box), `portrait.py` (the portrait at the sheet's shape, the numbers the composition needs, the
-backdrop's mask) and `template/poster.html`. Three parts are the kit's: the masthead is fitted by `lib/fit.js`, the
-head is cut out by `fusion/matte.py`, and the barcode is `<print-barcode kind="ean13">`. Choosing and preparing the
-portrait is in [magazine-cover-pictures.md](magazine-cover-pictures.md). Whose facts go on a sheet, how small type
-may be, how a set differs and how a render is checked are in [words-sets-checks.md](words-sets-checks.md); this
-page adds only what is a cover's own.
+On the best tested covers critics still caught grey, soft, even light and airbrushed skin; a cello's pegbox melting
+into the hair; flat white hand wraps over a dot screen; a ruled grid exact to the pixel, one rule splitting a
+letter; every label in one geometric sans; the title outlined over the head; barcodes without digits. Where the
+originals' own count contradicted the guide that made those covers, this page follows the count and marks the rule
+*untested*: that round never tried it.
 
-The sheet has one margin on all four sides, 0.05 of its width. Sizes and positions on this page are CSS px on the
-template's canvas, where that margin is 54 px: on another sheet, scale them by the ratio of the widths, and keep what
-stands on the bottom margin on it.
+`<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command). This look's own parts are in the
+skill's `style/magazine-cover/` folder (`<style>` below): `cover.py` (the photograph's tool, run with `python3 -I`;
+its first lines list every command: `photo`, `fit`, `treat`, `cutout`, `stretch`, `win`, `strip`, `again`, `check`),
+`magazine-cover.css` (the hues, the grounds, frames, panels, veils and tints, the type voices, tabs and the barcode),
+`magazine-cover.js` (the sparkle and the five-point star, added to the kit's `<print-orn>`), `fonts/` (Bebas Neue,
+Noto Serif Display and Playfair Display, with their OFL licences; Anton, Jost, Michroma and Archivo come from the
+kit) and `template/poster.html` (the layer order). The title is fitted by the kit's `lib/fit.js`. The photograph is
+chosen or made by [magazine-cover-pictures.md](magazine-cover-pictures.md), on top of
+[generated-pictures.md](generated-pictures.md). What every poster in the newer looks shares is in
+[words-sets-checks.md](words-sets-checks.md); this page points at it where it applies, and says where it doesn't.
+
+Sizes are shares of the sheet: W its width, H its height (in the CSS, 1cqw is 1% W and 1cqh 1% H), so a sheet of any
+shape takes the same numbers. CSS px are on the template's canvas: scale them by the ratio of the widths. A count
+such as "8 of 13" is how many of the thirteen covers the look was measured on show it. Renders are 2x.
 
 ## Steps
 
-### 1. The issue and its one story
+### 1. Whose cover, and the words
 
 ```bash
 node <kit>/print.mjs new <dir> --format poster
-cp <style>/cover.css <dir>/
+cp -R <style>/fonts <style>/magazine-cover.css <style>/magazine-cover.js <dir>/
 cp <style>/template/poster.html <dir>/piece.html
 ```
 
-Answer words-sets-checks.md's "Whose facts" in `<dir>/notes.md`. Then fill a cover's six slots there, each with
-where it came from:
+Set `w` and `h` on the template's `<print-canvas>` to the sheet (SKILL.md step 1), and give every cover.py command
+the same size as `--sheet WxH`, or set `COVER_SHEET=WxH` once: every layer it writes is the whole sheet at 2x.
 
-| Slot | What goes in it | Never |
-| --- | --- | --- |
-| Masthead | The title: one word of four to eight letters, or two short words set as one line (the tree below) | A real magazine's title |
-| Issue line | The issue's number, its season or month and year, its price when there is one | A page number; "the debut issue" beside No. 07 |
-| Name | The cover star's first name, or the name they go by | A real person the piece is not about or for |
-| Cover line | What happened, in two to four words with a verb in it ("Goes solo", "Opens Friday") | A slogan ("Not made to blend") |
-| Quote | Only on the alternate that swaps roles (step 6): their own words, quoted | A sentence written in their voice |
-| Barcode | The code from the second tree, with the issue's number as its add-on | Stripes that encode nothing |
+Answer "Whose facts" in words-sets-checks.md first. A cover belongs to one person:
 
 ```
-Where does the title come from?
-├── They have one: a zine, a band, a shop, a club, a night   → that title, as they write it
-├── A gift or a portrait ("put my sister on a cover")         → the occasion's own word: the place, the family
-│                                                                name, what the group calls itself. The star's
-│                                                                first name stays in the name slot
-├── Nobody's (a sample cover)                                 → a coined compound, searched once as
-│                                                                words-sets-checks.md says: a real magazine
-│                                                                already carries nearly every dictionary word
-└── They name a real magazine ("me on the cover of Vogue")    → never. Say in one line that a real title is its
-                                                                 publisher's mark and that this look sets their
-                                                                 own; offer the word from a branch above
+Whose cover is it?
+├── Theirs, or someone who agreed and whose photograph they hand over (a friend, a colleague, a client)
+│        → the name they go by, their work, and their own words wherever a line quotes them
+└── Nobody's (a sample cover)
+         → an invented person (magazine-cover-pictures.md) with an invented name, searched once and changed when a
+           real public figure carries it. The delivery line says the person and the name are invented
 ```
 
-Why their own title: beside posters of real, checkable subjects, an invented magazine was the first thing two
-judges marked a cover down for, and a critic who looked up an invented one-word title found real magazines under it.
+Then write the words, and only these:
 
-- With no issue number given, ask once. For a gift it is a number true of the person (an age, an anniversary).
-- The issue's facts agree with each other: the number on the issue line is the barcode's add-on, and no line
-  contradicts it. Why: a critic caught "The debut issue" beside "No. 07".
+- **The title word**, the largest on the cover: a concept, a section word, the person's name or a slogan. On the
+  covers that proved this guide, STAREDOWN for a boxer, CHECK for a chess player, ENCORE for a cellist. It is the
+  cover's theme, never a magazine's name: this look has no masthead.
+- **The person's name.**
+- **2 to 4 short lines** of 2 to 5 words each, naming or praising them: a role, an epithet, a dare. Mostly capitals.
 
-```
-Does the title have an ISSN?
-├── Yes → value = 977, the ISSN's first seven digits, then 00
-└── No  → value = 20, the issue's year and month (YYYYMM), its number (two digits), then 00
-```
+No issue number, price or date (12 of 13 carry none), no page numbers, no cover lines with decks and no teasers.
+Why: a real magazine's furniture turns the cover into a mock newsstand cover, another look. words-sets-checks.md's
+"Words" asks a headline to name a thing or state a fact; here the lines praise one person, as every original's do,
+so a slogan or a dare is right. The rest of "Words" holds: nothing a pedant can correct, nothing printed twice but a
+stacked title (step 6), word spaces open.
 
-The add-on is the issue's number, two digits; the component works out the check digit. Why 20: codes that open 20
-to 29 are kept for a shop's own labels, so one can never be a real product's, while 977 opens the code of a title
-that holds an ISSN. Why a real code at all: a striped box that encodes nothing reads as a fake at full size, and a
-real one is the detail a second look rewards.
+### 2. The build
 
-### 2. The portrait
+Every cover takes one build (13 of 13), chosen from the idea: let the device act out the title. A title about
+movement takes E with the stretch; one about looking takes A, a sharp window in a blurred base with selection
+handles; a question about who they are takes C, clues pinned round a hidden face. Then the crop the build needs
+(step 3).
 
-Follow [magazine-cover-pictures.md](magazine-cover-pictures.md): one frame of one person, fitted to the sheet and
-matted, with the backdrop's mask. It ends with `portrait.py read`, whose four lines steps 3 and 4 are decided from:
+- **A, the window** (4 of 13): one photograph and one window of it in register, round the head or across the eyes,
+  0.39 to 0.57 W wide, plainly different at a glance: sharp colour in a blurred grey, a cobalt tint, a liquified
+  band. Sometimes a second, smaller window off an edge.
+- **B, the cut-up** (2): a close face (the head 0.55 to 0.61 H) as a dot screen or a duotone, colour windows on an
+  eye and the lips, strips of the eyes or lips laid off the face, three to five stars.
+- **C, the profile** (3): the main photograph and 2 to 4 more of the same person, framed, in one column down a side
+  or pinned in a zigzag round a cut-out; the name and a role.
+- **D, the grid** (3): the photograph seen through panels or a ruled grid, some cells tinted, veiled or filled with
+  the hue, the words sitting on them.
+- **E, the cut-out** (1; two more cut their person out too): the person cut out onto flat ground, a giant title
+  behind them, a column of small type down the bare side, and one more device: the stretch (the whole picture
+  dragged sideways from a cut behind the face, over the figure and the title; step 4, untested), or the title's
+  hidden part outlined where it crosses the body below the head (one cover).
 
-```
-backdrop: 61% of the sheet, tone 0.80, 78% of it within 0.2 of that: pale and plain: the colour can be ...
-head: its top is at y 164
-masthead of 8 letters (about y 54 to 230): the figure covers x 629 to 811 there and hides about 1.5 letters, ...
-foot band (y 1150 to 1386): backdrop from the left margin to x 370; backdrop from x 966 to the right margin
-```
+Never an outline across the head or the hair (untested): no original does it (0 of 13), and copies were caught for it.
 
-### 3. The colour and its one job
+### 3. The photograph
 
-One colour for the whole issue, beside black, white and the photograph's greys:
+A polished studio portrait (11 of 13): soft, large light, a plain seamless backdrop, retouched skin that keeps its
+pores, sharp, no grain, directed like a fashion editorial: a hand resting at the face or reaching for the lens (9 of
+13), a cool direct look, a look over glasses, the head thrown back. Why: the polish is the look; a snapshot, flash
+grain, a film still or a stock portrait reads as another genre. magazine-cover-pictures.md has whose photograph it
+is, the brief, the count, more frames of the same person and the cut-out. A generated photograph is asked for in
+colour, and every treatment is made in code (step 4).
 
-```
-Does the subject own a colour (a band's, a shop's, a team's)?
-├── Yes, and `print.mjs palette` on their own artwork gives it an OKLCH lightness of 0.55 to 0.68 and a chroma
-│        of 0.2 or more                                    → that colour
-└── No, or it falls outside                                → hot magenta #ff2a8d (oklch 0.66 0.25 0). A
-                                                              second issue in the same job takes violet
-                                                              #7a45ff (oklch 0.57 0.26 288)
-```
+- **The crop and the camera:** a close face (5 of 13), waist up (1), three-quarter to full length (7); at eye height
+  (10), from above at arm's length with a wide lens and a hand at the lens (2), from behind (1).
+- **Its colour on the cover:** black and white (6), colour (6), a duotone (1). Black and white is never the whole
+  rework (untested): all six add a dot screen, a blur, a liquified band, tinted cells or grain. A colour window needs
+  a base both grey and blurred, or screened, never grey alone: on a plain grey base it read as a near-straight
+  photograph. A tint, a veil or a map may be colour or grey.
 
-Set it once in piece.html's `<style>`: `:root { --hot: #7a45ff; }`.
+Fit it to the sheet:
 
-- Why that window: white type must read on the colour when it is the wall, and it must stay a colour on white
-  paper and over black hair. A pale or greyed colour turns the cover into a tinted photograph.
-- One colour on every cover of an issue. Why: two magenta covers and one violet read as "a slip rather than a
-  plan".
-
-Then its ONE job on this cover, from `read`'s backdrop line and the crop:
-
-```
-What is behind the head?
-├── pale and plain (a paper wall, a white room, an even sky)
-│     ├── bare wall beside the figure, a third of the width or more  → THE MASTHEAD in the colour, on the
-│     │                                                                 paper lit to white
-│     ├── head and shoulders, wall above and little beside           → THE WALL in the colour, the masthead
-│     │                                                                 white
-│     └── a close-up, the face over half the sheet's width           → THE SPLIT: the colour over the
-│                                                                       photograph from one line of the face
-│                                                                       to an edge; the masthead black off the
-│                                                                       colour and white on it
-├── dark and plain    → THE MASTHEAD in the colour, or THE SPLIT. Never the wall: a colour multiplied onto
-│                        black is black
-└── busy or mid-grey  → THE MASTHEAD, in the colour where it holds against what is behind it, else white.
-                         Never the wall: a tinted room reads as a filter
+```bash
+python3 -I <style>/cover.py fit pic/a.png --out pic/photo.png --focus FX,FY --at AX,AY --zoom Z
 ```
 
-Each job's layers, in this order after `<img class="portrait" data-bleed>` (keep `data-bleed`: the portrait fills
-the sheet, and without it the render reports its four edges as nicking the art):
+`--focus` is the point between the eyes on the photograph (read it off `node <kit>/print.mjs grid pic/a.png`), and
+`--at` where it lands on the sheet: 0.17 to 0.41 H down, median 0.33. Add `--neutral` when fit reports a cast on the
+backdrop.
 
-| Job | Layers |
-| --- | --- |
-| THE MASTHEAD | `<div class="behind paper"><div class="fill" style="--c:#333"></div></div>` (a pale paper wall only: it lights the paper to white and keeps the flash's shadow), then `<div class="behind over"><span class="fit mast hot" ...>Title</span></div>` |
-| THE WALL | `<div class="behind"><div class="fill"></div></div><div class="behind lift"><div class="fill"></div></div>`, then `<div class="behind over"><span class="fit mast wh" ...>Title</span></div>` |
-| THE SPLIT | `<div class="tint" style="left:712px;top:0;width:368px;height:1440px"></div><div class="lift" style="(the same box)"></div>`, then the masthead twice, cut at the line: `.behind.over` in ink with `clip-path: inset(0 368px 0 0)`, and `.behind.over` with `.wh` and `clip-path: inset(0 0 0 712px)` |
+### 4. The base and the device
 
-- **A masthead in the colour or in white is laid flat (`.behind.over`), never multiplied.** Why: multiplied, the
-  flash's shadow crossed one letter and turned it maroon, and one letter in another colour read on a phone as a
-  mistake. A black masthead is multiplied (plain `.behind`), so the wall's shading stays in it.
-- **The wall takes both layers.** Why: a colour multiplied onto grey paper is darker than the same colour as a flat
-  masthead; `.lift` screens it back, so every cover of the issue shows one colour.
-- **The split's line is a line of the face** (the bridge of the glasses, a parting) and runs from sheet edge to
-  sheet edge. It never passes through an eye, a ring or a hand. Why: both judges read a band over the eyes as "a
-  censor bar".
-- **The colour appears once.** No sticker, no disc, no second band. Why: a numbered disc in the colour made a cover
-  "the stock alternate-cover kit".
+The photograph never appears once, untouched; its rework shows on a phone (13 of 13). Eight covers treat all of it
+(a dot screen, a duotone or gradient map, a blur, or black and white with more on it, step 3); five keep its colour
+under a device that crosses the person (the stretch, veils, panels, a window and a square, a title outlined over the
+body). On top: windows in register (8 of 13), eye or lip strips (3), more photographs of the same person (6). Why:
+one thin device on a near-straight photograph read as untouched.
 
-### 4. Compose from the portrait
+Every layer cover.py writes is the whole sheet in register with `pic/photo.png`, so a window cut from one lines up
+with the photograph by construction; it prints each layer's HTML line, and positions and sizes are shares.
 
-Positions are decided here, in this order, from `read`'s lines and the photograph itself.
+- **A treatment:** `cover.py treat pic/photo.png --as mono|halftone|map|blur --out pic/<name>.png` (`treat -h`
+  lists the options). A map with two stops is a duotone, with three or more a gradient map. The dot screen is the
+  set's one texture: a cell of 0.7% W, rows at plus and minus 52 degrees, darks under L 0.22 printed solid, paper
+  over L 0.96 left clean; a 0.26% W cell on small photographs; one cover prints deep violet on cream (#FFF9E5).
+  Nothing else has texture (12 of 13): keep the template's `ground-texture="flat"`, and add no `<print-grain>` and
+  no `.ink`.
+- **A window:** `cover.py win pic/<layer>.png --box x,y,w,h [--square --turn 45 --handles] [--frame]`. To recolour a
+  box instead, `<div class="tint">` (the hue as a colour blend) or `<div class="veil">` (the hue at 60%).
+- **A strip:** `cover.py strip pic/photo.png --feature x0,y0,x1,y1 --at x,y --w 0.24 --frame`, 1.8 to 4.5 times as
+  wide as tall; the eyes at 1.25 to 1.6 times the face's size, the lips at 0.5 to 0.8. Over hair or ground, never
+  over the feature it shows, sides alternating; a hue `.block` 1.1% W up and left behind one.
+- **More photographs of the same person:** magazine-cover-pictures.md, "More frames". Each in `.inset.framed`: one
+  width (22 to 26% W) in a column 0.8 to 1.5% W apart, or 25 to 45% W pinned in a zigzag.
+- **A cut-out:** matte the fitted photograph (magazine-cover-pictures.md, "The cut-out"), then `cover.py cutout
+  pic/<layer>.png --matte pic/matte.png --out pic/figure.png`. A cut-out has no shadow, rim or glow (5 of 5).
+- **The stretch** (untested): render the cover once without it, then `cover.py stretch out/piece.png --cut X
+  --rows 0.07,1 --out pic/stretch.png`. From a cut behind the face, every row's colour is dragged straight to the
+  sheet's edge, fading in over 0.15 W with a ghost of the figure left under it; its top sits just under the title's
+  cap top, so the title's last letters stream away whole. Lay the layer over the title and the figure and under the
+  small type, and render again. Never a blurred ghost behind a sharp cut-out: that read as a filter.
 
-**a. The masthead** runs across the top, its capitals' tops on the margin, fitted to both margins by its ink:
-`<span class="fit mast" data-x="54" data-w="972" data-y="54" data-track="-0.01">`. It goes behind the head.
+The ground: a full photograph with its own backdrop (8 of 13), or a cut-out on flat ground (5): white #FBFAF8,
+lavender-white #EEEDF9, pale grey #EAE9E8 or satin #D8D5D6 (`--g-white`, `--g-lavender`, `--g-pale`, `--g-satin`).
+Cut out, the bare ground is 40 to 46% of the sheet, with the small type in a column down the bare side; never a
+third of the sheet with nothing on it.
 
-- The head hides a letter and a half at most, and every hidden letter still shows part of itself above or beside
-  the head. `read --letters <n>` prints both and a `PROBLEM` past the limit: then lower or shrink the head
-  (pictures page, "Fit"), never shorten or move the title. Why: the title must read with letters missing, and it
-  does only while a stranger can rebuild each one from what shows.
-- Never in front of the head when there is backdrop to put it behind. Why: in front, it is a caption.
-- Where a white masthead crosses from dark hair onto a pale backdrop, put `<div class="scrim"></div>` before it.
+### 5. The hue
 
-**b. The cover star's name** goes at the foot, on the side `read`'s foot band calls backdrop: `.star` (a didone
-italic, 120 px), black on a pale backdrop, `.wh` on the colour or on dark cloth. An italic capital overhangs its
-box: start a J, T or V 6 px left of the margin so its stem sits on it.
+One added hue or none (11 of 13), deep and saturated: OKLCH lightness 0.25 to 0.61, chroma 0.11 to 0.27 (one dusty
+rose excepted). Oxblood or deep red (5), violet (4), magenta (1), cobalt (1), dusty rose (1), none (2). Take its
+family from the photograph when it can be (a top, the lips) and its value from magazine-cover.css's swatch of that
+family, and set it once on the canvas: `style="--hue: var(--oxblood)"`.
 
-**c. One cover line** under the name, on the name's own edge: `.line`, bold capitals at 38 px, two lines at most.
-Its last baseline is on the bottom margin (on the template's canvas, `top:1312px` for two lines and `top:1353px` for
-one), and the name's `top` is 124 px above the line's. On the right side both take `.r` and `right:54px`. Why 38: lines
-set at 22 px came out 7 px tall on a phone, and nobody could read them.
+Use it 3 or more times at different sizes (9 of those 11): frame strokes, a tab, stars, a word, pins, a window. It
+covers 4 to 7% of the cover as type, frames and marks, or 16 to 43% as a tint, a veil or a duotone. Nothing else is
+saturated but the photograph's own colours. The neutrals: black #0B0B0F, charcoal #2E2E2E, white #FDFCFB, and cream
+#FFF5E7 for type on a hue tab. Why: repeated, the hue is the cover's signature; used once it is a highlight, and as
+neon a sticker.
 
-**d. The barcode** in `.barbox` (196 x 96, white) on the opposite foot corner, its foot on the bottom margin:
-`<print-barcode kind="ean13" value="..." addon="07" h="58" bar="1.25">`. The name block's last baseline sits on the
-box's foot, on the bottom margin. Why: a critic measures the foot first, and two feet that miss by a few px read as an
-error.
+### 6. Type
 
-**e. The issue line** goes where the photograph leaves plain ground near the top: `.issue` (34 px capitals), its
-`top` 32 px under the title's foot (the y `read` printed), with `.fine` (18 px mono) 42 px under that, on bare
-backdrop beside the head; or one `.fine` line along the foot, its `top` 74 px above the sheet's foot. Never on the
-flash's shadow, and never where black type would lie half on shadow and half on paper.
+Stock faces (classes in magazine-cover.css; size a word by its cap height as a share of W: `class="t bebas"
+style="--cap:7.4"`), at the faces' default tracking (11 of 13):
 
-**f. What each block lies on.** Black on the backdrop, white on hair and cloth; a `.wash` under white fine print on
-shiny cloth. No block lies half on cloth and half on backdrop, touches hair, or crosses the face. Why: type on a
-jacket's snap and type touching hair were each named as defects, and a line over the eyes is the censor bar again.
+- **Titles:** `.grot` Anton (heavy condensed), `.bebas` Bebas Neue (lighter condensed), `.didone` Noto Serif Display
+  at width 62.5 and weight 450, `.didone.tall` the narrowest, `.serif` Playfair Display, Archivo at 900 for a wide
+  black word, `.ext` Michroma tracked 0.1em. The title's cap is 10 to 25% W (8 of 13) or 4 to 8% W (4).
+- **The name:** `.didone-it`, `.serif`, or the title's face.
+- **Small lines** (cap 2.1 to 3% W, lines 1.2 to 1.4 apart): `.serif`, `.serif.b`, a didone, or the title's
+  condensed face. They change style from line to line (untested; 10 of the 11 covers that have them change 2 to 4
+  of face, weight, colour or outline, one line in the hue or on a hue tab). `.geo` (Jost bold capitals; `.geo.lc`
+  for lowercase captions) sets one line, the name or a whole one-family cover, never every label beside a didone
+  or grotesk title (untested). Never `.mono`, a typewriter face.
+- **Word spaces** (untested): `.caps` and `.tab` open them towards the set's 0.31 to 0.36 of the cap; Playfair's
+  bold capitals leave 0.21 at their default, which read as one word on a phone.
 
-### 5. Words
+2 to 4 styles mixed (8 of 13: a didone or condensed grotesk title, a serif for small lines) or one family (5). Set
+the title first (fit.js by its ink: `class="fit"` with `data-x`, `data-w` and `data-y` in CSS px), then the name,
+then the lines. Where the title goes: across the top (4 of 13), up or down the left edge (3), in stacked rows (2), a
+name on a tab or panel (4), none (1). What the set does to it:
 
-words-sets-checks.md's "Words" and "Small type" hold. A cover's own:
+- **It crosses the person** (9 of 13: over them 6, behind 3; it sits beside them on 3 more). Behind is the title,
+  then the person cut out of the same layer in register (the template's layer 2). The head, hair or a hand hides at
+  most 1.5 letters of a word, unless the word repeats in stacked rows or its hidden part is outlined over the body
+  below the head (one cover). Across the head it stays solid (untested; step 2).
+- Turned up or down the side (`.up`, `.down`: 3); hollow (`.outline`: 3); a thin white edge (`.edged`: 3).
+- One word stacked 4 times, solid and outline rows alternating, or fading row by row (one cover each); never a word
+  stacked unchanged.
+- **On tabs** (`.tab`: 4 of 13): one line on its own opaque block, the letters' cap 52 to 63% of the tab's height
+  (untested; the guide that proved this look had them nearly filling it).
+- Dragged with the figure by the stretch (1); warped once (1); never cut or stencilled.
 
-- **Three blocks of words and no more:** the issue line, the name with its cover line, the masthead. Why: five
-  competing slogans is what both judges marked the weakest covers down for.
-- **A quote is set in the cover line's capitals,** in quotation marks, with the closing mark hung outside the
-  measure (`<span class="hang">”</span>`). Why: in the italic it was "close to unreadable" on the colour and still
-  "a grey pattern" on black at a larger size.
-- **No page number, no "No." sticker, no web address.** Why: no cover carries a page number, and one read as a
-  defect.
+### 7. Edges, marks and overlaps
 
-### 6. Alternate covers
+Windows, thin frames (`.framed`, a stroke of 0.3 to 0.7% W), panels, tabs and grid rules lie over and around the
+person (12 of 13), every edge straight and clean, crossing the hair, the face's outline and the photograph's edges,
+every corner square (12 of 13; untested: one cover rounds its panels by 1.7% W, `.rounded`). Why: the boxes are the
+designer's hand; nothing is torn, feathered, shadowed or rounded off.
 
-More than one cover in a job is ONE issue's alternates, as a newsstand sells them: the same title set the same way
-across the top of each, the same colour, the same margins and barcode box. Why: a title "set a different way on
-each cover" is something "variant covers of one issue wouldn't do", and the shared furniture is what makes three
-covers one magazine.
+Push every part to the edges: small type, tabs and the barcode 1 to 4% W in (median 2.4%), the title 3 to 9% W in;
+a square, a label or a star may run off the sheet. Why: copies with even 5% W margins all round and words centred in
+padded cells were caught. This replaces words-sets-checks.md's margins and its rule that a shape keeps clear of the
+trim: here parts sit close to the edge on purpose, each at its own inset.
 
-What differs, written as rows in notes.md before placing anything (words-sets-checks.md, "A set"; the second column
-is the colour's job):
+Collide parts: stars about 6% W across a frame's corner, half on; pins (`.pin`) on a window's corners; a see-through
+star at 55% over an eye; strips over the hair, never over the feature they show; the person rising about 11% H out
+of a frame whose stroke runs behind them, or covering a gutter and two panels' edges; insets over the face's edge.
 
-| Cover | The colour's job | Crop and pose | Name and line | Issue line |
-| --- | --- | --- | --- | --- |
+Marks (`magazine-cover.js`, loaded after the kit's print.js): stars on 7 of 13 covers (four-point on 4, five-point on
+3), a barcode on 5, tabs on 4, corner pins on 1, selection handles on 1.
 
-- No two covers share a job, a crop or a pose. Why: the same pose three times was read as generated, and three
-  covers alike in all but the face as "one template used three times".
-- One alternate swaps the roles: the name in the masthead's family (`.star.grot`, 150 px) and the line a quote.
-- The barcode's last two digits before the check count the alternates: 01, 02, 03.
-- The issue line moves from cover to cover (step 4e).
+- **Stars:** `<print-orn name="star5" w="0.066">`, solid (`line="0.007"` outlines it). The four-point sparkle is
+  `<print-orn name="spark" w="0.066">` (`tall="1.4"` for a taller one; untested): needle rays round a tiny body, as
+  the set's are, never the kit's `star`, whose fat points read as "almost diamonds". words-sets-checks.md's "Small
+  type" bans the four-point sparkle as an interface icon; this look keeps it because it is the set's own mark, and
+  only as the set uses it: a few, across frames' corners and over features.
+- **A barcode** (optional, 5 of 13): long and thin in a bottom corner, 19 to 43% W wide and 4.5 to 6.5 times as
+  wide as its bars are tall, laid straight on the photograph or the ground, never in a white box (5 of 5). Even
+  Code 128 bars over one line of tiny digits spread to their width (`.bc-line`, cap 0.5% W), or a slogan in their
+  place (untested; 4 of 5 print digits). The template has the markup, with its inset measured to the bars' ink.
+  Never bars alone, never the kit's EAN digits. The digits sit under words-sets-checks.md's floor for furniture on
+  purpose: the set's are unreadable on a phone, and nothing depends on them.
 
-### 7. Render and check
+### 8. Render, check, measure
 
-Walk words-sets-checks.md's "Render and check", then a cover's own, on `out/piece.png` at full size:
+```bash
+node <kit>/print.mjs render <dir>                       # out/piece.png (2x), out/piece-phone.png
+python3 -I <style>/cover.py check <dir>/out/piece.png
+```
 
-1. Read the title aloud from the phone copy. If a stranger could not, the head hides too much: step 4a.
-2. Walk the head's edge where it crosses the masthead (`print.mjs look out/piece.png --box x,y,w,h`): single hairs
-   stay dark over the letters, with no pale fringe and no grey islands in loose hair. A fault there is the
-   matte's: pictures page, "Matte".
-3. Nothing crosses the eyes; no block is half on cloth and half on backdrop.
-4. The colour is one colour everywhere it appears, and it appears once.
-5. Read the digits under the barcode against notes.md: the component prints the code it drew, check digit last.
+1. Fix every `PROBLEM` line but these false alarms: 3 or 4 type families, type on the picture, a strip larger than
+   its file, a pale strip at a photograph's edge, a turned word "off its canvas", a dot-screen window as art on bare
+   paper, a title set twice, and the barcode's digits as the smallest type.
+2. Walk words-sets-checks.md, "Render and check", with step 7's insets in place of its margins. In its three-second
+   test on `out/piece-phone.png` the answers are: one person, made strange by one treatment; the title; their name.
+3. On a copy 260 px wide the treatment and the device still read. On the phone copy the title reads, the windows line
+   up with the photograph, and nothing but a window's edge crosses a pupil.
+4. At full size (`node <kit>/print.mjs look out/piece.png --box x,y,w,h`): hands, rings, earrings and teeth whole,
+   cloth ending cleanly at the skin, and a cut-out's hair with no pale fringe and no island of old backdrop.
+
+`out/piece.png` is the finished piece.
+
+## A set
+
+Write words-sets-checks.md's table first; its second column here is three things: the build, the photograph's colour
+(black and white, colour or a duotone) and the hue. No two covers of a set share a build (step 2), and each takes its
+hue from its own photograph. What holds the set together is the polish of the photographs, the type voices, the
+square frames at one stroke and the flat grounds. Why: one build twice reads as one template filled again.
 
 ## Never
 
-- **Never a real magazine's title, a real person the piece is not for, or a real group's name.** A title is its
-  publisher's mark; a cover of someone is theirs to ask for.
-- **Never a colour photograph, and never two colours on one cover.** Why: the look is black, white and one colour;
-  a second colour is a second cover.
-- **Never a band, box or sticker over the eyes, and never type across the face.**
-- **Never the masthead in front of the head when there is backdrop to put it behind.**
-- **Never a full figure.** Three-quarter length at most. Why: "a lookbook page, not a cover".
-- **Never a posed, evenly lit, symmetrical portrait, or the same pose on two covers.** Why: judges read both as
-  generated.
-- **Never a cut-out with a pale fringe or grey islands in its hair.**
-- **Never glitter, glitch, sparkles or torn paper.** The finish is the photograph's own grain.
-- **Never a headline that states a fact about the photograph, a giant numeral, a spec row or a technical mark.** A
-  cover's biggest word is the magazine's title, its only number is the issue's, and it always carries the issue
-  line and the barcode. Why: without the furniture the sheet is a photograph with a headline, and a viewer files it
-  under another kind of poster.
+- **Never a real person who didn't agree to the cover,** by photograph, likeness or name, and never a real group's,
+  team's, label's, brand's or magazine's name, logo or masthead. A generated person is invented, original to the
+  cover, and resembles no real singer, actor, athlete or public figure. Why: the covers this look was studied from
+  use celebrities' photographs, names and marks; a face that passes for someone real, or a borrowed name, puts a
+  cover on someone who never agreed to it.
+- **Never a newsstand cover:** an issue line and a date, cover lines with decks, a price by a barcode in a white box.
+- **Never the photograph shown once and untouched,** or near-straight under one thin device, and never photographs
+  of different people on one cover.
+- **Never print grain over the backdrop and the type,** a flash snapshot, a film still or a stock portrait; never a
+  backdrop in a second hue (the near-white grounds are fine), or the hue used once, as neon.
+- **Never one original's layout taken whole,** a word stacked unchanged, a typewriter face or a barcode of zeros.
+- **Never a reference cover, or any crop of one, given to an image model,** and never its maker's name, handle,
+  signature or words.
 
 ## Deliver
 
-What words-sets-checks.md lists, plus: the title and where it came from (theirs, or coined and searched), the
-barcode's full code, and whose photograph the portrait is (theirs, licensed, or generated and of nobody).
+What words-sets-checks.md lists, with the build and the idea in one line (how the device acts out the title),
+`cover.py check`'s lines with any `PROBLEM` left and why, and which pictures are generated (generated-pictures.md):
+a generated person is invented and resembles no one, and the delivery line says so.

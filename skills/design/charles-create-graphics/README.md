@@ -47,7 +47,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Motion blur sports poster | An athlete on a slow shutter, one giant number, and small technical marks you can check |
 | Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
-| Magazine cover | A black-and-white portrait with one hot colour, the masthead behind the head, and a barcode that scans |
+| Magazine cover | One person's studio portrait made strange by one treatment, like a dot screen or a blur, and shown again in sharp framed windows, with a giant title across it and one deep colour on the frames, tabs and stars |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
 | Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
 | Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |

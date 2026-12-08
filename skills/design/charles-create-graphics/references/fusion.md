@@ -30,7 +30,7 @@ card of BOTH looks: this is the one case where two looks are read for one piece.
 ## What each look gives
 
 A fusion takes the hero picture from one look and the system (sheet, faces, small type, marks) from the other
-(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster can give either. The five
+(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster can give either. The four
 below give what this table says, read from the look's own page for that part only. Their pages give px on their
 own templates' canvases: scale a number by the fusion's sheet width over the template's.
 
@@ -38,7 +38,6 @@ own templates' canvases: scale a number by the fusion's sheet width over the tem
 | --- | --- | --- | --- |
 | Hard tech | the machine seen through, screened onto the dark sheet so its black is the sheet's black | the name fitted to both margins, leaders and mono rows, each measuring the other look's picture | on a light sheet: the picture has no black to sit in |
 | American dynamism | nothing: it has no picture | the printed grid, one giant fitted word, mono rows on cell lines; the other look's picture stands on a cell line | a second giant headline |
-| Magazine cover | the portrait, cut by its matte, in front of the other look's field | the masthead behind the other look's subject, the cover lines, the issue line, the barcode | a second face |
 | Supergraphics | one stripe device that runs on from a line the other look's picture already rules | its stepped inks and the faces of its years | stripes boxed inside a frame |
 | Soft focus | one photograph out of focus as the sheet's whole field, with the other look's sharp subject on it | one glass object and a light grotesk | glass the tone of its ground |
 

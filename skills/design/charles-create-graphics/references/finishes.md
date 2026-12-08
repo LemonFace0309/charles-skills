@@ -33,14 +33,13 @@ Rules that hold for all of them:
 
 A finish goes through a shape the look already has as its own element: live type, or a picture placed on its own.
 Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster take any one finish the Choosing table
-allows. For the five looks below, this table says which finish and through what. A "never" stands even when it is
+allows. For the four looks below, this table says which finish and through what. A "never" stands even when it is
 asked for: say why in one line, and offer the row's own finish or the piece without one.
 
 | Look | Takes | Through | Never, and why |
 | --- | --- | --- | --- |
 | Hard tech | silver foil | the fitted name, or the one number's figures | gold, copper or holographic foil, chrome (its sky is blue) or a prism: a second colour on a sheet whose rule is one orange. Glass: it frosts the picture the sheet exists to show |
 | American dynamism | a blind emboss on the cream sheet; gold or copper foil on the olive-black one | the numbered square beside the name plate: mark the block and set its number white, so the square rises and the number stays pressed into it (emboss); the giant serif line (foil) | an emboss through the giant type: uninked, the sheet's one fact is gone on a phone. Chrome, glass, prism: there is no picture to reflect or to see through |
-| Magazine cover | foil in one palette (gold or copper on a pale wall, silver on a dark one), or chrome type (lit as night on a pale wall) | the masthead where it stands, inside its `.behind.over`, in place of the hot colour: the head still covers it, the metal is the cover's one colour, and the colour takes no other job | foil beside the hot colour: two colours on one cover. Glass or a prism: nothing crosses the eyes |
 | Supergraphics | a blind emboss | one small part on bare card (a roundel, a keyline) | foil, chrome, glass, prism: the look is flat matt ink, and gloss makes it another decade's poster |
 | Soft focus | nothing more: its glass, when it has one, is its one material | | foil or chrome: metal on a sheet whose only surface is a photograph's grain |
 

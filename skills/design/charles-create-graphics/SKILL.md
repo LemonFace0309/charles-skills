@@ -60,7 +60,7 @@ Match in two passes:
 | "motion blur sports poster", "sports micrographics", "micrographics", motion blur and a giant number, a sports data poster | sport, an athlete, a team, a race, match day | A sharp sports photograph on a slow shutter under the scene's one colour, one giant numeral, and small light marks in tight blocks, each drawn from a number of the sport's rules or its venue | [sports-micrographics.md](references/sports-micrographics.md) |
 | "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
 | "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
-| "magazine cover", a cover, a masthead, "Vogue-style", a fan edit | one person as the star: them, a friend, a band member | A full-bleed black-and-white portrait, one hot colour, a masthead as heavy and narrow as type gets set behind the head, the star's name, cover lines, an issue line and a barcode that scans | [magazine-cover.md](references/magazine-cover.md) |
+| "magazine cover", a cover, a designed cover with framed windows, tabs and sparkles | one person as the star: them, a friend, a client | One person's polished studio portrait run through one heavy treatment (a dot screen, black and white, a duotone, a blur) and shown again in clean, hard-edged windows, eye strips or framed insets, one deep hue on frames, tabs and sparkles, a giant title crossing it all and a few slogans: a cover laid out by hand, never a newsstand's | [magazine-cover.md](references/magazine-cover.md) |
 | "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
 | "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain | none: by their words only | One real photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare) | [soft-focus.md](references/soft-focus.md) |
 | "Swiss", "International Style", "brutalist", "grotesk", grainy gradients | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour | [neo-swiss.md](references/neo-swiss.md) |
@@ -84,12 +84,12 @@ Twelve pairs sit close. Decide them by what the sheet shows, never by mood:
   from two inks is neo-Swiss.
 - **Stripes?** Flat stepped stripes running off the sheet are supergraphics; fields of a grainy gradient in the
   proportions of the subject's numbers are neo-Swiss.
-- **A word behind a head?** A black-and-white portrait filling the sheet under a masthead, with a cover's furniture,
-  is magazine cover; a colour photograph filling only the lower half and dissolving into bare paper, its word printed
-  in the photograph's own colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone
-  poem; a drawn face (a manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking
-  into the series' name in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is
-  duotone anime.
+- **A word behind a head?** A studio portrait reworked in hard-edged windows, strips or insets, a giant title behind
+  or over the person, one deep hue on frames, tabs and sparkles and a few slogans, is magazine cover; a colour
+  photograph filling only the lower half and dissolving into bare paper, its word printed in the photograph's own
+  colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone poem; a drawn face (a
+  manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking into the series' name
+  in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is duotone anime.
 - **A dark photograph in grain: space age or ethereal?** One real archive photograph lit by its own world, with
   the record's numbers set as its press set them, is space age; a scene built from several photographs, in which
   one subject is the only light and falls on what is beside it, with small plain white type, is the ethereal look.
@@ -104,10 +104,12 @@ Twelve pairs sit close. Decide them by what the sheet shows, never by mood:
   through the fields, is a bitmap poster; a photograph kept in clean continuous tone or a grainy gradient, with one
   hot colour, a clean grotesk headline stating the one fact the picture proves and small type from the record on
   calm ground, is neo-Swiss.
-- **One face filling the sheet: magazine cover or torn paper poster?** A magazine cover keeps the face whole, one
-  uncut full-bleed black-and-white portrait with a heavy masthead set behind the head, cover lines, an issue line and
-  a barcode; a torn paper poster breaks the face through the eyes, puts the pieces back visibly wrong in torn paper
-  with its core and shadow, and lays its one-ink title into the break, with no masthead, issue line or barcode.
+- **A face cut into strips: magazine cover or torn paper poster?** Both lay strips of a face over itself. A
+  magazine cover shows one person's polished studio portrait again in place, in windows, eye or lip strips and
+  framed insets with clean, straight digital edges, one deep hue on thin frames, tabs and sparkles, a giant title
+  crossing the person and a few slogans; a torn paper poster breaks one face through the eyes in real torn paper with
+  its grey core and shadow, puts the pieces back visibly wrong and lays its one-ink title into the break, with no
+  frames, tabs, labels or sparkles.
 - **Black-and-white photographs and a grotesk: neo-Swiss or editorial brutalism?** "Brutalist" on its own is
   neo-Swiss's word. Neo-Swiss sets one real photograph by its shape, with air round a grotesk headline stating the
   one fact it proves; editorial brutalism leaves no air: the sheet is tiled edge to edge into rectangles, two or more
@@ -132,8 +134,8 @@ Twelve pairs sit close. Decide them by what the sheet shows, never by mood:
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
 (serif or grotesk), how many colours besides black and paper, any Japanese type, and the one device that repeats (a
-red sun, a giant numeral among small marks, stripes running off the sheet, a masthead behind a head, a barcode,
-frosted glass). Name the look those add up to.
+red sun, a giant numeral among small marks, stripes running off the sheet, a portrait shown again in framed windows,
+a barcode, frosted glass). Name the look those add up to.
 
 ```
 How many looks fit?
@@ -177,7 +179,8 @@ pages in your row, all in `references/`, and no others:
 | Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
 | Motion blur sports poster | sports-micrographics.md, sports-micrographics-pictures.md | sports-micrographics.md, sports-micrographics-pictures.md, stamp-steps.md, stamp.md |
 | Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
-| Any of the five from hard tech to soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, magazine cover, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
+| Hard tech, American dynamism, supergraphics or soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
+| Magazine cover | magazine-cover.md, which sends you to magazine-cover-pictures.md at step 3, and words-sets-checks.md | magazine-cover.md and its pictures page, stamp-steps.md, stamp.md |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
 | Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | halftone-poem.md and its pictures page, stamp-steps.md, stamp.md |

@@ -17,7 +17,7 @@ Whose piece is it?
 ├── Theirs: their event, shop, band, product, works, friend
 │        → Every fact is theirs. Use each one they gave (what, when, where, who, how much). Never invent a date, a
 │          venue, a price, a name or a figure. A slot with no fact stays empty; if the look cannot stand without one
-│          (its one number, a cover's issue line), ask for it once.
+│          (its one number), ask for it once.
 ├── A real subject they named: a festival that happened, a machine that exists, a pattern book, a place
 │        → Fetch its facts (its own site or record, its Wikipedia article and the sources that cites) into notes.md,
 │          each with where it came from. Never from memory. A figure goes on only when the primary record gives it
