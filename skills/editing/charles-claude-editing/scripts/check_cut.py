@@ -11,7 +11,7 @@ Each kept line is measured on the raw take (painted as cuts.json says, so it rea
   a paint laid over the rest of a word ("featch-" for "features") leaves it nothing to hear; this one can't be fooled
   that way. A whole word measured up to 23 dB on the takes it was calibrated on (an "s" or a "k" fading under a paint
   laid right at the voice's end), a cut 15 ms after a "ch" 31 dB.
-- dead air at a join: more than 0.1 s from his last sound (its fade 30 dB down) to his next, counted on both sides of the
+- dead air at a join: more than 0.07 s from his last sound (its fade 30 dB down) to his next, counted on both sides of the
   cut. A breath or a click inside that stretch counts as dead air, not as speech: it shows him getting ready.
 - noise under a crossfade: a breath or click where the 11 ms crossfade sits, heard as a tick.
 - the reel's ends: at most 0.06 s before his first word and 0.15 s after his last.
@@ -34,7 +34,7 @@ import timeline_audio  # noqa: E402
 import soundmap  # noqa: E402
 from cut_take import paint  # noqa: E402
 
-JOIN_MAX = 0.10      # silence kept at a join, both sides together
+JOIN_MAX = 0.07      # silence kept at a join, both sides together
 LEAD_MAX = 0.06      # before his first word, at the reel's start
 TAIL_MAX = 0.15      # after his last word, at the reel's end
 PAUSE_MIN = 0.35     # a pause inside a line this long is dead air to cut, unless it's a held beat
