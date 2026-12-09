@@ -23,7 +23,7 @@ LUMA = np.array([0.299, 0.587, 0.114])
 
 # name: (low, high, what it is, what to do when outside)
 RANGES = {
-    "L_p1": (0.10, 0.50, "lightness of the darkest 1% (OKLab L)",
+    "L_p1": (0.10, 0.50, "lightness of the darkest 1% (OKLab L, at 1080 px, so small type counts)",
              "the darkest 1% is the ink, a dark band or the dark ground: keep it between L 0.10 and 0.50; never #000"),
     "L_p50": (0.42, 0.86, "median lightness",
               "the sheet is mostly mid to light colour; a dark piece still lifts to a pale horizon or glow"),
@@ -62,6 +62,10 @@ RANGES = {
                 "a fine speck: per-pixel (field.py's size 0, r near 0) as the full-size original at its own size, "
                 "never a mottle of 2 px or more"),
     "grain_mono": (0.80, 1.01, "how alike the grain is in R, G and B", "the grain is monochrome, never coloured noise"),
+    "horizon_step": (-0.15, 0.15, "lightness step across a hard horizon (the light just under the line minus just above)",
+                     "the light carries on under a horizon: the band below changes hue at nearly the same lightness "
+                     "(the set steps 0.10 down, red into a deeper red) and falls away only toward the trim; never a drop "
+                     "to near-black or a flat, unlit band under the line (a critic caught it)"),
     "type_ratio": (6.8, 23.5, "largest type over the smallest (font size)",
                    "one big title or numeral against small facts: the largest is 7 to 23 times the smallest"),
 }
@@ -94,6 +98,68 @@ def lag1(a, m):
     return float(np.mean(rs))
 
 
+def horizon(im):
+    """A hard edge across the field (a step of dE 0.12 or more within 1% H, most of the change over 4% H) and the
+    lightness step across it: the light 1 to 5% H under the line (75th percentile, so type is ignored) minus the light
+    above. Returns the largest step and its height, or (None, None) with no hard edge."""
+    W, H = im.size
+    lab = oklab(np.asarray(im.resize((300, round(300 * H / W)), Image.LANCZOS), float))
+    h = lab.shape[0]
+    row = np.median(lab[:, 45:255], axis=1)
+    k = max(2, round(0.005 * h))
+    best = (None, None)
+    ys = range(max(4 * k, round(0.03 * h)), min(h - 4 * k, round(0.97 * h)))
+    fast = np.array([np.linalg.norm(row[y + k] - row[y - k]) for y in ys])
+    wide = np.array([np.linalg.norm(row[y + 4 * k] - row[y - 4 * k]) for y in ys])
+    hard = (fast >= 0.12) & (fast >= 0.7 * wide)
+    picked = []
+    for i in np.argsort(-fast):
+        if not hard[i]:
+            continue
+        y = list(ys)[i]
+        if all(abs(y - q) > 0.04 * h for q in picked):
+            picked.append(y)
+    for y in picked:
+        a0, a1 = max(0, y - round(0.05 * h)), y - round(0.01 * h)
+        b0, b1 = y + round(0.01 * h), min(h, y + round(0.05 * h))
+        step = float(np.percentile(lab[b0:b1, :, 0], 75) - np.percentile(lab[a0:a1, :, 0], 75))
+        if best[0] is None or abs(step) > abs(best[0]):
+            best = (step, y / h)
+    return best
+
+
+def trim_ink(path):
+    """Display type that reaches an edge of the sheet. The field is never flat (grain and dither) and the type is, so
+    per edge: the lines across it where flat colour 10 px or more deep starts within 6 px of the edge (a cut stem or a
+    letter set to the trim; small type's 2 px stems never count), 20 lines or more passing (a mincho title cut by the
+    foot trim makes 26 to 35). Returns the largest count over the four edges."""
+    y = np.asarray(Image.open(path).convert("RGB"), float) @ LUMA
+    m1, m2 = box(y, 3), box(y * y, 3)
+    flat = (m2 - m1 * m1) < 0.12
+    counts, depths = [], []
+    for f in (flat, flat[:, ::-1], flat.T, flat.T[:, ::-1]):   # left, right, top, foot
+        hit = np.zeros(f.shape[0], bool)
+        start = np.full(f.shape[0], -1)
+        for s0 in range(6, -1, -1):
+            ok = f[:, s0:s0 + 10].all(axis=1)
+            start[ok] = s0
+            hit |= ok
+        d = []
+        for r in np.where(hit)[0]:
+            row = f[r, start[r]:start[r] + 200]
+            d.append(int(np.argmin(row)) if not row.all() else len(row))
+        counts.append(int(hit.sum()))
+        depths.append(float(np.median(d)) if d else 0.0)
+    return counts, depths
+
+
+def even_cut(counts, depths):
+    """A display word cut the same at both side trims (a centred, mechanical bleed): both sides 20 lines or more,
+    within 25% of each other in lines and in depth."""
+    (nl, nr), (dl, dr) = counts[:2], depths[:2]
+    return min(nl, nr) >= 20 and min(nl, nr) / max(nl, nr) >= 0.75 and min(dl, dr) / max(dl, dr, 1e-9) >= 0.75
+
+
 def measure(path):
     im = Image.open(path).convert("RGB")
     W, H = im.size
@@ -103,7 +169,6 @@ def measure(path):
     L, C = lab[..., 0], np.hypot(lab[..., 1], lab[..., 2])
     hue = np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) % 360
     out = {"size": f"{W}x{H}"}
-    out["L_p1"] = float(np.percentile(L, 1))
     out["L_p50"] = float(np.percentile(L, 50))
     out["C_light"] = float(np.median(C[L >= np.percentile(L, 85)]))
     out["C_peak"] = float(np.percentile(C, 99.5))
@@ -138,9 +203,11 @@ def measure(path):
     Lb, Cb = labb[..., 0], np.hypot(labb[..., 1], labb[..., 2])
     crow = Cb.mean(axis=1) >= 0.06
     out["x_var"] = float(np.median(Lb[crow].std(axis=1))) if crow.any() else 0.0
-    out["C_dark"] = float(np.median(C[L <= np.percentile(L, 0.3)]))
     strong = C >= 0.14
-    out["strong_hues"] = int((np.bincount((hue[strong] // 30).astype(int), minlength=12) / C.size >= 0.02).sum())
+    # 30-degree bins centred on the core's own hue, so the core's range (h 28 to 34) is never split in two
+    shift = out["hue_peak"] - 15
+    bins = (((hue[strong] - shift) % 360) // 30).astype(int)
+    out["strong_hues"] = int((np.bincount(bins, minlength=12) / C.size >= 0.02).sum())
     dcore = np.abs((hue - out["hue_peak"] + 180) % 360 - 180)
     corerow = ((dcore <= 15) & (C >= 0.15)).mean(axis=1) >= 0.3
     runs = np.diff(np.r_[0, corerow.astype(int), 0])
@@ -151,11 +218,18 @@ def measure(path):
         else:
             merged.append([st, en])
     out["core_runs"] = len(merged)
+    out["horizon_step"], out["horizon_y"] = horizon(im)
     out["black"] = float((L < 0.08).mean())
     out["white"] = float((L > 0.97).mean())
     # grain: at 1080 px wide (the render's width), on still 32 px blocks, apart for the field and the calm ground
     g = im.resize((1080, round(1080 * H / W)), Image.LANCZOS) if W != 1080 else im
     a = np.asarray(g, float)
+    # the ink: the darkest 0.3% at 1080 px, where small type keeps its full darkness (at 540 px it blurs into the field
+    # and a dark glow reads as the ink)
+    labf = oklab(a)
+    Lf = labf[..., 0]
+    out["C_dark"] = float(np.median(np.hypot(labf[..., 1], labf[..., 2])[Lf <= np.percentile(Lf, 0.3)]))
+    out["L_p1"] = float(np.percentile(Lf, 1))
     y = a @ LUMA
     s9 = box(y, 9)
     res = y - box(y, 3)
@@ -167,7 +241,8 @@ def measure(path):
     Lb, Cb = labg[..., 0], np.hypot(labg[..., 1], labg[..., 2])
     calm_b = still & (Cb < 0.05) & ((Lb > 0.74) | (Lb < 0.26))
     field_b = still & (Cb >= 0.06)
-    for name, mask_b in (("grain_field", field_b), ("grain_ground", calm_b)):
+    dark_b = still & (Cb < 0.05) & (Lb < 0.26)
+    for name, mask_b in (("grain_field", field_b), ("grain_ground", calm_b), ("grain_dark", dark_b)):
         if mask_b.sum() >= 4:
             m = np.zeros(y.shape, bool)
             m[:nby * B, :nbx * B] = np.kron(mask_b, np.ones((B, B), bool))
@@ -198,7 +273,7 @@ def main():
     a = ap.parse_args()
     if a.table:
         keys = ["L_p1", "L_p50", "C_light", "C_peak", "hue_peak", "L_core", "hue_spread", "ground", "ground_L", "field",
-                "x_var", "C_dark", "strong_hues", "core_runs", "black", "white",
+                "x_var", "C_dark", "strong_hues", "core_runs", "horizon_step", "horizon_y", "black", "white",
                 "grain_field", "grain_ground", "grain_r", "grain_mono"]
         print("image".ljust(40) + " ".join(k[:11].rjust(11) for k in keys))
         for p in a.images:
@@ -218,6 +293,10 @@ def main():
         if k == "type_ratio" and not a.render_log:
             continue
         if v is None:
+            if k == "horizon_step":
+                print(f"  {what}: no hard edge (a step of dE 0.12 within 1% H), so nothing to flag: a horizon here "
+                      "steps softly")
+                continue
             print(f"  {what}: not measurable here")
             if k == "grain_field":
                 problems.append(f"PROBLEM no still patch of field to measure the grain on: is the grain there?")
@@ -232,17 +311,34 @@ def main():
         print(f"  {what}: {v:.3f}  (set {lo:g} to {hi:g})" + ("" if ok else "   <- outside the set"))
         if not ok:
             problems.append(f"PROBLEM {what} is {v:.3f}, the set's range is {lo:g} to {hi:g}: {fix}")
-    if m.get("ground_L") is not None and m["ground_L"] < 0.3 and (m.get("grain_ground") or 0) > 1.5:
-        print(f"  grain on the dark ground: {m['grain_ground']:.3f}   <- outside the set")
-        problems.append(f"PROBLEM grain on the dark ground is {m['grain_ground']:.3f}, over 1.5: the designer's black "
+    if (m.get("grain_dark") or 0) > 1.5:
+        print(f"  grain on the dark ground: {m['grain_dark']:.3f}   <- outside the set")
+        problems.append(f"PROBLEM grain on the dark ground is {m['grain_dark']:.3f}, over 1.5: the designer's black "
                         "is nearly clean; field.py thins its grain on near-black, so don't paint the dark ground "
                         "lighter than L 0.2, and don't add grain of your own")
     v = m["L_p50"]
-    if 0.625 < v < 0.725:
+    if 0.62 < v < 0.73:
         print(f"  value: median L {v:.3f} is between dark and bright   <- outside the set")
         problems.append(f"PROBLEM median lightness {v:.3f} is between dark and bright: the set is dark (0.48 to 0.62) "
                         "or bright (0.73 to 0.86), never between. Darken the field, or give the pale ground and the "
                         "light more of the sheet")
+    if a.render_log:
+        counts, depths = trim_ink(path)
+        n = max(counts)
+        print(f"  display type reaching a trim: {n} lines of thick ink start within 6 px of an edge (set: the display "
+              f"element runs to or off a trim in 4 of 5)" + ("" if n >= 20 else "   <- outside the set"))
+        if n < 20:
+            problems.append("PROBLEM no display type reaches a trim: run the display element off one or both trims, or "
+                            "set it trim to trim with its ink within 5 px of both side edges (measure it with the kit's "
+                            "look). Never a title whole between margins: a critic caught it in two rounds")
+        if even_cut(counts, depths):
+            print(f"  the display is cut the same at both side trims ({counts[0]} and {counts[1]} lines, {depths[0]:.0f} "
+                  f"and {depths[1]:.0f} px deep)   <- outside the set")
+            problems.append("PROBLEM the display element is cut the same at both side trims, centred: a critic read it "
+                            "as a mechanical bleed. Cut it unevenly, one end deeper than the other, or run it off one "
+                            "trim only")
+    if m.get("horizon_y") is not None:
+        print(f"  (the hard horizon measured above sits at {m['horizon_y']:.3f} H)")
     print(f"  hue spread of the colour (90% of C over 0.08, information only): {m['hue_spread']:.0f} degrees")
     for p in problems:
         print(p)

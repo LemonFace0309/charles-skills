@@ -60,7 +60,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Line and spectrum | A 1980s Japanese event poster with no photograph: one construction of fine ruled lines and flat inks glowing on near-black, the spectrum in printed steps, and the facts small in Japanese with Latin capitals |
 | Visible grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
 | Second world | A travel photograph cut along its own bushes, rocks or piers above bare cream paper, where one tiny pen-drawn person finds a second use for something in it, with one short handwritten line |
-| Grainy gradient | No picture but light: one soft glow of screen-bright colour under a faint grain, a single red or magenta core bowed like a horizon or swelling in from an edge, fading into pale paper or near-black, with small true facts and one serif, Japanese or numeral title that the light cuts into |
+| Grainy gradient | No picture but light: one soft glow of screen-bright colour under a faint grain, a single red or magenta core bowed like rings in a lens, sitting on a horizon or running off one side as one orb, fading into pale paper or near-black, with small true facts and one serif, Japanese or numeral title cut unevenly by the edge |
 
 ## Examples
 

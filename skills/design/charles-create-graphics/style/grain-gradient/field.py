@@ -22,14 +22,21 @@ Layers:
       colour blends in OKLab on an eased curve, so each stop holds a moment and then gives way: a band. Two stops of
       one colour make a band that holds longer. bow: how far the topmost edge sags at the sheet's centre (share of the
       height); every edge bows toward the straight line at `centre` (default 0.5, a share of the height), those above
-      it sagging and those below it lifting, as through a wide lens: put `centre` low (0.8 to 1) and every band sags
-      into a bowl; put it high (0 to 0.2) and every band lifts into a dome. 0 keeps them straight. from / to: where the
+      it sagging and those below it lifting, as through a wide lens; an edge exactly at `centre` stays level, so a
+      hard horizon there stays straight. Put `centre` low (0.8 to 1) and the bands above it sag in the middle (a
+      bowl, its sides higher); put it at or above the bands and those below it lift in the middle (a dome). The lift
+      grows as bow x (y / centre - 1), so a centre under 0.3 throws low bands far up: keep it at 0.3 or more.
+      0 keeps them straight. from / to: where the
       field starts and ends at the side edges; it fades into what lies under it over `fade`, outside that line (the
-      field is whole at `from` and gone at `from` - `fade`), or is cut there with "edge": "hard" (a horizon). A field from 0 or
-      to 1 runs on past the trim: the bow shows more of its first or last colour at the centre, never paper.
+      field is whole at `from` and gone at `from` - `fade`), or is cut there with "edge": "hard" (a horizon).
+      "edge": ["soft", "hard"] fades in at `from` and is cut at `to` (or the other way round), so one layer can fall
+      softly out of the paper and end on a horizon. A field from 0 or to 1 runs on past the trim, soft or hard: the
+      bow shows more of its first or last colour at the centre, never paper.
       sides: how much lighter (OKLab L) the bands are at the left and right edges than at the centre, rising
-      smoothly from the centre line: 0.06 to 0.14 makes the arc whose sides catch more light. Every colour is kept
-      inside sRGB by lowering its chroma, so a lightened core stays its own hue.
+      smoothly from the centre line: 0.06 to 0.20 makes the arc whose sides catch more light. On a pale paper the lift
+      stops at the paper's own lightness, so a band that melts into the paper never shows a paler rim at the sides;
+      on a dark paper it stops at L 0.90.
+      Every colour is kept inside sRGB by lowering its chroma, so a lightened core stays its own hue.
 
   {"kind": "glow", "at": [0.87, 0.85], "r": [0.9, 0.9],
    "stops": [[0, "#1A0F0A"], [0.35, "#DC2008"], [0.7, "#E87724"], [1, "#E87724", 0]]}
@@ -188,7 +195,8 @@ def paint(spec, W, H):
     x = (x + 0.5) / W
     y = (y + 0.5) / H
     lab = np.empty((H, W, 3))
-    lab[:] = lab_of(spec.get("paper", "#EDE7E2"))
+    paper = lab_of(spec.get("paper", "#EDE7E2"))
+    lab[:] = paper
     for L in spec.get("layers", []):
         kind = L.get("kind")
         if kind == "bands":
@@ -197,16 +205,20 @@ def paint(spec, W, H):
             b = 1 - (2 * x - 1) ** 2
             t = (y - k * ctr * b) / (1 - k * b)
             col, a = ramp(t, L["stops"], L.get("ease", "smooth"), L.get("mix", "lch"), float(L.get("seam", 0)))
-            col[..., 0] += float(L.get("sides", 0)) * (2 * x - 1) ** 2
+            lifted = col[..., 0] + float(L.get("sides", 0)) * (2 * x - 1) ** 2
+            # the lift stops at the paper's own lightness on a pale paper (the paper stays the lightest thing), and at
+            # L 0.90 on a dark one, so a pale stop never turns near-white at the side edges
+            cap = paper[0] if paper[0] > 0.6 else 0.90
+            lifted = np.minimum(lifted, np.maximum(col[..., 0], cap))
+            col[..., 0] = lifted
             f0, f1, fd = float(L.get("from", 0)), float(L.get("to", 1)), max(float(L.get("fade", 0.04)), 1e-6)
-            if L.get("edge", "soft") == "hard":
-                a = a * ((t >= f0) & (t <= f1))
-            else:
-                # a field that starts at the top or ends at the foot runs on past the trim, never fading to paper there
-                if f0 > 0:
-                    a = a * ease((t - (f0 - fd)) / fd, "smooth")
-                if f1 < 1:
-                    a = a * ease(((f1 + fd) - t) / fd, "smooth")
+            edge = L.get("edge", "soft")
+            e0, e1 = (edge, edge) if isinstance(edge, str) else (str(edge[0]), str(edge[1]))
+            # a field that starts at the top or ends at the foot runs on past the trim, never fading or cut to paper there
+            if f0 > 0:
+                a = a * ((t >= f0) if e0 == "hard" else ease((t - (f0 - fd)) / fd, "smooth"))
+            if f1 < 1:
+                a = a * ((t <= f1) if e1 == "hard" else ease(((f1 + fd) - t) / fd, "smooth"))
         elif kind == "glow":
             cx, cy = (float(v) for v in L["at"])
             rx, ry = (float(v) for v in L.get("r", [0.5, 0.5]))
