@@ -1,7 +1,7 @@
 # Blind rounds
 
-**Contents:** A round · Tells to answer before round 1 · The maker's brief · The blind set · The same-hand critic ·
-The ranking critic · Scoring · Climbing · The record · Limits
+**Contents:** A round · Tells to answer before round 1 · The critic's reading · The maker's brief · The blind set ·
+The same-hand critic · The ranking critic · Scoring · Climbing · The record · Limits
 
 ## A round
 
@@ -36,29 +36,62 @@ judge.
 
 ## Tells to answer before round 1
 
-Blind critics gave copies away by these in the first rounds of every run so far. Before round 1, check each one
-against the set and write the set's answer into STYLE.md with its number. A tell the set doesn't contradict needs no
-line.
+In 16 runs, blind critics caught all three of ours in every round 1, by these; the count after each is how many of
+those round 1s showed it. Before round 1, check each against every original at 1080 px wide and write the set's answer into STYLE.md with
+its number. A tell the set doesn't contradict needs no line.
 
-- **One template.** Three pieces on one grid, with the same blocks in the same places. STYLE.md names the 3 or more
-  layouts the set uses, and each piece in a round takes a different one.
-- **Type set straight.** Display type in a stock face at default spacing, where the originals cut, stencil, blur,
-  overlap, crop or distort theirs. STYLE.md says what is done to the type, and how much.
-- **One even grain.** The same noise over picture, type and ground, where the originals' grain clumps or changes
-  between surfaces. STYLE.md gives the grain per surface, measured with `probe`.
-- **Light that lights nothing.** A glow with no spill on what's beside it, a cut-out with no shadow or rim, a figure
-  in flat pure white or black. STYLE.md says where each light falls, and that every surface keeps the sheet's grain.
-- **Parts kept apart.** Every element in its own cell or box, or grid lines that stop short of the text, where the
-  originals overlap and collide their parts. STYLE.md says what overlaps what, and by how much.
-- **A flat grade.** One tint laid evenly over the picture, where the originals' light has a source in the frame and
-  falls off across the ground. STYLE.md says where the light sits and how far it falls off, with the lightness of the
-  darkest 1% and of the median as measured on the set.
-- **A picture cleaner than the set's.** A generated picture sharper, more saturated and more even than the set's
-  film, print or scan. STYLE.md gives the picture's surface as measured on the originals (grain, halation,
-  softness, colour cast) and the prompt words that get it.
+- **Type the picture never touches** (13 of 16). Type crisp, in a stock face at default spacing, boxed or set clear of
+  the picture, where the originals' type takes the picture's grain, blur or light, or is crossed, cut, hidden or
+  distorted ("pixel-sharp over a soft, grainy photo"; "nothing crosses a rule"). STYLE.md says what the picture does
+  to the type and what is done to the type, and how much, with the set's edge rise (`edge`) on a display letter and
+  on the smallest type, and the grain inside the letters against the ground's.
+- **Surfaces cleaner or more regular than the set's** (13). One even noise over picture, type and ground; a generated
+  picture sharper, more saturated and more even than the set's film, print or scan; marks that land in the same
+  places on every piece ("the same blotches in the same places"). STYLE.md gives the grain on each surface, measured
+  with `probe --width 1080`, the picture's surface (grain, halation, softness, colour cast) and the prompt words that
+  get it.
+- **Light and grade off the set** (11). One tint laid evenly over the picture, a glow with no spill on what's beside
+  it, a cut-out with no shadow or rim, a figure in flat pure white or black, where the originals' light has a source
+  in the frame and falls off across the ground ("stacked like a flag, where the designer builds a single glow").
+  STYLE.md says where the light sits and how far it falls off, with the set's darkest 1%, median and p5 to p95
+  lightness and the lights' chroma, and that every surface keeps the sheet's grain.
+- **One template, or an original restaged** (8). Three pieces on one grid with the same blocks in the same places, or
+  one original's layout moved onto a new subject ("the cropped numeral matches d's within 2 px"). STYLE.md names 3 or
+  more layouts, each shared by 2 or more originals, and each piece in a round takes a different one.
+- **One value where the set has a range** (7). Every margin, size and gap at one number (50 px margins, against the
+  set's 0 to 35). STYLE.md gives each as the set's range, in % of the width.
+- **Invented words** (3; 7 runs over all their rounds). A fictional museum, a year still to come, a dummy barcode, a
+  placeholder name. STYLE.md says which facts, years and names the set's words carry, and where ours come from.
 - **File history.** Ours pristine beside web or reel copies. `blind --match` answers it, never the maker.
 
-Why: each of these, found by a critic, cost a whole round to learn.
+Why: each of these, found by a critic, cost a whole round to learn. The ones a number can measure mostly went in one
+climb once they were measured; the ones about type and light, fixed in words, came back in new forms.
+
+## The critic's reading
+
+Before step 4's rules, one fresh critic reads the originals alone. Choose 8 to 12 that span the set, run
+`E blind --real <them> --out work/reading --key work/reading-key.json`, and give the critic this prompt, with N, the
+medium and the paths filled in and nothing else changed:
+
+> You are a curator who authenticates design work. These N <medium> pieces are by one designer. You know nothing else
+> about them.
+>
+> Open every image with the Read tool, the full-size file first, then its phone copy: <paths printed by blind>.
+>
+> Rules: look only at those files. Don't open any other file or folder, search the disk or start other agents. For a
+> closer look at a detail, you may crop a region with `python3 -I` and Pillow into `<the blind folder>-crops/` and
+> read the crop. Write nothing else. Finish in one pass.
+>
+> 1. In three sentences, what does this designer's work have in common: the decisions every one of their pieces
+>    makes?
+> 2. Which piece looks least like the rest, and why?
+> 3. Someone who studied these makes a new piece like them. What would most likely give their piece away? Name
+>    decisions (position, size, colour, spacing, texture, light, type), never subjects.
+>
+> Reply with your answers only, under 500 words.
+
+Its answer goes in LOG.md. Step 4 counts each decision it names in the set, and STYLE.md answers each tell it
+predicts that the set's count supports. Its least-like piece is never the one a number is calibrated on.
 
 ## The maker's brief
 
@@ -106,8 +139,8 @@ be a new folder, and a VOID's new critic reads the same one.
 - **The weak control** is two pieces known not to be the designer's, so the same-hand critic's eye is measured on a
   known answer: it must catch both.
   - Round 1: two pieces from an older guide for the same look, when one exists (another skill's earlier examples of
-    it). A new look has none, so its round 1 PASS counts only when round 2 passes too: nothing has shown yet that
-    its critic can see the look.
+    it). A new look takes the proofs a critic listed (SKILL.md step 6). With neither, its round 1 PASS counts only
+    when round 2 passes too: nothing has shown yet that its critic can see the look.
   - From round 2: the two of ours from earlier rounds whose same-hand critic named the most tells. Why: pieces a
     critic already caught prove the next critic's eye, and no piece is made only for the control.
 
@@ -202,7 +235,9 @@ What is it?
 ├── Something STYLE.md left open              → add the decision as a step, with its why
 ├── Something STYLE.md got wrong              → recheck it in the set (count it again). Fix or delete the rule
 ├── One piece's own subject or idea           → nothing, unless 2 or more pieces show it
-└── A size, margin, share or timing           → fix and measure it with the kit; no round needed
+├── A size, margin, share or timing           → fix and measure it with the kit; no round needed
+└── A tell that came back after its fix       → it was fixed in words: measure it on the set at 1080 px wide (edge,
+                                                probe, set) and add a check line
 ```
 
 Why the counting: the guide is the hypothesis, the round is the test, and a fix for one piece is noise. A guide that

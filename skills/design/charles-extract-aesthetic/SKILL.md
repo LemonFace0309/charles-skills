@@ -48,8 +48,8 @@ A full run is many agents, and most of what it costs is agents re-reading their 
 everything it has seen again at every step, so one that lives through all the rounds pays for round 1 in every round
 after it. A run whose lead agent held all its rounds spent more on that lead than on all its makers and critics.
 
-- **No agent outlives its step.** The study (steps 1 to 6) is one agent. Each round of step 7 is one fresh round agent
-  that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
+- **No agent outlives its step.** The study (steps 1 to 6) is one agent, and each of step 6's proofs a fresh one.
+  Each round of step 7 is one fresh round agent that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
   replies in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads
   where the run stands instead of remembering it.
 - **Wait on disk, never on notifications.** A step waits in Monitor for what its agents leave: a maker's piece, and
@@ -122,9 +122,10 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
 1. **The wall.** `E sheet refs --labels --out work/wall.jpg`. Look once and write in LOG.md the 3 things
    every piece shares and the 3 that change most, before measuring anything. Why: thumbnails show what repeats, and
    a first impression written down early gets tested later instead of quietly confirmed.
-2. **The set's numbers.** `E set refs --json work/set.json`. Read across the rows: a column with a narrow
-   range is a candidate rule (near-black in all of them, 45 to 60% flat ground). A shared aspect is not: it is the
-   test sheet's shape (step 6).
+2. **The set's numbers.** `E set refs --width 1080 --json work/set.json`. Read across the rows: a column with a
+   narrow range is a candidate rule (near-black in all of them, 45 to 60% flat ground). A shared aspect is not: it is
+   the test sheet's shape (step 6). Measure at 1080 px wide, the size the critics see: two runs had to measure their
+   grain again at 1080 in a climb.
 3. **Every piece**, at full size, then every surface that carries texture or small type at 3x to 8x (`grid` to find
    the boxes, then `zoom` and `probe`). Record it in `essence.json` → `pieces`, axis by axis
    ([references/looking.md](references/looking.md) has the axes and how to measure each).
@@ -133,12 +134,28 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
      halftone and a one-ink print reads as duotone.
    - For each confusable group in [references/effects.md](references/effects.md), record in `checked` what you
      looked for and didn't find.
-4. **More than 10 pieces:** tag in depth the 12 that span the set (its darkest and palest, each kind of picture, each
+4. **Where the parts meet, on every original.** Crop at 4x where the type meets the picture and where the light
+   meets the ground, and record in `pieces`:
+   - what the picture does to the type: crosses it, cuts it, hides part of it, blooms its edges, carries its grain
+     into the letters, or nothing;
+   - the type's edge rise with `edge`, on a display letter and on a line of the smallest type;
+   - the grain inside the letters beside the grain on the ground (`probe --width 1080`).
+
+   Why: in 13 of 16 runs, round 1's critics caught ours by type the picture never touched, and in 11 by light and
+   grade. A whole sheet hides both, and a 4x crop shows them. One run's tags called its type "crisp, ungrained" from
+   whole sheets, and its round 1 critic caught ours on just that: "pixel-sharp over a soft, grainy photo".
+5. **More than 10 pieces:** tag in depth the 12 that span the set (its darkest and palest, each kind of picture, each
    layout), in batches of 6, one tagger agent per batch (it gets looking.md, effects.md, the kit and its pieces).
    Then a fresh checker per batch, whose job is to disprove each tag from the crops and the probe numbers. A tag
-   stays only if the checker can't disprove it. Count every rule across all the pieces, from the wall and from crops.
-   Why: one agent tagging 30 pieces drifts, a second look that tries to disprove catches the misreads, and a rule is
-   a count across the set, which doesn't need every piece tagged in depth.
+   stays only if the checker can't disprove it, and one that says clean, crisp, flat, even or untouched stays only
+   when 4x crops of 4 originals show it. Count every rule across all the pieces, from the wall and from crops.
+   Why: one agent tagging 30 pieces drifts, and a second look that tries to disprove catches the misreads. Those
+   five words are read off whole sheets: one run wrote "every solid and every ramp is clean" after measuring only
+   the solids. A rule is a count across the set, which doesn't need every piece tagged in depth.
+6. **The critic's reading.** Before any rule, one fresh critic reads 8 to 12 originals that span the set, alone
+   (blind-rounds.md, "The critic's reading"). Write its answer in LOG.md. Why: in 8 runs, round 1's same-hand critic
+   named the decision the guide had missed ("sharp hairlines always meet grainy, soft-focus light"), and that cost a
+   round to learn.
 
 ## 3. Name it
 
@@ -154,9 +171,8 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
 
 ## 4. Find the rules: count what every piece does
 
-Write the rules straight from the tags. No test copies come first: round 1 is the comparison, because its critics
-name what a maker still gets wrong with the guide in hand, which is what the climb fixes. Copies made before any rule
-cost one run 75 minutes.
+Write the rules from the tags, the crops of where the parts meet and the critic's reading. No copies come before the
+rules (copies made before any rule cost one run 75 minutes): the guide is tested by step 6's proof, once it's written.
 
 1. **Count each decision across the set,** from the tags and the wall, in this order:
    1. the largest type's size and weight;
@@ -166,22 +182,33 @@ cost one run 75 minutes.
    5. empty space, and where the mass sits;
    6. edges, rules and marks;
    7. texture;
-   8. the idea.
-2. **Keep a decision as a rule** when it holds in at least 80% of the set (count it: "17 of 20"). Then delete every
-   rule a good designer follows anyway ("the type is legible", "one focal point"): it costs the maker attention and
-   changes nothing. Why: the decisions that make a look are the ones a capable model misses, and everything else it
-   already knows.
+   8. the idea;
+   9. the words: which facts, which years, whose names, and where they come from. Why: invented words (a fictional
+      museum, a year still to come, a dummy barcode) gave ours away in 7 runs.
+2. **Keep a decision as a rule** when it holds in at least 80% of the set (count it: "17 of 20"). A decision the
+   critic's reading names is counted like any other, and goes in only if it holds. Then delete every rule a good
+   designer follows anyway ("the type is legible", "one focal point"): it costs the maker attention and changes
+   nothing. Why: the decisions that make a look are the ones a capable model misses, and everything else it already
+   knows. One run took a critic's "sheet-wide wear" without counting it, and only 3 of its 12 originals had it.
 3. **Write each rule as one line with a number and a why.**
    - Colour: OKLCH and hex with its share.
    - Type: size as a share of the canvas width, tracking in em.
    - Layout: shares and relations ("the subject sits in the lower third; 55% of the canvas is empty ground"),
-     never coordinates.
+     never coordinates. Every size, margin and gap is the set's range ("margins 0 to 3% of the width"), never one
+     value. Why: one run's 50 px margins gave its pieces away beside the set's 0 to 35.
    - Texture: as a recipe (grain σ 4/255 with clumping 0.6, on the darks only).
+   - Every number comes from the set's median pieces, never from the piece the critic's reading called least like
+     the rest. Why: one run's grain rule rested on 2 of its 5 originals, and the critic accused one of those two in
+     every round.
 
    Why: a rule without a number is read back as an adjective, and adjectives are how copies come out generic.
-4. **What changes from piece to piece** goes in `variables`, with its range and what decides it (the subject, the
-   idea). Why: rules taken from one piece make every new piece that piece, and three of ours that read as one
-   template is the commonest way a round fails.
+4. **What changes from piece to piece** goes in `variables`, with what decides it (the subject, the idea) and its
+   range taken from the middle half of the set (its 25th to 75th percentile), never its min to max. A variant only
+   one original has stays out until round 1 has passed. Why: one run's variables ran from the set's min to its max,
+   and two of its three pieces came out darker than 10 of its 11 originals.
+5. **Layouts** are the arrangements 2 or more originals share, each written as relations and ranges. A layout never
+   carries an original's coordinates, words or placeholder content. Why: three of ours on one template, or an
+   original restaged on a new subject, gave ours away in 8 runs ("the cropped numeral matches d's within 2 px").
 
 ## 5. Split essence from subject
 
@@ -206,21 +233,56 @@ picture.
   pieces at the set's own shape, and STYLE.md names that as the test sheet's shape. Why: a blind critic sorts pieces
   by shape, so ours must match the originals' (blind-rounds.md, "The blind set").
 - Before round 1, STYLE.md answers every tell in blind-rounds.md's "Tells to answer before round 1" that the set
-  contradicts, with the set's own numbers. Why: critics found those tells in the first rounds of every run, and each
-  one found in a round costs that round.
+  contradicts, with the set's own numbers, measured on every original at 1080 px wide. Why: critics found those tells
+  in the first rounds of every run, and guides that answered them from feed-size tags or from one original were
+  still caught on them.
 - **A check script** in the style folder measures a rendered piece the way the tags measured the set, and prints a
   PROBLEM line for every number outside the set's range: the grade (the darkest 1%, the median, the chroma of the
-  lights), the grain on each surface, and every size STYLE.md gives. Every original passes it, and STYLE.md tells
-  the maker to run it before saving. Why: a tell a number can catch costs one command, and a critic costs a round.
-- **One proof before round 1.** A fresh maker makes one piece from the finished guide, with the round maker's brief
-  and one new subject. Put it beside the originals at the same width and at phone size, and list every difference in
-  step 4's order. Fix each one the guide caused or left open, with its number, and add a check line for each one a
-  number can catch. The proof is not a round and never counts as one. Why: the first rounds of the runs that led to
-  this step failed on what one side-by-side look shows (a grade laid flat over the picture, grain sitting on the
-  type, small type set as tables), and a proof costs minutes where a round costs an hour.
+  lights), the grain on each surface and inside the letters, the type's edge rise, and every size STYLE.md gives.
+  STYLE.md tells the maker to run it before saving. Test it both ways before the proof:
+  - every original passes it;
+  - the template rendered with the tells left in (crisp type over the picture, one even grain, one value for every
+    margin) prints a PROBLEM for each;
+  - each texture tool rendered with three seeds puts its marks in three different places.
+
+  Why: a tell a number can catch costs one command, and a critic costs a round. Three runs' round 1 pieces passed
+  their checks with 0 PROBLEMs and were caught 3 of 3, and one run's critic caught "the same blotches in the same
+  places".
 - `E check essence/<slug>`, then `E page essence/<slug>`. Open `page/index.html` and read it as the person will.
   Fix what's wrong in `essence.json` and rebuild, never in the HTML. Why: one data file drives every section, so a
   fix there can't leave two sections disagreeing.
+
+### The proof: one piece, judged blind, before round 1
+
+The study ends when a piece made from the guide alone gets past a blind critic, or after the third proof. Each proof
+is one fresh agent that runs these steps and stops:
+
+1. One fresh maker makes one piece with the round maker's brief (blind-rounds.md), word for word, at round 1's
+   effort, on a subject no round will use, in the layout the guide is least sure of.
+2. `E blind --real <4 to 6 originals across the set> --ours <the proof> --out work/proof-N/blind
+   --key work/proof-N/key.json`, with `--match` as a round would. From the second proof, add `--weak` with the last
+   proof a critic listed.
+3. One fresh same-hand critic, with its prompt word for word and the ranking critic's question 3 added as question 5.
+   Never judge a proof by your own eye. Why: a guide's author sees what it meant to write. One run's guide judged
+   its own fields "as the set's", and the critics caught all three of ours on them.
+4. Put the proof's 4x crop of where type meets the picture beside two originals' at the same scale. Blend the proof
+   50% over its nearest original at the same size: type blocks that land on the original's are a restaged original.
+5. Fix each tell the guide caused or left open, with its number and why, and add a check line for each one a number
+   can catch. Then:
+
+```
+Did the critic list the proof?
+├── It missed the weak piece, or listed half the originals or more → it can't see the look: one new critic on the
+│     same folder, then this tree again
+├── No, or only for a slip (a typo, a broken letter) → round 1
+└── Yes, for what the guide says, leaves open or gets wrong → fix it as above, then the next proof: a new maker, a new
+      subject and a new critic. After the third proof → round 1, with the guide as it stands
+```
+
+A proof is one maker and one critic, about a third of a round. It is never a round and never counts as one. Why:
+before this step, round 1 lost all three of ours in all 16 runs, and the best rounds rewrote 46 to 83% of round 1's
+guide. A proof finds the first of those tells for a third of the price, and a proof a critic listed is round 1's weak
+control when the look has no older pieces.
 
 ## 7. Climb: test the guide until it stops improving
 
@@ -314,6 +376,6 @@ The full run:
    gets wrong.
 2. The page: its path, or a private link when the person reviews on another device.
 3. `STYLE.md`'s path, and the last round's sheet: ours beside the real pieces.
-4. One line per round: the verdict, how many of ours the same-hand critic caught, ours' mean rank against the real
-   pieces', and what changed.
+4. One line for the proofs (how many, and what each critic listed), then one line per round: the verdict, how many
+   of ours the same-hand critic caught, ours' mean rank against the real pieces', and what changed.
 5. What the last critic or the person still says gives ours away, and anything that wasn't checked.

@@ -560,6 +560,12 @@ def cmd_probe(a):
     src = Image.open(a.img)
     im = load(a.img)
     x0, y0, x1, y1 = parse_box(a.box, *im.size)
+    jpeg = src.format == "JPEG"
+    if a.width and a.width != im.width:
+        s = a.width / im.width
+        im = im.resize((a.width, max(1, round(im.height * s))), LANCZOS)
+        x0, y0, x1, y1 = (round(v * s) for v in (x0, y0, x1, y1))
+        jpeg = False
     if min(x1 - x0, y1 - y0) < 32:
         raise ValueError(f"probe needs a box at least 32 px each way, this one is {x1 - x0}x{y1 - y0}")
     note = ""
@@ -568,9 +574,10 @@ def cmd_probe(a):
         x0, x1 = max(x0, cx - 512), min(x1, cx + 512)
         y0, y1 = max(y0, cy - 512), min(y1, cy + 512)
         note = "  (measured the central 1024 px)"
-    p = probe(np.asarray(im.crop((x0, y0, x1, y1)), float), src.format == "JPEG")
-    jpeg = ", JPEG: block periods 8/4/2.7 px on the axes skipped" if src.format == "JPEG" else ""
-    print(f"probe {Path(a.img).name} box {x0},{y0},{x1},{y1} px ({x1 - x0}x{y1 - y0}){note}{jpeg}")
+    p = probe(np.asarray(im.crop((x0, y0, x1, y1)), float), jpeg)
+    at = f", at {a.width} px wide" if a.width else ""
+    jpeg = ", JPEG: block periods 8/4/2.7 px on the axes skipped" if jpeg else ""
+    print(f"probe {Path(a.img).name} box {x0},{y0},{x1},{y1} px ({x1 - x0}x{y1 - y0}){at}{note}{jpeg}")
     print(f"  tone      mean {p['mean']:.0f}, range {p['lo']:.0f}-{p['hi']:.0f}")
     if p["noise"] < 1.5:
         print("  periodic  no fine texture to measure")
@@ -581,6 +588,56 @@ def cmd_probe(a):
     print(f"  texture   noise {p['noise']:.2f}  levels(95%) {p['levels']}  colours(5-bit) {p['colours']}  "
           f"bimodal {p['bimodal']:.2f}  clumping r {p['r']:.2f}  patchy {p['patchy']:.2f}")
     print(f"verdict: {verdict(p)}")
+
+
+# edge ----------------------------------------------------------------------------------------------------------------
+
+def edge_rises(g, min_step=40.0, reach=6):
+    """The 10-90% rise, in px, of the strongest step in each row and each column of g (grey levels 0-255)."""
+    rises, steps = [], []
+    for arr in (g, g.T):
+        d = np.abs(np.diff(arr, axis=1))
+        for r in range(arr.shape[0]):
+            j = int(np.argmax(d[r]))
+            if j - reach + 1 < 0 or j + reach + 1 > arr.shape[1]:
+                continue
+            p = arr[r, j - reach + 1:j + reach + 1]
+            if p[-1] < p[0]:
+                p = p[::-1]
+            lo, hi = p[:2].mean(), p[-2:].mean()
+            if hi - lo < min_step:
+                continue
+            t10, t90 = lo + 0.1 * (hi - lo), lo + 0.9 * (hi - lo)
+            k = reach - 1
+            while k > 0 and p[k] > t10:
+                k -= 1
+            x10 = k + ((t10 - p[k]) / (p[k + 1] - p[k]) if p[k + 1] != p[k] else 0)
+            k = reach
+            while k < len(p) - 1 and p[k] < t90:
+                k += 1
+            x90 = k - 1 + ((t90 - p[k - 1]) / (p[k] - p[k - 1]) if p[k] != p[k - 1] else 1)
+            rises.append(x90 - x10)
+            steps.append(hi - lo)
+    return np.array(rises), np.array(steps)
+
+
+def cmd_edge(a):
+    im = load(a.img)
+    x0, y0, x1, y1 = parse_box(a.box, *im.size)
+    s = a.width / im.width
+    im = im.resize((a.width, max(1, round(im.height * s))), LANCZOS)
+    bx = [round(v * s) for v in (x0, y0, x1, y1)]
+    if min(bx[2] - bx[0], bx[3] - bx[1]) < 16:
+        raise ValueError("edge needs a box at least 16 px each way at the measuring width")
+    r, st = edge_rises(np.asarray(im.crop(bx), float) @ LUMA)
+    print(f"edge {Path(a.img).name} box {x0},{y0},{x1},{y1} px, measured at {a.width} px wide (box {','.join(map(str, bx))})")
+    if len(r) < 10:
+        print(f"  only {len(r)} steps of 40 levels or more: put the box over type or a hard edge")
+        return
+    print(f"  rise 10-90%  median {np.median(r):.2f} px  (p25-p75 {np.percentile(r, 25):.2f}-{np.percentile(r, 75):.2f}) "
+          f"over {len(r)} steps, median step {np.median(st):.0f} levels")
+    print("  compare it with the same kind of edge on the originals at the same width: about 1 px is a crisp edge, "
+          "and a glow, blur or ink spread reads as more")
 
 
 # palette, ink --------------------------------------------------------------------------------------------------------
@@ -653,8 +710,10 @@ def ratio_name(w, h):
     return name if abs(w / h / RATIOS[name] - 1) <= 0.03 else ""
 
 
-def measure(path):
+def measure(path, width=None):
     full = load(path)
+    if width:
+        full = full.resize((width, max(1, round(full.height * width / full.width))), LANCZOS)
     W, H = full.size
     s = 512 / max(W, H)
     lab = oklab(np.asarray(full.resize((max(1, round(W * s)), max(1, round(H * s))), LANCZOS)))
@@ -684,7 +743,9 @@ SET_COLS = [("aspect", "aspect", "{:.3f}"), ("L_mean", "L mean", "{:.2f}"), ("L_
 
 def cmd_set(a):
     a.images = image_paths(a.images)
-    rows = [measure(p) for p in a.images]
+    rows = [measure(p, a.width) for p in a.images]
+    if a.width:
+        print(f"measured at {a.width} px wide, the size the critics see")
     f = lambda v, spec: "–" if v is None else spec.format(v)
     w = max(len(r["image"]) for r in rows)
     print(f"{'image':<{w}}  {'size':>9}  aspect      L mean p5-p95   C mean p95    flat  mass x,y   edge    grain σ r   "
@@ -1374,6 +1435,11 @@ def main():
     s = sub.add_parser("probe", help="halftone / dither / grain / flat verdict for one box")
     s.add_argument("img")
     s.add_argument("box")
+    s.add_argument("--width", type=int, help="measure at this width (1080: as the critics see it); BOX stays in the image's own px")
+    s = sub.add_parser("edge", help="how soft the edges of type or marks are, at the critics' width")
+    s.add_argument("img")
+    s.add_argument("box")
+    s.add_argument("--width", type=int, default=1080)
     s = sub.add_parser("palette", help="OKLCH palette by share")
     s.add_argument("img")
     s.add_argument("box", nargs="?")
@@ -1388,6 +1454,7 @@ def main():
     s = sub.add_parser("set", help="one row of measures per image, then median [min-max]")
     s.add_argument("images", nargs="+")
     s.add_argument("--json")
+    s.add_argument("--width", type=int, help="measure each image at this width (1080: as the critics see it)")
     s = sub.add_parser("shot", help="screenshot with Chrome's command line")
     s.add_argument("page", metavar="html-file-or-url")
     s.add_argument("--size", required=True, help="CSS px, e.g. 1440x900")
@@ -1399,7 +1466,7 @@ def main():
     s.add_argument("digest")
     s = sub.add_parser("blind", help="build a blind round for a critic")
     s.add_argument("--real", nargs="+", required=True)
-    s.add_argument("--ours", nargs="+", required=True)
+    s.add_argument("--ours", nargs="*", default=[], help="leave out for the critic's reading of the originals alone")
     s.add_argument("--weak", nargs="+", default=[])
     s.add_argument("--out", required=True)
     s.add_argument("--key", required=True)

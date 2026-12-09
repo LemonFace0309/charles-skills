@@ -20,12 +20,13 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Names the look and every effect on it (is that film grain or halftone? a duotone or a colour grade?), each one
   proven with a zoomed-in crop.
 - Measures what makes it work: the colours and how much of each, the type sizes, how much of the canvas is left
-  empty, the grain. Then it makes a quick copy the way most people would and compares, so the guide only keeps the
-  rules a copy gets wrong.
-- Proves it: fresh agents make new pieces from nothing but the guide, and a blind critic, told some pieces are
-  copies, tries to pick them out from the originals. Whatever gives them away gets fixed in the guide, round after
-  round, until it stops improving. If you only want to know what a style is called and why it works, it stops before
-  this part, so it's quick.
+  empty, the grain, and where the type meets the picture, zoomed in, at the size people see it. A critic reads the
+  originals cold too, and the guide keeps only the decisions most of the pieces share.
+- Proves it: one piece made from nothing but the guide goes past a blind critic first, and whatever gives it away
+  gets fixed before the first round. Then, round after round, fresh agents make new pieces from the guide, and a
+  blind critic, told some pieces are copies, tries to pick them out from the originals, until the guide stops
+  improving. If you only want to know what a style is called and why it works, it stops before this part, so it's
+  quick.
 
 ## Try it
 
