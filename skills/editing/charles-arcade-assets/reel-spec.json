@@ -1,20 +1,24 @@
 {
-  "version": "2026-11-29",
+  "version": "2026-12-10",
   "about": "The frame every editing skill lays a reel out on. Positions are on the 1080x1920 grid: double them for a 2160x3840 export. charles-claude-editing owns these numbers. Every other editing skill ships an identical copy of this file, and the repository's scripts/check.mjs fails when a copy differs.",
   "frame": { "width": 1080, "height": 1920 },
   "platform": {
-    "top": 200,
+    "top": 250,
     "bottom": 1500,
-    "buttons": { "left": 940, "top": 840 },
-    "graphic_min_inside": 0.5,
-    "why": "Instagram and TikTok draw their header above y 200, the username, post caption and audio below y 1500, and the like, comment and share column right of x 940 from y 840 down. Footage and pictures may run under all three. A graphic or basic overlay (a card, a poster, a screenshot, a clip) may overflow into them as long as a good chunk of it, graphic_min_inside of its area, stays in the safe area, with the part that carries its point in that part. Captions never go under them, and neither does a face that matters."
+    "buttons": { "left": 910, "top": 840 },
+    "crop_x": 57,
+    "why": "Measured on Charles' iPhone playing a posted reel in Instagram (10 Dec 2026): the phone fills its screen's height with the 9:16 frame, so it crops about 53 px off each side (57 on a Pro Max); the header (title, back and plus) reaches down to y 244; the like, comment, share and save icons start at x 922 (920-928 on every iPhone size) from y 1120 down; the username row starts near y 1710 and the caption line ends near y 1865. TikTok's button column starts higher, at about y 840, and its caption stack runs higher, so the column's top and the bottom zone (y 1500, which also leaves room for a caption that grows) cover both apps. Footage, a full-bleed background or texture, and a split screen's panels may run under all of these and off the cropped sides. Captions, text and every graphic the viewer is shown (below) never do."
+  },
+  "graphics": {
+    "whole": true,
+    "why": "An intentional graphic (a poster, card, screenshot, page, clip or demo, with or without a blurred or solid background behind it) sits whole inside the usable area for its reveal and its whole hold: 60 px inside both sides, below y 250, above y 1500, and left of x 910 wherever it reaches below y 840. Nothing of it is cropped by the phone or covered by the app, so move it, resize it, reflow a group or give it a beat of its own, but keep it readable at phone size. Only a graphic still moving in or out, a split screen's panel, a new screen that fills the frame, full-bleed footage and a decorative background or texture may cross those edges, and only when nothing the viewer needs from it sits outside. It replaces the old rule that half of a graphic inside was enough (his screenshot of 10 Dec showed a poster under the username and caption and posters cut off at the phone's edges)."
   },
   "text_inset": {
     "px": 60,
-    "why": "Text stays 60 px inside each side of the frame, and 60 px inside every edge of a slot (a card, a split panel), so a phone's rounded corners and the platform's chrome never touch it."
+    "why": "Text stays 60 px inside each side of the frame, and 60 px inside every edge of a slot (a card, a split panel), so a phone's rounded corners and the platform's chrome never touch it. The phone's own crop (platform.crop_x) is inside this inset, so text that keeps it is never cut off."
   },
   "bands": {
-    "headline": [240, 660],
+    "headline": [250, 660],
     "subject": [650, 1270],
     "captions": [1320, 1500],
     "why": "A hook title, a hero number or a section word sits in the headline band, and the one focal object in the subject band. The caption band belongs to the captions: while one is up, nothing the viewer must read, and nothing bright, crosses it."
@@ -23,7 +27,7 @@
     "talking_head_centre_y": 1380,
     "size_px": 66,
     "words_per_line": [2, 3],
-    "why": "Talking-head reels centre their captions at y 1380, inside the caption band. On a split screen they sit on the seam instead. A full 3D reel draws its own captions lower in the same band (charles-3d-explainers)."
+    "why": "Talking-head reels centre their captions at y 1380, inside the caption band. On a split screen they sit on the seam instead. A full 3D reel draws its own captions lower in the same band (charles-3d-explainers). Below y 840 a centred caption is at most 740 px wide, so it ends left of the button column."
   },
   "slots": {
     "screen": [1080, 1920],
