@@ -349,13 +349,13 @@ async function boot() {
   };
   // Layout audit at time t: overlay boxes that leave the safe area or collide. A reel (1080 x 1920) keeps its words
   // where the platform's UI can't cover them, on the numbers in reel-spec.json (render.mjs passes it in): 60 px inside
-  // the sides, below the header (y 200), above the caption (y 1500) and left of the buttons (x 940 from y 840 down).
+  // the sides, below the header (y 250), above the caption (y 1500) and left of the buttons (x 910 from y 840 down).
   // A corner HUD is the exception the look allows: 40 px from the sides, and free of the header and buttons checks.
   // Any other size keeps 60 px inside every edge.
   const probe = document.createElement('canvas'), pctx = probe.getContext('2d', { willReadFrequently: true });
   window.__audit = (t, spec) => {
     const sc = scale, issues = [], reel = W === 1080 && H === 1920;
-    const P = spec?.platform ?? { top: 200, bottom: 1500, buttons: { left: 940, top: 840 } }, inset = spec?.text_inset?.px ?? 60;
+    const P = spec?.platform ?? { top: 250, bottom: 1500, buttons: { left: 910, top: 840 } }, inset = spec?.text_inset?.px ?? 60;
     // ink: a box less 0.1 em of empty leading at top and bottom, so stacked type at a 1.0 line pitch does not "overlap";
     // a title line is as wide as its own text (its block is as wide as the longest line)
     const box = (el) => {

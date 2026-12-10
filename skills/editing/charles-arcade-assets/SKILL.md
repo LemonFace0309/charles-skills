@@ -45,8 +45,8 @@ full screen free of anything the viewer must see: no labels, faces or key props 
 sitting on them hides both.
 
 **Text area.** Keep text inside the area you are given. On a full 1080x1920 screen that is below the platform's
-header and above the caption band (y 200 to 1320), 60 px from the sides, and left of the button column below
-y 840 (x 940): the platform draws its own UI over the rest. In any other slot it is 60 px inside every edge, unless
+header and above the caption band (y 250 to 1320), 60 px from the sides, and left of the button column below
+y 840 (x 910): the platform draws its own UI over the rest, and the phone crops the frame's sides. In any other slot it is 60 px inside every edge, unless
 charles-claude-editing gives you a text area. Footage, art and backgrounds fill the whole frame. Text size is about
 what the phone shows; `references/build.md` has the rule.
 

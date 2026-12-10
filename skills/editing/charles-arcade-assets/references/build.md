@@ -84,9 +84,9 @@ The tall-card layout (1280x1550, the card that covers the face) has its own set 
 | `tier-list`, `loot-bar`, `book-reveal`, `author-card` | the wide scenes laid out for the tall card (title on top, author under the floor, rows of 250 px tiles) | cast.md |
 
 quest-map and setup-flow have no 1080x1920 version; mount.py copies the tall-card one. At 1080x1920 everything
-the viewer reads sits between the platform's header and the caption band (y 200 to 1320, `<skill>/reel-spec.json`):
-set `MAP.bottom` to 600, which keeps the lowest node and its tag above y 1320, and the banner's top to 212 px, and
-keep setup-flow's two windows inside y 200 to 1320.
+the viewer reads sits between the platform's header and the caption band (y 250 to 1320, `<skill>/reel-spec.json`):
+set `MAP.bottom` to 600, which keeps the lowest node and its tag above y 1320, and the banner's top to 262 px, and
+keep setup-flow's two windows inside y 250 to 1320.
 
 Blueprints are starting points, not templates to fill blindly. Change layout, add a second prop, cut what the
 beat does not need. For a moment no blueprint covers, write a custom scene from the skeleton below, using the

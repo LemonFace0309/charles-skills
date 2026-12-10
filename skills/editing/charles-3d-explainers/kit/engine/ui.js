@@ -420,7 +420,7 @@ export class UI {
   // offset: px from the anchor to the text's near edge (to the end of the leader line when `line` is on).
   // side ('right', 'left', 'above', 'below' or 'auto') puts the text on that side of the anchor, or of `avoid` (an
   // Object3D or a world Box3, or a list of them), whose parts' boxes are projected every frame so the text never covers
-  // the object: `gap` px outside it, level with the anchor, kept 60 px inside the frame (a reel: y 200 to 1300, clear of
+  // the object: `gap` px outside it, level with the anchor, kept 60 px inside the frame (a reel: y 250 to 1300, clear of
   // the caption band). 'auto', the default with avoid, takes the first of right, left, above that has room and covers no
   // type on screen (hero, title, HUD, text), then below; else the first with room; else the roomiest. It decides every
   // frame (overlays are pure functions of time), so the side can flip when the type around it changes. The dot stays on
@@ -439,7 +439,7 @@ export class UI {
     const v = new THREE.Vector3(), avoids = avoid ? [avoid].flat() : [];
     const placed = side || avoids.length ? (side || 'auto') : null;
     if (placed && !['right', 'left', 'above', 'below', 'auto'].includes(placed)) throw new Error(`label side "${placed}": use 'right', 'left', 'above', 'below' or 'auto'`);
-    const M = Math.max(60 * this.u, this.m), reel = this.W === 1080 && this.H === 1920, top = reel ? 200 : M, floor = reel ? 1300 : this.H - M;
+    const M = Math.max(60 * this.u, this.m), reel = this.W === 1080 && this.H === 1920, top = reel ? 250 : M, floor = reel ? 1300 : this.H - M;
     return this._add({ owner, at, until, update: (t, vis, ctx) => {
       if (!ctx || !ctx.project) { el.style.opacity = 0; ln.style.opacity = 0; dt.style.opacity = 0; return; }
       const p = typeof anchor === 'function' ? anchor(t) : anchor.isVector3 ? anchor : anchor.getWorldPosition(v);
