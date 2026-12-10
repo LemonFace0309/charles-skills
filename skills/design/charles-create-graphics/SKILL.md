@@ -76,8 +76,9 @@ Match in two passes:
 | "second world", 第二世界, "photo doodle", a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
 | "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One found photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
+| "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
 
-Fifteen pairs sit close. Decide them by what the sheet shows, never by mood:
+Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -149,6 +150,13 @@ Fifteen pairs sit close. Decide them by what the sheet shows, never by mood:
   (dark on only 14 of 49), a person shown only in part or one object close, pushed through one hard treatment (burned
   to white, a one-ink print, a map into one hue, a cut-out, a blur) on clean flat ground, with one short line of
   feeling tight at the trim and a row of tiny credits, is an experimental poster.
+- **A glow on a quiet ground: grainy gradient or spectrum glow?** Two or three hues round one red or magenta core,
+  the core the most saturated colour and never the lightest, in edgeless bands bowed like rings in a lens, with at
+  most one level horizon for a hard edge, falling into calm paper or near-black under plain small type and one
+  didone, mincho or numeral cut by the trim, is grainy gradient; one big light running the whole spectrum in order (a
+  hot red line, orange, a pale yellow, a near-white core, pale blue, blue, violet), cut by one steep edge (a horizon,
+  an eclipse's rim, a column's white base) and fading long the other way, with white type or one hue of the light and
+  either a dense block of facts in Japanese and Latin or almost nothing, is spectrum glow.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -215,6 +223,7 @@ pages in your row, all in `references/`, and no others:
 | Second world | second-world.md, which sends you to second-world-pictures.md at steps 2 and 3, and words-sets-checks.md | second-world.md and its pictures page, stamp-steps.md, stamp.md |
 | Grainy gradient | grain-gradient.md and words-sets-checks.md | grain-gradient.md, stamp-steps.md, stamp.md |
 | Experimental poster | experimental-poster.md, which sends you to experimental-poster-pictures.md at step 2, and words-sets-checks.md | experimental-poster.md and its pictures page, stamp-steps.md, stamp.md |
+| Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
