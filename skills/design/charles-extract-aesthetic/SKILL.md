@@ -279,10 +279,12 @@ Did the critic list the proof?
       subject and a new critic. After the third proof → round 1, with the guide as it stands
 ```
 
-A proof is one maker and one critic, about a third of a round. It is never a round and never counts as one. Why:
-before this step, round 1 lost all three of ours in all 16 runs, and the best rounds rewrote 46 to 83% of round 1's
-guide. A proof finds the first of those tells for a third of the price, and a proof a critic listed is round 1's weak
-control when the look has no older pieces.
+A proof is one maker and one critic: on 9 Dec, 29 to 56 minutes and about half a round's tokens, where a round took
+42 to 71 minutes. It is never a round and never counts as one. Why: before this step, round 1 lost all three of ours
+in all 16 runs, and the best rounds rewrote 46 to 83% of round 1's guide. A proof finds the first of those tells for
+half a round's tokens, and a proof a critic listed is round 1's weak control when the look has no older pieces. It
+clears the first tells, not every one: the first two runs with proofs (9 Dec) had all six proofs listed, fixed what
+each critic named, and still lost all three of ours in round 1.
 
 ## 7. Climb: test the guide until it stops improving
 
