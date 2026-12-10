@@ -1,34 +1,84 @@
 # A generated picture
 
-For the looks whose pictures page allows one: hard tech's machine and a magazine cover's portrait.
-That page gives the look's own brief and its own repairs; this page is the rules they share. (The motion blur sports
-poster's pictures page carries its own brief for an athlete.)
+For every picture an image model makes, on a look whose pictures page gives it the picture or allows one (hard tech's
+machine, a magazine cover's portrait). That page gives the look's own brief and its own repairs; this page is the
+rules they share. (The motion blur sports poster's pictures page carries its own brief for an athlete.)
+
+**Contents:** When · How it is asked for · The copy check · Count before you keep · Record it
 
 ## When
 
+The model makes only the picture: type and layout stay live and in code, and every check stays a script. Why: a
+model's type is never type, a layout it draws can't be moved, and a check in code measures every piece the same way.
+
 ```
-Is there a picture of the subject the person owns or may use?
-├── Their own (a photograph, a render, a CAD screenshot)   → use it, never a generated stand-in for it.
-│                                                             Record it in pic/sources.json as theirs.
-├── A real one under a licence that allows it              → use it. Record the maker, the page and the licence.
-└── Neither
-    ├── this session has an image model                    → generate, by the rules below, and say so in the
+Does the person have their own picture of the subject (a photograph, a render, a CAD screenshot)?
+├── Yes                                                    → use it, never a generated stand-in for it.
+│                                                            Record it in pic/sources.json as theirs.
+└── No: does the look's pictures page open with "The image model makes this look's picture"?
+    ├── Yes, and this session has an image model           → generate, by the rules below, and say so in the
     │                                                        line that delivers the piece
-    └── it has none                                        → say so in one line and ask for a picture they may
+    ├── Yes, but no image model, no credit, or the request → the look's own tools, which that page keeps as its
+    │   was refused on 3 tries                               fallback: its found picture or the one drawn in code
+    └── No: a page tested before this rule                 → that page's own order, and where it leaves the
+        │                                                    choice here:
+        ├── a real one under a licence that allows it      → use it. Record the maker, the page and the licence.
+        └── neither
+            ├── this session has an image model            → generate, by the rules below, and say so in the
+            │                                                line that delivers the piece
+            └── it has none                                → say so in one line and ask for a picture they may
                                                              use. Never draw a stand-in and call it the picture.
 ```
 
-Why real first: a generated picture is the part of a sheet a viewer distrusts first, and a judge who spots one stops
-believing the type beside it.
+Why the model first (untested until a run uses it): critics read one look's light, drawn in code, as "templated or
+built in code"; made again by a model with the type and layout unchanged, it looked photographed, and with originals
+as references its colours moved toward the set's. A page gives its picture to the model only after blind rounds
+judged the model's pictures made from its words alone; until then the page stands as it was tested. Why 3 tries: a
+model's content check refused one request on 4 of 7 tries and passed the same words on the other 3.
+
+Why real first, on a page tested before this rule: a generated picture is the part of a sheet a viewer distrusts
+first, and a judge who spots one stops believing the type beside it.
 
 ## How it is asked for
 
-- **In your own words only.** Never give an image model anyone else's picture, and never a reference poster.
+The request is the look's pictures page's words for this piece. What goes to the model with it (untested until a run
+uses it):
+
+```
+Did the person give finished pieces in this look (posters, covers, stamps) that they may use?
+├── No                                                     → the words alone
+└── Yes
+    ├── the look's own pages never give a model a          → the words alone
+    │   reference image
+    ├── fewer than 2 share this piece's layout and kind    → the words alone
+    │   of picture, once any showing a real person's face
+    │   or a series' character is left out
+    └── 2 or more                                          → 2 or 3 of them, whole, as the model's reference
+                                                             images, with the same request plus this sentence
+                                                             before its closing line: "Use the reference images
+                                                             only for how the picture is taken and printed (its
+                                                             light, colour, grain, texture and treatment), never
+                                                             their subjects, shapes or arrangement." Then the
+                                                             copy check
+```
+
+Why references: they show the model the set's light, colour and grain, which words reach only part of the way. Why 2
+or 3 that share the layout and the kind of picture: what they share is the look, where one alone is that piece, and a
+reference of another layout or kind pulls the picture toward its own. Why a look's ban holds: its rounds ran without
+references, and some looks' originals show real people or a series' characters, whom a model given them can draw
+again. Why the words must stand alone: whoever installs this skill has no originals.
+
+- **Never give an image model any other picture:** none you found, never the kit's study set, never a crop of one.
 - **Never a real person, by name or likeness; never a real product, brand, team or magazine by name; never a living
   artist's name as a style.** A person in a generated picture does not exist, and the delivery line says so.
-- **Ask for the plain picture, sharp, and make every treatment in code:** never ask for blur, grain, a colour grade,
-  dots, a halftone, a glow you will draw yourself, a poster, a layout or a design. Why: a baked-in treatment cannot
-  be tuned or removed, and the word "poster" brings a layout with it.
+- **The look's pictures page decides which parts of the surface the model makes** (the light, the grain, a texture, a
+  treatment) and which the look's tools make in code, as its rounds tested (untested until a run uses it). Ask the
+  model for the parts the page gives it, in the page's words. Where the page says nothing, **ask for the plain
+  picture, sharp, and make every treatment in code:** never ask for blur, grain, a colour grade, dots, a halftone or a
+  glow you will draw yourself. Why: a baked-in treatment cannot be tuned or removed, so a page gives one to the model
+  only where its rounds showed the model's closer to the set. A model made one look's light read as photographed;
+  another look's treatment, made in code, carried that look, and changed least when a model made the photograph.
+- **Never ask for a poster, a layout or a design.** Why: the word "poster" brings a layout with it.
 - **Never ask for lettering, numbers or a logo,** and end every request with "no text, numbers, logos or watermarks
   anywhere". Why: a model's type is never type, and it stamps garble on shells and labels unasked.
 - **A person is asked for candid,** unless the look's page names the pose it needs: caught mid-laugh, glancing
@@ -36,6 +86,17 @@ believing the type beside it.
   judges called posed, symmetrical, evenly lit faces generated, twice, and "a stock head-thrown-back pose" once.
 - Ask at the sheet's shape and the model's largest size. Enlarge with Lanczos and no sharpening: sharpening crumples
   generated skin.
+
+## The copy check
+
+Every picture made with references, before the count (untested until a run uses it): blend it 50% over each reference
+at the picture's size (Pillow: `Image.blend(pic.convert("RGB"), ref.convert("RGB").resize(pic.size), 0.5)`) and look
+at each blend whole, 780 px wide. What lands on something only that reference has (its subject, a shape, its
+arrangement) is a copy: make the picture again with the same request and references. After two copies, the words
+alone. What two or more of the references share is the look, never a copy.
+
+Why: the look should travel, never another designer's piece, and references pull: in one test, every take made with a
+reference holding two sunrises put its own two within 2.5% of the sheet's height of that reference's.
 
 ## Count before you keep
 
@@ -58,6 +119,6 @@ What fails the count, in this order:
 
 ## Record it
 
-Write the picture into `pic/sources.json`: `file`, `"generated": true`, the model, the full request, and the day. In
-the line that delivers the piece, say which picture is generated. Never pass it off as a photograph of a real thing
-or person.
+Write the picture into `pic/sources.json`: `file`, `"generated": true`, the model, the full request, the day, and with
+references, `refs`: each one given, in order. In the line that delivers the piece, say which picture is generated.
+Never pass it off as a photograph of a real thing or person.

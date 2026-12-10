@@ -228,7 +228,8 @@ pages in your row, all in `references/`, and no others:
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
 poster, duotone anime, torn paper poster, visible grid, second world or experimental poster piece whose picture must
-be generated adds generated-pictures.md.
+be generated adds generated-pictures.md. When the person gave finished pieces in the look that they may use, its "How
+it is asked for" decides whether 2 or 3 of them go to the model as references, and its copy check follows.
 
 Walk them in one of three orders:
 
@@ -260,17 +261,18 @@ any reference image.
   toward an average of the two. A fusion is the one piece that reads two, each for its own part (fusion.md).
 - **Never fake a look the table does not list** from its name alone. A look here is a studied decision about
   pictures and type; a guessed one is a costume.
-- **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
-  The kit's study set (`print.mjs refs`) is there to measure against.
-- **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Twelve looks may use a generated picture, each only as its pictures page allows: a motion blur sports
-  poster's photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, an
-  ethereal poster's ground, second scene and subject, tech spec's line drawing or render, a bitmap poster's
-  photograph, duotone anime's drawing of an original character, a torn paper poster's photograph of an invented
-  person, a visible grid poster's photograph, only when neither the person's own nor an open-licence one fits,
-  a second world sheet's photograph and its page (an image editor's cut and pen drawing), and an experimental
-  poster's photograph, untested, when no open-licence one acts its line out. Say so in the line that delivers the
-  piece.
+- **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model,
+  except finished pieces in the look that the person gave and may use, as generated-pictures.md's "How it is asked
+  for" allows. The kit's study set (`print.mjs refs`) is there to measure against, never to give a model.
+- **Never pass off a generated picture as a real one, and never generate one where the person's own exists, or a
+  real one the look's pictures page puts first** (generated-pictures.md, "When"). Twelve looks may use a generated
+  picture, each only as its pictures page allows: a motion blur sports poster's photograph, hard tech's machine, a
+  magazine cover's portrait, a halftone poem's two photographs, an ethereal poster's ground, second scene and
+  subject, tech spec's line drawing or render, a bitmap poster's photograph, duotone anime's drawing of an original
+  character, a torn paper poster's photograph of an invented person, a visible grid poster's photograph, only when
+  neither the person's own nor an open-licence one fits, a second world sheet's photograph and its page (an image
+  editor's cut and pen drawing), and an experimental poster's photograph, untested, when no open-licence one acts its
+  line out. Say so in the line that delivers the piece.
 
 # Deliver
 

@@ -1,22 +1,25 @@
 # Blind rounds
 
 **Contents:** A round · Tells to answer before round 1 · The critic's reading · The maker's brief · The blind set ·
-The same-hand critic · The ranking critic · Scoring · Climbing · The record · Limits
+The same-hand critic · The pairs · The ranking critic · Scoring · Climbing · The record · Limits
 
 ## A round
 
-New makers, new subjects, new critics, every time. The frozen `STYLE.md` in `rounds/rN/` is the only thing being
-tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in short steps").
+New makers, new subjects, new critics, every time. The frozen `STYLE.md` and `PICTURES.md` in `rounds/rN/` are the
+only things being tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in short steps").
 
-1. `cp STYLE.md rounds/rN/STYLE.md`, and copy the run's style folder beside it when it has one.
-2. Launch three makers at once with the brief below, one subject each, each with a different layout from STYLE.md
-   and its own `variables`. Wait for the three pieces and replies (below).
-3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control, below> --out rounds/rN/blind
-   --key keys/rN.json`, with `--match` when the originals are web or reel copies.
-4. Launch both critics at once, each with its prompt below. Wait for their two replies (below).
+1. `cp STYLE.md PICTURES.md rounds/rN/`, and copy the run's style folder beside them when it has one.
+2. Choose each maker's references (The pairs). Launch three makers at once with the brief below, one subject each,
+   each with a different layout from STYLE.md, its own `variables` and its references. Wait for the three pieces and
+   replies (below), then check every picture made with references for copies (The pairs).
+3. `E blind --real <4 to 6 refs> --ours <the three pieces made from words alone> --weak <the weak control, below>
+   --out rounds/rN/blind --key keys/rN.json`, with `--match` when the originals are web or reel copies. Then build
+   the pairs (The pairs).
+4. Launch both critics at once, each with its prompt below. Once the same-hand critic's reply is saved, send it the
+   pair question (The pairs). Wait for its two replies and the ranking critic's (below).
 5. `E score --key keys/rN.json --rank "<letters, best first>" --called "<letter>=<call> ..." --caught "<letters>"
    --log rounds/log.jsonl`.
-6. Climb (below). Add the round to `essence.json` → `rounds`, and rebuild the page.
+6. Climb (below). Add the round to `essence.json` → `rounds` with its sheet (The record), and rebuild the page.
 
 Pick the real pieces for step 3 from the set's strongest, across its range (`variables`), and never only the ones
 nearest ours. Why: a critic shown only the plainest originals passes anything.
@@ -25,8 +28,9 @@ nearest ours. Why: a critic shown only the plainest originals passes anything.
 what the agent leaves on disk: a maker's piece, and each agent's reply, which `E reply <its output file>` (the path
 its launch returned) prints once the agent has finished:
 `until E reply <path> > rounds/rN/<the reply's file>; do sleep 30; done`. A maker's reply goes in
-`maker/<subject>/report.md`, a critic's in `critic-same-hand.md` or `critic-ranking.md`. Never ask an agent to write
-its reply to a file itself: a subagent's Write of a report file can be refused.
+`maker/<subject>/report.md`, a critic's in `critic-same-hand.md` or `critic-ranking.md`, and the pair answer in
+`critic-pairs.md`. Never ask an agent to write its reply to a file itself: a subagent's Write of a report file can be
+refused.
 
 Drop a maker only when its output file (a link: time it with `stat -L`, or a plain `stat` gives the launch time) and
 its folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces
@@ -48,8 +52,8 @@ its number. A tell the set doesn't contradict needs no line.
 - **Surfaces cleaner or more regular than the set's** (13). One even noise over picture, type and ground; a generated
   picture sharper, more saturated and more even than the set's film, print or scan; marks that land in the same
   places on every piece ("the same blotches in the same places"). STYLE.md gives the grain on each surface, measured
-  with `probe --width 1080`, the picture's surface (grain, halation, softness, colour cast) and the prompt words that
-  get it.
+  with `probe --width 1080`, and the picture's surface (grain, halation, softness, colour cast), and PICTURES.md the
+  prompt words that get it.
 - **Light and grade off the set** (11). One tint laid evenly over the picture, a glow with no spill on what's beside
   it, a cut-out with no shadow or rim, a figure in flat pure white or black, where the originals' light has a source
   in the frame and falls off across the ground ("stacked like a flag, where the designer builds a single glow").
@@ -99,16 +103,25 @@ A fresh agent with no context. Give it this, filled in, and nothing else:
 
 > Make one <medium: poster / screen / photograph / ...> at <size>, about this: <the subject>. Use STYLE.md's <layout>
 > layout, with <the variables it takes: a pale grade, a figure seen from above, ...>. Follow
-> `<work>/rounds/rN/STYLE.md` exactly. It's the only guide you have. Tools: <the kit's path, and the image model or
-> renderer STYLE.md names>. Keep your working files in `<work>/rounds/rN/maker/<subject>/`, and save the finished
-> piece as `<work>/rounds/rN/maker/<subject>.png` at full size. Write nowhere else, don't open any other file or
-> folder in `<work>`, and don't start other agents. Check your work at the smallest size that answers the question: a
-> 780-wide copy for layout, a crop for texture and small type, the full size only to measure.
+> `<work>/rounds/rN/STYLE.md` exactly, and `<work>/rounds/rN/PICTURES.md` for every picture. They're the only guides
+> you have. Tools: <the kit's path, and the image model or renderer STYLE.md names>. Keep your working files in
+> `<work>/rounds/rN/maker/<subject>/`, and save the finished piece as `<work>/rounds/rN/maker/<subject>.png` at full
+> size. Write nowhere else, don't open any other file or folder in `<work>`, and don't start other agents. Check your
+> work at the smallest size that answers the question: a 780-wide copy for layout, a crop for texture and small type,
+> the full size only to measure.
+>
+> Make every picture twice with the same request: once from the words alone, and once with these images passed to
+> the image model as its reference images: <2 or 3 paths>. Pass only their paths: never open, view or measure them.
+> Build the piece twice, the same but for the picture, and save the one with references as
+> `<work>/rounds/rN/maker/<subject>-refs.png`.
 >
 > When you're done, reply with:
-> 1. the piece's path;
-> 2. every place STYLE.md was unclear, contradicted itself, or left you guessing, with its heading;
+> 1. the piece's path, the one with references, and the path of each picture each one used;
+> 2. every place STYLE.md or PICTURES.md was unclear, contradicted itself, or left you guessing, with its heading;
 > 3. anything a tool got wrong.
+
+The second paragraph goes only to a maker with references (The pairs, untested until a run uses it); without it,
+item 1 is the piece's path.
 
 Subjects come in a person's words, of the same kind as the set's (another company when the set is company posters,
 another album when it's covers), never one the set had, and new every round. Why: a maker that has seen the refs
@@ -125,6 +138,8 @@ pale one, say). Why: no maker sees the other two, so only the round agent can ke
 metadata, shuffles them to `a.jpg`, `b.jpg` and so on, and writes the key outside the critics' folder. `--out` must
 be a new folder, and a VOID's new critic reads the same one.
 
+- **Ours are the pieces made from words alone,** never their versions with references (untested until a run uses
+  it). Why: the words are what everyone who installs the look gets, so the blind test judges them.
 - **Size.** Show the pieces the way people meet them. A poster or post is 1080 wide, with phone copies at 780. A web
   page is its 1440 screenshot, with the 390 one as the phone copy.
 - **Give-aways.** Use `--trim` when the real pieces have a border, a handle, a watermark or a platform frame the
@@ -170,7 +185,56 @@ It tests the essence. Fill in N, the medium and the paths, and change nothing el
 
 Its letters from question 2 go into `--caught` ("none" when it lists none). Its answer to question 1 is a second
 reading of the essence: a decision it names that `STYLE.md` lacks is a candidate rule, counted in the set like any
-other.
+other. Once its answer is saved, it gets the pair question (The pairs).
+
+## The pairs
+
+Untested until a run uses it. Every picture in a round is made twice with the same request, from `PICTURES.md`'s
+words alone and with 2 or 3 originals as references. The blind set judges the words; the pairs show what the
+references add, and the climb puts that into the words. Why: whoever installs the look has no originals, so a picture
+from the words alone must read as close to the originals as one made with them. Both ways only when the person, or
+the project's instructions, let the set go to an image model, and the model takes reference images; otherwise every
+picture is made from words alone and the round has no pairs.
+
+1. **References.** For each maker, choose 2 or 3 originals that share its piece's layout and kind of picture, from
+   the tags (`essence.json` → `pieces`): full-size files from `refs/`, never their upscales (an upscaler invents the
+   grain the model should take), and never one that shows a real person's face or a named series' character (a
+   model given one can draw it again). Give the maker their paths. Fewer than 2 fit: that piece is made from words
+   alone and has no pair.
+2. **The copy check,** once its maker has replied: blend each picture made with references 50% over each of its
+   references at the picture's size, and look at each blend whole, 780 px wide. What lands on something only that
+   reference has (its subject, a shape, its arrangement) is a copy: tell the same maker to make that picture again
+   with the same request and references and rebuild its piece, and wait for its reply again. A second copy: that
+   piece has no pair, and LOG.md says so. What two or more references share is the look, never a copy. Why: the look
+   should travel, never another designer's piece.
+3. **Build them** once the blind set is built, one folder each: `E blind --real rounds/rN/maker/<subject>.png --ours
+   rounds/rN/maker/<subject>-refs.png --out rounds/rN/pairs/<subject> --key keys/rN-pairs/<subject>.json`. In each
+   key, `real` is the version from words alone and `ours` the one with references.
+4. **Ask** the same-hand critic once its answer is saved, in the same conversation (the pairs are its round's last
+   question, never a reuse), with the paths filled in and nothing else changed:
+
+   > Your answer is saved. Now open these pairs, the full-size file first, then its phone copy: <each pair's a.jpg
+   > and b.jpg, then their phone copies>. Each pair is one piece made twice with the same words; only the picture
+   > differs. Call a.jpg A and b.jpg B. The same rules hold, and crops go in `<the pairs folder>-crops/`.
+   >
+   > For each pair:
+   > 1. Which is closer to the designer's hand, A or B?
+   > 2. What does it have that the other lacks? Name each difference as something you can see (light, colour,
+   >    grain, texture, treatment, edges), never a subject.
+   >
+   > Reply with your answers only, under 300 words.
+
+   `E reply` prints the saved answer until the new one is done, so wait for a different one:
+
+   ```
+   until E reply <path> > rounds/rN/critic-pairs.md &&
+     ! cmp -s rounds/rN/critic-pairs.md <its saved answer>; do sleep 30; done
+   ```
+
+   A VOID critic's pair answers don't count: its replacement gets the question once its own answer is saved, and
+   after a second VOID the round has no pairs.
+5. **Read them** with the keys: for each pair, which version won and what it has. A win for the references is a
+   prompt fix (Climbing); the words alone winning half the pairs or more is the stop's condition (SKILL.md, step 7).
 
 ## The ranking critic
 
@@ -226,8 +290,8 @@ gap moves only with how many originals it also accused, which measures the criti
 
 ## Climbing
 
-Read the same-hand critic's tells for ours first, then the ranking critic's weak points for ours and the maker's
-report, and sort each point:
+Read the same-hand critic's tells for ours first, then its pair answers, the ranking critic's weak points for ours and
+the maker's report, and sort each point:
 
 ```
 What is it?
@@ -235,13 +299,19 @@ What is it?
 ├── Something STYLE.md left open              → add the decision as a step, with its why
 ├── Something STYLE.md got wrong              → recheck it in the set (count it again). Fix or delete the rule
 ├── One piece's own subject or idea           → nothing, unless 2 or more pieces show it
+├── What a version with references has that   → a prompt fix in PICTURES.md: measure it on both pictures (probe,
+│   its words-alone version lacks (a pair       palette, edge, set at 1080 px wide) and write the words that ask
+│   the references won)                         for the references picture's number. No measure shows it: write
+│                                               it in LOG.md, and fix it once a second pair names it
 ├── A size, margin, share or timing           → fix and measure it with the kit; no round needed
 └── A tell that came back after its fix       → it was fixed in words: measure it on the set at 1080 px wide (edge,
                                                 probe, set) and add a check line
 ```
 
 Why the counting: the guide is the hypothesis, the round is the test, and a fix for one piece is noise. A guide that
-grows a rule per round gets worse, because every rule spends the maker's attention.
+grows a rule per round gets worse, because every rule spends the maker's attention. Why a pair's fix carries a number
+(untested until a run uses it): words without one come back as an adjective, and a model reads an adjective as its
+default.
 
 Then set how the next round's makers work, and write it in LOG.md:
 
@@ -265,15 +335,21 @@ round, and every time on the guide's decisions.
 - `rounds/log.jsonl`, written by `score --log`, holds every round's verdict, both gaps, the controls and whether it
   beat the best round.
 - `essence.json` → `rounds` holds one entry per round: n, verdict, caught ("1 of 3 ours, 0 of 5 real"), ours' mean
-  rank, real's mean rank, controls, notes and sheet, so the page shows the climb.
-- `LOG.md` gets one line per round: what gave ours away, what changed in STYLE.md, the makers' model and effort,
-  and the round's start and end times.
+  rank, real's mean rank, controls, notes and sheet, so the page shows the climb. Its notes say how many pairs the
+  words alone won. Its sheet shows each of ours from the words alone beside its version with references, then the
+  originals the critics saw: `E sheet <ours, each pair side by side> <those originals> --labels --out
+  rounds/rN/sheet.jpg`.
+- `LOG.md` gets one line per round: what gave ours away, what changed in STYLE.md and PICTURES.md, how many pairs the
+  words alone won, the makers' model and effort, and the round's start and end times.
 
 ## Limits
 
 - One round per run at a time: its three makers at once, then its two critics at once. How many runs go in parallel
   is set by the usage limit (SKILL.md, "Run it in short steps").
-- Before spending more than $5 on image generation in one round, tell the person and wait.
+- Before spending more than $8 on image generation in one round, its pictures made both ways, tell the person and
+  wait.
+- A round's pictures come from the person's fast image model until a round comes close, then from their best
+  (Climbing), and LOG.md says which.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
 - Run makers on the model the person will make the real pieces with, and record the model and the effort per round,
   because a guide that passes on one model can fail on another. How hard they work is set at the end of each climb

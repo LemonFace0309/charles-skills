@@ -28,14 +28,16 @@ Feels: <one line: what a viewer feels, and why>
 - Type: <role>: <face> (free swap: <face>), weight, size as a share of the width, tracking.
 - Colour: <role>: <hex> / oklch(...), its share.
 - Texture: <recipe, with numbers, and where it goes>.
-- Pictures: <where real ones come from, with their licence>. Generated only as a fallback, from a prompt built from
-  the measured camera, light, lens, grade and texture, never from the look's or the maker's name.
+- Pictures: an image model makes them from PICTURES.md, a request built from the measured camera, light, lens, grade
+  and texture, never from the look's or the maker's name. <Where real ones come from, with their licence> is the
+  fallback.
 
 ## Avoid
 - <a tell a critic caught, or one from blind-rounds.md's list that the set contradicts>, and what to do instead.
 
 ## Never
-- The source's name, logo, words, watermark or pictures. Never a reference image given to an image model.
+- The source's name, logo, words, watermark or pictures. Never a reference image opened, or given to an image model
+  but as the brief's references, by path.
 ```
 
 - **The rules are the essence, not a description.** Each one is a decision a capable model gets wrong (SKILL.md,
