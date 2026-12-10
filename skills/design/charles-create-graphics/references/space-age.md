@@ -1,27 +1,28 @@
 # Space age
 
-The space-age look: one of NASA's real photographs in grain on a black sheet or bone paper, one second ink taken
-from the subject, and the record's words set as its press set them. Read it whole before making one.
+The space-age look: one photograph of the space race's vehicles, places and moments in grain on a black sheet or bone
+paper, one second ink taken from the subject, and the record's words set as its press set them. Read it whole before
+making one.
 
-**Contents:** Goal · 1. Find the number before the picture · 2. Find the photograph · 3. Let the photograph choose the
+**Contents:** Goal · 1. Find the number before the picture · 2. Make the photograph · 3. Let the photograph choose the
 structure, and the record the press · 4. Crop, cut the plates, find the dark · 5. One second ink, taken from the
 subject · 6. Set the type · 7. Marks: only what the photograph asks for · 8. Render, read, look twice · 9. A build in
 steps, only when asked for one · Never · Deliver
 
 ## Goal
 
-A piece that looks printed in the years of the space race and that a historian could check: one photograph from
-NASA's own archive, broken into grain; one second ink that is a real thing in that photograph or a true line drawn
-over it; a wordmark and a few lines of the record, printed the way one press of the time printed them (a magazine's
-offset caption, a letterpress bill, a mission's teleprinter log). Its idea comes out of the
-photograph: a cord that really is gold, a balloon too big for its frame, a sunset that lasts seconds. It is not a
-pastiche (no chrome lettering, rainbow stripes, badge or generated astronaut) and it carries no kit furniture (no
-mark that measures nothing in the picture).
+A piece that looks printed in the years of the space race and whose words a historian could check: one photograph of
+the period, made by the image model or found in NASA's archive, broken into grain; one second ink that is a real thing
+in that photograph or a true line drawn over it; a wordmark and a few lines of the record, printed the way one press
+of the time printed them (a magazine's offset caption, a letterpress bill, a mission's teleprinter log). Its idea
+comes out of the photograph: a cord that really is gold, a balloon too big for its frame, a sunset that lasts seconds.
+It is not a pastiche (no chrome lettering, rainbow stripes, badge or generated astronaut) and it carries no kit
+furniture (no mark that measures nothing in the picture).
 
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` has every command and component). This look's own parts
 are in the skill's `style/space-age/` folder (`<style>` below): a starter, three templates, each press's finishes
 and faces, `house.mjs` (the check for a job of several pieces), and `plates.py`, which cuts a photograph into
-plates and finds where type can sit. Finding and preparing photographs is in
+plates and finds where type can sit. Making the photograph (or finding one) and preparing it is in
 [space-age-pictures.md](space-age-pictures.md). For a stamp, the object's numbers are in
 [stamp.md](stamp.md); sets and finishes are in [stamp-steps.md](stamp-steps.md) and [finishes.md](finishes.md).
 A poster's shared numbers (the sheet, presence, the meeting, type sizes, the stock) are in [poster.md](poster.md):
@@ -44,31 +45,33 @@ line shows it*. Ideas come from these questions:
 
 ```
 Is the brief about something in the space record?
-├── Yes (a mission, a craft, a person, a place in the sky)  → its own photograph and its own numbers
+├── Yes (a mission, a craft, a person, a place in the sky)  → its own numbers, and a photograph of its kind of
+│                                                              vehicle, place or moment (space-age-pictures.md)
 └── No (a product launch, a festival, a record sleeve)
       → choose the event in the space record that shares a FACT with the brief: the same verb (launch, dock,
         orbit, land, return), the same date, or the same number. The piece shows that event. The brief's own
         words (name, date, place) take the wordmark and lead the facts block (its first line or row); the
-        photograph's facts take the rest of it.
+        event's facts take the rest of it.
         If no link is true, say so and offer the nearest one. Never invent it.
 ```
 
 Why the number comes first: pastiche is decoration around nothing. A true number gives the second ink and the
 wordmark something to point at, and it is the one thing a generated piece cannot have.
 
-### 2. Find the photograph
+### 2. Make the photograph
 
-Follow [space-age-pictures.md](space-age-pictures.md): search in two or three words, look at the contact sheet,
-pull three candidates at full size, keep one. Choose by this test, in order:
+Follow [space-age-pictures.md](space-age-pictures.md): the image model makes three takes of one request (its
+fallback: three candidates from NASA's archive, at full size); keep one. Choose by this test, in order:
 
-1. **A photograph, and NASA's own.** The record's description does not say artist's concept, illustration,
-   rendering or visualization.
+1. **A photograph.** A take reads as an unretouched photograph of its year, with none of the tells that page's
+   "Keep one" lists; a found frame is NASA's own, and its record's description does not say artist's concept,
+   illustration, rendering or visualization.
 2. **Somewhere for type.** Black sky, deep shadow or plain floor covers a quarter of the frame or more, or the
    subject is one simple shape that can be boxed.
 3. **Sharp where you will crop.** The part you keep is at least as many pixels wide as the piece renders (twice its
    CSS width), or within the 1.15x that `plates.py crop` will enlarge.
-4. **A record with three printable facts.** A frame captioned only "Echo satellite" needs the catalogue to speak
-   for it; a frame with no facts anywhere is out.
+4. **A record with three printable facts.** The event's record gives them (step 1); a found frame captioned only
+   "Echo satellite" needs the catalogue to speak for it, and a subject with no facts anywhere is out.
 
 ### 3. Let the photograph choose the structure, and the record the press
 
@@ -133,6 +136,7 @@ What in the record carries the idea?
 ├── an event to announce (a launch day, a race, a talk: a date and a place), or figures that
 │   sit beside names (a crew and their hours, a vehicle and its sizes)                  → LETTERPRESS
 └── the photograph itself: what it shows, as NASA's caption for the frame tells it     → OFFSET
+    (a generated photograph has no caption: the event, as its mission page tells it)
 ```
 
 Most crewed missions fit two (they have a transcript and a caption). When two fit, take the one no other piece in
@@ -148,6 +152,8 @@ the job uses.
 | Emphasis | none: a caption is one voice, and its first sentence carries the idea | the figure column | the speaker's name |
 | Short lines (a stamp's imprint, a slit's labels) | `.sm-offset` | `.sm-letterpress` | `.sm-teletype` |
 
+- **A generated photograph has no frame number,** date or photographer: what each press sets in their place is in
+  space-age-pictures.md ("Where the words come from").
 - **No press** dims lines to grey after a bright first one, puts a short dash over a block, or spells out "Frame"
   before the photograph's number. Those three were the house judges recognised; `house.mjs` reports each.
 - **Quote the record word for word** on TELETYPE: the transcript's spelling, case and punctuation, with who said it
@@ -306,12 +312,13 @@ ran its wordmark up the full height of the box beside the craft, on one margin w
   under" it; 220 px of black between a title and its data made the title "float"; a second block of facts read as "a
   column of trivia"; a turned credit and a barcode label were called "templated".
 - A stamp always carries a value and an issuer line, in the press's faces and finish. The value is the US letter
-  rate in the photograph's year (from 1 Aug 1958 4¢; 7 Jan 1963 5¢; 7 Jan 1968 6¢; 16 May 1971 8¢; 2 Mar 1974 10¢;
-  31 Dec 1975 13¢; 29 May 1978 15¢; 22 Mar 1981 18¢; 1 Nov 1981 20¢; 17 Feb 1985 22¢; 3 Apr 1988 25¢; 3 Feb 1991
-  29¢; 1 Jan 1995 32¢; 10 Jan 1999 33¢; 7 Jan 2001 34¢; 30 Jun 2002 37¢), its ¢ 0.48 times the figures and raised to
-  their cap line; the issuer line is `POSTAGE` or an invented issuer (stamp.md, "Words"). Step 1's number goes in the
-  facts with its unit. Why: a stamp without them was "a card with scalloped edges, not a stamp", and a fact's number
-  in the value's place was read as a price ("54" as 54 cents; "363 sits where a price goes").
+  rate in the photograph's year, or for a generated photograph the event's (from 1 Aug 1958 4¢; 7 Jan 1963 5¢;
+  7 Jan 1968 6¢; 16 May 1971 8¢; 2 Mar 1974 10¢; 31 Dec 1975 13¢; 29 May 1978 15¢; 22 Mar 1981 18¢; 1 Nov 1981 20¢;
+  17 Feb 1985 22¢; 3 Apr 1988 25¢; 3 Feb 1991 29¢; 1 Jan 1995 32¢; 10 Jan 1999 33¢; 7 Jan 2001 34¢; 30 Jun 2002
+  37¢), its ¢ 0.48 times the figures and raised to their cap line; the issuer line is `POSTAGE` or an invented
+  issuer (stamp.md, "Words"). Step 1's number goes in the facts with its unit. Why: a stamp without them was "a card
+  with scalloped edges, not a stamp", and a fact's number in the value's place was read as a price ("54" as 54 cents;
+  "363 sits where a price goes").
 - One element leads. On a stamp the wordmark or the value has a cap height 1.5 times the other's or more. Why: a
   47 px wordmark beside a 70 px value meant "nothing leads".
 - Blocks of type down one side sit at one gap, or at two that are clearly different (a 1:2 step). Why: gaps of 55,
@@ -333,7 +340,7 @@ Words, all from step 1:
 | Wordmark | The thing's own name or the act in one or two words (SPACEWALK, ECHO), one fact from the record in three to six, or on TELETYPE the words said, exactly as the transcript has them | A slogan: "Beyond tomorrow"; a quotation nobody said |
 | The number | The one from step 1, with its unit | A value that means nothing (a bare 60) |
 | Lists | What the picture shows and what it is made of, two to four lines a block, each a fact | Abstract nouns in a column |
-| Imprint (stamps) | NASA's frame number, the date, the photographer when the record names one, in the press's short-line face | "NASA" as the issuer, or its insignia |
+| Imprint (stamps) | NASA's frame number, the date, the photographer when the record names one, in the press's short-line face; for a generated photograph, the event's date and place (space-age-pictures.md, "Where the words come from") | "NASA" as the issuer, or its insignia; a frame number or a photographer made up for a generated photograph |
 
 15 to 35 words on a piece. If two lines say the same number, delete one. Fractions and symbols are set as type: 16⅔,
 ½, 90°, not 16-2/3. Every fact is exact: "troposphere 6 to 20 km" says the layer starts at 6 km; write "troposphere,
@@ -397,13 +404,15 @@ person could say in 4 to 12 words, and adds one thing you can see at 300 px wide
 
 ## Never
 
-- **Never generate the picture, and never use an artist's concept as a photograph.** If NASA has no frame of the
-  subject, say so and offer the nearest one. Why: the style's whole value is that the picture happened.
+- **Never an artist's concept as a photograph, a generated astronaut, or a record made up for a generated
+  photograph** (space-age-pictures.md). In its fallback, if NASA has no frame of the subject, say so and offer the
+  nearest one. Why: the words are the record, and a frame number or a caption invented for a picture that never
+  happened is a fabricated one.
 - **Never chrome or gradient lettering, rainbow stripes, a mission patch, a glow, a lens flare, or stars added to
   a frame that has none.** Why: each is a costume, and together they are the pastiche this look replaces.
-- **Never a material on the wordmark,** whatever a finish's recipe offers a picture that has none: find the frame that
-  has the material in it. Why: metal where the photograph has metal is the record made visible; metal on the
-  lettering is the costume above.
+- **Never a material on the wordmark,** whatever a finish's recipe offers a picture that has none: take a frame that
+  has the material in it (step 2). Why: metal where the photograph has metal is the record made visible; metal on
+  the lettering is the costume above.
 - **Never print a number you cannot point to in a NASA page** (a stamp's value is the letter rate in step 6's
   list), and never NASA's insignia, logotype or seal.
 - **Never a second hot colour, and never pure black or pure white:** the sheet is `#101114`, the light ink bone.
@@ -412,6 +421,8 @@ person could say in 4 to 12 words, and adds one thing you can see at 300 px wide
 
 ## Deliver
 
-The piece (`out/piece.png`, `out/piece-phone.png`), the idea in one line, its press, each fact with its page, the photograph's
-frame number, title, date and URL from `pic/sources.json` ("public domain, NASA"), any number NASA gives two ways,
-and the last blind check's ranking. With `render --steps`, the step images too.
+The piece (`out/piece.png`, `out/piece-phone.png`), the idea in one line, its press, each fact with its page, the
+photograph (generated, with its request and that no real mission, vehicle or person was photographed for it, by
+generated-pictures.md's "Record it"; or from the fallback, its frame number, title, date and URL from
+`pic/sources.json`, "public domain, NASA"), any number NASA gives two ways, and the last blind check's ranking. With
+`render --steps`, the step images too.

@@ -1,8 +1,8 @@
 # A generated picture
 
-For every picture an image model makes, on a look whose pictures page gives it the picture or allows one (hard tech's
-machine, a magazine cover's portrait). That page gives the look's own brief and its own repairs; this page is the
-rules they share. (The motion blur sports poster's pictures page carries its own brief for an athlete.)
+For every picture an image model makes. A look whose pictures page opens "The image model makes this look's picture."
+has the model make it; that page gives the look's own request, its own repairs and its fallback, and this page is
+the rules they share.
 
 **Contents:** When · How it is asked for · The copy check · Count before you keep · Record it
 
@@ -19,8 +19,9 @@ Does the person have their own picture of the subject (a photograph, a render, a
     ├── Yes, and this session has an image model           → generate, by the rules below, and say so in the
     │                                                        line that delivers the piece
     ├── Yes, but no image model, no credit, or the request → the look's own tools, which that page keeps as its
-    │   was refused on 3 tries                               fallback: its found picture or the one drawn in code
-    └── No: a page tested before this rule                 → that page's own order, and where it leaves the
+    │   was refused on 3 tries                               fallback: its found picture, the one drawn in code,
+    │                                                        or a picture asked of the person
+    └── No: a look still on its own tools                  → that page's own order, and where it leaves the
         │                                                    choice here:
         ├── a real one under a licence that allows it      → use it. Record the maker, the page and the licence.
         └── neither
@@ -32,12 +33,13 @@ Does the person have their own picture of the subject (a photograph, a render, a
 
 Why the model first (untested until a run uses it): critics read one look's light, drawn in code, as "templated or
 built in code"; made again by a model with the type and layout unchanged, it looked photographed, and with originals
-as references its colours moved toward the set's. A page gives its picture to the model only after blind rounds
-judged the model's pictures made from its words alone; until then the page stands as it was tested. Why 3 tries: a
-model's content check refused one request on 4 of 7 tries and passed the same words on the other 3.
+as references its colours moved toward the set's. Every look with a picture moved to the model on 10 Dec without
+blind rounds (Charles: "no need to hill climb each of them"), so each page's request is untested until a run uses
+it, and the look's own tools stay its fallback. Why 3 tries: a model's content check refused one request on 4 of 7
+tries and passed the same words on the other 3.
 
-Why real first, on a page tested before this rule: a generated picture is the part of a sheet a viewer distrusts
-first, and a judge who spots one stops believing the type beside it.
+Why real first, on a look still on its tools: a generated picture is the part of a sheet a viewer distrusts first,
+and a judge who spots one stops believing the type beside it.
 
 ## How it is asked for
 

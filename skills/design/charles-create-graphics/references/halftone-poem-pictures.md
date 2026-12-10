@@ -1,11 +1,35 @@
 # Halftone poem: the pictures
 
+The image model makes this look's picture.
+
 Two pictures of one moment: the ORIGINAL, shown small and whole in the corner, and the sheet's photograph, the
 ORIGINAL made again a step closer and in warmer sun. Read this at step 2 of [halftone-poem.md](halftone-poem.md). The
 tool is `<style>/halftone-poem.py` (python3 with Pillow and NumPy; `<style>` is the skill's `style/halftone-poem/`
 folder).
 
-**Contents:** What each picture must be · Where they come from · The briefs · Repairs · How to tell it worked
+**Contents:** Where they come from · Who makes what · What each picture must be · The briefs · Repairs · How to tell
+it worked · The fallback
+
+## Where they come from
+
+1. **Their own photograph first** (generated-pictures.md, "When"): it can be the ORIGINAL, shown whole in the corner
+   as theirs, and the sheet's photograph is it made again by the image editor. One of theirs is untested: every
+   ORIGINAL in the rounds that proved this look was generated.
+2. **Otherwise the image model makes both,** as the originals' own were made, from the briefs below, and the line
+   that delivers the piece says so. Invented people only, never a real person.
+3. **No image model, no credit, or a brief refused on 3 tries:** the fallback, at the end of this page.
+
+## Who makes what
+
+- **The image model makes the photographs:** the ORIGINAL from words (its subject, crop, camera, daylight and
+  colour), then the re-make, by an image editor given only the ORIGINAL: the same scene a step closer and re-posed,
+  in warm, low sun, with the film's own fine grain. The re-make is the one place this look asks a model for light and
+  film: the warm sun is the scene's own light, and the critics' tells were about the light, not a grade.
+- **The tools make every treatment:** `fit` crops the re-make to the sheet and makes the inset from the whole
+  ORIGINAL; the kit's `fusion/matte.py` cuts the subject out; `layers` warms the photograph a little (`--warm`),
+  prints it through one soft grain (`--print`), dissolves its top into the paper through the dots (`--fade`), and
+  makes the mask that puts the word behind the subject and the word's screen; the style's CSS and JS make the paper's
+  grain and mottle and press the type. A brief never asks for any of them.
 
 ## What each picture must be
 
@@ -28,32 +52,26 @@ folder).
 - **In the sheet's shape,** the ORIGINAL at the image model's size nearest it, the re-make at the editor's 2K. `fit`
   refuses a crop that would run past the photograph.
 
-## Where they come from
-
-By generated-pictures.md's "When": a photograph of their own can be the ORIGINAL, shown whole in the corner as
-theirs, and the sheet's photograph is it made again by an image editor. (Every ORIGINAL in the rounds that proved
-this look was generated; one of theirs is untested.) Otherwise both are generated, as the originals' own were, and
-the line that delivers the piece says so. Invented people only, never a real person.
-
 ## The briefs
 
-Each asks for the plain scene in plain words, never this look's name, a poster or a layout, and ends with "no text".
-The dots, the dissolve and the print grain are made by `layers`. The re-make is the one place this look asks a model
-for light and film: the warm sun is the scene's own light, and the critics' tells were about the light, not a grade.
+Each asks for the plain scene in plain words, never this look's name, a poster or a layout, and ends with "No text,
+numbers, logos or watermarks anywhere." (That closing line is untested until a run uses it: the rounds ended with "no
+text". Two ORIGINALs and three re-makes made with it on 10 Dec came back with no text, frame or mark.)
 
 - **The ORIGINAL** (an image model, in the sheet's shape): "A colour photograph in natural daylight; one <subject>
   rising from the bottom edge of the frame, its top about a third of the way down; a plain <background> filling the
   frame above it; one strong <red or green> filling a large part of the frame (<a wall, water, a field, a coat>), the
-  <subject> in another colour; frontal, close in, normal-to-long lens, the background soft; no text, no frame."
+  <subject> in another colour; frontal, close in, normal-to-long lens, the background soft; no frame. No text,
+  numbers, logos or watermarks anywhere."
 - **The re-make** (an image editor, given only the ORIGINAL; about $0.15): "Make this photograph again as a second
   frame of the same moment: the same <subject>, <one change: turned, lifted, rearranged>, the camera a step closer
   so it fills more of the frame, its top still about a third of the way down and the <background> still plain above
   it. Warmer, sunnier light: low golden sun from the <side>, warm shadows, creamy highlights, the leaves and grass a
   warm yellow-green, every other colour as it was. A colour film photograph with fine film grain. <The sheet's
-  shape>. No text." When the word's ink is to come from a meadow or leaves, ask for them "still green" instead.
-  `python3 -I <style>/halftone-poem.py again <original.png> --prompt "<this>"` writes the request beside it (for Nano
-  Banana Pro's edit model, at 2K in the template's shape); send it with this session's image model. A second try
-  needs a new name (`--name sheet2`): a request whose picture exists is skipped.
+  shape>. No text, numbers, logos or watermarks anywhere." When the word's ink is to come from a meadow or leaves, ask
+  for them "still green" instead. `python3 -I <style>/halftone-poem.py again <original.png> --prompt "<this>"` writes
+  the request beside it (for Nano Banana Pro's edit model, at 2K in the template's shape); send it with this
+  session's image model. A second try needs a new name (`--name sheet2`): a request whose picture exists is skipped.
 - Never shade, dusk or dark water, in either.
 
 An example of wording that worked: the ORIGINAL of a finished sheet, white cosmos before a red wall (GPT Image 2.6,
@@ -88,3 +106,10 @@ quality high). Read it for how the slots fill, not as a template to copy word fo
 `read` prints no `PROBLEM` for the light, the warmth or the greens (over teal water its greens line is a false alarm),
 and names an ink. Laid side by side at phone size, the ORIGINAL and the sheet's photograph are one scene, visibly
 moved closer and warmed, never the same frame.
+
+## The fallback
+
+No image model, no credit, or a brief refused on 3 tries: say so in one line and ask for two photographs of one
+moment that they may use, the second taken a step closer. The first is the ORIGINAL and the second the sheet's
+photograph (`fit <second> --original <first>`), and every step after `fit` holds. Never one photograph as both, and
+never a stand-in drawn in code. (Untested until a run uses it.)

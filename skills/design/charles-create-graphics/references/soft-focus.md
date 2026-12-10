@@ -1,6 +1,6 @@
 # Soft focus
 
-The soft focus look: one real photograph of nature thrown out of focus until it becomes the sheet's colour, with
+The soft focus look: one photograph of nature thrown out of focus until it becomes the sheet's colour, with
 quiet type on it. It has two ways, and this page is the screened way: the photograph under a screen of
 small white squares and hairline contour lines, with a light grotesk set large. The bare way, with nothing over the
 photograph but film grain and one small white thing dead centre, is [soft-focus-bare.md](soft-focus-bare.md).
@@ -35,7 +35,7 @@ grotesk. It is judged on a phone beside the best brand posters of this kind, and
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command and component). This look's own parts
 are in the skill's `style/soft-focus/` folder (`<style>` below): `ground.py` (the defocus, the dots, the lines and
 the grain, and the sheet of blurred candidates), `soft.css` (the type, the seat and veil under type, the milk
-glass), `soft.js` (the small marks) and `template/poster.html`. Finding and choosing the photograph is in
+glass), `soft.js` (the small marks) and `template/poster.html`. Making and choosing the photograph is in
 [soft-focus-pictures.md](soft-focus-pictures.md). Whose facts go on the sheet, the small-type floors, a set and the
 checks every render gets are in [words-sets-checks.md](words-sets-checks.md).
 
@@ -78,8 +78,9 @@ words", which is why the glass depends on the idea too (step 5).
 
 ### 2. The photograph
 
-Follow [soft-focus-pictures.md](soft-focus-pictures.md): one real photograph in colour, chosen on a sheet of blurred
-candidates, never on the sharp frames. It leaves that page as `pic/<name>.jpg` with its record in
+Follow [soft-focus-pictures.md](soft-focus-pictures.md): one photograph in colour, theirs or made sharp by the
+image model from that page's request (a found one is its fallback), chosen on a sheet of blurred candidates, never
+on the sharp frames. It leaves that page as `pic/<name>.png` (a found one `.jpg`) with its record in
 `pic/sources.json`, and with a `--box` that keeps each petal or cloud a tenth of the sheet or more.
 
 ### 3. The ground
@@ -236,7 +237,7 @@ Walk words-sets-checks.md's "Render and check", then this look's own:
 ## Never
 
 - **Never a gradient a computer made:** no ramp between two inks, no field of flat colour, no mesh. The ground is
-  one real photograph, and something in it can still be named.
+  one photograph, and something in it can still be named.
 - **Never a sharp photograph, two photographs on one sheet, or a photograph of a person.**
 - **Never the same dots and lines on every sheet.** Each sheet places them once, with a job.
 - **Never texture behind small type,** dots in a foot row, or lines through a white headline.
@@ -247,7 +248,8 @@ Walk words-sets-checks.md's "Render and check", then this look's own:
 - **Never paper, a fold, wear or ink texture, and never a finish.** The surface is the photograph's own grain.
   Why: this look is light, not print; paper under it reads as a faded photograph.
 - **Never sparkles, glows, neon, emoji or 3D blobs.**
-- **Never a generated photograph.** Free ones exist for every flower and sky (pictures page).
+- **Never a photograph the model blurred, haloed or grained itself.** It makes the photograph sharp, and
+  `ground.py` does the rest (pictures page, "Who makes what").
 
 ## Deliver
 

@@ -1,13 +1,15 @@
 # Magazine cover: the photograph
 
+The image model makes this look's picture.
+
 The photograph a magazine cover is made from: whose it is, how it is asked for, the count before it is kept, more
 frames of the same person, and the cut-out. [generated-pictures.md](generated-pictures.md) holds the rules every
 generated picture shares (when, how it is asked for, the count, the record, saying so on delivery); this page adds
 the cover's own. [magazine-cover.md](magazine-cover.md) sends you here at its step 3. `<style>` and `<kit>` are as
 that page says.
 
-**Contents:** What it must be · Whose face it is · The brief · Count before you keep · More frames · The cut-out ·
-Repairs · Record it
+**Contents:** What it must be · Whose face it is · Who makes what · The request · Keep one · More frames · The
+cut-out · Repairs · Record it · The fallback
 
 ## What it must be
 
@@ -24,9 +26,6 @@ never softened, since a phone adds its own softness.
   salesman's smile. generated-pictures.md asks for a candid person unless the look names its pose; this look is
   posed, as 11 of its 13 covers are.
 
-Every treatment (black and white, the dot screen, a map, a blur) is made by cover.py from the photograph, never by
-the model. Why: a baked-in treatment can't be tuned, and the windows need the plain photograph in register under it.
-
 ## Whose face it is
 
 ```
@@ -37,10 +36,22 @@ Whose face is it?
 ├── A real person they named, with no photograph given   → say so in one line and ask for a photograph the person
 │                                                           agreed to. Never generate a real person, or anyone who
 │                                                           looks like one
-└── Nobody's (a sample cover)                             → a person who does not exist, by the brief below
+└── Nobody's (a sample cover)                             → a person who does not exist, by the request below; with
+                                                            no image model, no credit, or the request refused on 3
+                                                            tries, The fallback
 ```
 
-## The brief
+## Who makes what
+
+- **The model makes the plain photograph, in colour:** the invented person, the pose, the crop, the camera, the
+  soft light, the plain backdrop and the retouched skin, and more frames of the same person from that photograph
+  (More frames).
+- **cover.py makes everything done to it:** `fit` (the crop, and a backdrop's cast taken off), `treat`, `win`,
+  `strip`, `cutout` on the kit's matte, `stretch` and `check`. Every treatment (black and white, the dot screen, a
+  map, a blur) is made by cover.py from the photograph, never by the model. Why: a baked-in treatment can't be tuned,
+  and the windows need the plain photograph in register under it.
+
+## The request
 
 ```bash
 python3 -I <style>/cover.py photo --name a --person "<who>" --pose "<the pose>" --crop face|waist|full \
@@ -49,8 +60,11 @@ python3 -I <style>/cover.py photo --name a --person "<who>" --pose "<the pose>" 
 
 `photo` writes the request into `pic/specs.json` (GPT Image 2.6, $0.25 to $0.65, at the sheet's shape); send it with
 this session's image model, and save the picture as `pic/a.png`. The light, the backdrop, the retouching and "no
-grain, no blur, no text, no logos, no watermark, no border" are built in, word for word. You fill four slots, in
-your own words, never naming a real person, brand or magazine:
+grain, no blur, no text, no logos, no watermark, no border" are built in, word for word. Before you send it, add "No
+text, numbers, logos or watermarks anywhere." at the end of its prompt, and of every prompt `again` writes (More
+frames), so it ends as generated-pictures.md ends every request (untested until a run uses it; three takes on 10 Dec,
+a chef's jacket among them, came back with no lettering). You fill four slots, in your own words, never naming a
+real person, brand or magazine:
 
 - `--person`: an age and an origin, woman or man, and their work; the face's shape, the hair's colour and cut, two
   small marks a real face has (a mole, a faint scar, freckles), and jewellery.
@@ -81,7 +95,7 @@ craft):
 > fingers; every sleeve, cuff and glove ending in a clear edge at the wrist, and anything held whole and shaded.
 > Crisp, clean and in colour: no grain, no blur, no text, no logos, no watermark, no border.
 
-## Count before you keep
+## Keep one
 
 Open it at full size and count, as generated-pictures.md says: hands with five fingers, and rings, earrings and
 teeth whole; every cuff, glove, wrap and collar ending cleanly where it meets skin; anything held whole and shaded.
@@ -89,6 +103,9 @@ A melt at any of those got copies called generated: a cuff into a hand, a cello'
 hand wraps with no folds. On a fault, crop it out of the sheet if the build allows, or ask once more under a new
 name (`--name a2`), so the first is kept. One photograph a cover, counted, where generated-pictures.md makes three:
 the covers that proved this guide each kept their first.
+
+Against a generated photograph (7 Dec, round 2, whose guide this page holds): a critic ranking for craft placed all
+three covers above every original and called all three generated, for poreless, airbrushed skin as well as the melts.
 
 ## More frames
 
@@ -133,3 +150,8 @@ backdrop.
 As generated-pictures.md says: each picture in `pic/sources.json` with `"generated": true`, the model, the full
 request and the day; a photograph of theirs as theirs. The line that delivers the cover names every generated
 picture and says the person does not exist.
+
+## The fallback
+
+No image model, no credit, or the request refused on 3 tries: say so in one line and ask for a photograph of
+someone who agreed to the cover, the first row of Whose face it is, and make the cover from it.

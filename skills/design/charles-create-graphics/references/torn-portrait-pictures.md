@@ -1,11 +1,39 @@
 # Torn paper poster: the picture
 
+The image model makes this look's picture.
+
 The one photograph a torn paper poster is cut from: one face, close, that every piece of the collage is torn from, so
 the pieces line up. Read this at step 2 of [torn-portrait.md](torn-portrait.md). The tears, the second print (one
 ink, a dot screen, black and white against colour), the high-key print and the softness are made afterwards by
 `<style>/tear.py`; the picture brings only its own kind of photograph.
 
-**Contents:** What the picture must be · Where it comes from · The brief · Repairs · How to tell it worked
+**Contents:** Where it comes from · Who makes what · What the picture must be · The brief · Repairs · How to tell it
+worked · The fallback
+
+## Where it comes from
+
+1. **Their own photograph first** (generated-pictures.md, "When"): a photograph the person owns or may use.
+2. **Otherwise the image model makes it:** a photograph of anyone the subject invents, by the brief below, and the
+   line that delivers the piece says so.
+3. **An engraved face** (a book, a period piece) is still found, not made: a public-domain portrait of an unnamed
+   sitter, `node <kit>/print.mjs source search met|aic|loc "portrait ..."`, then `source get` (it records the
+   credit). No brief for an engraving has been tested.
+4. **No image model, no credit, or a brief refused on 3 tries:** the fallback, at the end of this page.
+
+Never a real person by name or likeness, and never a reference poster or any crop of one given to the model.
+
+## Who makes what
+
+- **The image model makes the photograph:** the invented person, the kind of photograph the subject would have (a
+  still, a print, a shoot, a snapshot), the close crop, the angle and the moment, the light from the upper left, and
+  the film's own grain and a little softness. The grain is the photograph's own because a clean, soft-lit modern
+  headshot with grain laid on top read as generated (6 Dec).
+- **tear.py makes every treatment:** `piece` tears or cuts each piece from that one photograph (`--shape`: a band, a
+  split, a window, a tile or a scrap), with the paper's grey core along a torn edge (`--rim`), the tear's raggedness
+  (`--rough`, `--wander`) and a contact shadow (`--shadow`); lays it back larger, turned or mirrored (`--place`,
+  `--mirror`); and prints it high-key in black and white, one ink or its own colour graded (`--map`, `--white`,
+  `--gamma`, `--black`, `--sat`), in a dot screen (`--screen`), softened (`--soft`) and grained (`--grain`). `sheet`
+  makes the coloured paper a tear shows and its dust; `tone` reads the face's print.
 
 ## What the picture must be
 
@@ -25,22 +53,6 @@ ink, a dot screen, black and white against colour), the high-key print and the s
 - **Its film left in:** the film's own grain, a little softness, natural skin. tear.py prints it in black and white,
   one ink or a dot screen, or keeps a colour photograph's colour, graded.
 
-## Where it comes from
-
-By generated-pictures.md's "When": a photograph the person owns or may use comes first. Otherwise:
-
-```
-What does the subject's face need to be?
-├── an engraved face (a book, a period piece)                → a public-domain portrait of an unnamed sitter:
-│                                                               node <kit>/print.mjs source search met|aic|loc
-│                                                               "portrait ...", then `source get` (it records the
-│                                                               credit)
-└── a photograph of anyone the subject invents               → generate one with the image model the session has,
-                                                                by the brief below, and say so on delivery
-```
-
-Never a real person by name or likeness, and never a reference poster or any crop of one given to the model.
-
 ## The brief
 
 At the model's size nearest the sheet's shape (about $0.25 a picture from GPT Image 2.6; at most 3 tries a piece),
@@ -51,7 +63,10 @@ in these words, filled in:
 > period>, head and shoulders, close: the face fills about two thirds of the frame's width, the top of the head just
 > cut. <Frontal | three-quarter>, <a moment: mid-word, laughing, startled, glancing sideways>, <a hard key from the
 > upper left | soft window light from the upper left | on-camera flash>. The film's own grain, a little softness,
-> natural skin. No text, numbers, logos or watermarks.
+> natural skin. No text, numbers, logos or watermarks anywhere.
+
+The closing line's "anywhere" is untested until a run uses it: two takes made with it on 10 Dec, an archival print
+and a film still, came back with no text or mark.
 
 Never ask for a collage, tears or a poster: tear.py makes every treatment, and the word "poster" brings a layout
 with it.
@@ -73,6 +88,11 @@ Check it at 780 wide, then its eyes, ears, teeth and hair in full-size crops, an
 times larger than anywhere else, so a lid line, a lash or an iris that is wrong at full size is wrong on the sheet.
 On a fault, generate again; never keep one that reads on the phone copy.
 
+A hard key can come back low-key: on 10 Dec a film still read 0.69 on `tone` at `--white 0.82`, and 0.83 only at
+`--white 0.52 --black 0.12 --gamma 0.7`, while an archival print in soft window light read 0.86 at once. Lower
+`--white` as step 3 of torn-portrait.md says, and if the face still reads under 0.83, make it again in soft window
+light.
+
 Record it in `pic/sources.json` as generated-pictures.md says.
 
 ## How to tell it worked
@@ -83,3 +103,9 @@ Record it in `pic/sources.json` as generated-pictures.md says.
   portrait shot for the poster. What critics still caught on the best tested sheets: an eye strip's eyes, enlarged
   from the same photograph, soft and smeared and carrying grain the size of the base's, read as a digital
   enlargement.
+
+## The fallback
+
+No image model, no credit, or a brief refused on 3 tries: say so in one line and ask for a photograph they may use,
+of the kind "What the picture must be" asks for. An engraved face needs no model: the search above finds it. Never
+a face drawn or traced in code and called the picture. (Untested until a run uses it.)

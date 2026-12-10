@@ -1,24 +1,25 @@
 # Neo-Swiss
 
-The neo-Swiss look: a real monochrome photograph or a grainy gradient under a grotesk headline. Read it whole
+The neo-Swiss look: a monochrome photograph or a grainy gradient under a grotesk headline. Read it whole
 before making one.
 
-**Contents:** Goal · 1. Collect the record, then find the one fact · 2. Choose what carries the sheet · 3. Find the
+**Contents:** Goal · 1. Collect the record, then find the one fact · 2. Choose what carries the sheet · 3. Make the
 photograph and prepare it · 4. Sheet, ink and the one colour · 5. Compose from the picture · 6. Words · 7. Japanese,
 checked · 8. Render, read the checks, look twice · As a stamp · Never · Deliver
 
 ## Goal
 
-A sheet that looks printed in two inks and reads as fact: one real photograph, one headline in grotesk stating the
-single fact that photograph proves, a few lines of small type copied from the photograph's own record, one hot
-colour. Where no photograph can exist, the subject's own numbers divide the sheet into fields of a grainy gradient.
+A sheet that looks printed in two inks and reads as fact: one photograph, one headline in grotesk stating the single
+fact that photograph proves, a few lines of small type copied from the record, one hot colour. Where no photograph
+can exist, the subject's own numbers divide the sheet into fields of a grainy gradient.
 It is judged on a phone beside the best studio posters, where a critic names three things first: ornament with no
 job, copy that would fit any subject, and pieces that share one skeleton.
 
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command and component). This look's own parts
 are in the skill's `style/neo-swiss/` folder (`<style>` below): `swiss.css`, `swiss.js`, `ja.mjs` and `template/`.
-Photograph sources and treatments are in [neo-swiss-pictures.md](neo-swiss-pictures.md). A stamp's numbers are in
-[stamp.md](stamp.md); sets and finishes are in [stamp-steps.md](stamp-steps.md) and [finishes.md](finishes.md).
+The photograph's request, sources and treatments are in [neo-swiss-pictures.md](neo-swiss-pictures.md). A stamp's
+numbers are in [stamp.md](stamp.md); sets and finishes are in [stamp-steps.md](stamp-steps.md) and
+[finishes.md](finishes.md).
 
 ## Steps
 
@@ -35,8 +36,8 @@ cp <style>/template/poster.html <dir>/piece.html        # or template/stamp.html
 In `<dir>/notes.md` write ten facts about the subject or more, each with where it came from (fetch the subject's
 Wikipedia article and the sources it cites, the holding museum's or archive's own record, the photograph's
 caption; never from memory): names, dates, places, counts, sizes, what it was called at the time, who made
-it. Then find the photograph (steps 2 and 3) and add ITS record: the caption its maker wrote, its catalogue or
-negative number, its date, who and what is in it.
+it. Then make the photograph (steps 2 and 3). A found one adds ITS record: the caption its maker wrote, its catalogue
+or negative number, its date, who and what is in it; a generated one has none (neo-swiss-pictures.md, "Its record").
 
 Write three idea lines, each *one fact* + *what on the sheet proves it*. These questions produce them:
 
@@ -57,7 +58,7 @@ four words, or a sentence quoted from the record (step 5b).
 ### 2. Choose what carries the sheet
 
 ```
-Is there a real photograph of the subject, or of the object it is about?
+Can a photograph show the subject, or the object it is about?
 ├── Yes, and the subject has a clean outline on a plain ground or sky
 │        (a tower, a plant, a tool, a statue, a figure)                → CUT-OUT: cut from its ground, it stands on
 │                                                                         the sheet with type tucked behind it
@@ -69,21 +70,22 @@ Is there a real photograph of the subject, or of the object it is about?
 ```
 
 - An idea has an object. A talk on type has a type case; a club night has its sound system; a law has the paper
-  it was printed on. Search for the object before choosing DIAGRAM.
+  it was printed on. Name the object before choosing DIAGRAM.
 - Never a gradient with a slogan on it. Why: the critic called those "a grainy-gradient preset with a headline"
   and ranked all three of them in the bottom four of eleven.
-- Never generate a photograph when a real one exists (pictures.md, "When nothing real exists", is the fallback).
+- The image model makes the photograph, from the request in [neo-swiss-pictures.md](neo-swiss-pictures.md); a found
+  one is its fallback.
 
-### 3. Find the photograph and prepare it
+### 3. Make the photograph and prepare it
 
-Follow [neo-swiss-pictures.md](neo-swiss-pictures.md): search two sources, look at the contact sheets, download
-three candidates, keep one. It must pass, in order:
+Follow [neo-swiss-pictures.md](neo-swiss-pictures.md): the image model makes three from its request (with no model,
+search two sources and download three candidates); keep one. It must pass, in order:
 
 1. **It reads at thumbnail size.** On the contact sheet you can name the subject and see one big shape.
 2. **It has a true black and a paper white** somewhere, or can be graded to them. Flat grey prints stay flat.
 3. **It is big enough:** the part you will show is at least 900 px wide for a band or a cut-out, 2,000 px for a
    full sheet. (PHOTOCOPY forgives a 2.5 times enlargement; the others do not.)
-4. **Its record is clean:** public domain or CC0, with a maker, a date and a number you can print.
+4. **A found one's record is clean:** public domain or CC0, with a maker, a date and a number you can print.
 
 Then prepare it by route (pictures.md has the settings and how to tell each has worked): CUT-OUT with
 `print.mjs plate --mode cut --mono`, PHOTOCOPY and TONAL with a crop (`plate --mode keep --box`) and `<print-photo>`.
@@ -383,5 +385,6 @@ What shape is the part of the photograph that proves the fact?
 
 ## Deliver
 
-`out/piece.png` and `out/piece-phone.png`, the idea in one line, the credit and licence of every picture (from
-`pic/sources.json`), `notes.md` with the source of every number, and what the last blind check said.
+`out/piece.png` and `out/piece-phone.png`, the idea in one line, every picture's record from `pic/sources.json` (a
+found one's credit and licence, or that it is generated), `notes.md` with the source of every number, and what the
+last blind check said.

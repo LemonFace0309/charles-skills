@@ -1,38 +1,141 @@
-# Finding and preparing pictures for Japanese Swiss
+# Pictures for Japanese Swiss
 
-Every picture is real: a photograph from an open collection or a painting or print from a museum's open access.
-`<kit>/print.mjs source ...` searches, downloads, refuses anything that is not public domain or CC0, and writes the
-credit to `sources.json`.
+The image model makes this look's picture.
 
-**Contents:** Where to look · Choosing · Photographs · Ink paintings and screens · Credits
+The person's own picture still comes first (generated-pictures.md, "When").
 
-## Where to look
+**Contents:** Which picture · Who makes what · The request · Keep one · On the piece · Photographs · Ink
+paintings and screens · The fallback (Where to look, Choosing, Credits)
 
-| Need | Best source | How |
-| --- | --- | --- |
-| A modern photograph of a mountain, coast, temple roof or city (CC0) | Wikimedia Commons: many photographers release Japan photographs CC0 at 4,000 to 6,000 px | `source thumbs commons "Mount Fuji" --out work/fuji`; add a place or season ("Mount Fuji snow", "Kegon Falls") |
-| A 19th-century photograph of Japan (albumen, often hand-coloured, so treat it as black and white) | Rijksmuseum (Kusakabe Kimbei, Felice Beato and studios, public domain); the Met (`met`) | `source thumbs rijks "berg Fuji"` (Dutch titles: "Gezicht op ..."), `source thumbs met "Japan albumen"` |
-| An ink landscape on a hanging scroll (tall, often 6,000 x 15,000 px) | Cleveland Museum of Art, CC0: Yosa Buson, Kan Tenju, Ike no Taiga and many more | `source thumbs cma "landscape ink Japanese" --out work/ink` |
-| An ink landscape or a pair of screens | The Art Institute of Chicago (`aic`), the Met (`met`); Tokyo National Museum's national treasures on Commons (PD-Art, very large) | `source search commons "Hasegawa Tohaku pine trees"`, `source thumbs aic "ink landscape"` |
-| A sky, a sea, a horizon | Commons CC0, NASA (`nasa`, two or three words) for the sun and the Earth's limb | `source thumbs nasa "sunrise orbit"` |
+## Which picture
 
-- For a very large original (a museum's 16,000 px scan of a screen) Commons hands `source get` a 3,840 px copy;
-  for most photographs it takes the original. When you crop one part (one panel of a screen, the top of a
-  mountain), check the size it wrote, and if it is short, fetch the original from the file page's "Original file"
-  link with `curl -L -A "<your-tool>/1.0"`, keeping the record `source get` wrote.
-- Dead ends: Unsplash and Pexels block scripted downloads (an "anubis" page comes back); the Library of Congress's
-  Japan views are mostly stereographs with two small frames and card mounts.
+The order (untested until a run uses it):
 
-## Choosing
+```
+What does the idea need?
+├── a real work it is about: a painting shown at New  → that work, by The fallback: never a generated stand-in
+│   Year, a work whose own title holds the sun           for it
+├── a woodblock print                                 → found, by The fallback
+└── a place, a season or an hour: a summit, a coast,  → the model, by The request. The fallback with no image
+    a crag, pines in mist                                model, no credit, or a request refused on 3 tries
+```
 
-Open each thumbnail sheet with the Read tool, rank by japanese-swiss.md step 2's four tests, then for each survivor:
+Why a real work stays found: its maker, its showing and its title are the piece's words, and a generated one would
+be a fake of it. Why a woodblock print stays found: the model's two came back as modern linocuts, one with one pine
+shape stamped a dozen times, one with its pine in pom-poms (10 Dec).
 
-1. Find the high point the sun will sit behind on `print.mjs grid`, and the part you will crop. Is there sky, mist
-   or bare paper above it for the disc?
-2. Open that part at 100%. A telephoto view through haze is soft at 100% but holds at half size: count the shown
-   width x 2 against the crop's source pixels.
-3. Look inside the crop for a sensor dust spot, a watermark, a power line, a seam, a collector's stamp. Outside the
-   crop it does not matter.
+## Who makes what
+
+- **The model makes the plain picture:** the subject and its outline, the crop, the camera, the light, a
+  photograph's colour, and a painting's brushwork and paper. Ask for a photograph in colour: the filter needs it.
+- **The look's tools make every treatment,** on a take exactly as on a found picture (Photographs and Ink paintings,
+  below):
+  - black and white through a colour filter: `<print-photo filter>`;
+  - the tone curve, the near ridge solid, each farther ridge paler, snow, cloud, haze and sky bare paper: `curve`,
+    measured with tones.py;
+  - the sky cut and the land knocked out of the sun: `sky="cut" knock=".sun" land=`, traced with skyline.py;
+  - the film grain: `grain="0.3"`; the sky tone: `<print-gradient class="skytone">`; the sun: `<print-sun>`;
+  - a painting's paper to white and its ink back to depth: `print.mjs plate --mode lift`; its strokes laid back over
+    an opaque sun: strokes.py;
+  - a sea horizon's prepared copy, a mark on a plate: `print.mjs erase`. seams.py is for a found screen's joins: a
+    take has none.
+- **Never ask the model for** black and white, a filter's look, film grain, a sepia or albumen tone, old or stained
+  paper, a sun, a glow or a seal. Why: a treatment baked into a picture can't be tuned or removed, and nothing has
+  shown the model making one closer to the set than these tools, which were tested on clean colour photographs and on
+  scans.
+
+## The request
+
+One paragraph (untested until a run uses it), every `<slot>` filled from your idea (japanese-swiss.md step 1) and
+step 2's four tests. Never a painter's or photographer's name, the look's name, "poster", "design" or "aesthetic":
+the period and the medium carry the manner. It opens with the kind, the subject and the crop:
+
+> <A present-day colour photograph, taken level with a full-frame digital camera and a <135 to 300> mm lens at f/8
+> and ISO 100 from <a facing ridge, the shore, a facing slope> about <0.5 to 15> km away | A Japanese ink painting of
+> the 15th or 16th century (the Muromachi period), in black sumi ink alone on plain cream paper, photographed flat
+> and evenly lit>, of <the subject: the place by name where the facts name one, then its outline in words: how many
+> summits, which slope is longer, what stands on its crest>. It fills the lower <two fifths to three fifths> of the
+> frame and runs off both side edges; its <summit, crown, roof's ridge>, the highest point in the frame, stands a
+> third of the way in from the <left or right> edge, a little above the middle of the frame's height, with only
+> <plain, cloudless sky, pale blue and hazy, paler toward the horizon | bare paper> above it.
+
+A photograph goes on:
+
+> <Low white cloud lies in the valley below it | Haze lies between the ridges>, and each farther ridge is paler than
+> the one in front: the nearest ridge still in shadow, nearly black, with its <trees, rock> just visible. Clear, hard
+> sunlight from the <left or right>, about <20 to 35> degrees above the horizon, lights every face turned toward it
+> and leaves the faces turned away in deep shadow; the sun itself is out of the frame. Everything sharp from the
+> nearest ridge to the <summit>. The colours as the camera recorded them, unedited: <its own: white snow, grey rock,
+> dark green pines>, with no colour grade, HDR, vignette, grain or noise. No sun, moon, sunset colours, lens flare,
+> people, buildings, boats or birds.
+
+For one crag, or a coast with no ridges behind it, leave out the first sentence: the light's shadows give the
+near-black. For a sun on a sea horizon (japanese-swiss.md step 3), the crop names the horizon instead of a high point:
+level, a little above the middle of the frame, with plain sky above it.
+
+An ink painting goes on:
+
+> It is painted fast in wet ink: each form is suggested by a few strokes, never outlined, and each pine's needles are
+> a few quick dabs, never drawn one by one. The nearest <rocks and pines> are dark, broken strokes; each farther form
+> is a paler wash; the mist is bare paper, and at least half the paper is bare. The painting fills the whole frame on
+> one sheet: no mounting silk, border, frame, folds, joins, creases or stains, and no seals, signatures or
+> inscriptions. No people, buildings or boats.
+
+Both end: "No text, numbers, logos or watermarks anywhere."
+
+- **Why these numbers:** a long lens from far off stacks the ridges so each farther one is paler, the way ink wash
+  holds distance, and one hard side light gives the near-black and the faces that become paper (step 2's second
+  test). Through tones.py the takes gave, with red, a shadowed nearest ridge at 0.18 to 0.22, cloud at 0.74 to 0.82
+  and snow above 0.9, and with no filter, ridges stepping 0.39, 0.58, 0.65, 0.73 into a sky of 0.80 (10 Dec).
+- **A pair** (japanese-swiss.md step 4, Stamp): one take at the two cells' shape side by side, the gutter between
+  them, cut at the gutter, so the two halves are one picture (untested).
+
+## Keep one
+
+Before the count (generated-pictures.md), run tones.py and skyline.py on a photograph (Photographs, below), and the
+plate on a painting. Then:
+
+- **A sky darker than the land at the cut** (tones.py through the filter you print with: the sky's p50 beside the
+  high point under the p50 of the rock or snow just below it): make it again with the sky's words as written. Why: a
+  deep blue sky read 0.42 to 0.45 through red beside the summit, under the cone's rock at 0.46, so no curve could
+  take it to paper, and it printed as a dark rim along the whole cut; asked pale and hazy, it read 0.69 to 0.74 and
+  the cut printed clean (10 Dec).
+- **The high point lower than something behind it** (farther ridges rising over it): make it again. Why: asked for a
+  knoll before farther ridges without "the highest point in the frame", the model raised the ridges behind it, and
+  the sun could sit only behind the farthest, palest one, ending on pale grey (10 Dec).
+- **The high point higher than asked:** keep it and fit it ("Placing it", below). Asked for "a little above the
+  middle", the model put it 0.21 to 0.38 of the way down in nine takes, and asked for a third of the way in, 0.26 to
+  0.41 in from that side (10 Dec).
+- **One tree shape repeated at even spacing, or scree and rock gone soft and painted at 100%:** keep it on the
+  nearest ridge, which the curve takes to near-solid black, or crop it out of the picture's box; never sharpen it.
+  All four test photographs had it (10 Dec).
+- **A painting's needles drawn as one starburst again and again, or a pine pruned like a bonsai:** make it again
+  with the brush sentence word for word. Why: asked only for "dark, dry, broken brush strokes", the pine came back as
+  a decorative modern brush painting; with the sentence, the same subject came back loose, inked on 26% of the paper
+  (10 Dec).
+- **The arrangement the model gave before** (a take you dropped, or another piece of a set): write this piece's own
+  arrangement into the subject. Why: two requests for one subject came back in one layout, the leaning pine on the
+  left and the far mountain on the right (10 Dec).
+- **A sun, sunset colours or a flare; a seal, signature, inscription, frame or mount; a pagoda, a gate or cherry
+  blossom:** make it again. A small mark away from the high point on a painting: `print.mjs erase` on the plate.
+  Why: the sun is the piece's one red, and a mark with no owner is the souvenir sign (japanese-swiss.md step 6).
+  None came back in nine takes with these words (10 Dec).
+- **A named place that isn't itself:** when the facts name a place, compare the take's outline with one found
+  photograph of it (`source thumbs`, The fallback), only to look, never to give the model. Not itself: make it again
+  with its outline in words; twice: The fallback. Why: the coordinates and the crosshair say the picture is that
+  point (untested).
+
+**Against, for a later run to check (30 Nov):** in the two blind rounds that passed this look as a poster, the critics
+called all eight of the study set's posters generated and ours, on found photographs and an ink painting, hand-made;
+one ranked "cleverer, because the sun sits behind a real ink painting".
+
+## On the piece
+
+A generated picture has no maker, collection, date, medium or size, so none goes on the piece: a stamp's value and
+record lines come from the subject's facts (a height, the date, the year's last two digits), and the imprint line and
+a poster's source line name where those facts come from (japanese-swiss.md steps 4 and 5). Coordinates and the
+crosshair go on a take only when it shows the named place as itself (Keep one); an invented place carries neither.
+Record the take and say it is generated as generated-pictures.md's "Record it" says.
 
 ## Photographs
 
@@ -81,7 +184,43 @@ node <kit>/print.mjs plate work/scan.jpg --out pic/panel.png --box x,y,w,h --mod
 - The panels of a screen count from the right: 第一扇 is the rightmost. The right screen of a pair is 右隻, the left
   左隻.
 
-## Credits
+## The fallback
+
+Every picture here is real: a photograph from an open collection or a painting or print from a museum's open access.
+`<kit>/print.mjs source ...` searches, downloads, refuses anything that is not public domain or CC0, and writes the
+credit to `sources.json`. It runs with no image model, no credit, or a request refused on 3 tries; for a real work
+the idea is about and for a woodblock print (Which picture); and for a named place the model drew as another twice
+(Keep one). Say which in the line that delivers the piece.
+
+### Where to look
+
+| Need | Best source | How |
+| --- | --- | --- |
+| A modern photograph of a mountain, coast, temple roof or city (CC0) | Wikimedia Commons: many photographers release Japan photographs CC0 at 4,000 to 6,000 px | `source thumbs commons "Mount Fuji" --out work/fuji`; add a place or season ("Mount Fuji snow", "Kegon Falls") |
+| A 19th-century photograph of Japan (albumen, often hand-coloured, so treat it as black and white) | Rijksmuseum (Kusakabe Kimbei, Felice Beato and studios, public domain); the Met (`met`) | `source thumbs rijks "berg Fuji"` (Dutch titles: "Gezicht op ..."), `source thumbs met "Japan albumen"` |
+| An ink landscape on a hanging scroll (tall, often 6,000 x 15,000 px) | Cleveland Museum of Art, CC0: Yosa Buson, Kan Tenju, Ike no Taiga and many more | `source thumbs cma "landscape ink Japanese" --out work/ink` |
+| An ink landscape or a pair of screens | The Art Institute of Chicago (`aic`), the Met (`met`); Tokyo National Museum's national treasures on Commons (PD-Art, very large) | `source search commons "Hasegawa Tohaku pine trees"`, `source thumbs aic "ink landscape"` |
+| A sky, a sea, a horizon | Commons CC0, NASA (`nasa`, two or three words) for the sun and the Earth's limb | `source thumbs nasa "sunrise orbit"` |
+
+- For a very large original (a museum's 16,000 px scan of a screen) Commons hands `source get` a 3,840 px copy;
+  for most photographs it takes the original. When you crop one part (one panel of a screen, the top of a
+  mountain), check the size it wrote, and if it is short, fetch the original from the file page's "Original file"
+  link with `curl -L -A "<your-tool>/1.0"`, keeping the record `source get` wrote.
+- Dead ends: Unsplash and Pexels block scripted downloads (an "anubis" page comes back); the Library of Congress's
+  Japan views are mostly stereographs with two small frames and card mounts.
+
+### Choosing
+
+Open each thumbnail sheet with the Read tool, rank by japanese-swiss.md step 2's four tests, then for each survivor:
+
+1. Find the high point the sun will sit behind on `print.mjs grid`, and the part you will crop. Is there sky, mist
+   or bare paper above it for the disc?
+2. Open that part at 100%. A telephoto view through haze is soft at 100% but holds at half size: count the shown
+   width x 2 against the crop's source pixels.
+3. Look inside the crop for a sensor dust spot, a watermark, a power line, a seam, a collector's stamp. Outside the
+   crop it does not matter.
+
+### Credits
 
 Every picture on the piece gets a line in `pic/sources.json` (`source get` writes it; add one by hand for a file you
 fetched with curl: file, provider, title, maker, date, file page, licence, the sha256). Check its maker against the

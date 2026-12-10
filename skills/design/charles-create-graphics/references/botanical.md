@@ -1,23 +1,25 @@
 # Botanical plates
 
-The botanical look: a real 16th- to 19th-century plate from an open collection, cropped hard and printed as its
-period would have printed it. Read it whole before making one.
+The botanical look: a 16th- to 19th-century plate, made by the image model in its period's own process or found in an
+open collection, cropped hard and printed as its period would have printed it. Read it whole before making one.
 
-**Contents:** Goal · 1. Learn the subject, then say one true thing about it · 2. Find the plate · 3. Prepare it · 4.
-Compose from the picture · 5. Take the colours from the plate · 6. Set the type · 7. Spot engravings, at most two · 8.
-Render and check · Never · Deliver
+**Contents:** Goal · 1. Learn the subject, then say one true thing about it · 2. Make or find the plate · 3. Prepare
+it · 4. Compose from the picture · 5. Take the colours from the plate · 6. Set the type · 7. Spot engravings, at most
+two · 8. Render and check · Never · Deliver
 
 ## Goal
 
-A piece that looks like it left a print room: one real historical plate, cropped so hard it fills the sheet, on bone
-paper, with a few true words set small. The picture is never generated and never floats: it is somebody's etching or
-lithograph, credited in its own imprint line.
+A piece that looks like it left a print room: one plate in a historical process, cropped so hard it fills the sheet,
+on bone paper, with a few true words set small. The picture never floats. A found plate is somebody's etching or
+lithograph, credited in its own imprint line; a generated one is said to be generated, and its words are the
+species' own (botanical-pictures.md, "Its words").
 
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` has every command). For a stamp, the object's numbers are in
 [stamp.md](stamp.md); sets and finishes are in [stamp-steps.md](stamp-steps.md) and [finishes.md](finishes.md), and a
 finish's recipe overrules this look's paper, ink and colour rules for whatever takes the finish (a foil engraving
 sits on a dark panel; the subject, the source, the words and the typeface stay as below).
-Sources and plate preparation are in [botanical-pictures.md](botanical-pictures.md).
+Where the plate comes from (the image model first, a real plate as the fallback) and how it is prepared are in
+[botanical-pictures.md](botanical-pictures.md).
 
 ## Steps
 
@@ -33,17 +35,21 @@ shows it*. Ideas come from these questions:
 - What did the engraver leave on the plate (a signature, a plate number, a mistake)?
 
 Take the facts from the plate's own caption and its collection record first, then from what you know of the
-species; a fact you cannot trace to one of the three stays off the piece. The idea is settled only after step 2:
+species; a fact you cannot trace to one of the three stays off the piece. A generated plate has no caption, no record
+and nothing an engraver left on it: its facts are the species' alone. The idea is settled only after step 2:
 rewrite the three lines against the plate you kept, since "how the crop shows it" depends on what that plate draws.
 
 Why facts first: the piece's words all come from this list, and a bouquet with no claim is wallpaper.
 
-### 2. Find the plate
+### 2. Make or find the plate
 
-Follow [botanical-pictures.md](botanical-pictures.md): search the source its table names for your subject, and
+Follow [botanical-pictures.md](botanical-pictures.md): the image model makes the plate from its request, filled from
+your idea and the branch you mean to compose; make three takes and keep one in `pic/`, recorded as
+generated-pictures.md says. With no image model, no credit, or a request refused on 3 tries, find a real plate, as
+that page's fallback says: search the source its table names for your subject, and
 one museum by the plant's name for comparison; look at the thumbnail sheets; download up to three candidates at the
 largest size offered (into `<dir>/work`, so only the plate you keep lands in `pic/` with its record); keep one.
-Choose with this test, in order:
+Either way, choose with this test, in order:
 
 1. **Dark enough to hold the sheet.** It has darks that go nearly black, and either one colour that burns (a red,
    an orange, a deep pink) or a hard contrast of its own (a white bloom over near-black falls). Pale plates on a lot
@@ -51,7 +57,8 @@ Choose with this test, in order:
 2. **Dense where you will crop.** Somewhere in it there is a region at least 40% of the plate wide where blooms and
    leaves overlap with no paper showing through.
 3. **Sharp at 100%.** You can count etched or stippled lines. Soft scans and halftone reproductions from books are out.
-4. **Clean record.** The collection marks it public domain or CC0 and names the maker and date.
+4. **Clean record.** The collection marks it public domain or CC0 and names the maker and date. A generated plate is
+   true to its species instead (botanical-pictures.md, "Keep one").
 
 ### 3. Prepare it
 
@@ -63,9 +70,11 @@ node <kit>/print.mjs grid <dir>/pic/plate.png                # read focal points
 - `--box` (fractions of the scan) must sit inside the plate mark and exclude captions, so no border line survives,
   and outside every tip of the subject, so nothing is cut before the frame decides.
 - The prepared picture needs `data-zoom` x the picture box's width x 2 pixels across, or the render refuses it as
-  soft. A 2,300 px scan carries a 530 px frame up to a zoom of 2.1: for a closer crop, find a larger scan.
+  soft. A 2,300 px scan carries a 530 px frame up to a zoom of 2.1: for a closer crop, find a larger scan (a
+  generated plate: botanical-pictures.md, "Send it").
 - `--density` 1.1 to 1.3 and `--chroma` 1.08 to 1.16: old colour has faded, and on our paper it needs its darks back.
-  Stop before the reds clip or the greens turn blue.
+  Stop before the reds clip or the greens turn blue. A generated plate has not faded: its settings are in
+  botanical-pictures.md, "Preparing".
 - Open the result. The plate's paper must be pure white edge to edge (it will be multiplied into ours); a grey strip
   along one side means the box caught the plate mark: move it in.
 - Paint out what is not the plant: the engraver's signature, a plate number, a fold line, a scrap of the next
@@ -101,7 +110,7 @@ What does the plate give you?
 │         figure a cell, all at one `data-zoom`; when the figures differ in size, let the smaller sit lower in its
 │         cell, never zoom it up (different zooms give different line weights)
 ├── a thin plant that covers under 40% of its frame when whole → CLOSE on its bloom, in the bloom's own shape
-└── none of these → find another plate. Do not shrink a dense plate to fit: at half size it is a postage-stamp
+└── none of these → make or find another plate. Do not shrink a dense plate to fit: at half size it is a postage-stamp
           picture of a picture.
 ```
 
@@ -174,18 +183,19 @@ Words, all from step 1 and the source record:
   PETHER`). A number printed on the plate is `NO.` unless the plate itself says Pl. or Tab. For a
   volume of a serial, the record's date is often the series' first year: take the year from the volume. Leave out
   a place the record does not give. Why: it is the attribution, and it is the most convincing line of type on the
-  sheet.
+  sheet. A generated plate has no credit: botanical-pictures.md, "Its words", says what stands in its place.
 - **Value:** a number of one or two digits from the record: the plate number, else the year's last two digits,
   the volume, a count you can make in the picture, or an hour the picture shows. Never the same value, or the same
   credit, on two pieces of one job: a judge saw "73¢" and one Van Houtte credit on two stamps and called both
-  templated.
+  templated. A generated plate has no record: a count or an hour.
 - **Title:** the idea from step 1 in one to four words.
 
 ### 7. Spot engravings, at most two
 
 A small black line engraving in a margin (a bee, a seed head, a root) adds a second drawing style without a second
 colour. Use one only when it is a real relative of the subject (its pollinator, its fruit), 7 to 12% of the stamp's
-width, on bare paper. Cut it from a plate of many (pictures.md, "Line engravings"): zoom the grid round it first
+width, on bare paper. Have the model make it alone (botanical-pictures.md, "The request", a spot engraving), or cut
+it from a plate of many (botanical-pictures.md, "Line engravings"): zoom the grid round it first
 (`grid --box`), then `plate --mono --black 0.08 --white 0.72 --trim`. A decorative sprig with no relation is filler:
 leave it out.
 
@@ -201,14 +211,15 @@ called generated or templated twice running.
 
 ## Never
 
-- **Never generate the plant.** If no plate exists for the subject, say so and offer the nearest relative that has one.
-  Why: the whole value of this look is that the picture is real.
-- **Never name a species you cannot see in the crop,** and never invent an attribution. Take both from the record.
+- **Never name a species you cannot see in the crop,** and never invent an attribution. Take both from the record; a
+  generated plate has none, so its species come from its request, checked by eye, and it carries no attribution
+  (botanical-pictures.md, "Its words").
 - **Never leave the plate at its natural size inside the frame.** Crop into it.
 - **Never add a colour the plate does not have,** a drop shadow under the art, or a white box behind it.
 
 ## Deliver
 
-The piece (`out/piece.png`, `out/piece-phone.png`), the idea in one line, the credit and licence of each picture
+The piece (`out/piece.png`, `out/piece-phone.png`), the idea in one line, the credit and licence of each found picture
 that is ON the piece (not of rejected candidates), from
-`pic/sources.json`, and the last blind check's ranking.
+`pic/sources.json`, or that it is generated, with its request (generated-pictures.md, "Record it"), and the last blind
+check's ranking.

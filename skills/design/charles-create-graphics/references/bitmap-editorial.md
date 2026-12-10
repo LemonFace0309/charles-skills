@@ -79,9 +79,9 @@ headline in two lines of unequal length is two `.fit` spans, one per line.
 ### 2. The picture
 
 Follow [bitmap-editorial-pictures.md](bitmap-editorial-pictures.md): the theme's most literal sign, one photograph,
-real and open-licence first, one that bleeds off the sheet or whose subject stands on a plain ground. It prints in
-the tint as a grainy photograph, the photograph's own tones in the tint's picture ink with a light screen over its
-darks, and goes in `pic/main.png`.
+made by the image model from that page's request (an open collection's is the fallback), one that bleeds off the
+sheet or whose subject stands on a plain ground. It prints in the tint as a grainy photograph, the photograph's own
+tones in the tint's picture ink with a light screen over its darks, and goes in `pic/main.png`.
 
 ### 3. The sheet
 

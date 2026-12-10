@@ -149,7 +149,7 @@ greyed. What the sheet needs from it:
   the trim, never a drawn diagonal, and the lines run over it unbroken.
 - **Its sky:** the photograph fills the sheet edge to edge with the grid and type over it, or its sky is the paper,
   so its edge inside the sheet is the subject's own silhouette, with its ground, water or far shore kept, never cut
-  out. If the default levels leave the sky grey, lift `white` until it is the paper. Why: a grey slab of sky with
+  out. If the default levels leave the sky grey, lower `white` until it is the paper. Why: a grey slab of sky with
   straight edges reads as a picture laid on the grid.
 - **Cropped hard:** no whole building, no whole face. Where it meets the giant type, its subject may cover part of a
   letter or two (2 of 3).

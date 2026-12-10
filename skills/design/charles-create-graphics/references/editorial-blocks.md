@@ -14,11 +14,12 @@ A sheet a German or Swiss poster studio could print for a club, a gallery or a f
 poster prizes pick, and the club flyers that borrow it): tiled edge to edge into rectangles, two or more
 photographs of people or things seen close, the facts set plain at the two ends of the scale, and one move that
 breaks the grid on purpose while everything else stays in its cell. It is judged on a phone beside the posters it was
-studied from. This page's layout and type are as one blind round tested them, and its pictures as the round after
-it did. In the first, a critic who knew only that some sheets were copies caught all three of ours and accused none
-of the six originals; a critic judging craft ranked ours eighth to tenth of eleven (mean place 9.0 against the
-originals' 3.5) and called all three generated. In the second, with archive photographs only, in full tone and never
-enlarged past their files, no picture was called generated and the craft critic praised the "great archive photos".
+studied from. This page's layout and type are as one blind round tested them, and its archive pictures, now the
+fallback to the image model's (editorial-blocks-pictures.md), as the round after it did. In the first, a critic who
+knew only that some sheets were copies caught all three of ours and accused none of the six originals; a critic
+judging craft ranked ours eighth to tenth of eleven (mean place 9.0 against the originals' 3.5) and called all three
+generated. In the second, with archive photographs only, in full tone and never enlarged past their files, no picture
+was called generated and the craft critic praised the "great archive photos".
 Critics picked out the copies in these ways, which the steps below answer:
 
 - **Cream paper.** Whites with red 4 to 11 levels above blue gave every copy away; the originals' paper is neutral.
@@ -130,18 +131,18 @@ The originals use six. In a set each piece takes a different one, chosen by the 
 
 ### 4. The pictures
 
-Find and prepare them with [editorial-blocks-pictures.md](editorial-blocks-pictures.md): the person's own
-photographs or open-licence archive ones, never generated.
+Make and prepare them with [editorial-blocks-pictures.md](editorial-blocks-pictures.md): the person's own
+photographs first, then the image model's from that page's request, with open-licence archive ones as its fallback.
 
 - **Pictures cover a third to three quarters of the sheet** (33 to 77%, 11 of 12), in two or more blocks. Why: no
   single picture owns the sheet; it is frames edited together.
-- **Found photographs, never generated:** black-and-white photographs of people or things at close or medium range
-  (12 of 12): a face, hands, a figure, a machine, one object, each a different shot, caught in the act, never posed,
-  sharp in a full-size crop. One frame shown twice changes scale 2 times or more, or prints as a negative
-  (`invert`); a wide view only among close ones. A subject of today takes an archive picture of its world's things
-  (a speaker cone, hands at a desk of dials, a crowd, a statue), as the set's club nights do. Why: every generated
-  picture the rounds tried was called synthetic or stock, and with archive photographs only none was; close crops
-  butt as blocks, and near-identical crops or a posed portrait in soft window light read as generated too.
+- **Black-and-white photographs** of people or things at close or medium range (12 of 12): a face, hands, a figure,
+  a machine, one object, each a different shot, caught in the act, never posed, sharp in a full-size crop. One frame
+  shown twice changes scale 2 times or more, or prints as a negative (`invert`); a wide view only among close ones. A
+  subject of today shows its world's things (a speaker cone, hands at a desk of dials, a crowd, a statue), as the
+  set's club nights do. Why: close crops butt as blocks; near-identical crops or a posed portrait in soft window light
+  read as generated, and every generated picture the rounds tried was called synthetic or stock, so every take passes
+  the pictures page's "Keep one" first.
 - **One subject through several blocks** (7 of 12: one person, statue or machine in different shots, or one frame at
   twice the scale or as a negative) **or many pictures of one kind** (5). The subject decides.
 - **Full tone, and the type is the black:** a photograph's darkest 5% at L 0.10 to 0.28 (8 of 9 measured), its
@@ -273,8 +274,8 @@ paper, the black, Geist and Geist Mono, and the photographs' surface: keep those
 - **Never dressing:** a barcode, a ruler, a spec line, a label over each fact, a licence line.
 - **Never a paragraph about the event, a pun headline, rules between the names of a line-up,** FIG. captions, arrows
   or No. marks.
-- **Never a generated picture, a halftone or photocopy screen, or a file shown past 1.4 sheet px per pixel,** and
-  never a photograph whose shadows run into the dark ground or a black block.
+- **Never a halftone or photocopy screen, or a file shown past 1.4 sheet px per pixel,** and never a photograph
+  whose shadows run into the dark ground or a black block.
 - **Never a real, named person standing for an invented one:** choose unnamed people, hands, things.
 - **Never a reference poster's name, logo, words, watermark or pictures,** and never a reference image given to an
   image model.
@@ -283,4 +284,4 @@ paper, the black, Geist and Geist Mono, and the photographs' surface: keep those
 
 What words-sets-checks.md lists, with the layout and the break in one line ("ruled table on paper; the date crosses
 from the drummer's photograph into the spare cell"), the block check's last lines, and every picture's record from
-`pic/sources.json`, the person's own named as theirs. None is generated.
+`pic/sources.json`, the person's own named as theirs and a generated one as generated.

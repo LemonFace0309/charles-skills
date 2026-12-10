@@ -1,6 +1,6 @@
 # Soft focus, the bare way
 
-The bare way of the soft focus look: one real daylight photograph of nature, swept by a slow shutter or thrown out
+The bare way of the soft focus look: one daylight photograph of nature, swept by a slow shutter or thrown out
 of focus to its edges, with film grain on it and one small white thing dead centre: a mark, a line, or the mark and
 its line. Nothing else lies over the photograph. [soft-focus.md](soft-focus.md) sends you here when the sheet
 carries no headline and no facts to act on; read this page whole before making one.
@@ -31,7 +31,7 @@ critics told copies apart from them in five ways:
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command and component). This way's own parts are
 in the skill's `style/soft-focus/` folder (`<style>` below), beside the screened way's: `bare.py` (the blur, the
 tones and the grain, and the sheet of blurred candidates), `bare.css` (the type, placed on one vertical axis),
-`bare.js` (the one mark, `<bare-mark>`) and `template/bare.html`. Finding and choosing the photograph is in
+`bare.js` (the one mark, `<bare-mark>`) and `template/bare.html`. Making and choosing the photograph is in
 [soft-focus-bare-pictures.md](soft-focus-bare-pictures.md). What every poster in the newer looks shares is in
 [words-sets-checks.md](words-sets-checks.md); this page points at it where it applies.
 
@@ -60,11 +60,11 @@ words ___*.
 
 ### 2. The photograph
 
-One real colour photograph of nature in daylight, with shapes that keep their light and dark: sun through leaves
+One colour photograph of nature in daylight, with shapes that keep their light and dark: sun through leaves
 against a pale sky, a canopy or a meadow at midday, a treeline, flowers lit where they grow, sky with clouds. Never a
-person, a building or a product, never generated and never two joined. Theirs first; otherwise Commons, CC0 or
-public domain, five or six candidates, chosen on the blurred sheet:
-[soft-focus-bare-pictures.md](soft-focus-bare-pictures.md).
+person, a building or a product, and never two joined. Theirs first; otherwise the image model makes it sharp, three
+takes chosen on the blurred sheet, and the blur and the grain are step 3's; with no image model, Commons, CC0 or
+public domain, five or six candidates: [soft-focus-bare-pictures.md](soft-focus-bare-pictures.md).
 
 ### 3. The blur and the ground
 
@@ -203,7 +203,8 @@ those identical, as the originals' own series does.
 
 ## Never
 
-- **Never a generated photograph, two photographs, or a photograph of a person, a building or a product.**
+- **Never two photographs, a photograph of a person, a building or a product, or one the model blurred or grained
+  itself.**
 - **Never anything over the photograph but grain and the one thing:** no dot screen, contour lines, glass card or
   chip (those are the screened way's), no button, tag or arrow, no grid of facts.
 - **Never a dark sheet or a flat one:** night, dusk, deep shade, a glow rising from an edge, sun glints that a lens

@@ -54,16 +54,16 @@ Match in two passes:
 
 | They say | Or the subject is | Look | Read |
 | --- | --- | --- | --- |
-| "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | Real 16th- to 19th-century plates from open collections, cropped hard, printed as their period would have printed them, true words in the plate's own period face | [botanical.md](references/botanical.md) |
-| "space age", NASA | space, the Moon, orbit, rockets, astronauts | NASA's real photographs, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
-| "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a real monochrome photograph or ink painting, true vertical Japanese, a few checked facts | [japanese-swiss.md](references/japanese-swiss.md) |
+| "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | 16th- to 19th-century plates, cropped hard, printed as their period would have printed them, true words in the plate's own period face | [botanical.md](references/botanical.md) |
+| "space age", NASA | space, the Moon, orbit, rockets, astronauts | One photograph of the space race, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
+| "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a monochrome photograph or ink painting, true vertical Japanese, a few checked facts | [japanese-swiss.md](references/japanese-swiss.md) |
 | "motion blur sports poster", "sports micrographics", "micrographics", a blurred athlete with a big number or a spec column, a sports data poster | sport, an athlete, a team, a race, match day | One athlete smeared by a slow shutter along its travel, graded into one quiet colour over lifted blacks with no lit face, filed like equipment in small white paperwork printed into the photograph on all four margins: a giant numeral in a top or bottom corner, one mono column, or a form on a black scrim | [sports-micrographics.md](references/sports-micrographics.md) |
 | "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
 | "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
 | "magazine cover", a cover, a designed cover with framed windows, tabs and sparkles | one person as the star: them, a friend, a client | One person's polished studio portrait run through one heavy treatment (a dot screen, black and white, a duotone, a blur) and shown again in clean, hard-edged windows, eye strips or framed insets, one deep hue on frames, tabs and sparkles, a giant title crossing it all and a few slogans: a cover laid out by hand, never a newsstand's | [magazine-cover.md](references/magazine-cover.md) |
 | "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
-| "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain | none: by their words only | One real photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare) | [soft-focus.md](references/soft-focus.md) |
-| "Swiss", "International Style", "brutalist", "grotesk", a gradient computed from two inks | a studio or event poster with no other cue, a label stamp | A real monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour | [neo-swiss.md](references/neo-swiss.md) |
+| "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain | none: by their words only | One photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare) | [soft-focus.md](references/soft-focus.md) |
+| "Swiss", "International Style", "brutalist", "grotesk", a gradient computed from two inks | a studio or event poster with no other cue, a label stamp | A monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour | [neo-swiss.md](references/neo-swiss.md) |
 | "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 | "ethereal", "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
 | "tech spec", "blueprint aesthetic", "schematic", a tech poster with a codename and its serial | a piece of technology issued as a product with a code: a vehicle, an engine, a chip, an instrument, a program or protocol, made-up or real | The thing's name stacked giant in a drawn stencil or techno face and its code giant elsewhere in a heavy grotesk, flat panels of one saturated accent crossing each other and the type, dozens of tiny capitals hung on the edges of things among small dot clusters and triangles, and depth behind: a pale ghost on white, a photograph of its world faded into grey, or a glow on near-black | [tech-spec.md](references/tech-spec.md) |
@@ -81,7 +81,7 @@ Match in two passes:
 Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
-  picture, is American dynamism; a mission with NASA's own photograph is space age.
+  picture, is American dynamism; a mission in one photograph of its period is space age.
 - **Chrome, glass or grain: a look or a finish?** "Chrome" or "frosted glass" asked for on a subject is a finish
   (step 3) on the look the subject picks. A blurred photograph under glass is soft focus, and a gradient computed
   from two inks is neo-Swiss.
@@ -93,7 +93,7 @@ Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
   colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone poem; a drawn face (a
   manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking into the series' name
   in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is duotone anime.
-- **A dark photograph in grain: space age or ethereal?** One real archive photograph lit by its own world, with
+- **A dark photograph in grain: space age or ethereal?** One photograph of the space race lit by its own world, with
   the record's numbers set as its press set them, is space age; a scene built from several photographs, in which
   one subject is the only light and falls on what is beside it, with small plain white type, is the ethereal look.
 - **A machine with its name and specs: hard tech or tech spec?** Hard tech shows one machine seen through, white
@@ -114,7 +114,7 @@ Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
   its grey core and shadow, puts the pieces back visibly wrong and lays its one-ink title into the break, with no
   frames, tabs, labels or sparkles.
 - **Black-and-white photographs and a grotesk: neo-Swiss or editorial brutalism?** "Brutalist" on its own is
-  neo-Swiss's word. Neo-Swiss sets one real photograph by its shape, with air round a grotesk headline stating the
+  neo-Swiss's word. Neo-Swiss sets one photograph by its shape, with air round a grotesk headline stating the
   one fact it proves; editorial brutalism leaves no air: the sheet is tiled edge to edge into rectangles, two or more
   photographs, or one photograph through several blocks, butt blocks of type set at the two ends of the scale, and
   one move (the name's letters, or a giant date) crosses the blocks' edges.
@@ -203,9 +203,9 @@ pages in your row, all in `references/`, and no others:
 | --- | --- | --- |
 | Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
 | Space age | space-age.md, poster.md | space-age.md, stamp-steps.md, stamp.md |
-| Japanese Swiss | japanese-swiss.md, poster.md | japanese-swiss.md, stamp-steps.md, stamp.md |
+| Japanese Swiss | japanese-swiss.md, which sends you to japanese-swiss-pictures.md at step 2, and poster.md | japanese-swiss.md and its pictures page, stamp-steps.md, stamp.md |
 | Motion blur sports poster | sports-micrographics.md, which sends you to sports-micrographics-pictures.md at step 2, and words-sets-checks.md | sports-micrographics.md and its pictures page, stamp-steps.md, stamp.md |
-| Neo-Swiss | neo-swiss.md | neo-swiss.md, stamp-steps.md, stamp.md |
+| Neo-Swiss | neo-swiss.md, which sends you to neo-swiss-pictures.md at step 3 | neo-swiss.md and its pictures page, stamp-steps.md, stamp.md |
 | Hard tech, American dynamism, supergraphics or soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
 | Magazine cover | magazine-cover.md, which sends you to magazine-cover-pictures.md at step 3, and words-sets-checks.md | magazine-cover.md and its pictures page, stamp-steps.md, stamp.md |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
@@ -226,9 +226,8 @@ pages in your row, all in `references/`, and no others:
 | Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
-takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
-poster, duotone anime, torn paper poster, visible grid, second world or experimental poster piece whose picture must
-be generated adds generated-pictures.md.
+takes the finish. A piece whose picture an image model makes adds generated-pictures.md: on every look with a
+picture, as its pictures page says.
 
 Walk them in one of three orders:
 
@@ -291,15 +290,12 @@ and what those lines guarded against, a copied subject or copied words, stays fo
   study set (`print.mjs refs`) is there to measure against: never a swipe file, never given to a model. Why: a swipe
   file is what the person chose to work from, and the study set comes with this skill only to measure against, so
   whoever installs the skill works from the looks' words.
-- **Never pass off a generated picture as a real one, and never generate one where the person's own exists, or a
-  real one the look's pictures page puts first** (generated-pictures.md, "When"). Twelve looks may use a generated
-  picture, each only as its pictures page allows: a motion blur sports poster's photograph, hard tech's machine, a
-  magazine cover's portrait, a halftone poem's two photographs, an ethereal poster's ground, second scene and
-  subject, tech spec's line drawing or render, a bitmap poster's photograph, duotone anime's drawing of an original
-  character, a torn paper poster's photograph of an invented person, a visible grid poster's photograph, only when
-  neither the person's own nor an open-licence one fits, a second world sheet's photograph and its page (an image
-  editor's cut and pen drawing), and an experimental poster's photograph, untested, when no open-licence one acts its
-  line out. Say so in the line that delivers the piece.
+- **Never pass off a generated picture as a real one, and never generate one where generated-pictures.md's "When"
+  puts another picture first:** the person's own, or a found one on a look still on its tools. Every look with a
+  picture has the image model make it, as its pictures page says, with that page's fallback: the look's own tools,
+  or a picture asked of the person where the tools make none. The
+  exceptions are spectrum glow, whose light its tools draw, and experimental poster, which looks for an open-licence
+  photograph first. Say so in the line that delivers the piece.
 
 # Deliver
 

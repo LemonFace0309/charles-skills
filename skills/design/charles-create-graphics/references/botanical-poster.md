@@ -28,7 +28,7 @@ house on a sheet". Its words rules, its blind check, its `Never` list and its de
 
 - **Twice the pixels.** A sheet shows the subject two to three times larger than a stamp does, and the renderer
   needs 2 source px for every CSS px the picture covers. Fetch with `source get ... --max 4200` or larger, and
-  refuse a plate whose subject is under 1,400 px across.
+  refuse a plate whose subject is under 1,400 px across. A generated plate: botanical-pictures.md, "Send it".
 - **Lines for a dark sheet or for foil.** When the scan gives the subject under 2,000 px, cut the subject's box out
   of the scan and enlarge it 2x with Lanczos BEFORE `print.mjs plate --mono` (`python3 -I` with Pillow:
   `im.crop(box).resize((w * 2, h * 2), Image.LANCZOS)`). Why: lines taken from the enlarged scan are cut at the
@@ -171,6 +171,9 @@ What moves from the plate's period house to a sheet, and what stays with the sta
 | Its own name for the plant | An italic caption beside the plant, spelled as the plate spells it, with its `fig.` number if it has one |
 | Several things named in its title | A table: the plate's name for each in capitals, its species in italic beside it, in the plate's order |
 | The burning colour (botanical.md, step 5) | Deepened to L 0.45 to 0.50 for type: the corner inscriptions and one hairline rule. On a foil poster the foil is the only colour |
+
+A generated plate has no house of its own (no inscriptions, no imprint, no name for the plant): its words are the
+species' (botanical-pictures.md, "Its words").
 
 The value, `POSTAGE`, the stacked list and the issue's faces (GRAVURE, DIECUT, FOIL) stay with the stamp.
 

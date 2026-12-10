@@ -1,12 +1,14 @@
 # Duotone anime: the picture
 
+The image model makes this look's picture.
+
 One drawn picture of an original character, pushed through a hard cut into the sheet's inks: manga ink as one solid
 ink whose hatching merges into masses, with a dot screen in the half-tones, or a cel still in hard bands from the
 dark through the hue to its light. Read this at step 3 of [one-hue-anime.md](one-hue-anime.md). The tool is
 `<style>/tone.py` (`python3 -I`, with Pillow and NumPy; `<style>` is the skill's `style/one-hue-anime/` folder).
 
-**Contents:** What the picture must be · Where it comes from · Print it · A generated picture: the brief · Repairs ·
-How to tell it worked
+**Contents:** What the picture must be · Where it comes from · Who makes what · The request · Keep one · Print it ·
+Repairs · How to tell it worked · The fallback
 
 ## What the picture must be
 
@@ -32,11 +34,69 @@ Is there a drawing of the character they own or may use?
 │                                                          in pic/sources.json as theirs
 └── None
     ├── this session has an image model                → a generated picture, by generated-pictures.md and the
-    │                                                    brief below
-    └── it has none                                    → say so in one line and ask for a drawing they may use
+    │                                                    request below
+    └── no image model, no credit, or the request      → The fallback, at the end of this page
+        refused on 3 tries
 ```
 
 Never a frame of a real series, a screenshot or a scan of a published manga, and never one given to an image model.
+
+## Who makes what
+
+- **The model draws the plain picture, sharp:** the original character and what they do, the crop, the angle, the
+  one hard light and the shadow shape it casts, the line, the drawing's own grey tone, and a flat mid-grey backdrop
+  for a cut-out.
+- **`tone.py` makes everything done to it:** `cut` (the cut-out), `print` (manga ink: the hatching merged, the solid
+  ink, the dot screen, the chewed edges), `grade` (a cel still's hard bands and the grain on its middle band), `grit`
+  (the ground), `press` (the one grain through every ink) and `check`. The hue, the cut, the screen and the grain are
+  never asked of the model. Why: a treatment drawn into the picture can't be tuned or removed, and every picture on a
+  sheet takes the same cut.
+
+## The request
+
+[generated-pictures.md](generated-pictures.md) says when a picture may be generated, how any request is worded,
+what to count before keeping one, and how it is recorded. This look's requests, in the shape of the box the picture
+fills (the sheet's, or a wide panel's), ask for the plain drawing, sharp, and make the hue, the cut, the screen and
+the grain in code:
+
+- **Manga ink:** "One manga panel drawn in black ink on white paper: <who, doing what>, <crop: close on the face,
+  cut at the chest>, seen from <slightly below / eye level>, one hard light from <the left>, the far side of the face
+  in solid black shadow; dip-pen lines of varying weight, cross-hatching, flat grey tone areas, <the hair: solid
+  black with white highlights>."
+- **A cel still:** "A frame from a hand-drawn Japanese TV anime of the <late 1990s>, painted cels: <who>, <crop>,
+  <angle>, one hard light from <the left>. Flat cel colours with one hard-edged shadow tone over the far side of the
+  face, clean thin ink outlines of even weight."
+- **For a cut-out,** add: "the whole head inside the frame with space above it, on a plain flat mid-grey backdrop".
+- **End every request with:** "Sharp, no blur, no grain, no glow. No text, speech bubbles, sound effects, panel
+  borders, numbers, logos, symbols or watermarks anywhere."
+- Who is described in your own words: an original character, never a real series' character, a studio's design or
+  a living artist's name.
+
+An example of wording that worked: manga ink for a finished sheet, an invented boxer (GPT Image 2.6, quality
+high). Read it for how the slots fill, not as a template to copy word for word:
+
+> One manga panel drawn in black ink on white paper: a skinny sixteen-year-old boxer with wild spiky black hair and a
+> sticking plaster across the bridge of his nose, shouting with his mouth wide open as he throws a straight right
+> punch at the viewer, the big boxing glove foreshortened in the lower left foreground, both fierce eyes glaring over
+> it, sweat on his brow; close on the face and the glove, cut at the chest, seen from slightly below, one hard light
+> from the left, the far side of the face in solid black shadow; dip-pen lines of varying weight, cross-hatching, flat
+> grey tone areas, the hair solid black with white highlights; the whole head inside the frame with space above it, on
+> a plain flat mid-grey backdrop. Sharp, no blur, no grain, no glow. No text, speech bubbles, sound effects, panel
+> borders, numbers, logos, symbols or watermarks anywhere.
+
+## Keep one
+
+Count fingers, eyes and ears before you keep it, as generated-pictures.md says. Then this look's own tells:
+
+- **A whole figure in a scene, or a face too small to crop hard:** make it again, closer.
+- **No eye that will still read after the cut** (the far eye lost in the shadow, the near one hidden): make it again.
+- **Lettering, a speech bubble, a sound effect or a panel border:** crop it out, or make it again.
+- **A crown or a shoulder cut by the picture's own frame, or a backdrop that isn't flat mid-grey,** on a figure that
+  stands in front of the title: make it again (Repairs).
+
+Against a generated picture (6 Dec, round 3, whose three pictures these requests made): a critic called all three
+generated, for "photoreal render pushed through a threshold, not ink", "filter stipple, not drawn ink" and
+"near-constant line weight, identical catchlights".
 
 ## Print it
 
@@ -79,40 +139,6 @@ The inks, by the sheet's ground (one-hue-anime.md, step 2):
   ground's own grain in its ink, fill and lights: `--grain` equal to the ground's `--sigma`.
 - Every picture on one sheet goes through the same command.
 
-## A generated picture: the brief
-
-[generated-pictures.md](generated-pictures.md) says when a picture may be generated, how any request is worded,
-what to count before keeping one, and how it is recorded. This look's requests, in the shape of the box the picture
-fills (the sheet's, or a wide panel's), ask for the plain drawing, sharp, and make the hue, the cut, the screen and
-the grain in code:
-
-- **Manga ink:** "One manga panel drawn in black ink on white paper: <who, doing what>, <crop: close on the face,
-  cut at the chest>, seen from <slightly below / eye level>, one hard light from <the left>, the far side of the face
-  in solid black shadow; dip-pen lines of varying weight, cross-hatching, flat grey tone areas, <the hair: solid
-  black with white highlights>."
-- **A cel still:** "A frame from a hand-drawn Japanese TV anime of the <late 1990s>, painted cels: <who>, <crop>,
-  <angle>, one hard light from <the left>. Flat cel colours with one hard-edged shadow tone over the far side of the
-  face, clean thin ink outlines of even weight."
-- **For a cut-out,** add: "the whole head inside the frame with space above it, on a plain flat mid-grey backdrop".
-- **End every request with:** "Sharp, no blur, no grain, no glow. No text, speech bubbles, sound effects, panel
-  borders, numbers, logos, symbols or watermarks anywhere."
-- Who is described in your own words: an original character, never a real series' character, a studio's design or
-  a living artist's name.
-
-An example of wording that worked: manga ink for a finished sheet, an invented boxer (GPT Image 2.6, quality
-high). Read it for how the slots fill, not as a template to copy word for word:
-
-> One manga panel drawn in black ink on white paper: a skinny sixteen-year-old boxer with wild spiky black hair and a
-> sticking plaster across the bridge of his nose, shouting with his mouth wide open as he throws a straight right
-> punch at the viewer, the big boxing glove foreshortened in the lower left foreground, both fierce eyes glaring over
-> it, sweat on his brow; close on the face and the glove, cut at the chest, seen from slightly below, one hard light
-> from the left, the far side of the face in solid black shadow; dip-pen lines of varying weight, cross-hatching, flat
-> grey tone areas, the hair solid black with white highlights; the whole head inside the frame with space above it, on
-> a plain flat mid-grey backdrop. Sharp, no blur, no grain, no glow. No text, speech bubbles, sound effects, panel
-> borders, numbers, logos, symbols or watermarks anywhere.
-
-Count fingers, eyes and ears before you keep it, as generated-pictures.md says.
-
 ## Repairs
 
 - **A pale halo round the cut-out over a dark title:** `cut`'s `--defringe` (3 px by default) gives the rim the
@@ -131,3 +157,8 @@ Count fingers, eyes and ears before you keep it, as generated-pictures.md says.
 - On the pressed sheet, `tone.py check` measures the darkest ink's and the hue ink's grain at 1.5 or more at 1080 px
   wide, with no `PROBLEM`.
 - Nothing in the picture is pure white, pure black, or a second hue past 5% of the sheet.
+
+## The fallback
+
+No image model, no credit, or the request refused on 3 tries: say so in one line and ask for a drawing they may use,
+then print it as above.

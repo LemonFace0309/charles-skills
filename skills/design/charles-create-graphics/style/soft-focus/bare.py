@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Soft focus, the bare way: the photograph's tool. python3 with Pillow and NumPy.
 
-One real photograph of nature, blurred the way a camera blurs it, its tones held inside the look's range, with film
+One photograph of nature, blurred the way a camera blurs it, its tones held inside the look's range, with film
 grain on it. Type and marks go on top in HTML, so they stay clean (the grain is on the photograph only).
 
   python3 <style>/bare.py ground <photo> --out pic/ground.png [--size 2160x2700] [--box x,y,w,h] [--flip] [--rot 90]

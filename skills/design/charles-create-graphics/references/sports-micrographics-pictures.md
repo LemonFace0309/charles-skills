@@ -1,12 +1,14 @@
 # Motion blur sports poster: the photograph
 
+The image model makes this look's picture.
+
 One athlete in the move, smeared by a slow shutter along one direction of travel and graded into one quiet colour
 world over lifted blacks. Where the frame comes from, how it is asked for, and the moves that make it this look's
 picture: the fit, the smear and the grade, with the grade's numbers. Read it at step 2 of
 [sports-micrographics.md](sports-micrographics.md).
 
-**Contents:** What the frame must be · Where it comes from · The request · Fit, smear, grade · The grade's numbers ·
-The worlds · How to tell it worked
+**Contents:** What the frame must be · Where it comes from · Who makes what · The request · Keep one · Fit, smear,
+grade · The grade's numbers · The worlds · How to tell it worked · The fallback
 
 `<style>` is the skill's `style/sports-micrographics/` folder. `film.py` there does every move below
 (`python3 -I <style>/film.py -h`) and `check.py` measures the result; both need Pillow and NumPy and nothing else.
@@ -37,17 +39,34 @@ straight above.
 ## Where it comes from
 
 ```
-Is there a real photograph you may use?
-├── Yes: the person's own, or one whose licence allows it → use it, record its source and licence in
-│        pic/sources.json, and fit, smear and grade it below like any frame.
-└── No  → generate it with the image model this session has (the request, below), and say in one line that it is
-          generated. Never ask for a real person, and never pass a generated frame off as one.
+Is there a photograph of theirs you may use?
+├── Yes → use it, record it in pic/sources.json as theirs, and fit, smear and grade it below like any frame.
+└── No
+    ├── this session has an image model     → generate it (the request, below), and say in one line that it is
+    │                                         generated. Never ask for a real person, and never pass a generated
+    │                                         frame off as one.
+    └── no image model, no credit, or the    → The fallback, at the end of this page
+        request refused on 3 tries
 ```
+
+The model before a found photograph is untested until a run uses it. Why it goes first: every frame in the five
+blind rounds on 8 Dec was generated, the last round's from the request below, and the critic ranking them for craft
+called each of ours made by hand or from a template, never generated (it doubted three photographs: Keep one).
+
+## Who makes what
+
+- **The model makes the frame:** the athlete in the move, the crop with the layout's ground, the camera and its film,
+  the light, the scene's own colour world, and the slow shutter's smear itself.
+- **`film.py` makes everything done to it:** `fit` (the crop to the sheet), `smear` (only a body that came back
+  crisp), `grade` (the grade's numbers and the film grain) and `finish` (the type printed into it); `check.py`
+  measures each.
 
 [generated-pictures.md](generated-pictures.md)'s "When", "Count before you keep" and "Record it" hold here. Its "ask
 for the plain picture, sharp" does not: this look asks the model for the slow shutter itself, and `film.py smear`
 repairs only a frame that came back crisp. The model never draws a figure, a word or a mark, and `film.py grade`
-makes the grade's numbers.
+makes the grade's numbers. Why the shutter is the model's: on 8 Dec a smear laid in code over a sharp frame read as
+one digital streak, which cannot smear each limb along its own swing, while the model, asked in words, smeared the
+body as the set's are.
 
 ## The request
 
@@ -74,8 +93,23 @@ In this order, at the sheet's shape:
 9. Then: "charcoal blacks, soft low contrast; plain unbranded kit; no painted line across the middle; the photograph
    runs to every edge, no border; no text, numbers, letters, logos or watermarks anywhere".
 
-Make up to four and keep the frame you can name at 330 px whose limbs and hands count right. Never ask for a poster, a
-design or any lettering, and never give an image model anyone else's picture.
+Never ask for a poster, a design or any lettering, and never give an image model anyone else's picture.
+
+## Keep one
+
+Make up to four and keep the frame you can name at 330 px whose limbs and hands count right. Then this look's own
+tells:
+
+- **A crisp body on streaked ground:** `film.py smear` (below); a frame smeared only as one even sideways drag, make
+  it again.
+- **A lit, readable face or warm-lit skin:** make it again, the face turned away, cut by the edge or under a cap.
+- **Lettering, numbers, a sponsor board or a painted line across the middle:** crop it out if the layout allows, or
+  make it again.
+- **A second whole figure:** make it again; a second figure only cut by the edge.
+- **Kit drawn as marks** (a helmet's vents as dashes): make it again.
+
+Against a generated frame (8 Dec, rounds 3 and 4): the critic ranking for craft doubted three photographs, for a
+helmet's vents drawn as dashes, a long jumper with no legs and a pole vaulter's free hand.
 
 ## Fit, smear, grade
 
@@ -140,3 +174,9 @@ oklch(0.77 0.012 264); midnight oklch(0.57 0.137 255) at its lightest.
 - `python3 -I <style>/check.py pic/graded.png --photo` prints no PROBLEM.
 - Beside the frame as it came, the grade changed the colour's strength and the floor, never the scene's world: a red
   mat is still red, a night hall still blue.
+
+## The fallback
+
+No image model, no credit, or the request refused on 3 tries: a real photograph whose licence allows it. Record its
+source and licence in `pic/sources.json`, and fit, smear and grade it above like any frame. With none, say so in one
+line and ask for a photograph they may use.

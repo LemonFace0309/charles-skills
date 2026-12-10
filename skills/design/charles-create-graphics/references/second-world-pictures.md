@@ -1,11 +1,35 @@
 # Second world: the pictures
 
+The image model makes this look's picture.
+
 Two pictures make the sheet's page: a travel photograph, and the page an image editor makes from it, the photograph
 cut along its own lowest row of things above bare cream paper with a tiny pen person drawn on the paper. Read this
 at steps 2 and 3 of [second-world.md](second-world.md). The tool is `<style>/second-world.py` (python3 with Pillow
 and NumPy; `<style>` is the skill's `style/second-world/` folder).
 
-**Contents:** What each picture must be · Where they come from · The briefs · Repairs · How to tell it worked
+**Contents:** Where they come from · Who makes what · What each picture must be · The briefs · Repairs · How to tell
+it worked · The fallback
+
+## Where they come from
+
+1. **Their own travel photograph first** (generated-pictures.md, "When"): it is the photograph. Stage it (step 3),
+   have the editor make the page from it, and say so when delivering.
+2. **Otherwise the image model makes both,** the photograph by an image model and the page by its editor (the
+   originals are their makers' own travel photographs, turned into pages by an image editor), and the line that
+   delivers the piece says so. A real place may be shown; never a real person, and the drawn person is nobody.
+3. **No image model, no credit, or a request refused on 3 tries:** the fallback, at the end of this page.
+
+## Who makes what
+
+- **The image model makes the photograph:** the place, its row of dark things across the bottom, the camera, the
+  light and a phone's colour.
+- **Its editor makes the page:** the photograph cut along the row's own outline, and the tiny pen person on the
+  paper. Both are the editor's because the set's own pages were made that way.
+- **second-world.py makes the rest:** `photo` writes the photograph's request, adding the snapshot's words and the
+  frame's size; `stage` lays the photograph across the top of cream paper for the editor; `world` writes the page's
+  request; `read` measures the page against the set; `erase` paints a stray word or mark back to bare paper; `fix`
+  grades the photograph's darks and colour back to a phone's, and gives the paper the set's cream and fibre and the
+  pen the set's warm black. The caption is live type on the sheet, never in the picture.
 
 ## What each picture must be
 
@@ -25,14 +49,6 @@ and NumPy; `<style>` is the skill's `style/second-world/` folder).
 - **The page: the staged photograph, cut and drawn on by an image editor** at the size `world` asks for. Above the
   cut it keeps the photograph exactly; the cut follows E; on the paper, only the person and their prop, by step
   3's rules.
-
-## Where they come from
-
-By generated-pictures.md's "When": a travel photograph of their own is the photograph. Stage it (step 3) and have
-the editor make the page from it, and say so when delivering. Otherwise both are generated, the photograph by an
-image model and the page by its editor (the originals are their makers' own travel photographs, turned into pages
-by an image editor), and the line that delivers the piece says so. A real place may be shown; never a real person,
-and the drawn person is nobody.
 
 ## The briefs
 
@@ -95,6 +111,9 @@ crook handle, the one long shaft held by a tiny man in a flat cap.
   `erase <page> --box x0,y0,x1,y1` paints it back to bare paper with the paper's own tooth.
 - **A pale sky or wall meets the paper along the cut:** `read` and `fix` can lose the edge there (one page read a
   spread of 0.034 that was 0.018). Choose a dark row (step 1); if a page keeps one, check the cut by eye at 3x.
+- **The photograph reads as a postcard or a stock photograph** at phone size, after `fix`: make it again. Critics
+  who called our sheets generated on 7 Dec named "a graded postcard" in one round and "pristine stock photos" in
+  another.
 
 ## How to tell it worked
 
@@ -102,3 +121,11 @@ crook handle, the one long shaft held by a tiny man in a flat cap.
 photograph stops along its own row about halfway down, bare cream paper fills the rest, and the tiny person and
 what they do read at once; at 3x the person is in outline, the prop's line starts on the edge, and the paper holds
 nothing else.
+
+## The fallback
+
+No image model, no credit, or a request refused on 3 tries: say so in one line and ask for a picture they may use.
+No tool here cuts the photograph along its row or draws the person, so a travel photograph alone is not the page:
+a page they made from one (a print trimmed along its row, laid on cream paper, the person drawn in pen, then
+scanned) can be `world.png`, and `read`, `erase` and `fix` take it from there. Never a cut or a person made in code
+and called the page. (Untested until a run uses it.)

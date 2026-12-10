@@ -6,8 +6,8 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in twenty-three looks, from a botanical plate to a magazine cover: real pictures,
-live type, true words, and foil when you want it.
+Posters and postage stamps in twenty-three looks, from a botanical plate to a magazine cover: pictures made in the
+look's own words, live type, true words, and foil when you want it.
 
 ```bash
 npx skills add LemonFace0309/charles-skills --skill charles-create-graphics
@@ -25,10 +25,10 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
   the sheet, so it carries to any aspect. In a botanical, space age or Japanese Swiss poster the subject fills the
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
   or a cluster, with real perforations, in any look
-- Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
-  Library) and credits it, or uses yours. It generates a picture where the look gives its picture to an image model,
-  or where nothing real can be used (a sports photograph, a machine nobody has photographed, a face for a cover when
-  you have no portrait), and tells you
+- Uses your picture, or has an image model make one from the look's own words, with any references you give it,
+  and tells you. With no image model, it finds a real picture in open collections (museums, the Library of
+  Congress, NASA, the Biodiversity Heritage Library) and credits it, draws it with the look's own tools, or asks you
+  for one
 - Puts your own facts on the sheet and never invents a date, a place or a price. With no subject of yours, it says
   the piece is fiction
 - Sets every word as live type, and fills the small type with facts you can check: the species in the crop, the
@@ -41,23 +41,23 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 | Look | What you get |
 | --- | --- |
-| Botanical | A real 16th- to 19th-century plate, cropped hard, with true words in the plate's own period face |
-| Space age | One of NASA's own photographs in grain on black or bone paper, with one second ink taken from the subject |
-| Japanese Swiss | A red sun behind a real black-and-white photograph or ink painting, with true vertical Japanese |
-| Neo-Swiss | A real monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
+| Botanical | A 16th- to 19th-century plate, cropped hard, with true words in the plate's own period face |
+| Space age | One photograph of the space age in grain on black or bone paper, with one second ink taken from the subject |
+| Japanese Swiss | A red sun behind a black-and-white photograph or ink painting, with true vertical Japanese |
+| Neo-Swiss | A monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
 | Motion blur sports poster | An athlete smeared by a slow shutter and graded into one quiet colour, filed like lab equipment in small white paperwork: a giant number, a spec column or a form |
 | Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
 | American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | One person's studio portrait made strange by one treatment, like a dot screen or a blur, and shown again in sharp framed windows, with a giant title across it and one deep colour on the frames, tabs and stars |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
-| Soft focus | One real photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
+| Soft focus | One photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
 | Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
 | Ethereal | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
 | Tech spec | A machine's or a program's datasheet as a poster: its name and code set giant over flat panels of one bright colour, with dozens of tiny capitals |
 | Bitmap poster | A poster a day: one photograph printed grainy in a pale tint's own dark ink, pale grid lines running through everything, one worn headline across the picture and small notes |
 | Duotone anime | An anime or manga fan print in one colour and a charcoal: one drawn face breaking into the series' name, set as big as the sheet, for a series of your own or one it makes up |
 | Torn paper poster | A film, book or festival poster: one face torn through the eyes and put back wrong in real torn paper, with the title in one deep colour laid into the tear |
-| Editorial brutalism | A club night, festival or show programme cut into hard rectangles: black-and-white photographs (yours, or real archive ones) butting blocks of flat black type, with the name or the date breaking across the grid |
+| Editorial brutalism | A club night, festival or show programme cut into hard rectangles: black-and-white photographs (yours, or made for it) butting blocks of flat black type, with the name or the date breaking across the grid |
 | Line and spectrum | A 1980s Japanese event poster with no photograph: one construction of fine ruled lines and flat inks glowing on near-black, the spectrum in printed steps, and the facts small in Japanese with Latin capitals |
 | Visible grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
 | Second world | A travel photograph cut along its own bushes, rocks or piers above bare cream paper, where one tiny pen-drawn person finds a second use for something in it, with one short handwritten line |
@@ -102,8 +102,7 @@ skill, and each ranked first of six with a blind judge.
 </p>
 
 Motion blur sports posters: one giant number from the sport's own rules, and small marks you can check. These two
-photographs are generated, the one picture the skill may make, because free sports photographs are rare; the motion
-blur and the matte, one-colour grade are made in code.
+photographs are generated; the motion blur and the matte, one-colour grade are made in code.
 
 <p align="center">
 <img src="examples/melk-weg.jpg" width="40%" alt="A fusion of the Dutch Golden Age and space age: Vermeer's milkmaid pours from her jug on a starry black sheet, and the milk falls, turns to stars and becomes NASA's map of the Milky Way, under MELK WEG in heavy capitals">
@@ -135,9 +134,9 @@ field. A blind critic ranked them first and second of eight posters and stamps.
 Node 18+, Google Chrome and the npm package `playwright-core` (`npm install` in `kit/`). Python 3 with Pillow and
 NumPy for the looks' picture tools. The tools that need more (a cut-out, chrome type, the supergraphics echo, a
 fusion's matte) run with [uv](https://docs.astral.sh/uv/), which fetches what they need. Pictures, fonts and the
-study references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs. A
-machine, an athlete or a cover portrait you have no picture of needs an image model in your agent, or a picture from
-you.
+study references are free and download as you go; the Japanese checks call Wikipedia's and Jisho's public APIs.
+Pictures come from an image model in your agent. Without one, the skill finds a free picture or draws one with the
+look's tools, and for a look that has neither, it asks you for a picture.
 
 ## Pairs with
 

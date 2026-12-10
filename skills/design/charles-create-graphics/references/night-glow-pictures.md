@@ -1,11 +1,36 @@
 # Ethereal: the pictures
 
+The image model makes this look's picture.
+
 The pictures an ethereal sheet is built from: a night photograph for the ground, a second scene laid over it, and
 the subject that gives off the light. Read this at steps 2, 3 and 5 of [night-glow.md](night-glow.md). The tool is
 `<style>/glow.py` (python3 with Pillow and NumPy; `<style>` is the skill's `style/night-glow/` folder), and every
 position it takes is a fraction of the sheet, read off `node <kit>/print.mjs grid <picture>`.
 
-**Contents:** What each picture must be · Where they come from · The briefs · Repairs · How to tell it worked
+**Contents:** Where they come from · Who makes what · What each picture must be · The briefs · Repairs · How to tell
+it worked · The fallback
+
+## Where they come from
+
+1. **Their own photographs first** (generated-pictures.md, "When"): a night photograph they took can be the ground,
+   and their photograph of the subject on a plain white backdrop can be cut.
+2. **Otherwise the image model makes them,** at most 4 a poster, from the briefs below, and the line that delivers
+   the piece says so. Original scenes and invented people only, never a real person.
+3. **No image model, no credit, or a brief refused on 3 tries:** the fallback, at the end of this page.
+
+## Who makes what
+
+- **The image model makes the photographs:** the ground, the second scene's photographs and a cut-out subject on
+  white, each with its scene, camera height, lens and light. The one light it makes is a light inside a thing,
+  photographed already glowing; a false-colour map's subject it makes lit and light-clothed in the ground, and the
+  grade turns that into the light.
+- **glow.py makes every treatment:** `fit` crops each picture to the sheet; `grade` takes it to the ground's one hue
+  or a three-hue false-colour map, and keeps a light inside a thing in its own colour; `light` cuts the subject from
+  its white and burns it to a white core with a halo; `place` lays the layers, a figure ghosted upside down with
+  `flip`; `spill` lets the light fall on what is near it; `bloom` glows a light past its edges; `dim` paints down a
+  light that isn't the subject; `sink` sets the subject into grass, water or ash; `screen` lays the halftone dots in
+  the haze; `contour` traces hairlines along the picture's tones; `wear` makes the scratches and dust; `grain` lays
+  one grain over the ground; `check` measures them all.
 
 ## What each picture must be
 
@@ -23,13 +48,6 @@ position it takes is a fraction of the sheet, read off `node <kit>/print.mjs gri
   fire), close up.
 - **The subject, as a false-colour map:** the subject in the ground's one photograph, lit and light-clothed, the
   rest of the frame dark, so its lit side becomes the lightest band and nothing else reaches it.
-
-## Where they come from
-
-Their own photographs first, by generated-pictures.md's "When": a night photograph they took can be the ground, and
-their photograph of the subject on a plain white backdrop can be cut. Otherwise generate them with the image model this session has,
-at most 4 a poster, and say so in the line that delivers the piece. Original scenes and invented people only, never a
-real person.
 
 ## The briefs
 
@@ -79,6 +97,7 @@ After generated-pictures.md's count, in its order (crop, fade, paint, generate a
 | A map's subject keeps every feature | its lights spread over several tones | `grade --white` 80 to 90, so its lit side falls flat into the top band |
 | Something besides the subject reaches a map's band | glints or surf as light as the subject | `glow.py dim` a box round each before `grade` |
 | The hands or the ground round a light inside a thing turn warm | the grade's stops run into the light's colour | stops in the ground's hue, and `grade --light` the light's colour |
+| Hands round a light read as clay: swollen fingers with no knuckles, nails or creases | the model's hands; on 6 Dec two critics named them when they called a sheet generated | generate it again; never keep them |
 
 ## How to tell it worked
 
@@ -91,3 +110,10 @@ After generated-pictures.md's count, in its order (crop, fade, paint, generate a
 | ground | median L 0.23 to 0.34, or about 0.68 for the one grey sheet |
 | second hue | 0.15 to 17.5% of the picture (a map's band to 20%), at least 100 degrees round the hue circle from the ground's (the originals: 103 to 166), or any colour on a grey ground |
 | grain | σ 5 to 10 on the flattest patches |
+
+## The fallback
+
+No image model, no credit, or a brief refused on 3 tries: say so in one line and ask for photographs they may use,
+as "What each picture must be" asks for them: a night photograph with no light in it for the ground, and the
+subject on a plain white backdrop to cut, or the thing already glowing. glow.py makes everything else from them, as
+above. Never a subject drawn in code as a silhouette or a shape: it reads as an icon. (Untested until a run uses it.)
