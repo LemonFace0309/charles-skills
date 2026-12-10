@@ -11,8 +11,8 @@ yellow (#FFD60A) with the same outline, where he asks for it (within three words
 The hook (--hook): black Helvetica Neue Bold on white, each line in its own rounded box sized to that line, so the white
 bends where a shorter line meets a longer one, like TikTok's own text. At most two balanced lines, shrinking from 72 px
 to 56 px to fit. "|" breaks a line by hand: a third line only when a CAPS word gets its own ("Samsung|EXPOSED|for spying
-on users"), or when it can't fit in two. It stays inside the 60 px text inset with its top at y 240 (the headline band,
-under the 200 px header), or centred on --hook-y (a split screen's seam). The keyword in it is caps in quotes, in black.
+on users"), or when it can't fit in two. It stays inside the 60 px text inset with its top on reel-spec.json's headline band (under Instagram's
+header, which reaches y 250), or centred on --hook-y (a split screen's seam). The keyword in it is caps in quotes, in black.
 It is up from the start until --hook-until: by default the end of his first sentence, or of the first one that ends
 3 s in or later. While it sits on the caption line, the captions wait for it.
 
@@ -600,7 +600,7 @@ def main():
     ap.add_argument("--censor", action="append", default=[], metavar="WORD=REPLACEMENT")
     ap.add_argument("--hook", help='the hook title; "|" breaks a line by hand')
     ap.add_argument("--hook-until", type=float, help="when the hook goes (s); default the end of his first sentence")
-    ap.add_argument("--hook-y", type=float, help="centre the hook on this y (a split screen's seam); default its top at y 240")
+    ap.add_argument("--hook-y", type=float, help="centre the hook on this y (a split screen's seam); default its top on the headline band")
     ap.add_argument("--hook-size", type=int, default=72,
                     help="the hook's largest size in px (default 72; 80 when no list sits under it: SKILL.md, Hook Title)")
     ap.add_argument("--y", type=float, default=CAPTION_Y, help=f"the captions' centre y (default {CAPTION_Y})")
