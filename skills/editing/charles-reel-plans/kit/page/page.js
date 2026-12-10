@@ -1,7 +1,8 @@
 /* The reel plan page. The player: the reel, laid out on the edit's 1080x1920 grid (charles-claude-editing's numbers) and
    scaled to fit, playing on the plan's timeline with its music, with a play bar (full screen at its end), the switch
    between Instagram's cut and TikTok, YouTube and Facebook's when they differ, the Safe area and Instagram UI toggles
-   and the music under it, and nothing else around it. Beside it (under it on a phone): the script as he reads it, the caption options, every asset with its
+   (both guides on when the page opens; ?solo frames start clean) and the music under it, and nothing else around it.
+   Beside it (under it on a phone): the script as he reads it, the caption options, every asset with its
    source and the references the video came from. Everything comes from window.VIDEO, which kit/build.py writes from the video's edit/plan.json and SCRIPT.md.
    The music keeps the time while it plays. Tap the reel or press space to play and pause, the arrow keys step through
    the lines, F goes full screen, and a script line or an asset's card jumps the reel there. */
@@ -30,9 +31,13 @@
   const twoCuts = !!NC || Object.keys(NC_CAPS).length > 0;
   let cut = "ig";
   const HOLD = 1.2;                    // the last frame holds this long before the loop starts again
-  // reel-spec.json's platform zones and text inset, which kit/build.py passes in
-  const SAFE = R.safe || { top: 200, bottom: 1500, rail_x: 940, rail_y: 840, side: 60 };
+  // reel-spec.json's platform zones, text inset and the sides his phone crops, which kit/build.py passes in; the
+  // fallbacks are the spec's own numbers (10 Dec 2026)
+  const SAFE = { top: 250, bottom: 1500, rail_x: 910, rail_y: 840, side: 60, crop_x: 57, ...(R.safe || {}) };
   const SAFE_TOP = SAFE.top, SAFE_BOTTOM = SAFE.bottom;
+  // The widest box centred on the frame that sits whole inside the usable area from y0 to y1: inside the side insets,
+  // and left of the button column wherever it reaches below the column's top (reel-spec.json's "graphics": whole).
+  const centredWidth = (y0, y1) => 2 * ((y1 > SAFE.rail_y ? Math.min(SAFE.rail_x, 1080 - SAFE.side) : 1080 - SAFE.side) - 540);
 
   const $ = (sel, el = document) => el.querySelector(sel);
   function h(tag, attrs = {}, ...kids) {
@@ -61,7 +66,10 @@
   /* ---- the reel: fixed layers ----------------------------------------------------------------------------------- */
   const phone = $("#phone");
   const reel = $("#reel");
-  new ResizeObserver(() => { reel.style.transform = `scale(${phone.clientWidth / 1080})`; }).observe(phone);
+  // The reel's scale follows the frame's exact width: contentRect keeps the fraction clientWidth rounds off, which left
+  // the reel and the guides over it up to a pixel short of the frame at some window sizes. It runs before each paint,
+  // so a resize or full screen never shows them out of line.
+  new ResizeObserver(([e]) => { reel.style.transform = `scale(${e.contentRect.width / 1080})`; }).observe(phone);
 
   const HK = R.hook || {};
   const title = $("#title"), sub = $("#sub"), hook = $("#hook");
@@ -225,8 +233,6 @@
   }
   const cap = $("#cap");
   cap.style.fontSize = px(R.captions.size);
-  $("#ig-handle").textContent = ((V.post && V.post.handle) || "").replace(/^@/, "");
-  $("#ig-caption").textContent = V.post && V.post.caption ? `${V.post.caption.split("\n")[0]} … more` : "";
 
   /* ---- backdrops: what a line's layout does to everything behind its asset ----------------------------------------- */
   // charles-claude-editing's overlay with blur blurs everything behind the asset: his footage and the reel's own title,
@@ -247,16 +253,22 @@
   /* ---- layouts: the five ways charles-claude-editing puts an asset on screen, plus the list reel's collage ---------- */
   function box(v) {
     const capY = R.captions.y, eye = R.eye_line;
-    const zone = (z0, z1, w = 780, most = 430) => { const hh = Math.min(most, z1 - z0 - 60); return { x: (1080 - w) / 2, y: Math.round((z0 + z1) / 2 - hh / 2), w, h: hh, fit: "contain", sticker: true }; };
+    // build.py sends the box it checks (v.box, from the line's own captions); this is the same rule for a visual
+    // without one: centred between z0 and z1, and no wider than the usable area at the heights it spans
+    const zone = (z0, z1, w = 780, most = 430) => {
+      const hh = Math.min(most, z1 - z0 - 60), y = Math.round((z0 + z1) / 2 - hh / 2), ww = Math.min(w, centredWidth(y, y + hh));
+      return { x: Math.floor((1080 - ww) / 2), y, w: ww, h: hh, fit: "contain", sticker: true };
+    };
+    const sent = (fit, sticker) => { const [x, y, w, hh] = v.box; return { x, y, w, h: hh, fit, sticker }; };
     switch (v.place) {
       case "screen": return { x: 0, y: 0, w: 1080, h: 1920, fit: "cover" };
       case "split": { const seam = v.seam || 936; return v.side === "bottom" ? { x: 0, y: seam, w: 1080, h: 1920 - seam, fit: "cover", panel: true } : { x: 0, y: 0, w: 1080, h: seam, fit: "cover", panel: true }; }
       // build.py places it by the editing skill's rule, from the asset's own size: its middle at y 960, the line's
       // captions moved down under it when it needs them to (spotlight_box)
-      case "spotlight": { const [x, y, w, hh] = v.box; return { x, y, w, h: hh, fit: "contain" }; }
-      case "above": return zone(SAFE_TOP, eye, 900, 442);   // the edit's card over his face (reel-spec's card_above_face shows 900x442)
-      case "below": return zone(eye + (R.chin || 250), capY - 40);   // between his chin and the captions
-      case "bottom": return zone(capY + 45, SAFE_BOTTOM);
+      case "spotlight": return sent("contain", false);
+      case "above": return v.box ? sent("contain", true) : zone(SAFE_TOP, eye, 900, 442);   // the edit's card over his face (reel-spec's card_above_face shows 900x442)
+      case "below": return v.box ? sent("contain", true) : zone(eye + (R.chin || 250), capY - 40);   // between his chin and the captions
+      case "bottom": return v.box ? sent("contain", true) : zone(capY + 45, SAFE_BOTTOM);
       case "under-chin": { const [x, y, w, hh] = R.under_chin; return { x, y, w, h: hh, fit: "fill" }; }   // the collage canvas
       case "rect": return { x: v.rect[0], y: v.rect[1], w: v.rect[2], h: v.rect[3], fit: v.fit || "contain", sticker: true };
       default: throw new Error(`unknown place "${v.place}"`);
@@ -797,20 +809,60 @@
   }
   const nextBeat = () => { const i = indexAt(t), n = step(i, 1); seekBeat(n < 0 ? i : n); };
   scrub.addEventListener("input", () => seek(Number(scrub.value)));
-  // the hatched safe area (what Instagram's header, caption and buttons cover, and the side margins) and Instagram's UI
+  /* ---- the review guides: Instagram's chrome and the safe area ------------------------------------------------------ */
+  // Two layers over the reel (#ig and #safe in body.html), drawn on its 1080x1920 grid inside it, so they scale, resize
+  // and go full screen with it and can't drift off it. Both are on when the page opens, since judging a reel means
+  // seeing what Instagram covers, and the two checkboxes hide them; ?solo, a frame for exports, starts clean (start,
+  // below). They're review guides only: the edit never draws them. Every number reel-spec.json has (R.safe) comes from
+  // it, so a change to the spec moves the guides too.
   const optSafe = $("#opt-safe"), optIg = $("#opt-ig");
-  {   // the Safe area toggle draws the same zones the build checks against
-    const s = $("#safe");
-    const set = (sel, st) => { const el = $(sel, s); if (el) Object.assign(el.style, st); };
-    set(".safe-top", { height: px(SAFE.top) });
-    set(".safe-bottom", { top: px(SAFE.bottom) });
-    set(".safe-right", { left: px(SAFE.rail_x), top: px(SAFE.rail_y), height: px(SAFE.bottom - SAFE.rail_y) });
-    s.querySelectorAll(".safe-margin").forEach((m) => Object.assign(m.style, { top: px(SAFE.top), height: px(SAFE.bottom - SAFE.top) }));
-    set(".safe-margin-l", { left: px(SAFE.side) });
-    set(".safe-margin-r", { left: px(1080 - SAFE.side - 2) });
+  const guides = { safe: [$("#safe"), optSafe], ig: [$("#ig"), optIg] };
+  function setGuide(key, on) {
+    const [layer, box] = guides[key];
+    layer.hidden = !on;
+    box.checked = on;
   }
-  optSafe.addEventListener("change", () => { $("#safe").hidden = !optSafe.checked; });
-  optIg.addEventListener("change", () => { $("#ig").hidden = !optIg.checked; });
+  optSafe.addEventListener("change", () => setGuide("safe", optSafe.checked));
+  optIg.addEventListener("change", () => setGuide("ig", optIg.checked));
+  const attrs = (el, a) => { if (el) for (const [k, v] of Object.entries(a)) el.setAttribute(k, String(v)); };
+  {   // The safe area: what Instagram covers, hatched (the header above `top`, the username and caption below `bottom`,
+      // the buttons right of `rail_x` from `rail_y` down), the sides his phone crops (`crop_x`) shaded, and the edge of
+      // the usable area, which every graphic the viewer is shown sits whole inside (build.py checks the same numbers).
+    const { top, bottom, rail_x: rx, rail_y: ry, side, crop_x: crop } = SAFE;
+    const right = 1080 - side, rail = Math.min(rx, right);
+    attrs($("#safe-top"), { height: top });
+    attrs($("#safe-bottom"), { y: bottom, height: 1920 - bottom });
+    attrs($("#safe-right"), { x: rail, y: ry, width: 1080 - rail, height: Math.max(0, bottom - ry) });
+    attrs($("#safe-crop-l"), { width: crop });
+    attrs($("#safe-crop-r"), { x: 1080 - crop, width: crop });
+    attrs($("#safe-edge"), { points: [[side, top], [right, top], [right, ry], [rail, ry], [rail, bottom], [side, bottom]].map((p) => p.join(",")).join(" ") });
+    attrs($("#safe-top-label"), { x: side + 24, y: top - 96 });   // above the header's glyphs (y 189-244)
+    attrs($("#safe-bottom-label"), { x: side + 24, y: bottom + 52 });
+    attrs($("#safe-right-label"), { x: rail + 12, y: ry + 40 });
+  }
+  {   // Instagram's chrome where his iPhone draws it (measured 10 Dec 2026). body.html draws it at the measured places;
+      // the parts the spec's numbers were measured from move with them: the header's glyphs end 6 px above `top`, the
+      // rail's icons start 12 px right of `rail_x`, and the phone crops `crop_x` off each side.
+    const dy = SAFE.top - 250, dx = SAFE.rail_x - 910;
+    attrs($("#ig-top"), { transform: `translate(0 ${dy})` });
+    attrs($("#ig-rail"), { transform: `translate(${dx} 0)` });
+    attrs($("#ig-caption-clip"), { width: 886 + dx });
+    attrs($("#ig-crop-l"), { width: SAFE.crop_x });
+    attrs($("#ig-crop-r"), { x: 1080 - SAFE.crop_x, width: SAFE.crop_x });
+    const handle = ((V.post && V.post.handle) || "").replace(/^@/, "");
+    $("#ig-handle").textContent = handle;
+    // "Follow" sits after the handle, so the handle is measured in its own font (a canvas measures it while the layer
+    // is hidden, which the SVG text can't)
+    const probe = document.createElement("canvas").getContext("2d"), family = getComputedStyle(document.body).fontFamily;
+    probe.font = `700 36px ${family}`;
+    attrs($("#ig-follow"), { transform: `translate(${(handle ? probe.measureText(handle).width + 24 : 0).toFixed(1)} 0)` });
+    // the caption's first line, cut at a word so " … more" ends inside its room, as the app cuts it
+    const room = 886 + dx - 92, more = " … more";
+    const words = V.post && V.post.caption ? V.post.caption.split("\n")[0].split(" ") : [];
+    probe.font = `34px ${family}`;
+    while (words.length > 1 && probe.measureText(words.join(" ") + more).width > room) words.pop();
+    $("#ig-caption").textContent = words.length ? words.join(" ") + more : "";
+  }
 
   // 1× or 2×. The music keeps the reel's time, so it plays at the speed (its pitch held) and the clock follows it; each
   // clip is set to the same speed in syncClip. A media element's speed goes back to its default when its file changes
@@ -1087,15 +1139,18 @@
   });
 
   /* ---- start ---------------------------------------------------------------------------------------------------- */
-  // ?solo&t=12.3 shows just the reel at 1080x1920, paused at that time, for exporting a frame. &ig=1 and &safe=1 turn
-  // the Instagram UI and the safe area on, for frame checks, and &cut=no-cta plays TikTok, YouTube and Facebook's cut.
+  // ?solo&t=12.3 shows just the reel at 1080x1920, paused at that time, for exporting a frame: clean, with neither guide,
+  // unless &ig=1 or &safe=1 asks for one (frame checks). An ordinary page opens with both guides on, and &ig=0 or &safe=0
+  // turns one off (a clean capture of the whole page). &cut=no-cta plays TikTok, YouTube and Facebook's cut.
   const params = new URLSearchParams(location.search);
+  const solo = params.has("solo");
+  const guideOn = (key) => (params.has(key) ? !/^(0|false|off|no)$/i.test(params.get(key)) : !solo);
+  setGuide("safe", guideOn("safe"));
+  setGuide("ig", guideOn("ig"));
   if (params.get("cut") === "no-cta") setCut("no-cta");
-  if (params.get("ig") === "1") { optIg.checked = true; $("#ig").hidden = false; }
-  if (params.get("safe") === "1") { optSafe.checked = true; $("#safe").hidden = false; }
   if (params.get("speed") === "2") setRate(2);
   render();
-  if (params.has("solo")) {
+  if (solo) {
     document.body.classList.add("solo", "started");
     seek(Number(params.get("t") || 0), { pause: true });
   } else if (params.has("t")) {

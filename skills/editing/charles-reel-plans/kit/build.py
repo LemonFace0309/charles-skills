@@ -52,6 +52,7 @@ W = SPEC["frame"]["width"]
 SAFE_TOP, SAFE_BOTTOM = SPEC["platform"]["top"], SPEC["platform"]["bottom"]          # the header, the username and caption
 RAIL_X, RAIL_Y = SPEC["platform"]["buttons"]["left"], SPEC["platform"]["buttons"]["top"]   # the like, comment, share column
 SIDE = SPEC["text_inset"]["px"]
+CROP_X = SPEC["platform"].get("crop_x", 0)   # the sides his phone crops off (it fills its screen's height with the frame)
 PACE, AUDIO = SPEC["pacing"], SPEC["audio"]
 LIST_SLACK = 12            # list_reel.py lets a list's columns reach 12 px into the side inset
 # What each layout does to everything behind its asset (his footage and the reel's own title, list, stopwatch and hook):
@@ -79,6 +80,39 @@ CAPTION_SIZE = SPEC["captions"]["size_px"]
 def text_room(y):
     """How wide centred text may run at height y: inside the side insets, and clear of the button column below its top."""
     return 2 * (RAIL_X - W / 2) if y > RAIL_Y else W - 2 * SIDE
+
+
+# Every graphic the viewer is shown sits whole inside the usable area (reel-spec.json's "graphics"): text_inset in from
+# both sides, below platform.top, above platform.bottom, and left of platform.buttons.left wherever it reaches below the
+# buttons' top. Nothing of it is cropped by his phone or covered by Instagram.
+RAIL = min(RAIL_X, W - SIDE)   # the usable area's right edge below the buttons' top
+EPS = 0.5                      # rounding, not a graphic leaving the area
+
+
+def centred_width(y0, y1):
+    """The widest box centred on the frame that sits whole inside the usable area from y0 down to y1."""
+    return 2 * ((RAIL if y1 > RAIL_Y else W - SIDE) - W // 2)
+
+
+def leaves(x0, y0, x1, y1):
+    """How a drawn box (its edges on the 1080x1920 grid) leaves the usable area: one phrase per edge, saying how far;
+    [] when it sits whole inside."""
+    def cropped(d):
+        return f", {d:.0f} px of it off his phone's screen" if d > EPS else ""
+    out = []
+    if x0 < SIDE - EPS:
+        out.append(f"its left edge {SIDE - x0:.0f} px past the side inset (x {x0:.0f} < {SIDE}{cropped(CROP_X - x0)})")
+    if y1 > RAIL_Y and x1 > RAIL + EPS:
+        out.append(f"its right edge {x1 - RAIL:.0f} px under the buttons (x {x1:.0f} > {RAIL} below y {RAIL_Y}"
+                   f"{cropped(x1 - (W - CROP_X))})")
+    elif x1 > W - SIDE + EPS:
+        out.append(f"its right edge {x1 - (W - SIDE):.0f} px past the side inset (x {x1:.0f} > {W - SIDE}"
+                   f"{cropped(x1 - (W - CROP_X))})")
+    if y0 < SAFE_TOP - EPS:
+        out.append(f"its top {SAFE_TOP - y0:.0f} px under the header (y {y0:.0f} < {SAFE_TOP})")
+    if y1 > SAFE_BOTTOM + EPS:
+        out.append(f"its bottom {y1 - SAFE_BOTTOM:.0f} px under the username and caption (y {y1:.0f} > {SAFE_BOTTOM})")
+    return out
 
 
 def just_under_chin(eye, half):
@@ -249,31 +283,35 @@ def hook_block(plan, beats, until_default, length_for_sub):
         # 56 and 40 rather than 22 Backgrounds' 45 and 36, which read small on a phone
         return {"style": "title", "lines": lines, "sub": sub, "y": hk.get("y", 256), "size": hk.get("size", 56),
                 "sub_size": hk.get("sub_size", 40), "sub_gap": hk.get("sub_gap", 2), "until": None}
-    return {"style": "tiktok", "lines": lines, "y": hk.get("y", 240), "size": hk.get("size", 72), "pad": hk.get("pad", 30),
+    return {"style": "tiktok", "lines": lines, "y": hk.get("y", SPEC["bands"]["headline"][0]), "size": hk.get("size", 72), "pad": hk.get("pad", 30),
             "until": hk.get("until", until_default)}
 
 
-SPOT_W = 840                                      # the spotlight's widest asset
 SPOT_MIDDLE = SPEC["frame"]["height"] // 2        # where its middle sits: the screen's centre
+# The spotlight's widest asset: 840, but its middle sits below the buttons' top, so no wider than the usable area there
+# (740 on the 10 Dec 2026 spec: centred, it ends left of the buttons at x 910)
+SPOT_W = min(840, centred_width(SPOT_MIDDLE, SPOT_MIDDLE + 1))
 CAPTION_LOWEST = 1450                             # how far down the captions move to make room under it
 
 
 def media_size(path):
     """An image's or a clip's own (w, h), or None when it can't be read."""
     if path.suffix.lower() in VID:
+        # JSON, not csv: this Mac's ffprobe ends some clips' csv line with a spare "x" ("1600x720x"), which read as no size
         r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                            "-of", "csv=p=0:s=x", str(path)], capture_output=True, text=True)
-        w, _, h = r.stdout.strip().partition("x")
-        return (int(w), int(h)) if w.isdigit() and h.isdigit() else None
+                            "-of", "json", str(path)], capture_output=True, text=True)
+        st = (json.loads(r.stdout or "{}").get("streams") or [{}])[0]
+        return (st["width"], st["height"]) if st.get("width") and st.get("height") else None
     with Image.open(path) as im:
         return im.size
 
 
 def spotlight_box(size, caption_y, half, fixed=False):
     """A spotlight asset's box and the captions' y while it's up, by charles-claude-editing's rule for the graphic a moment
-    is about (General, Safe area): contained in 840 wide by the room from 30 px under the header to 90 px over the
-    captions, its middle at y 960; if its bottom comes within 40 px of the captions, they move down, as far as centre
-    y 1450, and an asset still too tall sits as low as they allow. Why: a graphic high on the screen makes the eyes climb.
+    is about (General, Safe area): contained in SPOT_W wide (740, whole inside the usable area) by the room from 30 px
+    under the header to 90 px over the captions, its middle at y 960; if its bottom comes within 40 px of the captions,
+    they move down, as far as centre y 1450, and an asset still too tall sits as low as they allow. Why: a graphic high on
+    the screen makes the eyes climb.
     size is the asset's own (w, h), or None (it fills the room); half is the captions' half height; fixed keeps them at
     caption_y (a line that sets its own). Returns ((x, y, w, h), the captions' y)."""
     most = caption_y - 90 - SAFE_TOP - 30
@@ -285,18 +323,23 @@ def spotlight_box(size, caption_y, half, fixed=False):
 
 
 def box(v, caption_y, eye, under_chin):
-    """The box page.js draws a visual in, on the 1080x1920 grid (x, y, w, h)."""
+    """The box page.js draws a visual in, on the 1080x1920 grid (x, y, w, h). build() works it out once for each line
+    and sends it to page.js as the visual's "box", so the page draws exactly what the checks measure."""
     def zone(z0, z1, w=780, most=430):
         hh = min(most, z1 - z0 - 60)
-        return ((1080 - w) // 2, round((z0 + z1) / 2 - hh / 2), w, hh)
+        y = round((z0 + z1) / 2 - hh / 2)
+        w = min(w, centred_width(y, y + hh))       # whole inside the usable area at the heights it spans
+        return ((1080 - w) // 2, y, w, hh)
     place = v["place"]
     if place == "screen":
         return (0, 0, 1080, 1920)
     if place == "split":
         seam = v.get("seam", 936)
         return (0, seam, 1080, 1920 - seam) if v.get("side") == "bottom" else (0, 0, 1080, seam)
-    if place == "spotlight":            # build() places it from the asset's own size (spotlight_box)
-        return tuple(v["box"]) if v.get("box") else spotlight_box(None, caption_y, round(CAPTION_SIZE / 2))[0]
+    if place in ("spotlight", "above", "below", "bottom") and v.get("box"):
+        return tuple(v["box"])          # build()'s: a spotlight from its asset's own size, a zone from its line's captions
+    if place == "spotlight":
+        return spotlight_box(None, caption_y, round(CAPTION_SIZE / 2))[0]
     if place == "above":                # the edit's card over his face: reel-spec's 1280x630 card_above_face shows 900x442
         return zone(SAFE_TOP, eye, 900, 442)
     if place == "below":                # between his chin and the captions
@@ -308,6 +351,94 @@ def box(v, caption_y, eye, under_chin):
     if place == "rect":
         return tuple(v["rect"])
     sys.exit(f"unknown place \"{place}\" (above, below, bottom, spotlight, split, screen, under-chin, rect)")
+
+
+_SHAPES = {}
+ALPHA_FORMATS = re.compile(r"yuva|rgba|argb|bgra|abgr|gbrap|^ya")
+
+
+def clip_shape(path, solid):
+    """A clip's own size and the part of it that ever shows: for a clip with transparency (a VP9 WebM with alpha, ProRes
+    4444), the union of its frames' pixels more opaque than `solid`, sampled five times a second at a quarter of its
+    size. None when it can't be read."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=codec_name,width,height,pix_fmt:stream_tags=alpha_mode", "-of", "json", str(path)],
+                       capture_output=True, text=True)
+    st = (json.loads(r.stdout or "{}").get("streams") or [{}])[0]
+    if not st.get("width"):
+        return None
+    w, h = st["width"], st["height"]
+    if (st.get("tags") or {}).get("alpha_mode") != "1" and not ALPHA_FORMATS.search(st.get("pix_fmt") or ""):
+        return (w, h), (0, 0, w, h)
+    qw, qh = max(1, w // 4), max(1, h // 4)
+    dec = {"vp9": ["-c:v", "libvpx-vp9"], "vp8": ["-c:v", "libvpx"]}.get(st.get("codec_name"), [])   # ffmpeg's own drop alpha
+    raw = subprocess.run(["ffmpeg", "-v", "error", *dec, "-i", str(path), "-vf",
+                          f"fps=5,scale={qw}:{qh},format=yuva420p,alphaextract,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    seen = None
+    for k in range(len(raw) // (qw * qh)):
+        b = Image.frombytes("L", (qw, qh), raw[k * qw * qh:(k + 1) * qw * qh]).point(lambda p: 255 if p > solid else 0).getbbox()
+        if b:
+            seen = b if not seen else (min(seen[0], b[0]), min(seen[1], b[1]), max(seen[2], b[2]), max(seen[3], b[3]))
+    if not seen:                        # nothing read: count its whole frame
+        return (w, h), (0, 0, w, h)
+    return (w, h), (seen[0] * w / qw, seen[1] * h / qh, seen[2] * w / qw, seen[3] * h / qh)
+
+
+def shape_of(path, solid=16):
+    """An asset's own size and the part of it that shows, ((w, h), (x0, y0, x1, y1)) in its own pixels: for a still or a
+    clip with transparency, the pixels more opaque than `solid` (out of 255). None when it can't be read."""
+    key = (str(path), solid)
+    if key not in _SHAPES:
+        found = None
+        try:
+            if path.suffix.lower() in VID:
+                found = clip_shape(path, solid)
+            else:
+                with Image.open(path) as im:
+                    inner = (0, 0, *im.size)
+                    if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+                        inner = im.convert("RGBA").getchannel("A").point(lambda p: 255 if p > solid else 0).getbbox() or inner
+                    found = (im.size, inner)
+        except (OSError, ValueError):
+            found = None
+        _SHAPES[key] = found
+    return _SHAPES[key]
+
+
+def drawn_parts(v, bx, vd):
+    """What a visual covers as page.js draws it in its box bx (x, y, w, h), as [(label, (x0, y0, x1, y1))]: a contained
+    asset at its own shape, centred, without a still's transparent margin; a covering one, its whole box; a list reel's
+    collage, each image where kit/collages.py laid it (layout.json, beside the collage), turned with it."""
+    x, y, w, h = bx
+    src = vd / v["file"]
+    if v["place"] == "under-chin":
+        lay = src.parent / "layout.json"
+        entry = json.loads(lay.read_text()).get(src.stem) if lay.exists() else None
+        if entry:
+            cx0, cy0, cw, ch = entry["canvas"]
+            sx, sy = w / cw, h / ch                       # the collage's canvas as page.js draws it in the under-chin box
+            parts = []
+            for k, im in enumerate(entry["images"], 1):
+                a = math.radians(im["deg"])
+                hw = (im["w"] * abs(math.cos(a)) + im["h"] * abs(math.sin(a))) / 2
+                hh = (im["w"] * abs(math.sin(a)) + im["h"] * abs(math.cos(a))) / 2
+                parts.append((f"image {k} of the {src.stem} collage ({Path(im['file']).name}",
+                              (x + (im["cx"] - hw - cx0) * sx, y + (im["cy"] - hh - cy0) * sy,
+                               x + (im["cx"] + hw - cx0) * sx, y + (im["cy"] + hh - cy0) * sy)))
+            return parts
+    label = f"{src.name} ({v['place']}"
+    # a collage without its layout.json counts its images by their opaque pixels, which leaves out their soft shadows
+    shape = shape_of(src, 128 if v["place"] == "under-chin" else 16) if src.exists() else None
+    if not shape:
+        return [(label, (x, y, x + w, y + h))]
+    (iw, ih), (bx0, by0, bx1, by1) = shape
+    if v["place"] == "under-chin":                      # the page stretches a collage to its canvas
+        kx, ky = w / iw, h / ih
+    else:
+        kx = ky = (max if v["place"] == "rect" and v.get("fit") == "cover" else min)(w / iw, h / ih)
+    ox, oy = x + (w - iw * kx) / 2, y + (h - ih * ky) / 2
+    return [(label, (max(x, ox + bx0 * kx), max(y, oy + by0 * ky), min(x + w, ox + bx1 * kx), min(y + h, oy + by1 * ky)))]
 
 
 # TikTok's green screen (a line with "me": "front"): the line's visual fills the frame and he stands in front of it at the
@@ -420,6 +551,19 @@ def checks(plan, vd, beats, hook, lst, music, under_chin):
         if v["place"] not in ("split", "screen") and backdrop_of(v) == "none" and ow * oh > 0.2 * FACE_W * (BROW + CHIN):
             out.append(f"Line {n}: the asset covers his face with nothing blurred behind it. Give it \"backdrop\": \"blur\" "
                        "(an overlay with blur, which blurs his footage and the title and list behind it), or move it off his face.")
+        # Every graphic the viewer is shown sits whole inside the usable area (reel-spec.json's "graphics"), measured as
+        # page.js draws it. A split's panel and a new screen may fill the frame, and so may a visual marked "bleed": a
+        # full-bleed or decorative graphic with nothing the viewer needs at its edges.
+        if v["place"] not in ("split", "screen") and not v.get("bleed"):
+            for label, (x0, y0, x1, y1) in drawn_parts(v, (x, y, w, h), vd):
+                edges = leaves(x0, y0, x1, y1)
+                if edges:
+                    fix = ("Lay the collage out again with kit/collages.py, which keeps every image whole inside"
+                           if v["place"] == "under-chin" else
+                           "Move or shrink it so it sits whole inside and still reads on a phone, or give it a beat of its "
+                           "own; mark it \"bleed\": true only if it's full-bleed or decorative and nothing on it needs that edge")
+                    out.append(f"Line {n}: {label}, drawn {x1 - x0:.0f}x{y1 - y0:.0f} at {x0:.0f}, {y0:.0f}) leaves the "
+                               f"usable area: {'; '.join(edges)}. {fix}.")
         src = vd / v["file"]
         if v["type"] == "image" and v["place"] != "under-chin" and src.exists():
             with Image.open(src) as im:
@@ -982,6 +1126,10 @@ def build(vd):
             v["box"], cap = spotlight_box(media_size(src) if src.exists() else None, base,
                                           round(plan.get("caption_size", CAPTION_SIZE) / 2), fixed=line_cap is not None)
             line_cap = cap if cap != base else line_cap
+        elif v and v["place"] in ("above", "below", "bottom"):
+            # the zone between his chin and this line's own captions (or over his head, or under them), worked out once
+            # here and sent to page.js, so the page draws exactly the box the checks measure
+            v["box"] = list(box(v, line_cap or plan.get("caption_y", CAPTION_HOME), plan.get("eye_line", 860), None))
         beats.append({"start": round(t, 3), "dur": dur, "say": b["say"], "label": b.get("label"),
                       "number": b.get("number"), "row": row if b.get("number") is not None and is_list else None,
                       "cards": cards, "caption_explicit": explicit, "caption_y": line_cap, "visual": v, "me": b.get("me"),
@@ -1013,7 +1161,9 @@ def build(vd):
         "title": plan["title"], "format_name": plan.get("format_name", f"{plan.get('format', 'talking-head')} reel"),
         "total": total, "timed": "cut" if cuts else "estimate", "beats": beats, "groups": groups,
         "reel": {"hook": hook, "list": lst, "captions": {"y": plan.get("caption_y", CAPTION_HOME), "size": plan.get("caption_size", CAPTION_SIZE)},
-                 "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": SIDE},
+                 # the review guides' numbers (page.js): what Instagram covers and the sides his phone crops
+                 "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": SIDE,
+                          "crop_x": CROP_X},
                  "eye_line": plan.get("eye_line", 860), "chin": CHIN,   # his chin's depth under his eyes, for "below"
                  "face_x": plan.get("face_x", 0),   # how far right of centre he sits, for the stand-in
                  "greenscreen": greenscreen(plan, vd, beats),   # lines with "me": "front": him cut out in front

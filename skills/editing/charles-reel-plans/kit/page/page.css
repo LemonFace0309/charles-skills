@@ -1,5 +1,6 @@
 /* The reel plan page: the player (the reel, a play bar with a 1x/2x speed toggle and full screen, the switch between
-   its two cuts when it has a comment ask, the Safe area and Instagram UI toggles and the music, nothing else around it),
+   its two cuts when it has a comment ask, the Safe area and Instagram UI toggles, both on when it opens, and the music,
+   nothing else around it),
    then the script, the caption options, the assets and the references. Dark on purpose, like a phone in a dark room, so the reel reads as it will on
    Instagram; the only accent is the list's orange. The reel itself (1080x1920) is laid out on the edit's grid and scaled
    to the phone, so what plays is where the edit will put it. Fonts the reel needs come inlined in the data. */
@@ -158,11 +159,14 @@ body.buffering .loading { opacity: 1; transition-delay: 300ms; }
   position: fixed; inset: 0; z-index: 20; width: auto; top: 0; margin: 0;
   justify-content: center; align-items: center; gap: 10px; padding: 12px 16px; background: #000;
 }
-.stage.full .phone, .stage.full .bar, .stage.full .opts { width: min(100%, calc((100vh - 96px) * 0.5625)); }
+/* the reel's height is the window's less the padding (24), the bar (36), the toggles (20) and the gaps between them (20),
+   and a few px to spare. The phone never shrinks below its 9:16: a flex column squeezed it 4 px short of the reel, which
+   cut the reel's bottom and its guides off */
+.stage.full .phone, .stage.full .bar, .stage.full .opts { width: min(100%, calc((100vh - 104px) * 0.5625)); }
 @supports (height: 100dvh) {
-  .stage.full .phone, .stage.full .bar, .stage.full .opts { width: min(100%, calc((100dvh - 96px) * 0.5625)); }
+  .stage.full .phone, .stage.full .bar, .stage.full .opts { width: min(100%, calc((100dvh - 104px) * 0.5625)); }
 }
-.stage.full .phone { box-shadow: none; }
+.stage.full .phone { box-shadow: none; flex: none; }
 .stage.full .music-line, .stage.full .cuts { display: none; }
 body.full-open { overflow: hidden; }
 
@@ -338,33 +342,40 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spa
 .cap { position: absolute; z-index: 3; left: 80px; right: 80px; text-align: center; font-weight: 700; line-height: 1.12; }
 .cap div { color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
 
-/* Instagram's chrome, roughly where it sits on a phone (the Instagram UI toggle, or &ig=1 for frame checks) */
-.ig { position: absolute; inset: 0; z-index: 4; pointer-events: none; font-family: var(--sans); }
-.ig svg { width: 66px; height: 66px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
-.ig .dots { fill: #fff; stroke: none; }
-.ig-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.42)); }
-.ig-top { position: absolute; left: 48px; right: 48px; top: 96px; display: flex; justify-content: space-between; align-items: center; font-size: 46px; font-weight: 700; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
-.ig-rail { position: absolute; right: 30px; top: 1150px; display: flex; flex-direction: column; align-items: center; gap: 62px; }
-.ig-audio { width: 64px; height: 64px; border-radius: 12px; border: 3px solid #fff; background: #6b5a4e; }
-.ig-meta { position: absolute; left: 44px; right: 170px; top: 1600px; font-size: 34px; line-height: 1.35; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
-.ig-user { display: flex; align-items: center; gap: 18px; font-weight: 600; }
-.ig-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #3d6fb6, #9fc4ee); border: 3px solid #fff; }
-.ig-follow { padding: 6px 22px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 14px; font-size: 30px; }
-.ig-caption { margin-top: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ig-sound { margin-top: 10px; font-size: 30px; opacity: 0.9; }
+/* The review guides, on when the page opens and hidden by their checkboxes (page.js), off in ?solo unless &ig=1 or
+   &safe=1 asks. Each is one SVG on the reel's 1080x1920 grid, inside the reel, so it scales, resizes and goes full
+   screen with it. body.html draws them at the measured places; page.js moves what reel-spec.json sets. */
+.ig, .safe { position: absolute; inset: 0; pointer-events: none; }
+.ig > svg, .safe > svg { position: absolute; left: 0; top: 0; display: block; }
 
-/* the safe area: what Instagram covers, hatched, and the side insets. page.js sets these from reel-spec.json; the
-   numbers here are the same, for a page built without them */
-.safe { position: absolute; inset: 0; z-index: 5; pointer-events: none; font-family: var(--sans); }
-.safe > div { position: absolute; background: repeating-linear-gradient(135deg, rgba(255, 60, 60, 0.26) 0 14px, rgba(255, 60, 60, 0.1) 14px 28px); }
-.safe span { position: absolute; left: 24px; top: 18px; font-size: 30px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
-.safe-top { left: 0; right: 0; top: 0; height: 200px; }
-.safe-bottom { left: 0; right: 0; top: 1500px; bottom: 0; }
-.safe-right { left: 940px; right: 0; top: 840px; height: 660px; }
-.safe-right span { left: 12px; font-size: 24px; }
-.safe .safe-margin { top: 200px; height: 1300px; width: 2px; background: rgba(255, 60, 60, 0.7); }
-.safe-margin-l { left: 60px; }
-.safe-margin-r { left: 1018px; }
+/* Instagram's chrome where his iPhone draws it (measured 10 Dec 2026, in reel pixels): the header's glyphs at y
+   189-244, the rail's icons at x 922-983 (tops at y 1120, 1292, 1460, 1587, 1701 and 1822, counts under the first
+   two), the avatar at x 92-179, y 1711-1797, the handle at y 1741-1771, the caption's first line at y 1832-1863, and
+   the sides the phone crops off (57 px each) dark */
+.ig { z-index: 4; }
+.ig text { fill: #fff; font-family: var(--sans); }
+.ig-line, .ig-icon { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.ig-line { stroke-width: 6.5px; }
+#ig-top svg .ig-line { stroke-width: 1.7px; }
+.ig-icon { stroke-width: 1.9px; }
+.ig-icon .ig-dots { fill: #fff; stroke: none; }
+.ig-title { font-size: 64px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.ig-count { font-size: 28px; font-weight: 600; text-anchor: middle; }
+.ig-handle { font-size: 36px; font-weight: 700; }
+#ig-follow rect { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5px; }
+#ig-follow text { font-size: 28px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.ig-caption { font-size: 34px; }
+.ig-crop { fill: rgba(0, 0, 0, 0.72); }
+
+/* The safe area: what Instagram covers, hatched; the sides the phone crops, shaded (the Instagram layer shades them
+   itself when it's on, so they never go doubly dark); and the usable area's edge in yellow, as the guide sheets draw
+   it, which every graphic the viewer is shown sits whole inside */
+.safe { z-index: 5; }
+.safe-crop { fill: rgba(0, 0, 0, 0.5); }
+.ig:not([hidden]) ~ .safe .safe-crop { display: none; }
+.safe-edge { fill: none; stroke: #ffd60a; stroke-width: 5px; stroke-linejoin: miter; }
+.safe-label { fill: #fff; font: 600 30px var(--sans); paint-order: stroke; stroke: rgba(0, 0, 0, 0.6); stroke-width: 5px; stroke-linejoin: round; }
+.safe-label-small { font-size: 24px; }
 
 /* ---- ?solo: the reel alone at 1080x1920, for exporting frames ---------------------------------------------------- */
 body.solo { background: #000; padding: 0; }

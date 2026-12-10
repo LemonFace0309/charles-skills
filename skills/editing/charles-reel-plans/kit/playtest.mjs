@@ -9,17 +9,27 @@
 // 2. Serves whole files to range requests, as a host without byte ranges does, and checks that pause, play and a jump
 //    to a later script line (--line, counted from 1; two thirds of the way in by default) carry on instead of starting over.
 // 3. Presses the 2× toggle once the files are in, and checks that the reel, its music and its clips all run at 2×.
+// 4. The review guides: the Safe area and Instagram UI layers are on when the page opens and each checkbox hides its own;
+//    ?solo starts clean unless &safe=1 / &ig=1 ask, and &safe=0 / &ig=0 turn them off on an ordinary page; and both stay
+//    on the reel, to the pixel, at a laptop's size (1440×900) and a phone's (390×844, emulated), after the window
+//    resizes (1440×900 → 1000×900 → 1000×640, which shrinks the reel, → 1440×900) and in full screen, the browser's
+//    own and the page filling its window where the browser refuses (as an iPhone does).
 // On a plan with green-screen lines ("me": "front"), 1 and 3 also time the stand-in loop against the reel's clock.
-// It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and playwright-core, found from the video
-// folder, the folder you run it from, or this kit (`npm install --prefix <skill>/kit playwright-core` when none has it).
+// --guides runs only 4, for a quick check after a change to the guides; --shots <folder> saves a screenshot of each
+// state 4 checks there, to look at. It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and
+// playwright-core, found from the video folder, the folder you run it from, or this kit (`npm install --prefix
+// <skill>/kit playwright-core` when none has it).
 import { createRequire } from "node:module";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i === -1 ? fallback : Number(args.splice(i, 2)[1]); };
+const flag = (name) => { const i = args.indexOf(name); return i !== -1 && args.splice(i, 1).length === 1; };
 const MBPS = opt("--mbps", 12), CPU = opt("--cpu", 4), LINE = opt("--line", null);
+const GUIDES_ONLY = flag("--guides");
+const SHOTS = (() => { const i = args.indexOf("--shots"); return i === -1 ? null : resolve(args.splice(i, 2)[1]); })();
 const VD = resolve(args[0] || ".");
 const SITE = join(VD, "build/site");
 if (!existsSync(join(SITE, "index.html"))) {
@@ -41,14 +51,27 @@ const TYPES = { ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
 
-async function open(wholeFiles) {
+function launch() {
   // Chrome plays into its own silent output, which keeps time whatever the computer's sound device is: on 30 Nov 2026
   // the Mac mini's default output was a remote-desktop app's virtual device whose clock stood still, so the music never
   // advanced and the reel (which follows the music's clock) never left 0.00 s. The test is of the page, not the speakers.
-  const launch = { headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--disable-audio-output"] };
-  const browser = await chromium.launch(process.env.CHROME_PATH ? { ...launch, executablePath: process.env.CHROME_PATH }
-    : { ...launch, channel: "chrome" });
+  const o = { headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--disable-audio-output"] };
+  return chromium.launch(process.env.CHROME_PATH ? { ...o, executablePath: process.env.CHROME_PATH } : { ...o, channel: "chrome" });
+}
+
+async function open(wholeFiles) {
+  const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await serve(page, wholeFiles);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
+  await page.goto("https://plan.test/#check");
+  await page.waitForSelector("#play");
+  return { browser, page };
+}
+
+// build/site as https://plan.test/, at about --mbps unless `slow` is off (the guides' checks need no slow network)
+async function serve(page, wholeFiles, slow = true) {
   await page.route("https://plan.test/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/" || url.pathname === "/index.html") {
@@ -70,14 +93,9 @@ async function open(wholeFiles) {
       status = 206;
       headers["content-range"] = `bytes ${start}-${end}/${buf.length}`;
     }
-    await sleep((body.length / BPS) * 1000);
+    if (slow) await sleep((body.length / BPS) * 1000);
     return route.fulfill({ status, headers, body });
   });
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
-  await page.goto("https://plan.test/#check");
-  await page.waitForSelector("#play");
-  return { browser, page };
 }
 
 // The reel's clock comes from #scrub, never the rounded #t-now. For a clip, `drift` is how far its frame is from where
@@ -114,7 +132,7 @@ const state = (page) => page.evaluate(() => {
 });
 
 // 1. Cold play with byte ranges
-{
+if (!GUIDES_ONLY) {
   const { browser, page } = await open(false);
   const first = await state(page);
   const beats = first.beats, total = first.total;
@@ -172,7 +190,7 @@ const state = (page) => page.evaluate(() => {
 }
 
 // 2. Whole files only (no byte ranges): pause, play and a jump to a later script line must carry on
-{
+if (!GUIDES_ONLY) {
   const { browser, page } = await open(true);
   const s0 = await state(page);
   const lines = s0.script.filter((ln) => ln.i != null);
@@ -204,7 +222,7 @@ const state = (page) => page.evaluate(() => {
 }
 
 // 3. The 2× toggle: once the files are in, the reel, its music and its clips all run at twice the speed
-{
+if (!GUIDES_ONLY) {
   const { browser, page } = await open(false);
   const s0 = await state(page);
   const t0 = Date.now();
@@ -241,6 +259,144 @@ const state = (page) => page.evaluate(() => {
   if (media.clips.some((r) => r !== 2)) failures.push("at 2× a clip played at another speed");
   if (med != null && med > 0.25) failures.push(`at 2× the clips ran ${med.toFixed(2)} s off the reel's clock`);
   await browser.close();
+}
+
+// 4. The review guides (page.js): the Safe area and Instagram UI layers are on when the page opens, each checkbox hides
+// its own, a ?solo frame is clean unless the URL asks, and both layers stay on the reel at every size and in full screen
+{
+  const LAPTOP = { viewport: { width: 1440, height: 900 } };
+  const PHONE = { viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 }, deviceScaleFactor: 3,
+    isMobile: true, hasTouch: true };
+  const browser = await launch();
+  if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+  const seen = [];
+  async function at(context, path = "/", { noFullscreen = false } = {}) {
+    const ctx = await browser.newContext(context);
+    // an iPhone has no full screen for a page's own elements, so the page fills its window instead
+    if (noFullscreen) {
+      await ctx.addInitScript(() => {
+        Object.defineProperty(Document.prototype, "fullscreenEnabled", { get: () => false });
+        Element.prototype.requestFullscreen = () => Promise.reject(new TypeError("full screen isn't allowed here"));
+      });
+    }
+    const page = await ctx.newPage();
+    await serve(page, false, false);
+    await page.goto(`https://plan.test${path}`);
+    await page.waitForFunction(() => document.querySelector("#reel")?.style.transform);   // page.js has run (?solo hides the bar)
+    await page.evaluate(() => document.fonts.ready);
+    await sleep(400);
+    return page;
+  }
+  // each layer's 1080x1920 drawing and the reel, as screen rectangles [left, top, right, bottom], and what shows
+  const look = (page) => page.evaluate(() => {
+    const $ = (s) => document.querySelector(s);
+    const rect = (el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+    const layer = (key) => {
+      const el = $(`#${key}`), on = !el.hidden && getComputedStyle(el).display !== "none";
+      return { on, checked: $(`#opt-${key}`).checked, grid: on ? rect(el.querySelector("svg") || el) : null };
+    };
+    const safe = layer("safe"), line = $("#safe-edge"), e = safe.on && line ? line.getBBox() : null;   // a hidden drawing has no box
+    return { reel: rect($("#reel")), phone: rect($("#phone")), safe, ig: layer("ig"), noEdge: safe.on && !line,
+      edge: e && [e.x, e.y, e.x + e.width, e.y + e.height], spec: window.VIDEO.reel.safe,
+      full: $("#player").classList.contains("full"), real: !!document.fullscreenElement };
+  });
+  const off = (a, b) => Math.max(...a.map((v, k) => Math.abs(v - b[k])));
+  const NAME = { safe: "Safe area", ig: "Instagram UI" };
+  // where: the state's name; want: which layers should show
+  async function check(page, where, want, shot) {
+    await page.evaluate(() => document.querySelector("#player").scrollIntoView({ block: "start" }));
+    await sleep(100);
+    const s = await look(page);
+    for (const key of ["safe", "ig"]) {
+      if (s[key].on !== want[key]) failures.push(`${where}: the ${NAME[key]} layer is ${s[key].on ? "showing" : "hidden"}`);
+      if (s[key].checked !== want[key]) failures.push(`${where}: the ${NAME[key]} box is ${s[key].checked ? "ticked" : "unticked"}`);
+    }
+    const frame = off(s.reel, s.phone);
+    if (frame > 1) failures.push(`${where}: the reel sits ${frame.toFixed(1)} px off its frame`);
+    const gaps = ["safe", "ig"].filter((key) => s[key].grid).map((key) => [key, off(s[key].grid, s.reel)]);
+    for (const [key, d] of gaps) if (d > 0.5) failures.push(`${where}: the ${NAME[key]} layer sits ${d.toFixed(1)} px off the reel`);
+    const { side, top, bottom } = s.spec;
+    if (s.noEdge) failures.push(`${where}: the safe area draws no edge for the usable area (#safe-edge)`);
+    if (s.edge && off(s.edge, [side, top, 1080 - side, bottom]) > 0.01) {
+      failures.push(`${where}: the safe area's edge is drawn at ${s.edge.map(Math.round).join(", ")}, not reel-spec.json's ${side}, ${top}, ${1080 - side}, ${bottom}`);
+    }
+    const on = ["safe", "ig"].filter((key) => s[key].on).map((key) => NAME[key]);
+    seen.push(`${where}: ${on.length ? on.join(" and ") : "no guide"} showing; reel ${(s.reel[2] - s.reel[0]).toFixed(1)} px wide`
+      + (gaps.length ? `, layers within ${Math.max(...gaps.map(([, d]) => d)).toFixed(2)} px of it` : ""));
+    if (SHOTS && shot) await page.screenshot({ path: join(SHOTS, `${shot}.png`) });
+    return s;
+  }
+  const both = { safe: true, ig: true }, none = { safe: false, ig: false };
+
+  // a laptop: on when it opens, each box hides its own layer, a resize down and back, and the browser's own full screen
+  let page = await at(LAPTOP);
+  await check(page, "laptop 1440×900, as it opens", both, "laptop-default");
+  await page.click("#opt-safe");
+  await check(page, "laptop, Safe area unticked", { safe: false, ig: true }, "laptop-ig-only");
+  await page.click("#opt-safe");
+  await page.click("#opt-ig");
+  await check(page, "laptop, Instagram UI unticked", { safe: true, ig: false }, "laptop-safe-only");
+  await page.click("#opt-safe");
+  await check(page, "laptop, both unticked", none, "laptop-none");
+  await page.click("#opt-safe");
+  await page.click("#opt-ig");
+  // narrower (the player keeps its size, which the window's height sets), shorter (the reel shrinks, so its scale and
+  // the guides must follow the frame), then back
+  for (const [width, height] of [[1000, 900], [1000, 640], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await sleep(300);
+    await check(page, `laptop resized to ${width}×${height}`, both, `laptop-resized-${width}x${height}`);
+  }
+  await page.click("#full");
+  await sleep(800);
+  const real = await check(page, "laptop, the browser's full screen", both, "laptop-full-browser");
+  if (!real.full) failures.push("the full-screen button didn't fill the screen");
+  if (!real.real) console.log("  (the browser refused its own full screen here, so that state is the page filling its window)");
+  await page.click("#full");
+  await sleep(400);
+  await page.context().close();
+  page = await at(LAPTOP, "/", { noFullscreen: true });
+  await page.click("#full");
+  await sleep(400);
+  const filled = await check(page, "laptop, the page filling its window", both, "laptop-full-window");
+  if (!filled.full || filled.real) failures.push("without the browser's full screen, the page didn't fill its window");
+  await page.context().close();
+
+  // a phone (an iPhone's 390×844 screen): the same, then the full screen it gets, the page filling its window, and the
+  // browser's own where a phone's browser has it
+  page = await at(PHONE);
+  await check(page, "phone 390×844, as it opens", both, "phone-default");
+  await page.click("#opt-safe");
+  await check(page, "phone, Safe area unticked", { safe: false, ig: true }, "phone-ig-only");
+  await page.click("#opt-safe");
+  await page.click("#opt-ig");
+  await check(page, "phone, Instagram UI unticked", { safe: true, ig: false }, "phone-safe-only");
+  await page.click("#opt-safe");
+  await check(page, "phone, both unticked", none, "phone-none");
+  await page.click("#opt-safe");
+  await page.click("#opt-ig");
+  await page.click("#full");
+  await sleep(800);
+  await check(page, "phone, the browser's full screen", both, "phone-full-browser");
+  await page.context().close();
+  page = await at(PHONE, "/", { noFullscreen: true });
+  await page.click("#full");
+  await sleep(400);
+  const phoneFilled = await check(page, "phone, the page filling its window", both, "phone-full-window");
+  if (!phoneFilled.full) failures.push("on a phone, the full-screen button didn't fill the window");
+  await page.context().close();
+
+  // a frame for export: ?solo is clean, &safe=1&ig=1 asks for both, and &safe=0&ig=0 clears an ordinary page
+  const FRAME = { viewport: { width: 1080, height: 1920 } };
+  const mid = await (async () => { const p = await at(FRAME); const t = await p.evaluate(() => window.VIDEO.total / 2); await p.context().close(); return t.toFixed(2); })();
+  for (const [path, want, name] of [[`/?solo&t=${mid}`, none, "?solo"], [`/?solo&t=${mid}&safe=1&ig=1`, both, "?solo&safe=1&ig=1"],
+    [`/?solo&t=${mid}&safe=1`, { safe: true, ig: false }, "?solo&safe=1"], ["/?safe=0&ig=0", none, "?safe=0&ig=0"]]) {
+    page = await at(FRAME, path);
+    await check(page, name, want, null);
+    await page.context().close();
+  }
+  await browser.close();
+  console.log(`review guides:\n  ${seen.join("\n  ")}${SHOTS ? `\n  screenshots in ${SHOTS}` : ""}`);
 }
 
 console.log(failures.length ? `\nFAIL: ${failures.join("; ")}` : "\nPASS");
