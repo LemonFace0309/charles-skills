@@ -75,8 +75,9 @@ Match in two passes:
 | "visible grid", "construction grid", "show the grid", grid lines on the poster | architecture or design: a building, an exhibition of architecture or design, a lecture series at a school of architecture, design or engineering | The layout's own grid drawn on the sheet in the type's black or a paler grey: a few big square cells running off the trim, or a fine module grid the title is built from, with every word and photograph placed on its lines and cut by them; a light grotesk set solid, a greyed black-and-white photograph at most, one ink on white or pale grey paper | [construction-grid.md](references/construction-grid.md) |
 | "second world", 第二世界, "photo doodle", a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
+| "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One found photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
 
-Fourteen pairs sit close. Decide them by what the sheet shows, never by mood:
+Fifteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission with NASA's own photograph is space age.
@@ -142,6 +143,12 @@ Fourteen pairs sit close. Decide them by what the sheet shows, never by mood:
   small white paperwork on all four margins round a giant numeral, a mono column or a form on a black scrim, is a
   motion blur sports poster. Tiny capitals hung on a product's giant name over flat accent panels, never on a
   photograph's margins, are tech spec.
+- **One photograph pushed hard and a line of feeling: ethereal or experimental poster?** A night scene built from
+  several photographs and graded to one dark hue, in which one subject is the only light and falls on what is beside
+  it, with small plain white type, is the ethereal look; one found photograph on a pale, charcoal or coloured ground
+  (dark on only 14 of 49), a person shown only in part or one object close, pushed through one hard treatment (burned
+  to white, a one-ink print, a map into one hue, a cut-out, a blur) on clean flat ground, with one short line of
+  feeling tight at the trim and a row of tiny credits, is an experimental poster.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -207,11 +214,12 @@ pages in your row, all in `references/`, and no others:
 | Soft focus, the bare way | soft-focus.md's opening tree, then soft-focus-bare.md, which sends you to soft-focus-bare-pictures.md at step 2, and words-sets-checks.md | soft-focus-bare.md and its pictures page, stamp-steps.md, stamp.md |
 | Second world | second-world.md, which sends you to second-world-pictures.md at steps 2 and 3, and words-sets-checks.md | second-world.md and its pictures page, stamp-steps.md, stamp.md |
 | Grainy gradient | grain-gradient.md and words-sets-checks.md | grain-gradient.md, stamp-steps.md, stamp.md |
+| Experimental poster | experimental-poster.md, which sends you to experimental-poster-pictures.md at step 2, and words-sets-checks.md | experimental-poster.md and its pictures page, stamp-steps.md, stamp.md |
 
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
-poster, duotone anime, torn paper poster, visible grid or second world piece whose picture must be generated adds
-generated-pictures.md.
+poster, duotone anime, torn paper poster, visible grid, second world or experimental poster piece whose picture must
+be generated adds generated-pictures.md.
 
 Walk them in one of three orders:
 
@@ -246,13 +254,14 @@ any reference image.
 - **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model.
   The kit's study set (`print.mjs refs`) is there to measure against.
 - **Never pass off a generated picture as a real one, and never generate one where a real one or the person's own
-  exists.** Eleven looks may use a generated picture, each only as its pictures page allows: a motion blur sports
+  exists.** Twelve looks may use a generated picture, each only as its pictures page allows: a motion blur sports
   poster's photograph, hard tech's machine, a magazine cover's portrait, a halftone poem's two photographs, an
   ethereal poster's ground, second scene and subject, tech spec's line drawing or render, a bitmap poster's
   photograph, duotone anime's drawing of an original character, a torn paper poster's photograph of an invented
-  person, a visible grid poster's photograph, only when neither the person's own nor an open-licence one fits, and
-  a second world sheet's photograph and its page (an image editor's cut and pen drawing). Say so in the line that
-  delivers the piece.
+  person, a visible grid poster's photograph, only when neither the person's own nor an open-licence one fits,
+  a second world sheet's photograph and its page (an image editor's cut and pen drawing), and an experimental
+  poster's photograph, untested, when no open-licence one acts its line out. Say so in the line that delivers the
+  piece.
 
 # Deliver
 

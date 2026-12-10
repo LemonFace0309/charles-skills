@@ -6,7 +6,7 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in twenty-one looks, from a botanical plate to a magazine cover: real pictures,
+Posters and postage stamps in twenty-two looks, from a botanical plate to a magazine cover: real pictures,
 live type, true words, and foil when you want it.
 
 ```bash
@@ -18,7 +18,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look of the twenty-one below. Name a look and you get
+- Reads your request, or a reference image, and picks one look of the twenty-two below. Name a look and you get
   that look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp, at whatever size and shape you need: every look is set in shares of
@@ -61,6 +61,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Visible grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
 | Second world | A travel photograph cut along its own bushes, rocks or piers above bare cream paper, where one tiny pen-drawn person finds a second use for something in it, with one short handwritten line |
 | Grainy gradient | No picture but light: one soft glow of screen-bright colour under a faint grain, a single red or magenta core bowed like rings in a lens, sitting on a horizon or running off one side as one orb, fading into pale paper or near-black, with small true facts and one serif, Japanese or numeral title cut unevenly by the edge |
+| Experimental poster | One found photograph, most often a person seen only in part, pushed through one hard treatment (burned to white, printed in one ink, mapped into one colour, cut out or blurred) on clean flat ground, with one short line of feeling set small and tight at the edge and a row of tiny credits |
 
 ## Examples
 
@@ -152,8 +153,9 @@ and fan posters, Heimann und Schwantes, Raffinerie AG für Gestaltung, Sascia Re
 David Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the unknown designers of the other club and
 event posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran
 Dogaroglu, Reinaldo Camejo, Thea Kleinhempel, Carl Dair, Nicolas Konecki, the unknown designers of the other
-posters that show their grid, xiaoxiaodong, Sairah, Nakano, Kotaro Okusu and the unknown designers of the other
-grainy gradient posters, plus my own ideas. It takes the art direction, never anyone's pictures or words.
+posters that show their grid, xiaoxiaodong, Sairah, Nakano, Kotaro Okusu, the unknown designers of the other
+grainy gradient posters and Ty Kawabe, plus my own ideas. It takes the art direction, never anyone's pictures or
+words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's
 photograph of Sakurajima, 2026 (both CC0, Wikimedia Commons). Jet Lowe's "View looking E at Manhattan Tower with
