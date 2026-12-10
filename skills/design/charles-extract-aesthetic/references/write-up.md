@@ -36,8 +36,7 @@ Feels: <one line: what a viewer feels, and why>
 - <a tell a critic caught, or one from blind-rounds.md's list that the set contradicts>, and what to do instead.
 
 ## Never
-- The source's name, logo, words, watermark or pictures. Never a reference image opened, or given to an image model
-  but as the brief's references, by path.
+- The source's name, logo, words, watermark or pictures. Never a reference image given to an image model.
 ```
 
 - **The rules are the essence, not a description.** Each one is a decision a capable model gets wrong (SKILL.md,

@@ -1,7 +1,7 @@
 ---
 name: charles-extract-aesthetic
 description: "Extracts the visual aesthetic of real examples (a creator's posts, a board, a site) so it can be recreated: names the look and each effect, measures why it works, and writes a guide an agent follows to make new pieces, tested until blind judges can't tell them from the originals. Use to extract or recreate a style, or break down a vibe. A poster in a charles-create-graphics look goes there."
-compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames. Google Chrome or Chromium to render pieces made in HTML and to screenshot sites. Proving the essence needs subagents (the Agent tool), and an image model in the session for the look's pictures, one that takes reference images to make each picture both ways."
+compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames. Google Chrome or Chromium to render pieces made in HTML and to screenshot sites. Proving the essence needs subagents (the Agent tool), and an image model in the session for the look's pictures."
 ---
 
 # Goal
@@ -49,10 +49,9 @@ everything it has seen again at every step, so one that lives through all the ro
 after it. A run whose lead agent held all its rounds spent more on that lead than on all its makers and critics.
 
 - **No agent outlives its step.** The study (steps 1 to 6) is one agent, and each of step 6's proofs a fresh one.
-  Each round of step 7 is one fresh round agent that freezes the guide, launches the three makers, checks their
-  pictures for copies, builds the blind set and the pairs, launches both critics, scores, climbs, and replies in
-  under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads where the
-  run stands instead of remembering it.
+  Each round of step 7 is one fresh round agent that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
+  replies in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads
+  where the run stands instead of remembering it.
 - **Wait on disk, never on notifications.** A step waits in Monitor for what its agents leave: a maker's piece, and
   each agent's reply, which `E reply <its output file>` prints once the agent has finished (blind-rounds.md, "A
   round"). Why: a finished agent's notification can reach the session above the one that started it, rounds have
@@ -231,8 +230,8 @@ picture.
 - `STYLE.md` is everything a maker reads, with `PICTURES.md` for its pictures. Its sections, and good and bad lines,
   are in [references/write-up.md](references/write-up.md). It stays under 150 lines. Why: a maker given a long guide
   averages it.
-- **`PICTURES.md`, the pictures page** (untested until a run uses it): the words an image model makes the look's
-  pictures from, with nothing else given. Its first line under the title is "The image model makes this look's
+- **`PICTURES.md`, the pictures page,** for a look with a picture (untested until a run uses it): the words an image
+  model makes the look's pictures from. Its first line under the title is "The image model makes this look's
   picture.", then:
   - which parts of the picture's surface (the light, the grain, a texture, a treatment) the model makes and which the
     style folder's tools make in code. Where it says nothing, the model makes the plain picture and the tools make
@@ -243,8 +242,8 @@ picture.
   - the fallback for a session with no image model, no credit or a request refused on 3 tries: the look's found or
     drawn picture, when it has a tool for one.
 
-  Why the words carry the look alone: whoever makes pieces from the guide may have no originals, so the rounds climb
-  its words until a picture made from them reads as close to the originals as one made with them (step 7).
+  Every picture in a proof or a round is made from these words alone, and the rounds climb them with STYLE.md, judged
+  blind as before. Why: the study learns the look in words, and the words are what ships.
 - `STYLE.md` describes the look, never a format: every size and position is a share of the sheet, with no fixed
   sheet, aspect, orientation or medium, so the look carries to any poster, screen or medium. The rounds still make
   pieces at the set's own shape, and STYLE.md names that as the test sheet's shape. Why: a blind critic sorts pieces
@@ -275,21 +274,17 @@ The study ends when a piece made from the guide alone gets past a blind critic, 
 is one fresh agent that runs these steps and stops:
 
 1. One fresh maker makes one piece with the round maker's brief (blind-rounds.md), word for word, at round 1's
-   effort, on a subject no round will use, in the layout the guide is least sure of. It makes the piece both ways,
-   with 2 or 3 references the proof's agent chooses and checks for copies as a round agent does (blind-rounds.md,
-   "The pairs"; untested until a run uses it).
-2. `E blind --real <4 to 6 originals across the set> --ours <the proof made from words alone> --out
-   work/proof-N/blind --key work/proof-N/key.json`, with `--match` as a round would. From the second proof, add
-   `--weak` with the last proof a critic listed. Then its pair, into `work/proof-N/pairs/`.
+   effort, on a subject no round will use, in the layout the guide is least sure of.
+2. `E blind --real <4 to 6 originals across the set> --ours <the proof> --out work/proof-N/blind
+   --key work/proof-N/key.json`, with `--match` as a round would. From the second proof, add `--weak` with the last
+   proof a critic listed.
 3. One fresh same-hand critic, with its prompt word for word and the ranking critic's question 3 added as question 5.
-   Once its answer is saved, it answers the pair question. Never judge a proof by your own eye. Why: a guide's author
-   sees what it meant to write. One run's guide judged its own fields "as the set's", and the critics caught all
-   three of ours on them.
+   Never judge a proof by your own eye. Why: a guide's author sees what it meant to write. One run's guide judged
+   its own fields "as the set's", and the critics caught all three of ours on them.
 4. Put the proof's 4x crop of where type meets the picture beside two originals' at the same scale. Blend the proof
    50% over its nearest original at the same size: type blocks that land on the original's are a restaged original.
 5. Fix each tell the guide caused or left open, with its number and why, and add a check line for each one a number
-   can catch. What the pair's version with references has and the words lack is a prompt fix in `PICTURES.md`, with
-   its number (blind-rounds.md, "Climbing"). Then:
+   can catch. Then:
 
 ```
 Did the critic list the proof?
@@ -313,26 +308,16 @@ Each round tests the frozen guide on new subjects with two blind critics, and wh
 fix. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, both critics' prompts word for
 word, the scoring and the record.
 
-Each round also climbs `PICTURES.md` (untested until a run uses it). Every picture is made twice with the same
-request, from the words alone and with 2 or 3 originals as references, and the blind set holds only the pieces made
-from words, because that is what everyone who installs the look gets. Once its blind answer is saved, the same-hand
-critic judges each piece's two versions, and what the version with references has that the words lack is the next
-prompt fix, with a number, until a picture from the words alone reads as close to the originals as one made with
-them. Both ways only when the person, or the project's instructions, let the set go to an image model
-(blind-rounds.md, "The pairs").
-
 1. Freeze `STYLE.md` and `PICTURES.md`: copy them to `rounds/rN/`, and those copies are what the makers read.
 2. **Three makers at once, one piece each:** fresh agents, each given only the frozen `STYLE.md` and `PICTURES.md`,
-   the kit, one subject in a person's words (of the same kind as the set's, never one it had), the layout and
-   `variables` its piece takes, so the three span the set (a dark piece and a pale one, say), and the paths of its 2
-   or 3 references. Each makes every picture both ways, passing the references to the image model unopened, saves its
-   piece both ways, and reports what in `STYLE.md` or `PICTURES.md` was unclear, wrong or missing, by heading. Why: a
-   round takes as long as its slowest piece instead of three pieces in a row (20 to 45 minutes a round against 66 to
-   90 with one maker), and a maker that can't see the other two can't spread the round across the set by itself. A
-   maker that opened the originals would copy them.
-3. `E blind --real <4 to 6 refs> --ours <the three pieces made from words alone> --weak <the weak control> --out
-   rounds/rN/blind --key keys/rN.json`, adding `--match` when the originals are web or reel copies. The weak control
-   is two pieces known not to be the designer's (blind-rounds.md, "The blind set")
+   the kit, one subject in a person's words (of the same kind as the set's, never one it had), and the layout and
+   `variables` its piece takes, so the three span the set (a dark piece and a pale one, say). Each saves its piece
+   and reports what in `STYLE.md` or `PICTURES.md` was unclear, wrong or missing, by heading. Why: a round takes as
+   long as its slowest piece instead of three pieces in a row (20 to 45 minutes a round against 66 to 90 with one
+   maker), and a maker that can't see the other two can't spread the round across the set by itself.
+3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control> --out rounds/rN/blind
+   --key keys/rN.json`, adding `--match` when the originals are web or reel copies. The weak control is two pieces
+   known not to be the designer's (blind-rounds.md, "The blind set")
 4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
    - **the same-hand critic** tests the essence: told that most pieces are by one designer and some are copies, it
      picks the copies and says exactly what gave each away;
@@ -340,10 +325,6 @@ them. Both ways only when the person, or the project's instructions, let the set
 
    Why both: a piece can be beautiful and out of the look, and a critic ranking for quality alone has ranked copies
    above the originals they copied, and called the originals AI-made.
-
-   Once the same-hand critic's answer is saved, it opens the pairs: each of ours made both ways, as A and B in random
-   order. It says which is closer to the originals' hand, and what that one has that the other lacks, each as
-   something visible (blind-rounds.md, "The pairs").
 5. `E score --key keys/rN.json --rank "<ranking>" --called "<calls>" --caught "<same-hand picks>"
    --log rounds/log.jsonl`
 
@@ -357,14 +338,11 @@ What did score say?
 └── PASS → one more round, with STYLE.md unchanged unless a critic named the same weakness on 2 or more of ours
 ```
 
-**Stop** at two PASSes in a row once the words alone won half the last round's pairs or more, after two rounds in a
-row that don't beat the best one (`score` says so), or after 5 rounds, more only when the person asks. Two PASSes in a
-row with the references still ahead in the pairs: one more round with the pairs' prompt fixes, inside the 5
-(untested until a run uses it; a run with no pairs stops as before). Why: the words are what ships, so a guide whose
-references still beat its words has a climb left. Then the person is the last critic: show them ours beside the real
-pieces at the size they'll meet them, ask what still gives ours away, fix that and run one more round. Their verdict
-outranks a PASS. Why: blind critics catch defects well and predict taste badly, and the person's eye is the finest
-test the climb has.
+**Stop** at two PASSes in a row, after two rounds in a row that don't beat the best one (`score` says so), or after 5
+rounds, more only when the person asks. Then the person is the last critic: show them ours beside the real pieces at
+the size they'll meet them, ask what still gives ours away, fix that and run one more round. Their verdict outranks a
+PASS. Why: blind critics catch defects well and predict taste badly, and the person's eye is the finest test the
+climb has.
 
 **What ships** is a guide a round tested, never the live `STYLE.md` or `PICTURES.md`, which hold the last climb's
 fixes untested. A run stopped from outside (a usage limit, a deadline) ships the same way, from the rounds it scored:
@@ -382,25 +360,19 @@ Which guide ships?
 ```
 
 - **What gave ours away is the climb's direction.** A tell the same-hand critic names on 2 or more of ours, or in 2
-  rounds, becomes a fix in STYLE.md: a step with a number and a why, never a rule about one subject. A tell on one
-  piece belongs to that piece. Why: a fix for one piece is how a guide fills up with exceptions that make the next
-  round's pieces worse.
-- **What the references add is the next prompt fix** (untested until a run uses it). Where the same-hand critic chose
-  a piece's version with references, what that version has and the words-alone one lacks goes into `PICTURES.md` as
-  words with a number, measured on both pictures (blind-rounds.md, "Climbing"). Why: whoever installs the look gets
-  only the words, so the climb carries into them what the originals gave.
+  rounds, becomes a fix in STYLE.md, or in PICTURES.md when it is in the picture: a step with a number and a why,
+  never a rule about one subject. A tell on one piece belongs to that piece. Why: a fix for one piece is how a guide
+  fills up with exceptions that make the next round's pieces worse.
 - **A point that can be measured** (a size, a margin, a share) is fixed and checked with the kit, not with another
   round. Why: a round costs a maker and two critics, and a measurement costs one command.
-- **Never edit STYLE.md or PICTURES.md while a maker runs,** never show a maker the refs or your notes (it passes its
-  references' paths unopened), and never reuse a maker or a critic in another round. Why: a maker who saw the refs
-  copies them, and a critic who saw an earlier round isn't blind.
+- **Never edit STYLE.md or PICTURES.md while a maker runs,** never show a maker the refs or your notes, and never
+  reuse a maker or a critic. Why: a maker who saw the refs copies them, and a critic who saw an earlier round isn't
+  blind.
 
 # Never
 
 - **Never copy a reference piece's subject, words, layout or picture, and never give a reference image to an image
-  model but as a round's references** (blind-rounds.md, "The pairs"): chosen by the round's agent, passed unopened by
-  the maker, checked for copies, and never in the blind set. The essence travels as words and numbers, or the result
-  is a copy.
+  model.** The essence travels as words and numbers, or the result is a copy.
 - **Never put the source's name, signature, logo, watermark, handle or tagline on a piece.** Take the taste, never
   the branding.
 - **Never commit or publish the refs, or a page or sheet that shows them.** They stay local, or private to the
@@ -415,16 +387,14 @@ The breakdown:
 1. Three lines: the look's name (and what else it's called), its essence in one sentence, and its 3 strongest rules.
 2. The page: its path, or a private link when the person reviews on another device. Say its rules are measured, not
    tested.
-3. One line offering the full run, and what it takes: rounds of agents, and an image model if the look is
-   photographic.
+3. One line offering the full run, and what it takes: rounds of agents, and an image model if the look has a
+   picture.
 
 The full run:
 1. Three lines: the look's name (and what else it's called), its essence in one sentence, and the 3 rules a copy
    gets wrong.
 2. The page: its path, or a private link when the person reviews on another device.
-3. The paths of `STYLE.md` and `PICTURES.md`, and the last round's sheet: ours from the words alone and with
-   references, beside the real pieces.
+3. The paths of `STYLE.md` and `PICTURES.md`, and the last round's sheet: ours beside the real pieces.
 4. One line for the proofs (how many, and what each critic listed), then one line per round: the verdict, how many
-   of ours the same-hand critic caught, ours' mean rank against the real pieces', how many pairs the words alone won,
-   and what changed.
+   of ours the same-hand critic caught, ours' mean rank against the real pieces', and what changed.
 5. What the last critic or the person still says gives ours away, and anything that wasn't checked.

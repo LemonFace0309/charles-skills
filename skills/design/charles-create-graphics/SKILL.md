@@ -228,8 +228,7 @@ pages in your row, all in `references/`, and no others:
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A motion blur sports poster, hard tech, magazine cover, halftone poem, ethereal, tech spec, bitmap
 poster, duotone anime, torn paper poster, visible grid, second world or experimental poster piece whose picture must
-be generated adds generated-pictures.md. When the person gave finished pieces in the look that they may use, its "How
-it is asked for" decides whether 2 or 3 of them go to the model as references, and its copy check follows.
+be generated adds generated-pictures.md.
 
 Walk them in one of three orders:
 
@@ -255,15 +254,43 @@ Walk them in one of three orders:
 Carry into those pages what steps 1 to 3 settled: the subject, the format, the finish, every word the person gave, and
 any reference image.
 
+**The idea, then the swipe file** (untested until a run uses it). Walk the look's step that settles the idea (its
+page's first step, or stamp-steps.md's three ideas for a stamp) in this order:
+
+```
+1. With no reference image open, from what the person asked and the look's page alone → 3 ideas, each in the shape
+   that step asks for (one line where it names none)
+2. Is there a swipe file: files the person gave, or a bank the person's instructions name?
+   ├── No  → pick one of the 3. Its pictures are asked for in words alone
+   └── Yes → open it: every file the person gave, and of a bank only its pieces in this look. For each idea, write
+             what the swipe file gives it (an idea, a change, or a part to use: a light, a colour, a grain, a
+             texture, a treatment, a crop, a composition) or nothing. Revise the 3, pick one, and write which piece
+             gives what
+```
+
+Why the ideas come first: a designer sketches before opening the swipe file, so the idea answers what the person
+asked, not the references. Why only a bank's pieces in this look: another look's pieces pull the piece toward an
+average of the two, as a second look's page does.
+
+When the picture is generated, the pieces the chosen idea uses go to the image model by generated-pictures.md's "How
+it is asked for", and its copy check follows. The copy rule: the picture's subject and every word stay the piece's
+own, so never a reference's subject, words, name, handle, logo or signature. A composition or treatment followed on
+purpose is allowed, and the line that delivers the piece names it. Where a look's page says never to give a model a
+reference image, or never to copy a reference's layout, this step decides instead. Why: those lines come from the
+studies, which learn a look in words and so give a model no reference; making a piece, references amplify the look,
+and what those lines guarded against, a copied subject or copied words, stays forbidden here.
+
 # Never
 
 - **Never read a second look's reference "for ideas".** One look a piece; the other look's rules pull the piece
   toward an average of the two. A fusion is the one piece that reads two, each for its own part (fusion.md).
 - **Never fake a look the table does not list** from its name alone. A look here is a studied decision about
   pictures and type; a guessed one is a costume.
-- **Never copy a reference piece's words, picture or layout,** and never give a reference image to an image model,
-  except finished pieces in the look that the person gave and may use, as generated-pictures.md's "How it is asked
-  for" allows. The kit's study set (`print.mjs refs`) is there to measure against, never to give a model.
+- **Never take a reference's subject, words, name, handle, logo or signature,** and never give an image model a
+  reference image but the swipe file's, as step 4 and generated-pictures.md's "How it is asked for" allow. The kit's
+  study set (`print.mjs refs`) is there to measure against: never a swipe file, never given to a model. Why: a swipe
+  file is what the person chose to work from, and the study set comes with this skill only to measure against, so
+  whoever installs the skill works from the looks' words.
 - **Never pass off a generated picture as a real one, and never generate one where the person's own exists, or a
   real one the look's pictures page puts first** (generated-pictures.md, "When"). Twelve looks may use a generated
   picture, each only as its pictures page allows: a motion blur sports poster's photograph, hard tech's machine, a
@@ -277,4 +304,6 @@ any reference image.
 # Deliver
 
 The one line saying where the request went, then everything the look's reference (and stamp-steps.md, for a
-stamp, or words-sets-checks.md, for a poster whose row names it) lists under its own Deliver.
+stamp, or words-sets-checks.md, for a poster whose row names it) lists under its own Deliver. A piece made from a
+swipe file adds which of its pieces the model was given, what each gave, and any composition or treatment followed on
+purpose, with the piece it follows (step 4).

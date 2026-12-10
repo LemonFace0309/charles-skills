@@ -39,7 +39,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 ## Needs
 
 Python 3 with Pillow and NumPy, and Chrome. ffmpeg if the reference is a video. Proving the guide runs several
-rounds of agents, and an image model when the look is photographic, so it takes a while. Naming and measuring alone
+rounds of agents, and an image model when the look has a picture, so it takes a while. Naming and measuring alone
 is much quicker.
 
 ## Pairs with

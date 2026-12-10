@@ -45,30 +45,33 @@ The request is the look's pictures page's words for this piece. What goes to the
 uses it):
 
 ```
-Did the person give finished pieces in this look (posters, covers, stamps) that they may use?
-├── No                                                     → the words alone
+Does the idea picked in SKILL.md step 4 ("The idea, then the swipe file") take any part of its picture from the
+swipe file?
+├── No, or there is no swipe file                          → the words alone
 └── Yes
-    ├── the look's own pages never give a model a          → the words alone
-    │   reference image
-    ├── fewer than 2 share this piece's layout and kind    → the words alone
-    │   of picture, once any showing a real person's face
-    │   or a series' character is left out
-    └── 2 or more                                          → 2 or 3 of them, whole, as the model's reference
-                                                             images, with the same request plus this sentence
-                                                             before its closing line: "Use the reference images
-                                                             only for how the picture is taken and printed (its
-                                                             light, colour, grain, texture and treatment), never
-                                                             their subjects, shapes or arrangement." Then the
-                                                             copy check
+    ├── a piece shows a real person's face or a named      → leave it out; with none left, the words alone
+    │   series' character
+    └── the rest                                           → at most 3, as the model's reference images: one
+                                                             followed as a whole, when the person asks for it or
+                                                             the idea follows it, or each for the parts the idea
+                                                             takes from it (its light, colour, grain, texture,
+                                                             treatment or crop). Then the copy check
 ```
 
-Why references: they show the model the set's light, colour and grain, which words reach only part of the way. Why 2
-or 3 that share the layout and the kind of picture: what they share is the look, where one alone is that piece, and a
-reference of another layout or kind pulls the picture toward its own. Why a look's ban holds: its rounds ran without
-references, and some looks' originals show real people or a series' characters, whom a model given them can draw
-again. Why the words must stand alone: whoever installs this skill has no originals.
+With references, the request says before its closing line what each one gives, by its place in the list ("Take the
+light and the grain from the first reference image and the colour from the second", or "Follow the first reference
+image as a whole: its composition, light, colour and treatment"), then: "Take nothing else from them, and never their
+subjects, words, names, logos or signatures." This tree holds on every look, over a look page's older line that never
+gives a model a reference image (SKILL.md step 4 says why).
 
-- **Never give an image model any other picture:** none you found, never the kit's study set, never a crop of one.
+Why references: they show the model the set's light, colour and grain, which words reach only part of the way. Why the
+request names what each gives: the idea took part of each, and a model told nothing takes the arrangement too (The
+copy check). Why at most 3: the test that chose references gave the model 2 or 3, and each one more is one more
+subject it can carry over. Why a real face or a series' character stays out: a model given one draws it again. Why the
+words must carry the look alone: whoever has no swipe file gets only them.
+
+- **Never give an image model anyone else's picture but the swipe file's,** and never the kit's study set or a crop
+  of one of its pieces: that set is there to measure against.
 - **Never a real person, by name or likeness; never a real product, brand, team or magazine by name; never a living
   artist's name as a style.** A person in a generated picture does not exist, and the delivery line says so.
 - **The look's pictures page decides which parts of the surface the model makes** (the light, the grain, a texture, a
@@ -91,12 +94,23 @@ again. Why the words must stand alone: whoever installs this skill has no origin
 
 Every picture made with references, before the count (untested until a run uses it): blend it 50% over each reference
 at the picture's size (Pillow: `Image.blend(pic.convert("RGB"), ref.convert("RGB").resize(pic.size), 0.5)`) and look
-at each blend whole, 780 px wide. What lands on something only that reference has (its subject, a shape, its
-arrangement) is a copy: make the picture again with the same request and references. After two copies, the words
-alone. What two or more of the references share is the look, never a copy.
+at each blend whole, 780 px wide.
+
+```
+What lands on something only that reference has?
+├── its subject, or any of its words, names, logos or    → a copy, whatever the request said
+│   signatures
+├── a shape or an arrangement the request didn't name    → a copy
+└── a composition or a treatment the request named       → the idea: the line that delivers the piece names it,
+                                                           and which reference it follows
+```
+
+A copy: make the picture again. After two copies, the words alone. What two or more of the references share is the
+look, never a copy.
 
 Why: the look should travel, never another designer's piece, and references pull: in one test, every take made with a
-reference holding two sunrises put its own two within 2.5% of the sheet's height of that reference's.
+reference holding two sunrises put its own two within 2.5% of the sheet's height of that reference's. Every take
+pulled, so two copies end the references.
 
 ## Count before you keep
 
@@ -120,5 +134,6 @@ What fails the count, in this order:
 ## Record it
 
 Write the picture into `pic/sources.json`: `file`, `"generated": true`, the model, the full request, the day, and with
-references, `refs`: each one given, in order. In the line that delivers the piece, say which picture is generated.
-Never pass it off as a photograph of a real thing or person.
+references, `refs`: each file given, in order, with what it gave. In the line that delivers the piece, say which
+picture is generated, and with references, each one and what it gave. Never pass it off as a photograph of a real
+thing or person.

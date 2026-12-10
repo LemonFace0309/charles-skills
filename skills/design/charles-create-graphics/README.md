@@ -26,8 +26,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
   sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
   or a cluster, with real perforations, in any look
 - Finds a real picture in open collections (museums, the Library of Congress, NASA, the Biodiversity Heritage
-  Library) and credits it, or uses yours. It generates a picture only where nothing real can be used (a sports
-  photograph, a machine nobody has photographed, a face for a cover when you have no portrait), and tells you
+  Library) and credits it, or uses yours. It generates a picture where the look gives its picture to an image model,
+  or where nothing real can be used (a sports photograph, a machine nobody has photographed, a face for a cover when
+  you have no portrait), and tells you
 - Puts your own facts on the sheet and never invents a date, a place or a price. With no subject of yours, it says
   the piece is fiction
 - Sets every word as live type, and fills the small type with facts you can check: the species in the crop, the
