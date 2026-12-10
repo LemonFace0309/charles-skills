@@ -271,6 +271,50 @@ Why the ideas come first: a designer sketches before opening the swipe file, so 
 asked, not the references. Why only a bank's pieces in this look: another look's pieces pull the piece toward an
 average of the two, as a second look's page does.
 
+**Who makes each part** (untested until a run uses it). The foundation is the picture, and the ground where the
+look's pictures page gives it to the model. Walk every other part the chosen idea lays over or around it through
+this tree, one part at a time. The look's page still decides which parts a piece may have, and its Never list holds.
+
+```
+Is it a word, a number or a letter, or drawn from a typeface (a monogram, a fleuron, a seal's characters)?
+├── Yes → ours: live type in the look's faces
+└── No: does it sit on the layout (a margin, a grid line, the type) or point at or measure something (a rule, a
+    frame, a leader, a scale, a crosshair, a barcode, an arrow)?
+    ├── Yes → ours: the kit's <print-orn>, or an SVG the style adds
+    └── No: is it light or texture over the picture (grain, dust, scratches, haze, a glow, a flare)?
+        ├── Yes → a treatment: whoever the look's pictures page names under "Who makes what"; where it names no
+        │         one, ours
+        └── No: is it a thing in the picture's scene, lit by its light (petals in the air, smoke, paint on a wall)?
+            ├── Yes → the model, inside the foundation: name it in the request. On a real picture, leave it out
+            └── No: it lies on the sheet (a sticker, tape, a brush stroke, an ink splash, a flourish)
+                ├── the kit, the look's tools or an SVG draws it as the look's pieces have it → ours
+                └── nothing in code does (a painted stroke, a strip of real tape) → the model makes it alone on
+                    plain white (with no model, leave it out); `print.mjs plate --mode lift` multiplies it into
+                    a light ground, `--mode cut` lays it on a dark one, and we place it
+```
+
+Why type is ours: a model's type is never type; it garbles, and it can't take the look's faces or be edited. A
+fleuron or a monogram is type too, so it comes from the face. Why the layout's parts are ours: a part drawn into the
+picture stays where the model put it, so it can't move with the layout, and no check can measure it. Why a thing in
+the scene is the model's: laid over a picture without its light and grain, a part reads as a sticker
+(night-glow.md, japanese-swiss.md). Why a part is made alone, not drawn into the foundation: we place and scale it,
+and make it again without the foundation. A part made alone follows generated-pictures.md as a picture does.
+
+The request names the room the idea leaves for type and parts as something in the scene (a wide sky, a bare wall, a
+dark doorway), never as space for text. It gives that room the surface the look's pictures page gives it, or where
+the page gives none, the scene's own (a sky its cloud, a wall its plaster, a dark the film's grain): never "plain",
+"empty", "even" or "smooth". Why: on 10 Dec, pictures whose room was asked for "plain", "even", "empty" or "smooth"
+came back 52 to 69% featureless, where the look's originals' median is 38%, and critics named the featureless
+surfaces on all 3 of ours; asked for with its own surface, the next round's sheets were 12 to 48%.
+
+Every part we place on the picture goes under the look's grain where the look has one (the kit's `<print-grain>`, or
+the look's own tool), never a second grain, and none on a look without one. Why: under one grain, the foundation and
+our parts print as one sheet.
+
+The answers decide how the piece uses the model: the foundation alone, with every part ours; the foundation with
+parts in it; or both, with parts made alone and placed by us. Say which in the line that delivers the piece ("the
+model made the photograph and the tape; the type, the rules and the stars are ours").
+
 When the picture is generated, the pieces the chosen idea uses go to the image model by generated-pictures.md's "How
 it is asked for", and its copy check follows. The copy rule: the picture's subject and every word stay the piece's
 own, so never a reference's subject, words, name, handle, logo or signature. A composition or treatment followed on

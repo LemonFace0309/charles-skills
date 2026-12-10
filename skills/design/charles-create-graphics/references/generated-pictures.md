@@ -8,8 +8,9 @@ the rules they share.
 
 ## When
 
-The model makes only the picture: type and layout stay live and in code, and every check stays a script. Why: a
-model's type is never type, a layout it draws can't be moved, and a check in code measures every piece the same way.
+The model makes the picture, and of the parts laid over it only those SKILL.md step 4's "Who makes each part" gives
+it. Type and layout stay live and in code, and every check stays a script. Why: a model's type is never type, a
+layout it draws can't be moved, and a check in code measures every piece the same way.
 
 ```
 Does the person have their own picture of the subject (a photograph, a render, a CAD screenshot)?
@@ -135,7 +136,8 @@ What fails the count, in this order:
 
 ## Record it
 
-Write the picture into `pic/sources.json`: `file`, `"generated": true`, the model, the full request, the day, and with
-references, `refs`: each file given, in order, with what it gave. In the line that delivers the piece, say which
-picture is generated, and with references, each one and what it gave. Never pass it off as a photograph of a real
+Write the picture, and each part the model made alone, into `pic/sources.json`: `file`, `"generated": true`, the
+model, the full request, the day, and with references, `refs`: each file given, in order, with what it gave. In the
+line that delivers the piece, say which picture and which parts are generated, and with references, each one and what
+it gave. Never pass it off as a photograph of a real
 thing or person.
