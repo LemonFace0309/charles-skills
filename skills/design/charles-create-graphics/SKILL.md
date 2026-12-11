@@ -52,6 +52,8 @@ Match in two passes:
    supergraphics poster of a rocket is supergraphics, never space age. Why: the name is the one thing they were sure of.
 2. **The subject,** only when their words named none: the second column, top to bottom. The first row that fits wins.
 
+<!-- looks:step2 -->
+
 | They say | Or the subject is | Look | Read |
 | --- | --- | --- | --- |
 | "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | 16th- to 19th-century plates, cropped hard, printed as their period would have printed them, true words in the plate's own period face | [botanical.md](references/botanical.md) |
@@ -77,6 +79,8 @@ Match in two passes:
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
 | "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
 | "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
+
+<!-- /looks:step2 -->
 
 Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
@@ -199,6 +203,8 @@ refuses: a soft focus poster's glass is the look's own, and it takes no finish.
 Say in one line where the request went and why ("botanical look, as a se-tenant pair, no finish"). Then read the
 pages in your row, all in `references/`, and no others:
 
+<!-- looks:step4 -->
+
 | Look | Poster | Stamp |
 | --- | --- | --- |
 | Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
@@ -225,9 +231,13 @@ pages in your row, all in `references/`, and no others:
 | Experimental poster | experimental-poster.md, which sends you to experimental-poster-pictures.md at step 2, and words-sets-checks.md | experimental-poster.md and its pictures page, stamp-steps.md, stamp.md |
 | Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
 
+<!-- /looks:step4 -->
+
 With a finish, add finishes.md to the row: its recipe overrules the look's paper, ink and colour rules for whatever
 takes the finish. A piece whose picture an image model makes adds generated-pictures.md: on every look with a
-picture, as its pictures page says.
+picture, as its pictures page says. Every piece in a look adds tells.md, walked last: after the look's own render
+checks, before the piece is delivered. Why: its four tells gave ours away in the blind rounds of all 10 looks
+counted, and a look's page checks only its own rules.
 
 Walk them in one of three orders:
 
@@ -346,4 +356,5 @@ and what those lines guarded against, a copied subject or copied words, stays fo
 The one line saying where the request went, then everything the look's reference (and stamp-steps.md, for a
 stamp, or words-sets-checks.md, for a poster whose row names it) lists under its own Deliver. A piece made from a
 swipe file adds which of its pieces the model was given, what each gave, and any composition or treatment followed on
-purpose, with the piece it follows (step 4).
+purpose, with the piece it follows (step 4). Every piece adds what tells.md's blind check said and what was fixed, or
+that it didn't run and why.
