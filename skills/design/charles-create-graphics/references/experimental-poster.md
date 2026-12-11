@@ -35,7 +35,7 @@ has proved it.
 
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command). This look's own parts are in the skill's
 `style/experimental-poster/` folder (`<style>` below): `experimental-poster.css` (the grounds, the hue families, the
-inks, the type voices and the credits row), `treat.py` (frames a found photograph and pushes it through one
+inks, the type voices and the credits row), `treat.py` (frames the photograph and pushes it through one
 treatment), `check.py` (measures a render the way the set was measured and prints a PROBLEM line for every number
 outside the set's range) and `template/poster.html` (a box of parts: keep what your layout names, delete the rest).
 What every poster in the newer looks shares is in [words-sets-checks.md](words-sets-checks.md); this page points at it
@@ -68,9 +68,9 @@ write in `<dir>/work/notes.md` the line and what the picture does to act it out.
 
 ### 2. The picture
 
-One real photograph a sheet, found, never stock, pushed through one hard treatment by `treat.py`:
-[experimental-poster-pictures.md](experimental-poster-pictures.md) says what it must be, where it comes from and how
-each treatment is made. Two decisions belong here:
+One photograph a sheet, never stock, made by the image model (a found one is the fallback) and pushed through one
+hard treatment by `treat.py`: [experimental-poster-pictures.md](experimental-poster-pictures.md) says what it must
+be, where it comes from, how to ask the model for it and how each treatment is made. Two decisions belong here:
 
 - **A person shows only in part:** cropped through the face, turned away, from behind, burned to light, blurred,
   tinted or a silhouette (35 of the 38 sheets with a person). Why: a whole, evenly lit figure under a filter reads as
@@ -115,7 +115,7 @@ original's arrangement. Put the letter on the canvas (`<print-canvas data-layout
 | E, scattered line | 6 | The line in capitals (5 of 6), broken into words or short lines at one size, cap 2 to 5.5% of the width, over the picture and across the width in two or more columns: a row's words pushed apart to the trims, rows at set columns, or lines dropping by uneven steps (4 to 11% of the height) to columns that come back. Never the whole line on one margin, never an even staircase |
 | F, stacked block | 5 | A flush-left block of capitals, cap 2.3 to 12% of the width, lines nearly touching |
 | G, half and half | 5 | The sheet split at 45 to 55% of the height, the picture in one half and a flat colour or a second picture in the other. On all 5 something crosses the split or lies on the picture, and the halves differ clearly in value or share one white |
-| H, cut-out on photo | 3 | A flat silhouette over a full photograph, or the figure's shape cut out of it, 54 to 62% of the height and about 7% of the area, the photograph pushed too or found with a strong cast; the words in a band, scattered or whispered, never on one margin; no hard shadow beside the figure (a flash's hugs a laid-over silhouette as a dark rim) |
+| H, cut-out on photo | 3 | A flat silhouette over a full photograph, or the figure's shape cut out of it, 54 to 62% of the height and about 7% of the area, the photograph pushed too or with a strong cast; the words in a band, scattered or whispered, never on one margin; no hard shadow beside the figure (a flash's hugs a laid-over silhouette as a dark rim) |
 
 - **Type sits at the trim:** the nearest 1.6 to 3% of the width from an edge (43 of 49), giant type within 3% or off
   it (13 of 13); blocks flush, up a side or scattered, centred on 6 of 49. Why: "safe margins and centred blocks"
@@ -226,5 +226,5 @@ the same words, were called templated.
 
 ## Deliver
 
-What words-sets-checks.md lists, with the line, the layout's letter, the treatment, the photograph's credit and
-licence from `pic/sources.json`, and `check.py`'s last lines.
+What words-sets-checks.md lists, with the line, the layout's letter, the treatment, the photograph's record from
+`pic/sources.json` (generated, with its request, or a found one's credit and licence), and `check.py`'s last lines.

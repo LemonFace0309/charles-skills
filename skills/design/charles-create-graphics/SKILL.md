@@ -75,7 +75,7 @@ Match in two passes:
 | "visible grid", "construction grid", "show the grid", grid lines on the poster | architecture or design: a building, an exhibition of architecture or design, a lecture series at a school of architecture, design or engineering | The layout's own grid drawn on the sheet in the type's black or a paler grey: a few big square cells running off the trim, or a fine module grid the title is built from, with every word and photograph placed on its lines and cut by them; a light grotesk set solid, a greyed black-and-white photograph at most, one ink on white or pale grey paper | [construction-grid.md](references/construction-grid.md) |
 | "second world", 第二世界, "photo doodle", a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
-| "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One found photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
+| "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
 | "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
 
 Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
@@ -146,10 +146,10 @@ Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
   photograph's margins, are tech spec.
 - **One photograph pushed hard and a line of feeling: ethereal or experimental poster?** A night scene built from
   several photographs and graded to one dark hue, in which one subject is the only light and falls on what is beside
-  it, with small plain white type, is the ethereal look; one found photograph on a pale, charcoal or coloured ground
-  (dark on only 14 of 49), a person shown only in part or one object close, pushed through one hard treatment (burned
-  to white, a one-ink print, a map into one hue, a cut-out, a blur) on clean flat ground, with one short line of
-  feeling tight at the trim and a row of tiny credits, is an experimental poster.
+  it, with small plain white type, is the ethereal look; one photograph on a pale, charcoal or coloured ground (dark
+  on only 14 of 49), a person shown only in part or one object close, pushed through one hard treatment (burned to
+  white, a one-ink print, a map into one hue, a cut-out, a blur) on clean flat ground, with one short line of feeling
+  tight at the trim and a row of tiny credits, is an experimental poster.
 - **A glow on a quiet ground: grainy gradient or spectrum glow?** Two or three hues round one red or magenta core,
   the core the most saturated colour and never the lightest, in edgeless bands bowed like rings in a lens, with at
   most one level horizon for a hard edge, falling into calm paper or near-black under plain small type and one
@@ -336,10 +336,10 @@ and what those lines guarded against, a copied subject or copied words, stays fo
   whoever installs the skill works from the looks' words.
 - **Never pass off a generated picture as a real one, and never generate one where generated-pictures.md's "When"
   puts another picture first:** the person's own, or a found one on a look still on its tools. Every look with a
-  picture has the image model make it, as its pictures page says, with that page's fallback: the look's own tools,
-  or a picture asked of the person where the tools make none. The
-  exceptions are spectrum glow, whose light its tools draw, and experimental poster, which looks for an open-licence
-  photograph first. Say so in the line that delivers the piece.
+  picture has the image model make it, as its pictures page says, with that page's fallback: the look's own tools, or
+  a picture asked of the person where the tools make none. The one exception is spectrum glow, whose light its tools
+  draw: in blind rounds their light beat the model's. Why one way: making any look takes the same steps, and a look
+  keeps a way of its own only where it measured better. Say so in the line that delivers the piece.
 
 # Deliver
 
