@@ -51,8 +51,11 @@ except (OSError, ValueError) as e:
 W = SPEC["frame"]["width"]
 SAFE_TOP, SAFE_BOTTOM = SPEC["platform"]["top"], SPEC["platform"]["bottom"]          # the header, the username and caption
 RAIL_X, RAIL_Y = SPEC["platform"]["buttons"]["left"], SPEC["platform"]["buttons"]["top"]   # the like, comment, share column
-SIDE = SPEC["text_inset"]["px"]
+SIDE = SPEC["text_inset"]["px"]                    # text keeps this far in from both sides
+EDGE = SPEC["platform"]["side"]                    # the usable area's sides, which a graphic may reach
+SLACK = SPEC["graphics"]["focal_slack_px"]         # how far past the usable area's lines a focal graphic may go
 CROP_X = SPEC["platform"].get("crop_x", 0)   # the sides his phone crops off (it fills its screen's height with the frame)
+CAPTION_FLOOR = SPEC["bands"]["captions"][1]       # captions end in their band, above TikTok's caption stack
 PACE, AUDIO = SPEC["pacing"], SPEC["audio"]
 LIST_SLACK = 12            # list_reel.py lets a list's columns reach 12 px into the side inset
 # What each layout does to everything behind its asset (his footage and the reel's own title, list, stopwatch and hook):
@@ -82,35 +85,37 @@ def text_room(y):
     return 2 * (RAIL_X - W / 2) if y > RAIL_Y else W - 2 * SIDE
 
 
-# Every graphic the viewer is shown sits whole inside the usable area (reel-spec.json's "graphics"): text_inset in from
-# both sides, below platform.top, above platform.bottom, and left of platform.buttons.left wherever it reaches below the
-# buttons' top. Nothing of it is cropped by his phone or covered by Instagram.
-RAIL = min(RAIL_X, W - SIDE)   # the usable area's right edge below the buttons' top
+# The usable area (reel-spec.json's "platform" and "graphics"): platform.side in from both sides, below platform.top,
+# above platform.bottom, and left of platform.buttons.left wherever it reaches below the buttons' top. The focal graphic,
+# the one a moment is about, sits whole inside it where it fits and may go up to SLACK px past its lines (at the bottom
+# especially, and when a tall photo needs that to sit centred and balanced); a complementary one may go well past them.
+RAIL = min(RAIL_X, W - EDGE)   # the usable area's right edge below the buttons' top
 EPS = 0.5                      # rounding, not a graphic leaving the area
 
 
 def centred_width(y0, y1):
     """The widest box centred on the frame that sits whole inside the usable area from y0 down to y1."""
-    return 2 * ((RAIL if y1 > RAIL_Y else W - SIDE) - W // 2)
+    return 2 * ((RAIL if y1 > RAIL_Y else W - EDGE) - W // 2)
 
 
-def leaves(x0, y0, x1, y1):
-    """How a drawn box (its edges on the 1080x1920 grid) leaves the usable area: one phrase per edge, saying how far;
-    [] when it sits whole inside."""
+def leaves(x0, y0, x1, y1, slack=0):
+    """How a drawn box (its edges on the 1080x1920 grid) goes more than `slack` px past the usable area's lines: one
+    phrase per edge, saying how far past the line; [] when it doesn't. A box is under the buttons when it reaches more
+    than `slack` px into their column both ways (right of its left edge and below its top)."""
     def cropped(d):
         return f", {d:.0f} px of it off his phone's screen" if d > EPS else ""
-    out = []
-    if x0 < SIDE - EPS:
-        out.append(f"its left edge {SIDE - x0:.0f} px past the side inset (x {x0:.0f} < {SIDE}{cropped(CROP_X - x0)})")
-    if y1 > RAIL_Y and x1 > RAIL + EPS:
+    out, past = [], slack + EPS
+    if EDGE - x0 > past:
+        out.append(f"its left edge {EDGE - x0:.0f} px past the side (x {x0:.0f} < {EDGE}{cropped(CROP_X - x0)})")
+    if y1 - RAIL_Y > past and x1 - RAIL > past:
         out.append(f"its right edge {x1 - RAIL:.0f} px under the buttons (x {x1:.0f} > {RAIL} below y {RAIL_Y}"
                    f"{cropped(x1 - (W - CROP_X))})")
-    elif x1 > W - SIDE + EPS:
-        out.append(f"its right edge {x1 - (W - SIDE):.0f} px past the side inset (x {x1:.0f} > {W - SIDE}"
+    elif x1 - (W - EDGE) > past:
+        out.append(f"its right edge {x1 - (W - EDGE):.0f} px past the side (x {x1:.0f} > {W - EDGE}"
                    f"{cropped(x1 - (W - CROP_X))})")
-    if y0 < SAFE_TOP - EPS:
+    if SAFE_TOP - y0 > past:
         out.append(f"its top {SAFE_TOP - y0:.0f} px under the header (y {y0:.0f} < {SAFE_TOP})")
-    if y1 > SAFE_BOTTOM + EPS:
+    if y1 - SAFE_BOTTOM > past:
         out.append(f"its bottom {y1 - SAFE_BOTTOM:.0f} px under the username and caption (y {y1:.0f} > {SAFE_BOTTOM})")
     return out
 
@@ -124,7 +129,7 @@ def clear_of_face(eye, half):
     """Where a caption card `half` px tall each side of its y clears his face: 1380 when that's under his chin, else just
     under his chin, else above his brows."""
     for y in (CAPTION_HOME, just_under_chin(eye, half)):
-        if y - half >= eye + CHIN and y + half <= SAFE_BOTTOM:
+        if y - half >= eye + CHIN and y + half <= CAPTION_FLOOR:
             return y
     return round(eye - BROW - half - 10)
 
@@ -551,19 +556,23 @@ def checks(plan, vd, beats, hook, lst, music, under_chin):
         if v["place"] not in ("split", "screen") and backdrop_of(v) == "none" and ow * oh > 0.2 * FACE_W * (BROW + CHIN):
             out.append(f"Line {n}: the asset covers his face with nothing blurred behind it. Give it \"backdrop\": \"blur\" "
                        "(an overlay with blur, which blurs his footage and the title and list behind it), or move it off his face.")
-        # Every graphic the viewer is shown sits whole inside the usable area (reel-spec.json's "graphics"), measured as
-        # page.js draws it. A split's panel and a new screen may fill the frame, and so may a visual marked "bleed": a
-        # full-bleed or decorative graphic with nothing the viewer needs at its edges.
-        if v["place"] not in ("split", "screen") and not v.get("bleed"):
+        # The focal graphic sits whole inside the usable area where it fits, and goes at most SLACK px past its lines
+        # (reel-spec.json's "graphics"), measured as page.js draws it. A split's panel and a new screen may fill the frame,
+        # a visual marked "bleed" (full-bleed or decorative, nothing the viewer needs at its edges) may too, and so may a
+        # complementary one, which supports what he says rather than being its point ("complementary": true; a list
+        # reel's collage is one unless it says false). Why: "it's okay to go more into the unsafe area since the assets
+        # are more complimentary. Having it be so thin looks off" (Charles, 10 Dec), so no fix here shrinks or drops one.
+        complementary = v.get("complementary", v["place"] == "under-chin")
+        if v["place"] not in ("split", "screen") and not v.get("bleed") and not complementary:
             for label, (x0, y0, x1, y1) in drawn_parts(v, (x, y, w, h), vd):
-                edges = leaves(x0, y0, x1, y1)
+                edges = leaves(x0, y0, x1, y1, SLACK)
                 if edges:
-                    fix = ("Lay the collage out again with kit/collages.py, which keeps every image whole inside"
-                           if v["place"] == "under-chin" else
-                           "Move or shrink it so it sits whole inside and still reads on a phone, or give it a beat of its "
-                           "own; mark it \"bleed\": true only if it's full-bleed or decorative and nothing on it needs that edge")
-                    out.append(f"Line {n}: {label}, drawn {x1 - x0:.0f}x{y1 - y0:.0f} at {x0:.0f}, {y0:.0f}) leaves the "
-                               f"usable area: {'; '.join(edges)}. {fix}.")
+                    fix = ("Lay the collage out again with kit/collages.py (another \"seed\")" if v["place"] == "under-chin" else
+                           f"Move it until it's within {SLACK} px of the lines, keeping the size it reads best at on a phone, "
+                           "or give it a beat of its own; if it supports what he says rather than being its point, mark it "
+                           "\"complementary\": true, and if it's full-bleed or decorative, \"bleed\": true")
+                    out.append(f"Line {n}: {label}, drawn {x1 - x0:.0f}x{y1 - y0:.0f} at {x0:.0f}, {y0:.0f}) goes more than "
+                               f"{SLACK} px past the usable area: {'; '.join(edges)}. {fix}.")
         src = vd / v["file"]
         if v["type"] == "image" and v["place"] != "under-chin" and src.exists():
             with Image.open(src) as im:
@@ -1161,8 +1170,9 @@ def build(vd):
         "title": plan["title"], "format_name": plan.get("format_name", f"{plan.get('format', 'talking-head')} reel"),
         "total": total, "timed": "cut" if cuts else "estimate", "beats": beats, "groups": groups,
         "reel": {"hook": hook, "list": lst, "captions": {"y": plan.get("caption_y", CAPTION_HOME), "size": plan.get("caption_size", CAPTION_SIZE)},
-                 # the review guides' numbers (page.js): what Instagram covers and the sides his phone crops
-                 "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": SIDE,
+                 # the review guides' numbers (page.js): what Instagram covers, the usable area's sides and the sides his
+                 # phone crops
+                 "safe": {"top": SAFE_TOP, "bottom": SAFE_BOTTOM, "rail_x": RAIL_X, "rail_y": RAIL_Y, "side": EDGE,
                           "crop_x": CROP_X},
                  "eye_line": plan.get("eye_line", 860), "chin": CHIN,   # his chin's depth under his eyes, for "below"
                  "face_x": plan.get("face_x", 0),   # how far right of centre he sits, for the stand-in

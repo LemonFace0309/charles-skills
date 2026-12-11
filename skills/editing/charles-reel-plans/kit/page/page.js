@@ -31,12 +31,12 @@
   const twoCuts = !!NC || Object.keys(NC_CAPS).length > 0;
   let cut = "ig";
   const HOLD = 1.2;                    // the last frame holds this long before the loop starts again
-  // reel-spec.json's platform zones, text inset and the sides his phone crops, which kit/build.py passes in; the
-  // fallbacks are the spec's own numbers (10 Dec 2026)
-  const SAFE = { top: 250, bottom: 1500, rail_x: 910, rail_y: 840, side: 60, crop_x: 57, ...(R.safe || {}) };
+  // reel-spec.json's platform zones, the usable area's sides and the sides his phone crops, which kit/build.py passes
+  // in; the fallbacks are the spec's own numbers (2026-12-10b)
+  const SAFE = { top: 250, bottom: 1640, rail_x: 910, rail_y: 840, side: 40, crop_x: 57, ...(R.safe || {}) };
   const SAFE_TOP = SAFE.top, SAFE_BOTTOM = SAFE.bottom;
-  // The widest box centred on the frame that sits whole inside the usable area from y0 to y1: inside the side insets,
-  // and left of the button column wherever it reaches below the column's top (reel-spec.json's "graphics": whole).
+  // The widest box centred on the frame that sits whole inside the usable area from y0 to y1: inside its sides, and
+  // left of the button column wherever it reaches below the column's top (reel-spec.json's "platform").
   const centredWidth = (y0, y1) => 2 * ((y1 > SAFE.rail_y ? Math.min(SAFE.rail_x, 1080 - SAFE.side) : 1080 - SAFE.side) - 540);
 
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -827,7 +827,9 @@
   const attrs = (el, a) => { if (el) for (const [k, v] of Object.entries(a)) el.setAttribute(k, String(v)); };
   {   // The safe area: what Instagram covers, hatched (the header above `top`, the username and caption below `bottom`,
       // the buttons right of `rail_x` from `rail_y` down), the sides his phone crops (`crop_x`) shaded, and the edge of
-      // the usable area, which every graphic the viewer is shown sits whole inside (build.py checks the same numbers).
+      // the usable area (`side` in from each side): text stays inside it, the focal graphic sits whole inside it where
+      // it fits and only a little past it (graphics.focal_slack_px), and a complementary one may run well past it
+      // (build.py checks the same numbers).
     const { top, bottom, rail_x: rx, rail_y: ry, side, crop_x: crop } = SAFE;
     const right = 1080 - side, rail = Math.min(rx, right);
     attrs($("#safe-top"), { height: top });

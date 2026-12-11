@@ -369,7 +369,8 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spa
 
 /* The safe area: what Instagram covers, hatched; the sides the phone crops, shaded (the Instagram layer shades them
    itself when it's on, so they never go doubly dark); and the usable area's edge in yellow, as the guide sheets draw
-   it, which every graphic the viewer is shown sits whole inside */
+   it, which text stays inside and the graphic a moment is about sits inside where it fits (a complementary one may
+   run past it). Its sides fall a little inside the strips the phone crops, so a graphic on the line loses a sliver */
 .safe { z-index: 5; }
 .safe-crop { fill: rgba(0, 0, 0, 0.5); }
 .ig:not([hidden]) ~ .safe .safe-crop { display: none; }

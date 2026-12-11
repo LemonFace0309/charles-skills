@@ -310,14 +310,15 @@ spaces. The pill grows from 0.04 s before its word to 0.16 s after, and the ink 
 'text' style sweeps the colour the same way. A highlight's `color` and `ink` arrive on its span as `--accent` and
 `--ink`. Each factory returns an item; there is nothing to call in update.
 
-**Layout audit.** `render.mjs --audit` (and `window.__audit(t)`) lists overlay boxes closer than 40 px to a side,
-above y 250 (the HUD is allowed there), below `H - 380` (the Reels caption band), or overlapping each other. At any
-size other than 1080 x 1920 the bands are not used: it lists boxes closer than 60 px to any edge (the HUD's and an
-aligned hero's default side margin is 60 px there). Caption and hero boxes fit their text, a title is measured line
-by line, and an overlap leaves out 0.1 em of empty leading at the top and bottom of each box, so a short caption, a
-narrow number, a label beside a short title line or type stacked at a 1.0 line pitch does not "collide" with its
-neighbour. A wide hero (about 900 px) at its default height does collide with a corner HUD, which is a real issue:
-with a HUD on screen, put a wide hero at `y: 400` or lower.
+**Layout audit.** `render.mjs --audit` (and `window.__audit(t)`) lists overlay boxes closer than 60 px to a side
+(40 for the HUD), above y 250 (the HUD is allowed there), below the caption band (y 1500), under the buttons (right
+of x 910 from y 840 down), or overlapping each other. At any size other than 1080 x 1920 the bands are not used: it
+lists boxes closer than 60 px to any edge (the HUD's and an aligned hero's default side margin is 60 px there).
+Caption and hero boxes fit their text, a title is measured line by line, and an overlap leaves out 0.1 em of empty
+leading at the top and bottom of each box, so a short caption, a narrow number, a label beside a short title line or
+type stacked at a 1.0 line pitch does not "collide" with its neighbour. A wide hero (about 900 px) at its default
+height does collide with a corner HUD, which is a real issue: with a HUD on screen, put a wide hero at `y: 400` or
+lower.
 
 It also reads the 3D picture under the type. The 3D canvas is drawn once into a quarter-size probe (whatever the
 render scale), and every visible box counts its share of bright pixels:

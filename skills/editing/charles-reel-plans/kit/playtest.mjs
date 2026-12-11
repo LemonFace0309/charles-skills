@@ -13,7 +13,8 @@
 //    ?solo starts clean unless &safe=1 / &ig=1 ask, and &safe=0 / &ig=0 turn them off on an ordinary page; and both stay
 //    on the reel, to the pixel, at a laptop's size (1440×900) and a phone's (390×844, emulated), after the window
 //    resizes (1440×900 → 1000×900 → 1000×640, which shrinks the reel, → 1440×900) and in full screen, the browser's
-//    own and the page filling its window where the browser refuses (as an iPhone does).
+//    own and the page filling its window where the browser refuses (as an iPhone does). The hatched zones and the usable
+//    area's edge must sit at the lines of the reel-spec.json beside this kit, so a page built before the spec changed fails.
 // On a plan with green-screen lines ("me": "front"), 1 and 3 also time the stand-in loop against the reel's clock.
 // --guides runs only 4, for a quick check after a change to the guides; --shots <folder> saves a screenshot of each
 // state 4 checks there, to look at. It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and
@@ -50,6 +51,8 @@ const TYPES = { ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm
   ".mp3": "audio/mpeg", ".png": "image/png", ".jpg": "image/jpeg" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
+// the lines the review guides must draw: what Instagram covers, the usable area's sides and the sides the phone crops
+const PLATFORM = JSON.parse(readFileSync(new URL("../reel-spec.json", import.meta.url), "utf8")).platform;
 
 function launch() {
   // Chrome plays into its own silent output, which keeps time whatever the computer's sound device is: on 30 Nov 2026
@@ -296,8 +299,11 @@ if (!GUIDES_ONLY) {
       return { on, checked: $(`#opt-${key}`).checked, grid: on ? rect(el.querySelector("svg") || el) : null };
     };
     const safe = layer("safe"), line = $("#safe-edge"), e = safe.on && line ? line.getBBox() : null;   // a hidden drawing has no box
+    const at = (id, a) => Number($(`#${id}`)?.getAttribute(a));
     return { reel: rect($("#reel")), phone: rect($("#phone")), safe, ig: layer("ig"), noEdge: safe.on && !line,
-      edge: e && [e.x, e.y, e.x + e.width, e.y + e.height], spec: window.VIDEO.reel.safe,
+      edge: e && [e.x, e.y, e.x + e.width, e.y + e.height],
+      zones: { top: at("safe-top", "height"), bottom: at("safe-bottom", "y"), rail_x: at("safe-right", "x"),
+        rail_y: at("safe-right", "y"), crop_x: at("safe-crop-l", "width") },
       full: $("#player").classList.contains("full"), real: !!document.fullscreenElement };
   });
   const off = (a, b) => Math.max(...a.map((v, k) => Math.abs(v - b[k])));
@@ -315,10 +321,16 @@ if (!GUIDES_ONLY) {
     if (frame > 1) failures.push(`${where}: the reel sits ${frame.toFixed(1)} px off its frame`);
     const gaps = ["safe", "ig"].filter((key) => s[key].grid).map((key) => [key, off(s[key].grid, s.reel)]);
     for (const [key, d] of gaps) if (d > 0.5) failures.push(`${where}: the ${NAME[key]} layer sits ${d.toFixed(1)} px off the reel`);
-    const { side, top, bottom } = s.spec;
+    const { side, top, bottom, buttons, crop_x } = PLATFORM;
     if (s.noEdge) failures.push(`${where}: the safe area draws no edge for the usable area (#safe-edge)`);
     if (s.edge && off(s.edge, [side, top, 1080 - side, bottom]) > 0.01) {
-      failures.push(`${where}: the safe area's edge is drawn at ${s.edge.map(Math.round).join(", ")}, not reel-spec.json's ${side}, ${top}, ${1080 - side}, ${bottom}`);
+      failures.push(`${where}: the safe area's edge is drawn at ${s.edge.map(Math.round).join(", ")}, not reel-spec.json's ${side}, ${top}, ${1080 - side}, ${bottom} (build the page again after the spec changes)`);
+    }
+    if (s.safe.on) {
+      const lines = { top, bottom, rail_x: Math.min(buttons.left, 1080 - side), rail_y: buttons.top, crop_x };
+      for (const [key, want] of Object.entries(lines)) {
+        if (Math.abs(s.zones[key] - want) > 0.01) failures.push(`${where}: the safe area hatches ${key} at ${s.zones[key]}, not reel-spec.json's ${want}`);
+      }
     }
     const on = ["safe", "ig"].filter((key) => s[key].on).map((key) => NAME[key]);
     seen.push(`${where}: ${on.length ? on.join(" and ") : "no guide"} showing; reel ${(s.reel[2] - s.reel[0]).toFixed(1)} px wide`

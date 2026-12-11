@@ -84,15 +84,16 @@
               </pattern>
             </defs>
             <!-- what Instagram covers (the header, the username and caption, the buttons), the sides the phone crops, and
-                 the edge of the usable area, which every graphic the viewer is shown sits whole inside -->
+                 the edge of the usable area: text stays inside it, the graphic the moment is about sits whole inside it
+                 where it fits (a little past it at most), and a complementary one may run past it -->
             <rect class="safe-zone" id="safe-top" x="0" y="0" width="1080" height="250" fill="url(#safe-hatch)"/>
-            <rect class="safe-zone" id="safe-bottom" x="0" y="1500" width="1080" height="420" fill="url(#safe-hatch)"/>
-            <rect class="safe-zone" id="safe-right" x="910" y="840" width="170" height="660" fill="url(#safe-hatch)"/>
+            <rect class="safe-zone" id="safe-bottom" x="0" y="1640" width="1080" height="280" fill="url(#safe-hatch)"/>
+            <rect class="safe-zone" id="safe-right" x="910" y="840" width="170" height="800" fill="url(#safe-hatch)"/>
             <rect class="safe-crop" id="safe-crop-l" x="0" y="0" width="57" height="1920"/>
             <rect class="safe-crop" id="safe-crop-r" x="1023" y="0" width="57" height="1920"/>
-            <polygon class="safe-edge" id="safe-edge" points="60,250 1020,250 1020,840 910,840 910,1500 60,1500"/>
-            <text class="safe-label" id="safe-top-label" x="84" y="154">Instagram header</text>
-            <text class="safe-label" id="safe-bottom-label" x="84" y="1552">Username and caption</text>
+            <polygon class="safe-edge" id="safe-edge" points="40,250 1040,250 1040,840 910,840 910,1640 40,1640"/>
+            <text class="safe-label" id="safe-top-label" x="64" y="154">Instagram header</text>
+            <text class="safe-label" id="safe-bottom-label" x="64" y="1692">Username and caption</text>
             <text class="safe-label safe-label-small" id="safe-right-label" x="922" y="880">Buttons</text>
           </svg>
         </div>

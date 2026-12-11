@@ -349,13 +349,15 @@ async function boot() {
   };
   // Layout audit at time t: overlay boxes that leave the safe area or collide. A reel (1080 x 1920) keeps its words
   // where the platform's UI can't cover them, on the numbers in reel-spec.json (render.mjs passes it in): 60 px inside
-  // the sides, below the header (y 250), above the caption (y 1500) and left of the buttons (x 910 from y 840 down).
+  // the sides, below the header (y 250), above the caption band's bottom (y 1500, look.md's rule 8: the platform's own
+  // bottom zone starts lower, at y 1640) and left of the buttons (x 910 from y 840 down).
   // A corner HUD is the exception the look allows: 40 px from the sides, and free of the header and buttons checks.
   // Any other size keeps 60 px inside every edge.
   const probe = document.createElement('canvas'), pctx = probe.getContext('2d', { willReadFrequently: true });
   window.__audit = (t, spec) => {
     const sc = scale, issues = [], reel = W === 1080 && H === 1920;
-    const P = spec?.platform ?? { top: 250, bottom: 1500, buttons: { left: 910, top: 840 } }, inset = spec?.text_inset?.px ?? 60;
+    const P = spec?.platform ?? { top: 250, bottom: 1640, buttons: { left: 910, top: 840 } }, inset = spec?.text_inset?.px ?? 60;
+    const band = spec?.bands?.captions?.[1] ?? 1500;   // no word below the caption band, whose bottom is above the platform's
     // ink: a box less 0.1 em of empty leading at top and bottom, so stacked type at a 1.0 line pitch does not "overlap";
     // a title line is as wide as its own text (its block is as wide as the longest line)
     const box = (el) => {
@@ -374,8 +376,8 @@ async function boot() {
       const hud = e.kind === 'hud', edge = reel && hud ? 40 : inset;
       if (x < edge || x + bw > W - edge) issues.push(`${e.kind} "${e.text}" runs off the side (x ${x.toFixed(0)}-${(x + bw).toFixed(0)}, keep ${edge} px in)`);
       if (reel ? y < P.top && !hud : y < edge) issues.push(`${e.kind} "${e.text}" ${reel ? 'sits under the status bar / top UI' : `sits within ${edge} px of the top`} (y ${y.toFixed(0)})`);
-      const floor = reel ? P.bottom : H - edge;
-      if (y + bh > floor) issues.push(`${e.kind} "${e.text}" ${reel ? 'sits in the Reels caption band' : `sits within ${edge} px of the bottom`} (bottom ${(y + bh).toFixed(0)} > ${floor})`);
+      const floor = reel ? Math.min(band, P.bottom) : H - edge;
+      if (y + bh > floor) issues.push(`${e.kind} "${e.text}" ${reel ? 'sits below the caption band' : `sits within ${edge} px of the bottom`} (bottom ${(y + bh).toFixed(0)} > ${floor})`);
       if (reel && !hud && x + bw > P.buttons.left && y + bh > P.buttons.top) issues.push(`${e.kind} "${e.text}" sits under the like/comment/share buttons (right ${(x + bw).toFixed(0)} > ${P.buttons.left} below y ${P.buttons.top})`);
     }
     // Type over bright 3D. The 3D canvas (no UI in it; preserveDrawingBuffer) is drawn once into a quarter-size probe

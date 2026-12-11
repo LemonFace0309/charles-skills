@@ -9,12 +9,12 @@ file is plan.json's "composites" (default edit/collages.json) and the output fol
 assets/collages).
 
 The layout is ../eradicating-ai-slop/backgrounds/tools/list_reel.py's: the same zone under the chin, the same seeded search
-over sizes, tilts and overlaps, the same scoring (the pick biggest and least covered, every image touching another). Two
-rules are added. Every image sits whole inside the usable area (reel-spec.json's "graphics", beside this kit): in from
-the sides by the text inset, below Instagram's header, above its username and caption, and left of its buttons wherever
-it reaches below their top (x 60-1020, y 250-1500, and left of x 910 below y 840 on the 10 Dec 2026 spec), so his phone
-crops none of it and the app covers none of it. A plan's "safe" can only make that stricter. And
-logo cards lie on top like stickers and stay 90% visible, because half a wordmark doesn't read. Found images are framed by
+over sizes, tilts and overlaps, the same scoring (the pick biggest and least covered, nothing important under Instagram's
+caption or buttons, every image touching another). A collage's images are complementary (reel-spec.json's "graphics",
+beside this kit): they support the label he says, so they may run into the bottom zone and under the buttons as
+list_reel.py lays them out, and nothing here shrinks or drops one to fit the usable area. Why: taking the images at the
+bottom out "kind of ruined it. Before they were there which was better" (Charles, 10 Dec 2026). One rule is added: logo
+cards lie on top like stickers and stay 90% visible, because half a wordmark doesn't read. And found images are framed by
 kind, so they read as objects:
 
   screen   a UI or web capture: as it is, with a soft shadow
@@ -52,20 +52,6 @@ LIST = PLAN.get("list") or {}
 K = 2
 ZX0, ZY0, ZX1, ZY1 = LIST.get("zone", [50, 1150, 1020, 1650])   # where any corner may go: under his chin, clear of the stopwatch
 SAFE_L, SAFE_R, SAFE_B = LIST.get("safe", [70, 950, 1500])      # what counts as seen: left of Instagram's buttons, above its caption
-# The usable area every image sits whole inside (reel-spec.json, the frame the editing skills share; a plan's "safe" only
-# narrows it). Below the buttons' top an image also stays left of them.
-SPEC = json.loads((Path(__file__).resolve().parent.parent / "reel-spec.json").read_text())
-_P, _INSET = SPEC["platform"], SPEC["text_inset"]["px"]
-U_LEFT, U_TOP, U_BOTTOM = max(_INSET, SAFE_L), _P["top"], min(_P["bottom"], SAFE_B)
-U_RIGHT = SPEC["frame"]["width"] - _INSET
-U_RAIL_X, U_RAIL_Y = min(_P["buttons"]["left"], SAFE_R, U_RIGHT), _P["buttons"]["top"]
-
-
-def whole(poly):
-    """Whether an image (its corners) sits whole inside the usable area, by its upright bounding box."""
-    xs, ys = [x for x, _ in poly], [y for _, y in poly]
-    return (min(xs) >= U_LEFT and min(ys) >= U_TOP and max(ys) <= U_BOTTOM
-            and max(xs) <= (U_RAIL_X if max(ys) > U_RAIL_Y else U_RIGHT))
 MAX_UNDER = 0.3
 MAX_ON_FOCUS = 0.015                            # how much of a focus box anything may lie over
 FOCUS = {"pick": [0.06, 0.06, 0.94, 0.94], "logo": [0.05, 0.05, 0.95, 0.95], "cutout": [0.12, 0.12, 0.88, 0.88],
@@ -144,18 +130,15 @@ def focus_poly(rect, f):
 
 def layout(n, seed, shapes, kinds, scales, prev=None, tops=None, focus=None):
     """shapes: [(w, h)] framed, the pick first. Returns (order, rects): rects[j] = (cx, cy, w, h, deg), order bottom first.
-    The first pass is list_reel.py's search exactly, keeping only layouts whose images sit whole inside the usable area.
-    Only if nothing fits (four big images can fill the safe height on their own) does it try again with the whole set a
-    little smaller each time."""
+    The first pass is list_reel.py's search exactly. Only if nothing fits the zone (four big images can fill the safe
+    height on their own) does it try again with the whole set a little smaller each time."""
     focus = focus or [FOCUS["pick"] if j == 0 else FOCUS.get(k, FOCUS["default"]) for j, k in enumerate(kinds)]
     for step in range(6):
         found = search(n, seed, shapes, kinds, scales, prev, 0.92 ** step, tops or [False] * len(shapes), focus)
         if found:
             return found
-    right = U_RAIL_X if ZY1 > U_RAIL_Y else U_RIGHT
-    raise AssertionError(f"no layout fits item {n}, even at {0.92 ** 5:.2f}x, with every image whole inside x {max(U_LEFT, ZX0)}-"
-                         f"{min(right, ZX1)} and y {max(U_TOP, ZY0)}-{min(U_BOTTOM, ZY1)}: drop an image or give one a smaller "
-                         "scale (or raise the zone, if his chin allows)")
+    raise AssertionError(f"no layout fits item {n} in the zone, even at {0.92 ** 5:.2f}x: try another \"seed\", or give one "
+                         "image a smaller \"scale\"")
 
 
 def search(n, seed, shapes, kinds, scales, prev, fit, tops, focus):
@@ -199,10 +182,6 @@ def search(n, seed, shapes, kinds, scales, prev, fit, tops, focus):
             order.remove(0)
             order.append(0)
         order = [j for j in order if not stick[j]] + [j for j in order if stick[j]]
-        # every image whole inside the usable area. Checked after this try's last random draw, so the tries run as they
-        # always have and a collage that already sat inside it keeps its layout.
-        if not all(whole(p) for p in polys):
-            continue
         ms = [mask(p) for p in polys]
         areas = [m.sum() for m in ms]
         fms = [mask(focus_poly(r, f)) for r, f in zip(rects, focus)]
@@ -323,7 +302,7 @@ def main():
         (vd / "build").mkdir(exist_ok=True)
         sheet(items, vd / "build/contact-sheet.jpg")   # a review render, so it stays local
     if failed:
-        sys.exit("Not laid out (each keeps the collage it had, which the build flags if it leaves the usable area):\n  " + "\n  ".join(failed))
+        sys.exit("Not laid out (each keeps the collage it had):\n  " + "\n  ".join(failed))
 
 
 if __name__ == "__main__":
