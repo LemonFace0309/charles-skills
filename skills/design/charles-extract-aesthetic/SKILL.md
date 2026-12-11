@@ -49,9 +49,11 @@ everything it has seen again at every step, so one that lives through all the ro
 after it. A run whose lead agent held all its rounds spent more on that lead than on all its makers and critics.
 
 - **No agent outlives its step.** The study (steps 1 to 6) is one agent, and each of step 6's proofs a fresh one.
-  Each round of step 7 is one fresh round agent that freezes the guide, launches the three makers, builds the blind set, launches both critics, scores, climbs, and
-  replies in under 150 words. State lives in files (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads
-  where the run stands instead of remembering it.
+  Each round of step 7 is run by a script where the session can run one (a workflow): it freezes the guide, launches
+  the makers and critics with their prompts word for word, scores, and stops by step 7's rule, and one fresh agent a
+  round climbs. Without one, a fresh round agent does all of it and replies in under 150 words. State lives in files
+  (`LOG.md`, `STYLE.md`, `rounds/log.jsonl`), so the next agent reads where the run stands instead of remembering it.
+  Why a script: a round agent made about 140 model calls a round to keep books a script keeps for nothing.
 - **Wait on disk, never on notifications.** A step waits in Monitor for what its agents leave: a maker's piece, and
   each agent's reply, which `E reply <its output file>` prints once the agent has finished (blind-rounds.md, "A
   round"). Why: a finished agent's notification can reach the session above the one that started it, rounds have
@@ -67,7 +69,7 @@ after it. A run whose lead agent held all its rounds spent more on that lead tha
 - **Nothing that waits for a person:** no prompts, logins or approvals, and never delete a path built from a
   variable. Why: a run that stops for an answer nobody gives holds its agents for hours.
 - **Parallel runs share one usage limit.** Eight long-lived runs at once have spent a five-hour limit in two hours:
-  give each run one round's agents at a time (its three makers, then its two critics), and add runs while the limit
+  give each run one round's agents at a time (its three makers, then its six critics), and add runs while the limit
   holds.
 - **A usage limit stops every agent at once,** each with its files and conversation intact. Resume each one by
   messaging it rather than starting it again, and plan against the weekly limit as well as the five-hour one. Why: a
@@ -304,42 +306,44 @@ each critic named, and still lost all three of ours in round 1.
 
 ## 7. Climb: test the guide until it stops improving
 
-Each round tests the frozen guide on new subjects with two blind critics, and what gave ours away becomes the next
-fix. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, both critics' prompts word for
-word, the scoring and the record.
+Each round tests the frozen guide on new subjects with blind critics, three judgings of one lineup, and what gave ours
+away becomes the next fix. [references/blind-rounds.md](references/blind-rounds.md) has the maker's brief, both
+critics' prompts word for word, the lineup, the scoring and the record.
 
-1. Freeze `STYLE.md` and `PICTURES.md`: copy them to `rounds/rN/`, and those copies are what the makers read.
+1. Freeze `STYLE.md` and `PICTURES.md` (`E freeze <work>`): the copies in `rounds/rN/` are what the makers read.
 2. **Three makers at once, one piece each:** fresh agents, each given only the frozen `STYLE.md` and `PICTURES.md`,
    the kit, one subject in a person's words (of the same kind as the set's, never one it had), and the layout and
    `variables` its piece takes, so the three span the set (a dark piece and a pale one, say). Each saves its piece
    and reports what in `STYLE.md` or `PICTURES.md` was unclear, wrong or missing, by heading. Why: a round takes as
    long as its slowest piece instead of three pieces in a row (20 to 45 minutes a round against 66 to 90 with one
    maker), and a maker that can't see the other two can't spread the round across the set by itself.
-3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control> --out rounds/rN/blind
-   --key keys/rN.json`, adding `--match` when the originals are web or reel copies. The weak control is two pieces
-   known not to be the designer's (blind-rounds.md, "The blind set")
-4. **Two critics at once,** fresh agents that read only `rounds/rN/blind/`, each with its prompt from blind-rounds.md:
+3. `E judge <work> --round N`: three blind sets of the pieces beside the run's lineup, the same 4 to 6 originals and
+   two weak pieces every round (`E lineup`, fixed before round 1), each shuffled anew (blind-rounds.md, "The blind
+   set").
+4. **Two critics on each blind set,** six fresh agents at once, each reading only its set, with its prompt from
+   blind-rounds.md:
    - **the same-hand critic** tests the essence: told that most pieces are by one designer and some are copies, it
      picks the copies and says exactly what gave each away;
    - **the ranking critic** tests the quality: it ranks every piece for craft and wow.
 
    Why both: a piece can be beautiful and out of the look, and a critic ranking for quality alone has ranked copies
    above the originals they copied, and called the originals AI-made.
-5. `E score --key keys/rN.json --rank "<ranking>" --called "<calls>" --caught "<same-hand picks>"
-   --log rounds/log.jsonl`
+5. `E tally <work> --round N --log`, from the six critics' letters: places and calls averaged over the judgings,
+   catches over every same-hand critic whose controls held (blind-rounds.md, "Scoring").
 
 ```
-What did score say?
-├── VOID: the same-hand critic missed a weak piece or accused half the originals or more
-│     → it can't see the look. Run one new same-hand critic on the same folder, its prompt pointed at the essence's
-│       rules. A second VOID: score the round with the ranking critic alone (INCOMPLETE), climb from both critics'
-│       notes, and go on. The person sees the best round at the end, never between rounds
+What did tally say?
+├── A VOID same-hand critic: it missed a weak piece or accused half the originals or more
+│     → it can't see the look. Run one new same-hand critic on that set, its prompt pointed at the essence's rules,
+│       then tally again. Fewer than two critics who held: the round is INCOMPLETE, scored on its rankings; climb
+│       from every critic's notes, and go on. The person sees the best round at the end, never between rounds
 ├── FAIL → fix STYLE.md (below), then a new round: new maker, new subjects, new critics
 └── PASS → one more round, with STYLE.md unchanged unless a critic named the same weakness on 2 or more of ours
 ```
 
-**Stop** at two PASSes in a row, after two rounds in a row that don't beat the best one (`score` says so), or after 5
-rounds, more only when the person asks. Then the person is the last critic: show them ours beside the real pieces at
+**Stop** at two PASSes in a row, after two rounds in a row that don't beat the best one on the lineup (`tally` says
+so), or after 5 rounds, more only when the person asks. Why two and not one: in 18 runs, stopping after one such round
+would have saved 18 of 64 rounds, and lost the round that shipped in 5 of them. Then the person is the last critic: show them ours beside the real pieces at
 the size they'll meet them, ask what still gives ours away, fix that and run one more round. Their verdict outranks a
 PASS. Why: blind critics catch defects well and predict taste badly, and the person's eye is the finest test the
 climb has.
@@ -349,10 +353,10 @@ fixes untested. A run stopped from outside (a usage limit, a deadline) ships the
 
 ```
 Which guide ships?
-├── One best round (score's beats_best in rounds/log.jsonl) → its frozen rounds/rN/STYLE.md and PICTURES.md
+├── One best round (beats_best in rounds/log.jsonl) → its frozen rounds/rN/STYLE.md and PICTURES.md
 ├── Two rounds tie in score's order (blind-rounds.md, "Scoring") → the later one, when its fixes answer what gave the
 │     earlier round's pieces away.
-│     score gives a tie to the earlier round, but the later guide carries the fixes the critics asked for
+│     The scoring gives a tie to the earlier round, but the later guide carries the fixes the critics asked for
 ├── Two parts proven in different rounds that don't touch each other (the layout in one, where the pictures come
 │     from in the next) → combine them, and write in LOG.md which round proved each
 └── A rule the set's own count contradicts → recount it in the set and fix it, as blind-rounds.md's Climbing says,
@@ -364,7 +368,7 @@ Which guide ships?
   never a rule about one subject. A tell on one piece belongs to that piece. Why: a fix for one piece is how a guide
   fills up with exceptions that make the next round's pieces worse.
 - **A point that can be measured** (a size, a margin, a share) is fixed and checked with the kit, not with another
-  round. Why: a round costs a maker and two critics, and a measurement costs one command.
+  round. Why: a round costs three makers and six critics, and a measurement costs one command.
 - **Never edit STYLE.md or PICTURES.md while a maker runs,** never show a maker the refs or your notes, and never
   reuse a maker or a critic. Why: a maker who saw the refs copies them, and a critic who saw an earlier round isn't
   blind.

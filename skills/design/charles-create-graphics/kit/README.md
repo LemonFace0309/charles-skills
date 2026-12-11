@@ -46,6 +46,8 @@ node <kit>/print.mjs sheet <image>... --out sheet.jpg [--cols 4] [--width 420]
 node <kit>/print.mjs phone <image>                                      # a 1080-wide piece as a phone shows it
 node <kit>/print.mjs refs                                               # the study set, with contact sheets
 node <kit>/print.mjs check <piece.png>... --route <route>               # a blind folder: yours beside the references
+                             [--real a.jpg,b.jpg] [--seed 7]            #   or beside originals named by path (the key keeps each
+                                                                          #   one's path); --seed fixes the order
 node <kit>/print.mjs house <dir> <dir>...                               # pieces of one job: do two share one house (face, value, frame, edge)?
 node <kit>/print.mjs fonts [face ...]
 uv run <kit>/chrome.py --text "2000" --font "Unbounded[wght].ttf" --size 900 --out <dir>/pic/chrome.png   # chrome type as a picture (references/finishes.md, "Chrome")
@@ -198,6 +200,29 @@ load, pure black. For every picture on bare paper (a lifted plate or a cut-out i
 - A fitted line (`lib/fit.js`) is judged by its ink, not its line box: `PROBLEM two pieces of type overlap` means
   the letters themselves meet. A picture screened onto its sheet (`mix-blend-mode: screen`) has an edge only where
   it is lit: black adds nothing.
+
+It reads the set type the way a critic does first. Each of these is a `PROBLEM`:
+
+- A word twice in a row: on one line, or across a break in the same case.
+- A character in no face the type's stack names, read from the font files: a system font draws it.
+- Letters that collide because the line is tracked tighter than the face's own kerned spacing allows.
+- Two lines of one block whose letters touch, such as a descender in the capitals below.
+- A near-miss. Two blocks set on one edge (left, right or centre, read from how each is placed) whose edges miss by 2
+  to 16 px at 1080 wide, both as set (their boxes) and as seen (their ink), within 10 times the larger type's size of
+  each other. Or two blocks side by side, within 8 times the type's size, whose first or last baselines miss by as
+  much (under 0.4 of the type's size). A fitted line's edge is its ink, where `fit.js` put it.
+- A hole in justified type: a word gap over 2.5 times the face's space.
+
+Type a look sets touching on purpose (letters, or lines set solid) carries `data-touch` on itself or an ancestor, and
+its collisions are not counted. Marks (`print-postmark`, `print-orn`, `print-barcode`), turned type and vertical type
+are left out.
+
+These are `check:` lines to read:
+- words not in `/usr/share/dict/words` (names, other languages and abbreviations land there too);
+- a character drawn by the next face in its stack (right for Japanese beside Latin, a slip for a dash or a quote mark);
+- display type, 4% of the width or larger, at the face's default spacing;
+- each type colour, and the ones that are none of the piece's colour variables;
+- each block's distance from its nearest trim as a share of the width, and blocks on three sides at one value.
 
 `render` also writes `out/house.json` (the faces, the value's form, the issuer word, the frame, the imprint, the edge,
 the paper and the ground). `print.mjs house <dir> <dir> ...` compares the pieces of one job and refuses two that

@@ -6,21 +6,30 @@ The same-hand critic · The ranking critic · Scoring · Climbing · The record 
 ## A round
 
 New makers, new subjects, new critics, every time. The frozen `STYLE.md` and `PICTURES.md` in `rounds/rN/` are the
-only things being tested. One fresh round agent runs all six steps and exits (SKILL.md, "Run it in short steps").
+only things being tested.
 
-1. `cp STYLE.md PICTURES.md rounds/rN/` (STYLE.md alone for a look with no picture), and copy the run's style folder
-   beside them when it has one.
+```
+Can the session run a script of agents (a workflow)?
+├── Yes → the script runs steps 1 to 5: it launches each agent with its prompt below word for word, takes their
+│         answers in a fixed form, runs the kit's commands and applies the stop rule (SKILL.md step 7). One fresh
+│         agent a round climbs (step 6)
+└── No  → one fresh round agent runs all six steps and exits (SKILL.md, "Run it in short steps")
+```
+
+Why a script: an agent that ran a round made about 140 model calls, each re-reading everything before it, to keep
+books a script keeps for nothing, and it spent more than the round's three makers together.
+
+1. `E freeze <work>` copies `STYLE.md`, `PICTURES.md` (when the look has one) and the style folder into the next
+   `rounds/rN/`.
 2. Launch three makers at once with the brief below, one subject each, each with a different layout from STYLE.md
    and its own `variables`. Wait for the three pieces and replies (below).
-3. `E blind --real <4 to 6 refs> --ours <the three pieces> --weak <the weak control, below> --out rounds/rN/blind
-   --key keys/rN.json`, with `--match` when the originals are web or reel copies.
-4. Launch both critics at once, each with its prompt below. Wait for their two replies (below).
-5. `E score --key keys/rN.json --rank "<letters, best first>" --called "<letter>=<call> ..." --caught "<letters>"
-   --log rounds/log.jsonl`.
+3. `E judge <work> --round N` builds three blind sets from the run's lineup and the three pieces, each shuffled anew
+   (The blind set).
+4. For each blind set, launch both critics at once, each with its prompt below: six critics. Wait for their replies.
+5. `E tally <work> --round N --log` scores the three judgings together (Scoring), from their letters in
+   `rounds/rN/answers.json`, and writes every reply beside the round. When it names a VOID same-hand critic, run one
+   replacement on that set first (The ranking critic, last paragraph), its answer in `answers-again.json`.
 6. Climb (below). Add the round to `essence.json` → `rounds`, and rebuild the page.
-
-Pick the real pieces for step 3 from the set's strongest, across its range (`variables`), and never only the ones
-nearest ours. Why: a critic shown only the plainest originals passes anything.
 
 **Waiting.** Never wait on an agent's notification: it can reach the session above you instead. Wait in Monitor on
 what the agent leaves on disk: a maker's piece, and each agent's reply, which `E reply <its output file>` (the path
@@ -29,8 +38,8 @@ its launch returned) prints once the agent has finished:
 `maker/<subject>/report.md`, a critic's in `critic-same-hand.md` or `critic-ranking.md`. Never ask an agent to write
 its reply to a file itself: a subagent's Write of a report file can be refused.
 
-Drop a maker only when its output file (a link: time it with `stat -L`, or a plain `stat` gives the launch time) and
-its folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces
+A round agent drops a maker only when its output file (a link: time it with `stat -L`, or a plain `stat` gives the
+launch time) and its folder have both gone 20 minutes unchanged, or 90 minutes after its launch. Then stop it, go on with the pieces
 you have, and write which in LOG.md. Why: makers at max effort have taken up to 47 minutes for one piece and sat up to
 13 minutes in one thought, and a fixed 30-minute wait once dropped two working makers and left the round one piece to
 judge.
@@ -139,12 +148,25 @@ be a new folder, and a VOID's new critic reads the same one.
   way a resize and a JPEG save don't. Use the originals themselves, never their upscales. Why: a critic sorts by
   file quality when it differs, and a round spent on that says nothing about the guide.
 - **The weak control** is two pieces known not to be the designer's, so the same-hand critic's eye is measured on a
-  known answer: it must catch both.
-  - Round 1: two pieces from an older guide for the same look, when one exists (another skill's earlier examples of
-    it). A new look takes the proofs a critic listed (SKILL.md step 6). With neither, its round 1 PASS counts only
-    when round 2 passes too: nothing has shown yet that its critic can see the look.
-  - From round 2: the two of ours from earlier rounds whose same-hand critic named the most tells. Why: pieces a
-    critic already caught prove the next critic's eye, and no piece is made only for the control.
+  known answer: it must catch both. It is fixed with the lineup:
+  - a new look: two pieces from an older guide for the same look, when one exists (another skill's earlier examples
+    of it), or else the proofs a critic listed (SKILL.md step 6). With neither, its round 1 PASS counts only when
+    round 2 passes too: nothing has shown yet that its critic can see the look;
+  - a run with scored rounds: the two of ours from earlier rounds whose same-hand critic named the most tells. Why:
+    pieces a critic already caught prove the next critic's eye, and no piece is made only for the control.
+- **The lineup.** Before a run's first round, fix the originals and the weak control every round is judged beside,
+  once: `E lineup <work> --real <4 to 6 originals> --weak <2 pieces>`, with `--match` as below, or for a run with
+  scored rounds `--from-key keys/rK.json` with its best round's key. Pick the originals from the set's strongest,
+  across its range (`variables`), never only the ones nearest ours. Why the same ones every round: drawn anew each
+  round, the originals moved the score more than the climb did (one run's rank gap went 1.33, 1.50 and 2.00 while
+  ours stayed at a mean place of 6.67). Why the strongest across the range: a critic shown only the plainest
+  originals passes anything.
+- **Three judgings.** `judge` builds three blind sets of the same pieces, each in its own shuffle, and each gets its
+  own pair of critics. Why: one critic's answer moves with the order it sees, so one judging can't tell a better
+  guide from a luckier order.
+- **A run that moves to a lineup** judges its best scored round again on it before its next round
+  (`E judge <work> --round K --tag rejudge`, the critics, then `E tally <work> --round K --tag rejudge --log`). Why:
+  a round beats the best only among rounds judged on the same lineup, and the next round needs one to beat.
 
 ## The same-hand critic
 
@@ -199,17 +221,19 @@ It tests the quality. Fill in N, the medium and the paths, and change nothing el
 > Be as hard on all of them as on your own studio's work. Reply with your answers only, under 700 words.
 
 Its ranking goes into `--rank` (letters, best first), and its third answer into `--called` (`a=hand b=generated
-c=templated d=cannot`).
+c=templated d=cannot`); in a tally, both go into `answers.json`.
 
-When `score` calls the same-hand critic VOID, one replacement gets the same prompt plus one sentence pointing at the
-essence's rules as qualities to look at ("Look especially at how each handles empty space and how small the accent
-colour is"), and its reply goes in `critic-same-hand-2.md`. Never point at which pieces are which. If the replacement
-is VOID too, run `score` with `--rank` alone (INCOMPLETE), climb from both critics' notes, and go on to the next
-round.
+When `score` or `tally` calls a same-hand critic VOID, one replacement on the same set gets the same prompt plus one
+sentence pointing at the essence's rules as qualities to look at ("Look especially at how each handles empty space and
+how small the accent colour is"), and its reply goes beside the first (`critic-same-hand-2.md` for one judging, `tally`
+writes `critic-same-hand-<k>-again.md`). Never point at which pieces are which. If the replacement is VOID too, the
+judging counts for its ranking alone (with one judging, `score` with `--rank` alone: INCOMPLETE); climb from every
+critic's notes, and go on to the next round.
 
 ## Scoring
 
-`score` checks the same-hand critic's two controls, then two tests:
+`score` scores one judging; `tally` scores a round's three (below). `score` checks the same-hand critic's two controls,
+then two tests:
 
 - **VOID** when a control fails: the same-hand critic missed a weak piece or accused half the real pieces or more.
   It can't see the look, so the round says nothing about ours yet.
@@ -226,10 +250,17 @@ With `--log`, `score` also says whether the round beat the best one so far: a PA
 share of ours caught, then the smaller rank gap. Why not the essence gap: when the critic catches all of ours, that
 gap moves only with how many originals it also accused, which measures the critic, not ours.
 
+`tally` runs the same tests on averages: each piece's place and every call averaged over the three judgings, and the
+catches over every same-hand critic whose controls held (at least two, or the essence isn't judged and the round is
+INCOMPLETE). A VOID critic's judging still counts for its ranking. "Last among real and ours" is the piece with the
+worst mean place. It says whether the round beat the best one judged on the same lineup, and how many rounds in a
+row ended in a PASS or didn't beat the best, which is the stop rule's count (SKILL.md step 7).
+
 ## Climbing
 
-Read the same-hand critic's tells for ours first, then the ranking critic's weak points for ours and the maker's
-report, and sort each point (a point in the picture is fixed in PICTURES.md's words, by the same branches):
+Read the same-hand critics' tells for ours first, then the ranking critics' weak points for ours and the makers'
+reports, and sort each point (a point in the picture is fixed in PICTURES.md's words, by the same branches). A tell two
+or more critics name, or that shows on two or more of ours, is a fix; one critic's point on one piece is noise:
 
 ```
 What is it?
@@ -238,6 +269,8 @@ What is it?
 ├── Something STYLE.md got wrong              → recheck it in the set (count it again). Fix or delete the rule
 ├── One piece's own subject or idea           → nothing, unless 2 or more pieces show it
 ├── A size, margin, share or timing           → fix and measure it with the kit; no round needed
+├── A slip: a typo, two letters touching, a   → a check line in the style folder's check script (or the render's
+│   rule the guide states, broken               own checks) that prints it, so no later render keeps it
 └── A tell that came back after its fix       → it was fixed in words: measure it on the set at 1080 px wide (edge,
                                                 probe, set) and add a check line
 ```
@@ -249,23 +282,25 @@ Then set how the next round's makers work, and write it in LOG.md:
 
 ```
 How did this round go?
-├── A PASS, or the same-hand critic caught at most 1 of ours → the person's own setup from here on: max effort and
-│     the best image model, even where they are slower
-├── 2 or more of ours given away by slips: something STYLE.md already says, done wrong, or a typo, a broken
-│     letter, a smudged mark → max effort
-└── 2 or more given away by gaps: something STYLE.md left open or got wrong → high effort, and the time goes into
-      the climb
+├── A PASS, or the same-hand critics caught at most 1 of ours on average → the person's own setup from here on: max
+│     effort and the best image model, even where they are slower
+├── Ours given away by slips (something STYLE.md already says, done wrong; a typo; a broken letter; a smudged
+│     mark) → a check line for each slip the render's checks missed, and high effort
+└── Ours given away by gaps (something STYLE.md left open or got wrong) → high effort, and the time goes into the
+      climb
 ```
 
 Why: near the bar, the rounds decide what ships, so they show the guide at full strength, as the person will use
-it. A slip is the maker's, and more effort catches it. A gap is the guide's, and a maker at max follows a wrong
-guide just as faithfully: in two runs whose makers all ran at max, the critics caught all three of ours in every
-round, and every time on the guide's decisions.
+it. A slip is the maker's, and a check line catches it on every later render for nothing, where max effort costs more
+on every step of every maker, and a model reading its own render sees the small type scaled down. A gap is the
+guide's, and a maker at max follows a wrong guide just as faithfully: in two runs whose makers all ran at max, the
+critics caught all three of ours in every round, and every time on the guide's decisions.
 
 ## The record
 
-- `rounds/log.jsonl`, written by `score --log`, holds every round's verdict, both gaps, the controls and whether it
-  beat the best round.
+- `rounds/log.jsonl`, written by `tally --log` (or `score --log` for one judging), holds every round's verdict, both
+  gaps, the controls, the lineup and whether it beat the best round; a tally's entry also holds each piece's places
+  and catches.
 - `essence.json` → `rounds` holds one entry per round: n, verdict, caught ("1 of 3 ours, 0 of 5 real"), ours' mean
   rank, real's mean rank, controls, notes and sheet, so the page shows the climb.
 - `LOG.md` gets one line per round: what gave ours away, what changed in STYLE.md and PICTURES.md, the makers'
@@ -273,10 +308,10 @@ round, and every time on the guide's decisions.
 
 ## Limits
 
-- One round per run at a time: its three makers at once, then its two critics at once. How many runs go in parallel
+- One round per run at a time: its three makers at once, then its six critics at once. How many runs go in parallel
   is set by the usage limit (SKILL.md, "Run it in short steps").
 - Before spending more than $5 on image generation in one round, tell the person and wait.
 - Five rounds at most unless the person asks for more (SKILL.md, step 7).
 - Run makers on the model the person will make the real pieces with, and record the model and the effort per round,
   because a guide that passes on one model can fail on another. How hard they work is set at the end of each climb
-  (Climbing): high, max after slips, and the person's own setup once a round comes close.
+  (Climbing): high, and the person's own setup once a round comes close.

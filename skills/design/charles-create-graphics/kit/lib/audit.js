@@ -160,6 +160,378 @@
     };
   };
 
+  /* ---- Slips: what a critic finds first in set type, caught by measuring the page ----
+     Each is a PROBLEM only where it is certainly a slip; the rest are check: lines to read. Type a look sets touching on
+     purpose (letters, or lines set solid) carries data-touch on itself or an ancestor. Marks (a postmark, an ornament,
+     a barcode) are not set type and are left out. */
+  const MARKS = 'print-postmark, print-orn, print-barcode';
+  const STRETCH = { 50: 'ultra-condensed', 62.5: 'extra-condensed', 75: 'condensed', 87.5: 'semi-condensed', 100: 'normal', 112.5: 'semi-expanded', 125: 'expanded', 150: 'extra-expanded' };
+  const DRAW = 96;      // glyphs are compared drawn at this size, so a threshold means the same at every size
+  const say = (s, n = 28) => { const t = s.replace(/\s+/g, ' ').trim(); return `"${t.length > n ? t.slice(0, n - 1) + '…' : t}"`; };
+  const scratch = (() => { let c; return () => (c = c || document.createElement('canvas').getContext('2d', { willReadFrequently: true })); })();
+  // Set a canvas pen to draw as the element's text is drawn. False when a canvas can't match it (a width between the
+  // named steps, variable-font settings, stylistic sets), so that type is never judged by drawing.
+  function pen(cx, cs, px) {
+    cx.font = `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+    const st = parseFloat(cs.fontStretch), named = isNaN(st) ? 'normal' : STRETCH[st];
+    try { cx.fontStretch = named || 'normal'; } catch (e) { /* an older canvas */ }
+    try { cx.fontKerning = cs.fontKerning === 'none' ? 'none' : 'normal'; } catch (e) { /* idem */ }
+    try { cx.fontVariantCaps = cs.fontVariantCaps || 'normal'; } catch (e) { /* idem */ }
+    try { cx.letterSpacing = '0px'; cx.wordSpacing = '0px'; } catch (e) { /* idem */ }
+    cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+    const feats = cs.fontFeatureSettings || 'normal', vars = cs.fontVariationSettings || 'normal';
+    return !!named && vars === 'normal' && !/ss\d|cv\d|salt|swsh|hist|dlig|calt|aalt|smcp|c2sc|frac|ordn|sups|subs|palt|halt|chws|pwid|hwid|twid|qwid/.test(feats);
+  }
+  const fontKey = (cs) => `${cs.fontStyle}|${cs.fontWeight}|${cs.fontStretch}|${cs.fontVariantCaps}|${cs.fontFamily}`;
+  const metric = new Map();
+  function faceBox(cs) {      // the face's ascent and descent at 1 px, as Range rects are drawn from them
+    const k = fontKey(cs);
+    if (!metric.has(k)) { const cx = scratch(); pen(cx, cs, 100); const m = cx.measureText('Hxg'); metric.set(k, { fa: m.fontBoundingBoxAscent / 100, fd: m.fontBoundingBoxDescent / 100 }); }
+    return metric.get(k);
+  }
+  // rotated or skewed type is not laid along a line: left out
+  const turned = (el, stop) => {
+    for (let e = el; e && e !== stop; e = e.parentElement) {
+      const t = getComputedStyle(e).transform; if (!t || t === 'none') continue;
+      const m = t.match(/^matrix\(([^)]+)\)$/); if (!m) return true;
+      const [a, b, c, d] = m[1].split(',').map(parseFloat); if (Math.abs(b) > 1e-3 || Math.abs(c) > 1e-3 || a <= 0 || d <= 0) return true;
+    }
+    return false;
+  };
+  const blockOf = (el, stop) => { let e = el; while (e && e !== stop && /^inline/.test(getComputedStyle(e).display)) e = e.parentElement; return e || stop; };
+  // every visible character of set type, in reading order, with where the page drew it
+  function glyphs(canvas) {
+    const out = [], rg = document.createRange();
+    const walker = document.createTreeWalker(canvas, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    let wordStart = true;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement; if (!el || el.closest('.print-hidden, svg, script, style, ' + MARKS)) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || cs.direction === 'rtl') continue;
+      if (/^vertical/.test(cs.writingMode) || turned(el, canvas)) continue;
+      const fb = faceBox(cs), size = parseFloat(cs.fontSize), block = blockOf(el, canvas), tt = cs.textTransform;
+      let i = 0;
+      for (const ch of n.nodeValue) {
+        const len = ch.length; rg.setStart(n, i); rg.setEnd(n, i + len); i += len;
+        const space = /\s/.test(ch), r = rg.getClientRects()[0];
+        if (!r || r.height <= 0) { wordStart = wordStart || space; continue; }      // collapsed white space
+        let c = tt === 'uppercase' || (tt === 'capitalize' && wordStart) ? ch.toUpperCase() : tt === 'lowercase' ? ch.toLowerCase() : ch;
+        if (c.length !== ch.length) c = ch;                                          // ß to SS: drawn as set
+        const base = r.top + (fb.fa / (fb.fa + fb.fd || 1)) * r.height;
+        out.push({ ch: c, space, el, cs, block, size, x: r.left, right: r.right, w: r.width, top: r.top, bottom: r.bottom, base, touch: !!el.closest('[data-touch]') });
+        wordStart = space || /[\-–—/(]/.test(ch);
+      }
+    }
+    return out;
+  }
+  // a block's glyphs in lines, top to bottom (a line is the glyphs that share a baseline)
+  function linesOf(gs) {
+    const lines = [];
+    for (const g of gs) {
+      if (g.space) continue;
+      const ln = lines.find((l) => Math.abs(l.base - g.base) < 0.3 * Math.min(l.size, g.size));
+      if (ln) { ln.gs.push(g); ln.size = Math.max(ln.size, g.size); } else lines.push({ base: g.base, size: g.size, gs: [g] });
+    }
+    return lines.sort((a, b) => a.base - b.base);
+  }
+  // shared ink of two sets of glyphs: each set drawn into its own channel at the given scale
+  function shared(setA, setB, k) {
+    const all = [...setA, ...setB];
+    const x0 = Math.min(...all.map((g) => g.x - 0.6 * g.size)), x1 = Math.max(...all.map((g) => g.x + g.w + 0.6 * g.size));
+    const y0 = Math.min(...all.map((g) => g.base - 1.3 * g.size)), y1 = Math.max(...all.map((g) => g.base + 0.6 * g.size));
+    const cw = Math.ceil((x1 - x0) * k), ch = Math.ceil((y1 - y0) * k);
+    if (cw < 2 || ch < 2 || cw * ch > 9e6) return null;
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const cx = c.getContext('2d', { willReadFrequently: true });
+    // each glyph at the type's own size (a face with optical sizes draws it as the page did), magnified by k
+    cx.setTransform(k, 0, 0, k, 0, 0);
+    for (const [set, col] of [[setA, '#ff0000'], [setB, '#00ff00']]) for (const g of set) {
+      if (!pen(cx, g.cs, g.size)) return null;
+      cx.globalCompositeOperation = 'lighter'; cx.fillStyle = col; cx.fillText(g.ch, g.x - x0, g.base - y0);
+    }
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    const d = cx.getImageData(0, 0, cw, ch).data; let a = 0, b = 0, both = 0;
+    for (let q = 0; q < d.length; q += 4) { const ra = d[q] > 127, gb = d[q + 1] > 127; if (ra) a++; if (gb) b++; if (ra && gb) both++; }
+    return { a, b, both };
+  }
+
+  const isControl = (c) => { const n = c.codePointAt(0); return n < 0x20 || (n >= 0x200b && n <= 0x200f) || (n >= 0x2028 && n <= 0x202f) || n === 0x2060 || n === 0xfeff; };
+  /* Which edge of a block of type is a line it was set on. A box wider than its text: its text-align. A box that hugs
+     its text: the edge the box hangs from, in a positioned box its left: or right: (read from the computed value, which
+     keeps auto), in a flex or grid row the side of the row it sits flush with. A value pushed to a row's right end has
+     a ragged left edge that is no alignment line, and an item between others has no edge of its own ('none'). */
+  const autoAt = (e, side) => { try { const v = e.computedStyleMap().get(side); return !!v && v.toString() === 'auto'; } catch (x) { return false; } };
+  const num = (v) => parseFloat(v) || 0;
+  const inner = (e, ecs) => { const r = e.getBoundingClientRect(); return { l: r.left + num(ecs.borderLeftWidth) + num(ecs.paddingLeft), r: r.right - num(ecs.borderRightWidth) - num(ecs.paddingRight), w: r.width }; };
+  function anchorOf(el, cs, tl, tr, lines, stop) {
+    const ta = cs.textAlign, box = inner(el, cs);
+    const byText = () => (ta === 'center' ? 'center' : /^(right|end)$/.test(ta) ? 'right' : ta === 'justify' && lines > 1 ? 'both' : 'left');
+    if (tr - tl < box.r - box.l - 2) return byText();
+    for (let e = el; e && e !== stop; e = e.parentElement) {
+      const ecs = e === el ? cs : getComputedStyle(e);
+      const t = ecs.transform.match(/^matrix\(([^)]+)\)$/), tx = t ? parseFloat(t[1].split(',')[4]) : 0, w = e.getBoundingClientRect().width;
+      if (Math.abs(tx + w / 2) < 1 && w > 2) return 'center';                        // translate(-50%): hung from its centre
+      if (Math.abs(tx + w) < 1 && w > 2) return 'right';
+      if (ecs.position === 'absolute' || ecs.position === 'fixed') {
+        const la = autoAt(e, 'left'), ra = autoAt(e, 'right');
+        return la && !ra ? 'right' : 'left';
+      }
+      const p = e.parentElement; if (!p || p === stop) break;
+      const pcs = getComputedStyle(p);
+      if (/grid/.test(pcs.display)) {                                                    // a grid item: its justify-self
+        const js = ecs.justifySelf === 'auto' ? pcs.justifyItems : ecs.justifySelf;
+        return /end|right/.test(js) ? 'right' : /center/.test(js) ? 'center' : 'left';
+      }
+      if (/flex/.test(pcs.display)) {
+        const er = e.getBoundingClientRect(), pb = inner(p, pcs), fl = Math.abs(er.left - pb.l) < 1, fr = Math.abs(er.right - pb.r) < 1;
+        if (fl && fr) continue;                                                          // fills its row: where the row hangs
+        // a row as wide as its items has no free space to push one: only the edge the row itself hangs from is set
+        if (!/column/.test(pcs.flexDirection) && hugs(p)) return autoAt(p, 'left') && !autoAt(p, 'right') ? (fr ? 'right' : 'none') : fl ? 'left' : 'none';
+        return fl ? 'left' : fr ? 'right' : Math.abs(er.left + er.right - pb.l - pb.r) < 2 ? 'center' : 'none';
+      }
+      if (er0(e, p, pcs)) continue;                                                      // a block that fills its parent
+      break;
+    }
+    return byText();
+  }
+  // a box whose width comes from its content: an absolute box with auto width hung from one side, an inline box, a
+  // float, a flex or grid item that neither grows nor stretches
+  function hugs(e) {
+    let w; try { w = e.computedStyleMap().get('width').toString(); } catch (x) { return false; }
+    if (w !== 'auto') return false;
+    const c = getComputedStyle(e);
+    if (c.position === 'absolute' || c.position === 'fixed') return autoAt(e, 'left') || autoAt(e, 'right');
+    if (/^inline/.test(c.display) || c.float !== 'none') return true;
+    const q = e.parentElement; if (!q) return false;
+    const qc = getComputedStyle(q);
+    if (/flex/.test(qc.display)) return /column/.test(qc.flexDirection) ? !/stretch|normal/.test(c.alignSelf === 'auto' ? qc.alignItems : c.alignSelf) : !(parseFloat(c.flexGrow) > 0);
+    if (/grid/.test(qc.display)) return !/stretch|normal/.test(c.justifySelf === 'auto' ? qc.justifyItems : c.justifySelf);
+    return false;
+  }
+  // a block in normal flow as wide as its parent's content: the parent's own placement decides
+  const er0 = (e, p, pcs) => { const r = e.getBoundingClientRect(), pb = inner(p, pcs); return Math.abs(r.left - pb.l) < 1 && Math.abs(r.right - pb.r) < 1; };
+  /* A fitted line's ink, where fit.js put it: from data-x on the left, data-w wide (a stack's lines all span it); with
+     data-size only the edge data-align names is placed (left by default). Null where fit.js placed nothing. */
+  function fitInk(el) {
+    const fe = el.closest('.fit, .stack[data-w] > *'); if (!fe) return null;
+    const st = fe.matches('.fit') ? null : fe.parentElement, src = st || fe;
+    const x = parseFloat(src.dataset.x), w = parseFloat(src.dataset.w) || 0; if (isNaN(x)) return null;
+    const cbl = fe.getBoundingClientRect().left - num(fe.style.left);                   // the box fit.js measured from
+    if (st || !fe.dataset.size) return { left: cbl + x, right: cbl + x + w, align: 'both' };
+    const al = fe.dataset.align;
+    return al === 'right' ? { right: cbl + x + w, align: 'right' } : al === 'center' ? { centre: cbl + x + w / 2, align: 'center' } : { left: cbl + x, align: 'left' };
+  }
+
+  P.slips = function (canvas) {
+    const out = [], cb = canvas.getBoundingClientRect(), W = cb.width, at = W / 1080;
+    const gs = glyphs(canvas);
+    if (!gs.length) return out;
+    const blocks = new Map();
+    for (const g of gs) { if (!blocks.has(g.block)) blocks.set(g.block, []); blocks.get(g.block).push(g); }
+
+    // 1. a word set twice in a row ("the the"), across line breaks within one block
+    for (const [el] of blocks) {
+      const raw = el.innerText || '', t = raw.replace(/\s+/g, ' ');
+      // on one line in any case ("The the"); across a break only in the same case, since a list's next item may start
+      // with the word the last one ended on ("students free / Free with ...")
+      const m = raw.match(/(^|[^\p{L}\p{N}])(\p{L}+)[ \t\u00a0]+\2(?![\p{L}\p{N}])/iu) || raw.match(/(^|[^\p{L}\p{N}])(\p{L}+)\s+\2(?![\p{L}\p{N}])/u);
+      if (m) out.push(`PROBLEM the word "${m[2]}" twice in a row in ${say(t.slice(Math.max(0, t.indexOf(m[2]) - 12)), 40)}`);
+    }
+
+    // 2. a character the piece's faces don't have is checked by the renderer against the font files (P.faces)
+
+    // 3. letters that collide in a line because it is tracked tighter than the face allows
+    const pairSeen = new Map(), clash = new Map();
+    for (let i = 1; i < gs.length; i++) {
+      const g1 = gs[i - 1], g2 = gs[i];
+      if (g1.space || g2.space || g1.touch || g2.touch || g1.block !== g2.block || fontKey(g1.cs) !== fontKey(g2.cs) || Math.abs(g1.size - g2.size) > 0.5) continue;
+      if (Math.abs(g1.base - g2.base) > 0.3 * g1.size || g2.x < g1.x) continue;                  // not side by side on one line
+      if (/^f$/i.test(g1.ch) && /[fijlbhkt]/i.test(g2.ch)) continue;                                 // a ligature's parts
+      const cx = scratch(); if (!pen(cx, g1.cs, g1.size)) continue;
+      const adv = cx.measureText(g1.ch + g2.ch).width - cx.measureText(g2.ch).width;      // g1's advance, kerned, untracked
+      const dx = g2.x - g1.x;
+      if (dx >= adv - 0.02 * g1.size) continue;                  // tracked no tighter than the face: its own design
+      const key = `${fontKey(g1.cs)}|${g1.size.toFixed(1)}|${dx.toFixed(1)}|${g1.ch}${g2.ch}`;
+      let hit = pairSeen.get(key);
+      if (hit === undefined) {
+        const k = DRAW / g1.size;
+        // both on g1's baseline: g2 where the page put it, and where the face alone would put it
+        const A = [{ ...g1, x: 0 }], tight = [{ ...g2, x: dx, base: g1.base }], loose = [{ ...g2, x: adv, base: g1.base }];
+        const s1 = shared(A, tight, k), s0 = shared(A, loose, k);
+        hit = !!(s1 && s0 && s1.both - s0.both >= 4 && s1.both - s0.both >= 0.003 * Math.min(s1.a, s1.b));
+        pairSeen.set(key, hit);
+      }
+      if (hit) { const el = g1.block; if (!clash.has(el)) clash.set(el, new Set()); clash.get(el).add(g1.ch + g2.ch); }
+    }
+    for (const [el, pairs] of clash) out.push(`PROBLEM letters collide in ${say(el.innerText || el.textContent)}: ${[...pairs].slice(0, 6).map((p) => `"${p}"`).join(', ')}, tracked tighter than the face allows. Loosen the tracking, or mark the type data-touch if the look's page sets its letters touching`);
+
+    // 4. lines inside one block whose letters collide: a descender in the capitals of the line below
+    for (const [el, bgs] of blocks) {
+      if (bgs.some((g) => g.touch)) continue;
+      const lines = linesOf(bgs);
+      for (let i = 1; i < lines.length; i++) {
+        const A = lines[i - 1], B = lines[i];
+        const fbA = faceBox(A.gs[0].cs), fbB = faceBox(B.gs[0].cs);
+        if (B.base - A.base > fbA.fd * A.size + fbB.fa * B.size + 2) continue;      // too far apart for ink to meet
+        const x0 = Math.min(...A.gs.map((g) => g.x), ...B.gs.map((g) => g.x)), x1 = Math.max(...A.gs.map((g) => g.right), ...B.gs.map((g) => g.right));
+        const k = Math.min(DRAW / Math.min(A.size, B.size), 2400 / Math.max(1, x1 - x0));
+        const s = shared(A.gs.map((g) => ({ ...g })), B.gs.map((g) => ({ ...g })), k);
+        if (s && s.both >= 4 && s.both >= 0.0005 * Math.min(s.a, s.b)) {
+          out.push(`PROBLEM two lines collide in ${say(el.innerText || el.textContent)}: letters of line ${i} touch line ${i + 1}. Open the leading, or mark the block data-touch if the look's page sets its lines solid`);
+          break;
+        }
+      }
+    }
+
+    // the blocks of type with their edges: a fitted line's ink where fit.js put it, the rest's glyph boxes, which are
+    // where the code set them (a block at left: 54px has its edge at 54, whatever its first letter's side bearing)
+    const host = (el) => (el.closest('print-cell') || el.closest('print-stamp') || canvas);
+    const B = [];
+    for (const [el, bgs] of blocks) {
+      const lines = linesOf(bgs); if (!lines.length) continue;
+      const cs = getComputedStyle(el), set = lines.flatMap((l) => l.gs);
+      let left = Math.min(...set.map((g) => g.x)), right = Math.max(...set.map((g) => g.right)), align;
+      // and the ink's edges, as the eye sees them: each line's first letter's left side bearing and last letter's right
+      // (a canvas that can't match the type, palt or a width between steps, gives them only within a pixel or so)
+      let sure = true;
+      const inkOf = (g) => { const cx = scratch(); sure = pen(cx, g.cs, g.size) && sure; const m = cx.measureText(g.ch); return [g.x - m.actualBoundingBoxLeft, g.x + m.actualBoundingBoxRight]; };
+      let inkL = Math.min(...lines.map((l) => inkOf(l.gs[0])[0])), inkR = Math.max(...lines.map((l) => inkOf(l.gs[l.gs.length - 1])[1]));
+      const fit = fitInk(el);
+      if (fit) {
+        align = fit.align;
+        if (fit.centre != null) { const half = (inkR - inkL) / 2; inkL = left = fit.centre - half; inkR = right = fit.centre + half; }
+        if (fit.left != null) inkL = left = fit.left;
+        if (fit.right != null) inkR = right = fit.right;
+        sure = true;
+      } else align = anchorOf(el, cs, left, right, lines.length, canvas);
+      const lineInk = lines.map((l) => { const cx = scratch(), g = l.gs[0]; if (!pen(cx, g.cs, g.size)) return [Math.min(...l.gs.map((q) => q.top)), Math.max(...l.gs.map((q) => q.bottom))]; const m = cx.measureText(l.gs.map((q) => q.ch).join('')); return [l.base - m.actualBoundingBoxAscent, l.base + m.actualBoundingBoxDescent]; });
+      B.push({ el, host: host(el), text: el.innerText || el.textContent, size: Math.max(...lines.map((l) => l.size)), left, right, inkL, inkR, sure, top: Math.min(...lineInk.map((v) => v[0])), bottom: Math.max(...lineInk.map((v) => v[1])), bases: lines.map((l) => l.base), align, cs, gs: bgs });
+    }
+
+    // 5. near-misses between blocks of one sheet: edges they are both set on, or the baselines of blocks side by side,
+    // 2 to 16 px apart at 1080 wide. Blocks whose edges line up, as set (their boxes) or as seen (their ink), share one
+    // alignment line: a big letter set back by its side bearing lines up with the type its ink meets, and type set level
+    // with that type is on the same line, whatever its own letters' side bearings. A near-miss is two lines of one edge
+    // that miss both as set and as seen, in blocks near enough for the eye to compare them (10 times the larger type's
+    // size apart at most; further apart, the margins line below lists them).
+    const lo = 2 * at, hi = 16 * at, miss = [];
+    const near = (d) => d >= lo && d <= hi, slack = (a, b) => lo + (a.sure && b.sure ? 0 : 1.5 * at);   // ink a canvas only approximates
+    const sides = [
+      ['left edges', (x) => x.align === 'left' || x.align === 'both', (x) => x.left, (x) => x.inkL],
+      ['right edges', (x) => x.align === 'right' || x.align === 'both', (x) => x.right, (x) => x.inkR],
+      ['centres', (x) => x.align === 'center', (x) => (x.left + x.right) / 2, (x) => (x.inkL + x.inkR) / 2],
+    ];
+    for (const [name, on, box, ink] of sides) {
+      const set = B.filter(on), up = set.map((_, q) => q);
+      const root = (q) => (up[q] === q ? q : (up[q] = root(up[q])));
+      const apart = (a, b) => a.host !== b.host || a.el.contains(b.el) || b.el.contains(a.el);
+      for (let a = 0; a < set.length; a++) for (let b = a + 1; b < set.length; b++) {
+        if (apart(set[a], set[b])) continue;
+        if (Math.abs(box(set[a]) - box(set[b])) < lo || Math.abs(ink(set[a]) - ink(set[b])) < slack(set[a], set[b])) up[root(a)] = root(b);
+      }
+      const seen = new Map();      // the closest pair between two alignment lines
+      for (let a = 0; a < set.length; a++) for (let b = a + 1; b < set.length; b++) {
+        if (apart(set[a], set[b]) || root(a) === root(b)) continue;
+        if (Math.max(set[a].top - set[b].bottom, set[b].top - set[a].bottom) > 10 * Math.max(set[a].size, set[b].size)) continue;
+        const d = Math.abs(ink(set[a]) - ink(set[b])); if (d < slack(set[a], set[b]) || d > hi || Math.abs(box(set[a]) - box(set[b])) < lo) continue;
+        const k = [root(a), root(b)].sort().join();
+        if (!seen.has(k) || seen.get(k).d > d) seen.set(k, { d, a: set[a], b: set[b] });
+      }
+      for (const { d, a, b } of seen.values()) miss.push({ d, text: `the ${name} of ${say(a.text, 22)} and ${say(b.text, 22)} miss by ${(d / at).toFixed(0)} px` });
+    }
+    // baselines of blocks side by side and near enough to read as one row (8 times the larger type's size apart at most):
+    // their first lines, which hang from one line, and their last, which stand on one. Lines between, at two pitches,
+    // meet and part by chance.
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const a = B[i], b = B[j]; if (a.host !== b.host || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const gap = Math.max(b.left - a.right, a.left - b.right); if (gap <= 0 || gap > 8 * Math.max(a.size, b.size)) continue;
+      const best = Math.min(Math.abs(a.bases[0] - b.bases[0]), Math.abs(a.bases[a.bases.length - 1] - b.bases[b.bases.length - 1]));
+      if (near(best) && best < 0.4 * Math.min(a.size, b.size)) miss.push({ d: best, text: `the baselines of ${say(a.text, 22)} and ${say(b.text, 22)} miss by ${(best / at).toFixed(0)} px` });
+    }
+    for (const m of miss.slice(0, 8)) out.push(`PROBLEM near-miss: ${m.text} (at 1080 px wide). Line them up or separate them by a margin`);
+    if (miss.length > 8) out.push(`PROBLEM ${miss.length - 8} more near-misses like these: fix the ones above and render again`);
+
+    // 6. display type at the face's default spacing
+    const untracked = B.filter((b) => b.size >= 0.04 * W && b.gs.every((g) => { const ls = g.cs.letterSpacing; return ls === 'normal' || Math.abs(parseFloat(ls)) < 0.001; }));
+    if (untracked.length) out.push(`check: display type at the face's default spacing: ${untracked.slice(0, 6).map((b) => `${say(b.text, 20)} ${Math.round(b.size)}px`).join(', ')}. Designers track display type; critics named "default spacing" as a tell`);
+
+    // 7. type colours, against the piece's colour variables
+    const hex = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return c; const v = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat); const h = '#' + v.slice(0, 3).map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); return v.length > 3 && v[3] < 1 ? `${h} at ${Math.round(v[3] * 100)}%` : h; };
+    const vars = new Set(), probe = document.createElement('i');
+    document.body.appendChild(probe);
+    for (const host2 of [document.documentElement, document.body, canvas]) {
+      const cs = getComputedStyle(host2);
+      for (let q = 0; q < cs.length; q++) {
+        const name = cs[q]; if (!name.startsWith('--')) continue;
+        const v = cs.getPropertyValue(name).trim(); if (!v || !CSS.supports('color', v)) continue;
+        probe.style.color = v; vars.add(hex(getComputedStyle(probe).color));
+      }
+    }
+    probe.remove();
+    const cols = new Map();
+    for (const b of B) { if (/rgba\([^)]*,\s*0\)$/.test(b.cs.color) || b.cs.color === 'transparent') continue; const c = hex(b.cs.color); if (!cols.has(c)) cols.set(c, []); cols.get(c).push(b); }
+    const off = [...cols.keys()].filter((c) => !vars.has(c));
+    out.push(`check: type colours: ${[...cols].map(([c, bs]) => `${c} (${bs.length} block${bs.length > 1 ? 's' : ''})`).join(', ')}` +
+      (!vars.size ? '; the piece names no colour variables' : off.length ? `; not one of the piece's colour variables: ${off.map((c) => `${c} (${say(cols.get(c)[0].text, 18)})`).join(', ')}` : '; every one is one of the piece\'s colour variables'));
+
+    // 8. margins: each block's distance from its nearest trim, and blocks that share one value
+    const ms = B.map((b) => {
+      const h = b.host.getBoundingClientRect(), hw = h.width;
+      const d = [['left', b.left - h.left], ['right', h.right - b.right], ['top', b.top - h.top], ['bottom', h.bottom - b.bottom]].sort((p, q) => p[1] - q[1])[0];
+      return { b, side: d[0], v: (100 * d[1]) / hw };
+    }).sort((p, q) => p.v - q.v);
+    if (ms.length) {
+      out.push(`check: margins, each block's nearest trim as % of the width: ${ms.slice(0, 12).map((m) => `${say(m.b.text, 18)} ${m.v.toFixed(1)}% ${m.side}`).join(', ')}${ms.length > 12 ? `, and ${ms.length - 12} more` : ''}`);
+      for (let i = 0; i < ms.length;) {
+        let j = i; while (j + 1 < ms.length && ms[j + 1].v - ms[i].v <= 0.2) j++;
+        const sides = new Set(ms.slice(i, j + 1).map((m) => m.side));
+        if (sides.size >= 3 && ms[i].v > 0) out.push(`check: ${sides.size} sides' blocks sit at one margin, ${ms[i].v.toFixed(1)}% of the width (${[...sides].join(', ')}: ${ms.slice(i, j + 1).slice(0, 5).map((m) => say(m.b.text, 14)).join(', ')}): one value for every margin, where a set of originals has a range, is a tell; keep it only where the look's page gives one margin`);
+        i = j + 1;
+      }
+    }
+
+    // 9. justified text with a hole: a word gap over 2.5 times the face's space
+    for (const b of B) {
+      if (b.cs.textAlign !== 'justify') continue;
+      const cx = scratch(); if (!pen(cx, b.cs, 100)) continue;
+      const space = (cx.measureText(' ').width / 100) * b.size + (parseFloat(b.cs.wordSpacing) || 0) + (parseFloat(b.cs.letterSpacing) || 0);
+      const gaps = b.gs.filter((g) => g.space && g.w > 2.5 * space);
+      if (gaps.length) out.push(`PROBLEM a hole in justified type ${say(b.text)}: a word gap ${(Math.max(...gaps.map((g) => g.w)) / space).toFixed(1)}x the face's space. Rewrite the line, set it ragged, or change the measure`);
+    }
+    return out;
+  };
+
+  // The piece's words as a reader sees them, for the renderer's spell check
+  P.words = function () {
+    const canvas = document.querySelector('print-canvas'); if (!canvas) return [];
+    const seen = new Set();
+    const walker = document.createTreeWalker(canvas, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const blocks = new Set();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement; if (!el || el.closest('.print-hidden, svg, script, style, print-barcode')) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      blocks.add(blockOf(el, canvas));
+    }
+    for (const b of blocks) for (const w of (b.innerText || '').split(/[\s ]+/)) if (w) seen.add(w);
+    return [...seen];
+  };
+
+  /* The piece's characters by font stack, and the font files its @font-face rules load, for the renderer to read each
+     face's character map: a character no face the stack names has is drawn by a system font. */
+  P.faces = function () {
+    const canvas = document.querySelector('print-canvas'); if (!canvas) return { stacks: {}, files: {} };
+    const stacks = {};
+    for (const g of glyphs(canvas)) { if (g.space || isControl(g.ch)) continue; const k = g.cs.fontFamily; stacks[k] = stacks[k] || new Set(); stacks[k].add(g.ch); }
+    const files = {};
+    const walk = (rules, base) => { for (const r of rules) {
+      if (r.cssRules && !(r instanceof CSSFontFaceRule)) { walk(r.cssRules, base); continue; }
+      if (!(r instanceof CSSFontFaceRule)) continue;
+      const fam = r.style.getPropertyValue('font-family').trim().replace(/^["']|["']$/g, '');
+      for (const m of r.style.getPropertyValue('src').matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) { try { (files[fam] = files[fam] || []).push(new URL(m[1], base).pathname); } catch (e) { /* a bad url */ } }
+    } };
+    for (const sh of document.styleSheets) { try { walk(sh.cssRules, sh.href || location.href); } catch (e) { /* a sheet from elsewhere */ } }
+    return { stacks: Object.fromEntries(Object.entries(stacks).map(([k, v]) => [k, [...v].join('')])), files };
+  };
+
   P.audit = function () {
     const out = [], canvas = document.querySelector('print-canvas');
     if (!canvas) return ['PROBLEM no <print-canvas> on the page'];
@@ -361,6 +733,8 @@
       }
       if (onArt.length) out.push(`check: type on ${name} (share of each block over art): ${onArt.join(', ')}. Right where the look puts type on its picture (a cover poster's meeting in poster.md, facts printed over paint), wrong anywhere else: move any other block onto bare paper.`);
     }
+    // slips in the set type: doubled words, missing glyphs, collisions, near-misses, spacing, colours, margins
+    try { out.push(...P.slips(canvas)); } catch (e) { out.push(`check: the slip checks failed (${e.message}): judge the type by eye`); }
     // steps
     const stepped = canvas.querySelectorAll('[data-step]').length;
     if (stepped) out.push(`check: ${P.maxStep()} steps marked (render --steps writes one image per step)`);

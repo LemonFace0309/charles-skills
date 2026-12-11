@@ -17,6 +17,11 @@
                               [--width 1080] [--phone 780] [--aspect auto|W:H] [--trim F] [--seed N] [--match [--match-video CRF]]
   python3 -I essence.py score --key FILE --rank "c a f b e d" [--called "a=hand b=templated"] --caught "b f"
                               [--log FILE]
+  python3 -I essence.py freeze <run> [--from rK] [--style DIR] [--json]
+  python3 -I essence.py lineup <run> (--real <img>... --weak <img>... | --from-key keys/rK.json) [--match [--match-video CRF]]
+                               [--judgings 3]
+  python3 -I essence.py judge <run> --round N [--ours <img>...] [--tag rejudge] [--json]
+  python3 -I essence.py tally <run> --round N [--tag rejudge] [--answers FILE] [--log] [--json]
   python3 -I essence.py reply <agent-output-file>
   python3 -I essence.py page <work-dir>
   python3 -I essence.py check <work-dir>
@@ -107,10 +112,13 @@ probe calibration, synthetic 400 px images, box 0.1,0.1,0.9,0.9:
   gave "look at the zoom".
 """
 import argparse
+import contextlib
+import hashlib
 import html
 import io
 import json
 import math
+import os
 import random
 import re
 import shutil
@@ -982,6 +990,19 @@ def cmd_reply(a):
     print(text)
 
 
+def standing(e):
+    """A round's place in score's order: a PASS first, then the smallest share of ours caught, then the rank gap. Not
+    the essence gap first: when the critic catches all of ours, that gap moves only with the originals it also
+    accused, which measures the critic, not ours."""
+    n = e.get("ours_n") or sum(r == "ours" for r in (e.get("roles") or {}).values())
+    share = e["ours_caught"] / n if n and e.get("ours_caught") is not None else e["essence_gap"]
+    return (e["verdict"] != "PASS", share, e.get("rank_gap") or 0, e["essence_gap"])
+
+
+def scored(e):
+    return e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
+
+
 def cmd_score(a):
     key = json.loads(Path(a.key).read_text())
     role = {k: v["role"] for k, v in key["letters"].items()}
@@ -1062,16 +1083,8 @@ def cmd_score(a):
         past = [json.loads(l) for l in log.read_text().splitlines() if l.strip()] if log.exists() else []
         entry.update(roles={x: role[x] for x in sorted(role)}, controls=controls, verdict=v)
 
-        # The best round: a PASS first, then the smallest share of ours caught, then the rank gap. Not the essence gap
-        # first: when the critic catches all of ours, that gap moves only with the originals it also accused, which
-        # measures the critic, not ours.
-        def standing(e):
-            n = sum(r == "ours" for r in (e.get("roles") or {}).values())
-            share = e["ours_caught"] / n if n and e.get("ours_caught") is not None else e["essence_gap"]
-            return (e["verdict"] != "PASS", share, e.get("rank_gap") or 0, e["essence_gap"])
-
-        scored = lambda e: e.get("verdict") in ("PASS", "FAIL") and e.get("essence_gap") is not None
-        best = min((e for e in past if scored(e)), key=standing, default=None)
+        # a round scored once is compared only with rounds scored once: a tally's rounds keep their own lineup
+        best = min((e for e in past if scored(e) and not e.get("basis")), key=standing, default=None)
         if scored(entry):
             better = best is None or standing(entry) < standing(best)
             entry["beats_best"] = better
@@ -1082,6 +1095,322 @@ def cmd_score(a):
         with open(log, "a") as f:
             f.write(json.dumps(entry) + "\n")
         print(f"logged: {log}")
+
+
+# rounds run by a script: one lineup, judged several times -----------------------------------------------------------
+
+CALLS = ("hand", "generated", "templated", "cannot")
+
+
+def round_numbers(run):
+    d = run / "rounds"
+    return sorted(int(p.name[1:]) for p in d.iterdir() if p.is_dir() and re.fullmatch(r"r\d+", p.name)) if d.is_dir() else []
+
+
+def in_run(run, p):
+    """A path as the run's files and keys hold it: relative to the run when it is inside it."""
+    q = Path(p) if Path(p).is_absolute() else run / p
+    if not q.is_file():
+        raise ValueError(f"no file {q}")
+    try:
+        return str(q.resolve().relative_to(run))
+    except ValueError:
+        return str(q.resolve())
+
+
+def cmd_freeze(a):
+    """The next round's guide, frozen where its makers read it: STYLE.md, PICTURES.md and the style folder."""
+    run = Path(a.run).resolve()
+    nums = round_numbers(run)
+    n = (nums[-1] if nums else 0) + 1
+    dest = run / "rounds" / f"r{n}"
+    if a.guide_from:
+        # a picture climb: the tested round's STYLE.md and style folder, with only the pictures page climbing
+        base = run / "rounds" / a.guide_from
+        style_md = base / "STYLE.md"
+        style = run / "picture-style" if (run / "picture-style").is_dir() else base / "style"
+    else:
+        style_md, style = run / "STYLE.md", run / "skill" / "style"
+    if a.style:
+        style = Path(a.style) if Path(a.style).is_absolute() else run / a.style
+    if not style_md.is_file():
+        raise ValueError(f"no {style_md}")
+    dest.mkdir(parents=True)
+    shutil.copy2(style_md, dest / "STYLE.md")
+    pictures = run / "PICTURES.md"
+    if pictures.is_file():
+        shutil.copy2(pictures, dest / "PICTURES.md")
+    ids = []
+    if style.is_dir():
+        shutil.copytree(style, dest / "style",
+                        ignore=lambda _, names: [x for x in names if x in ("__pycache__", ".DS_Store") or x.endswith(".pyc")])
+        ids = sorted(p.name for p in (dest / "style").iterdir() if p.is_dir())
+    res = {"round": n, "dir": str(dest), "style_md": str(style_md), "pictures": pictures.is_file(),
+           "style": str(style) if style.is_dir() else None, "style_ids": ids,
+           "lines": len(style_md.read_text().splitlines()), "prompts": prompt_hashes()}
+    print(json.dumps(res) if a.json else
+          f"froze round {n} in {dest}: STYLE.md from {style_md} ({res['lines']} lines), "
+          f"PICTURES.md {'from ' + str(pictures) if res['pictures'] else 'none'}, "
+          f"style {', '.join(ids) or 'none'}" + (f" from {style}" if ids else ""))
+
+
+def lineup_file(run):
+    return run / "rounds" / "lineup.json"
+
+
+def cmd_lineup(a):
+    """The originals and the weak pieces every round of a run is judged beside, fixed once so rounds compare."""
+    run = Path(a.run).resolve()
+    f = lineup_file(run)
+    if f.exists() and not a.force:
+        raise ValueError(f"{f} exists: a run keeps one lineup so its rounds compare (--force replaces it)")
+    real, weak = list(a.real or []), list(a.weak or [])
+    if a.from_key:
+        kf = Path(a.from_key) if Path(a.from_key).is_absolute() else run / a.from_key
+        letters = json.loads(kf.read_text())["letters"].values()
+        real = real or [v["src"] for v in letters if v["role"] == "real"]
+        weak = weak or [v["src"] for v in letters if v["role"] == "weak"]
+    real, weak = [in_run(run, p) for p in real], [in_run(run, p) for p in weak]
+    if not 4 <= len(real) <= 6:
+        raise ValueError(f"a lineup holds 4 to 6 originals, not {len(real)}")
+    if len(weak) < 2:
+        print("warning: under 2 weak pieces, so the same-hand critic's eye is not measured on a known answer")
+    data = {"real": real, "weak": weak, "match": a.match, "match_video": a.match_video, "trim": a.trim,
+            "aspect": a.aspect, "judgings": a.judgings, "medium": a.medium, "from": a.from_key,
+            "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(data, indent=1) + "\n")
+    print(f"lineup: {len(real)} originals, {len(weak)} weak, judged {a.judgings} times a round -> {f}")
+
+
+def prompt_hashes():
+    """Short hashes of the maker's brief and both critics' prompts in blind-rounds.md, so a script that carries
+    them word for word can tell when they changed."""
+    text = (Path(__file__).resolve().parent.parent / "references" / "blind-rounds.md").read_text()
+    out = {}
+    for name, head in (("maker", "## The maker's brief"), ("same_hand", "## The same-hand critic"),
+                       ("ranking", "## The ranking critic")):
+        sec = text.split(head, 1)[1].split("\n## ", 1)[0]
+        quote = "\n".join(l[2:] if l.startswith("> ") else l[1:] for l in sec.splitlines() if l.startswith(">"))
+        out[name] = hashlib.sha1(quote.encode()).hexdigest()[:10]
+    return out
+
+
+def judging_key(run, n, tag, k):
+    return run / "keys" / (f"r{n}-{tag}-{k}.json" if tag else f"r{n}-{k}.json")
+
+
+def cmd_judge(a):
+    """One blind set per judging for round N: the lineup's originals and weak pieces with ours, each shuffled anew."""
+    run = Path(a.run).resolve()
+    if not lineup_file(run).is_file():
+        raise ValueError(f"no {lineup_file(run)}: run `lineup` first")
+    lu = json.loads(lineup_file(run).read_text())
+    n, tag = a.round, a.tag or ""
+    rdir = run / "rounds" / f"r{n}"
+    if not rdir.is_dir():
+        raise ValueError(f"no {rdir}")
+    base = rdir / tag if tag else rdir
+    ours = [in_run(run, p) for p in a.ours] if a.ours else sorted(str(p.relative_to(run)) for p in (rdir / "maker").glob("*.png"))
+    if not ours:
+        raise ValueError(f"no pieces: {rdir / 'maker'}/*.png, or give --ours")
+    J = a.judgings or lu.get("judgings", 3)
+    sets, cwd = [], os.getcwd()
+    os.chdir(run)   # the keys hold paths relative to the run, as every round's key does
+    try:
+        for k in range(1, J + 1):
+            out, key = base / f"blind-{k}", judging_key(run, n, tag, k)
+            if not (key.is_file() and out.is_dir() and any(out.glob("*.jpg"))):   # built already: reused, so a rerun is safe
+                seed = int(hashlib.sha1(f"{run.name}/r{n}/{tag}/{k}".encode()).hexdigest()[:8], 16)
+                ns = argparse.Namespace(real=lu["real"], ours=ours, weak=lu["weak"], out=str(out), key=str(key),
+                                        width=1080, phone=780, aspect=lu.get("aspect", "auto"), trim=lu.get("trim", 0),
+                                        seed=seed, match=lu.get("match", False), match_quality=80,
+                                        match_video=lu.get("match_video", 0))
+                with contextlib.redirect_stdout(io.StringIO() if a.json else sys.stdout):
+                    cmd_blind(ns)
+            letters = sorted(p.stem for p in out.glob("*.jpg") if p.stem != "sheet")
+            sets.append({"k": k, "dir": str(out), "key": str(key), "n": len(letters),
+                         "full": [str(out / f"{x}.jpg") for x in letters],
+                         "phone": [str(out / "phone" / f"{x}.jpg") for x in letters]})
+    finally:
+        os.chdir(cwd)
+    res = {"round": n, "tag": tag, "medium": lu.get("medium", "poster"), "ours": ours, "judgings": sets,
+           "prompts": prompt_hashes()}
+    print(json.dumps(res, indent=1) if a.json else "\n".join(
+        f"judging {s['k']}: {s['n']} pieces in {s['dir']} (key {s['key']})" for s in sets))
+
+
+def cmd_tally(a):
+    """Round N's judgings, scored together: ranks and calls averaged over every judging, catches over every
+    same-hand critic whose controls held. Writes each reply beside the round, and with --log the round's entry."""
+    run = Path(a.run).resolve()
+    n, tag = a.round, a.tag or ""
+    base = run / "rounds" / f"r{n}" / tag if tag else run / "rounds" / f"r{n}"
+    ans = json.loads(Path(a.answers).read_text() if a.answers else (base / "answers.json").read_text())
+    again = base / "answers-again.json"   # replacement same-hand critics, for judgings whose first critic was VOID
+    if again.is_file():
+        by_k = {j["k"]: j for j in ans["judgings"]}
+        for j in json.loads(again.read_text()).get("judgings", []):
+            if j["k"] in by_k and j.get("same_hand_2"):
+                by_k[j["k"]]["same_hand_2"] = j["same_hand_2"]
+    lu = json.loads(lineup_file(run).read_text())
+
+    def write(path, text):
+        if text and text.strip():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text.strip() + "\n")
+    for m in ans.get("makers") or []:
+        write(run / "rounds" / f"r{n}" / "maker" / m["slug"] / "report.md", m.get("reply"))
+    for j in ans["judgings"]:
+        write(base / f"critic-same-hand-{j['k']}.md", (j.get("same_hand") or {}).get("reply"))
+        write(base / f"critic-same-hand-{j['k']}-again.md", (j.get("same_hand_2") or {}).get("reply"))
+        write(base / f"critic-ranking-{j['k']}.md", (j.get("ranking") or {}).get("reply"))
+
+    detail, pieces = [], {}
+    warnings = []   # an answer that breaks the form is dropped, never guessed at, and the tally goes on
+    for j in sorted(ans["judgings"], key=lambda j: j["k"]):
+        k = j["k"]
+        keyf = judging_key(run, n, tag, k)
+        key = json.loads(keyf.read_text())
+        role = {x: v["role"] for x, v in key["letters"].items()}
+        src = {x: v["src"] for x, v in key["letters"].items()}
+        for x in role:
+            pieces.setdefault(src[x], {"role": role[x], "places": [], "caught": 0, "judged": 0})
+        d = {"k": k, "key": str(keyf.relative_to(run)), "seed": key["seed"]}
+        rk = j.get("ranking") or {}
+        if rk.get("rank"):
+            rank = [str(x).strip().lower() for x in rk["rank"]]
+            dupes = sorted({x for x in rank if rank.count(x) > 1})
+            missing, extra = sorted(set(role) - set(rank)), sorted(set(rank) - set(role))
+            if dupes or missing or extra:
+                warnings.append(f"judging {k}: ranking dropped, since it must hold every letter once (duplicated "
+                                f"{dupes}, missing {missing}, unknown {extra})")
+                rank = None
+            called = {str(x).strip().lower(): str(v).strip().lower() for x, v in (rk.get("called") or {}).items()}
+            bad = {x: v for x, v in called.items() if x not in role or v not in CALLS}
+            if bad:
+                warnings.append(f"judging {k}: calls dropped, as not letters in the key or not one of "
+                                f"{', '.join(CALLS)}: {bad}")
+                called = {x: v for x, v in called.items() if x not in bad}
+        if rk.get("rank") and rank:
+            pos = {x: i + 1 for i, x in enumerate(rank)}
+            for x in rank:
+                pieces[src[x]]["places"].append(pos[x])
+            d.update(rank=rank, called=called)
+        sh = j.get("same_hand_2") or j.get("same_hand") or {}
+        if sh.get("caught") is not None:
+            caught = [str(x).strip().lower() for x in sh["caught"]]
+            if set(caught) - set(role):
+                warnings.append(f"judging {k}: caught letters not in the key dropped: {sorted(set(caught) - set(role))}")
+                caught = [x for x in caught if x in role]
+            weak = [x for x in role if role[x] == "weak"]
+            real = [x for x in role if role[x] == "real"]
+            controls = {"every weak caught": ("held" if all(x in caught for x in weak) else "failed") if weak
+                        else "not run (no weak pieces)",
+                        "under half the real accused": "held" if sum(x in caught for x in real) / len(real) < 0.5 else "failed"}
+            void = any(v == "failed" for v in controls.values())
+            d.update(caught=caught, controls=controls, void=void, replaced=bool(j.get("same_hand_2")))
+            if not void:
+                for x in role:
+                    pieces[src[x]]["judged"] += 1
+                    pieces[src[x]]["caught"] += x in caught
+        detail.append((d, role))
+
+    mean = lambda xs: sum(xs) / len(xs)
+    roles_of = lambda role, r: [x for x in role if role[x] == r]
+    ranked = [(d, role) for d, role in detail if d.get("rank")]
+    quality = rank_gap = ours_mean = real_mean = ours_called = real_called = last = None
+    if ranked:
+        place = lambda d, xs: mean([d["rank"].index(x) + 1 for x in xs])
+        ours_mean = round(mean([place(d, roles_of(role, "ours")) for d, role in ranked]), 2)
+        real_mean = round(mean([place(d, roles_of(role, "real")) for d, role in ranked]), 2)
+        rank_gap = round(ours_mean - real_mean, 2)
+        flag = lambda d, x: d["called"].get(x, "") in ("generated", "templated")
+        share = lambda d, role, r: mean([flag(d, x) for x in roles_of(role, r)])
+        ours_called = round(mean([share(d, role, "ours") for d, role in ranked]), 2)
+        real_called = round(mean([share(d, role, "real") for d, role in ranked]), 2)
+        judged = {s: p for s, p in pieces.items() if p["places"] and p["role"] != "weak"}
+        last = max(judged, key=lambda s: mean(judged[s]["places"]))
+        quality = rank_gap <= 0 and ours_called <= real_called and judged[last]["role"] != "ours"
+    hands = [(d, role) for d, role in detail if "caught" in d]
+    valid = [(d, role) for d, role in hands if not d["void"]]
+    essence = essence_gap = ours_caught = real_accused = weak_caught = None
+    if len(valid) >= min(2, len(hands)) and valid:
+        count = lambda d, role, r: sum(x in d["caught"] for x in roles_of(role, r))
+        ours_caught = round(mean([count(d, role, "ours") for d, role in valid]), 2)
+        real_accused = round(mean([count(d, role, "real") for d, role in valid]), 2)
+        weak_caught = round(mean([count(d, role, "weak") for d, role in valid]), 2)
+        essence_gap = round(mean([count(d, role, "ours") / len(roles_of(role, "ours"))
+                                  - count(d, role, "real") / len(roles_of(role, "real")) for d, role in valid]), 2)
+        essence = essence_gap <= 0
+    held = [h for h in (quality, essence) if h is not None]
+    if not held and not hands:
+        raise ValueError("no answers: give each judging's ranking, same-hand critic, or both")
+    verdict = ("PASS" if all(held) else "FAIL") if len(held) == 2 else "INCOMPLETE"
+    d0, role0 = detail[0]
+    n_of = lambda r: len(roles_of(role0, r))
+    basis = f"{len(detail)}x " + hashlib.sha1(json.dumps([sorted(lu["real"]), sorted(lu["weak"]), len(detail)]).encode()).hexdigest()[:8]
+    voids = [d["k"] for d, _ in hands if d["void"]]
+
+    lines = [f"round {n}{' ' + tag if tag else ''}: {len(detail)} judgings, lineup {basis}"]
+    for s, p in sorted(pieces.items(), key=lambda kv: mean(kv[1]["places"]) if kv[1]["places"] else 99):
+        lines.append(f"  {p['role']:<5} {s}: places {', '.join(map(str, p['places'])) or '-'}"
+                     + (f" (mean {mean(p['places']):.2f})" if p["places"] else "")
+                     + (f", caught by {p['caught']} of {p['judged']} same-hand critics" if p["judged"] else ""))
+    for d, _ in hands:
+        lines.append(f"  same-hand critic {d['k']}{' (replacement)' if d['replaced'] else ''}: "
+                     + ("VOID: " if d["void"] else "") + "; ".join(f"{k} {v}" for k, v in d["controls"].items()))
+    if ranked:
+        lines.append(f"  quality: {'holds' if quality else 'fails'}: ours mean place {ours_mean} against the "
+                     f"originals' {real_mean} (rank gap {rank_gap:+.2f}); called generated or templated: ours "
+                     f"{ours_called:.0%}, originals {real_called:.0%}; last among originals and ours: {last}")
+    if essence is not None:
+        lines.append(f"  essence: {'holds' if essence else 'fails'}: ours caught {ours_caught} of {n_of('ours')}, "
+                     f"originals accused {real_accused} of {n_of('real')}, weak caught {weak_caught} of "
+                     f"{n_of('weak')}, over {len(valid)} same-hand critics (essence gap {essence_gap:+.2f})")
+    elif hands:
+        lines.append(f"  essence: not judged: {len(valid)} of {len(hands)} same-hand critics held their controls")
+    lines.append(f"  verdict: {verdict}")
+
+    entry = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "round": n, "tag": tag, "basis": basis,
+             "judgings": [d for d, _ in detail], "pieces": pieces, "ours_n": n_of("ours"), "real_n": n_of("real"),
+             "weak_n": n_of("weak"), "ours_mean": ours_mean, "real_mean": real_mean, "rank_gap": rank_gap,
+             "ours_called_share": ours_called, "real_called_share": real_called, "last": last,
+             "ours_caught": ours_caught, "real_accused": real_accused, "weak_caught": weak_caught,
+             "essence_gap": essence_gap, "controls": {"same-hand critics who held": f"{len(valid)} of {len(hands)}"},
+             "verdict": verdict, "key": d0["key"]}
+    log = run / "rounds" / "log.jsonl"
+    past = [json.loads(l) for l in log.read_text().splitlines() if l.strip()] if log.exists() else []
+    same = [e for e in past if e.get("basis") == basis]
+    if any(e.get("round") == n and e.get("tag", "") == tag for e in same) and a.log and not a.force:
+        raise ValueError(f"round {n}{' ' + tag if tag else ''} is logged already for this lineup (--force logs it again)")
+    best = min((e for e in same if scored(e)), key=standing, default=None)
+    beats = None
+    if scored(entry):
+        beats = best is None or standing(entry) < standing(best)
+        entry["beats_best"] = beats
+        lines.append("  beats the best round on this lineup: " + ("yes" if beats else
+                     f"no (best: round {best.get('round')}{' ' + best.get('tag') if best.get('tag') else ''}, "
+                     f"{best['verdict']}, ours caught {best.get('ours_caught')}, rank gap {(best.get('rank_gap') or 0):+.2f})"))
+    streak = misses = 0   # PASSes in a row, and rounds in a row that don't beat the best, ending with this one
+    if not tag:
+        for e in [e for e in same if not e.get("tag")] + [entry]:
+            streak = streak + 1 if e.get("verdict") == "PASS" else 0
+            misses = misses + 1 if e.get("beats_best") is False else 0
+    if warnings:
+        entry["warnings"] = warnings
+        lines += [f"  warning: {w}" for w in warnings]
+    if a.log:
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a") as fh:
+            fh.write(json.dumps(entry) + "\n")
+        lines.append(f"  logged: {log}")
+    res = {"round": n, "tag": tag, "verdict": verdict, "beats_best": beats, "pass_streak": streak, "miss_streak": misses,
+           "warnings": warnings,
+           "ours_caught": ours_caught, "ours_n": n_of("ours"), "real_accused": real_accused, "real_n": n_of("real"),
+           "ours_mean": ours_mean, "real_mean": real_mean, "rank_gap": rank_gap, "void": voids,
+           "valid": len(valid), "basis": basis, "logged": bool(a.log), "summary": "\n".join(lines)}
+    print(json.dumps(res, indent=1) if a.json else "\n".join(lines))
 
 
 # page ----------------------------------------------------------------------------------------------------------------
@@ -1485,6 +1814,39 @@ def main():
     s.add_argument("--called", help="the ranking critic's calls, like a=hand b=templated")
     s.add_argument("--caught", help="the same-hand critic's picks, like \"b f\", or none")
     s.add_argument("--log")
+    s = sub.add_parser("freeze", help="freeze the guide for the next round into rounds/rN/")
+    s.add_argument("run")
+    s.add_argument("--from", dest="guide_from", metavar="rK",
+                   help="a picture climb: STYLE.md and the style folder from that tested round, PICTURES.md live")
+    s.add_argument("--style", help="the folder holding the style folder(s) to freeze, if not the usual one")
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("lineup", help="fix the originals and weak pieces every round of a run is judged beside")
+    s.add_argument("run")
+    s.add_argument("--real", nargs="+")
+    s.add_argument("--weak", nargs="+")
+    s.add_argument("--from-key", help="take the originals and weak pieces from an earlier round's key")
+    s.add_argument("--match", action="store_true")
+    s.add_argument("--match-video", type=int, default=0, metavar="CRF")
+    s.add_argument("--trim", type=float, default=0)
+    s.add_argument("--aspect", default="auto")
+    s.add_argument("--judgings", type=int, default=3)
+    s.add_argument("--medium", default="poster")
+    s.add_argument("--force", action="store_true")
+    s = sub.add_parser("judge", help="one blind set per judging for round N, from the run's lineup")
+    s.add_argument("run")
+    s.add_argument("--round", type=int, required=True)
+    s.add_argument("--ours", nargs="+", help="default: rounds/rN/maker/*.png")
+    s.add_argument("--tag", help="a second judging of an earlier round's pieces, e.g. rejudge")
+    s.add_argument("--judgings", type=int)
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("tally", help="score round N's judgings together; --log writes the round's entry")
+    s.add_argument("run")
+    s.add_argument("--round", type=int, required=True)
+    s.add_argument("--tag")
+    s.add_argument("--answers", help="default: rounds/rN/answers.json")
+    s.add_argument("--log", action="store_true")
+    s.add_argument("--force", action="store_true")
+    s.add_argument("--json", action="store_true")
     s = sub.add_parser("reply", help="an agent's final reply, read from its transcript once it has finished")
     s.add_argument("transcript", help="the output path the agent's launch returned")
     s = sub.add_parser("page", help="essence.json -> page/index.html")

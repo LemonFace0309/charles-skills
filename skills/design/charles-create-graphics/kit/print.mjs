@@ -20,7 +20,9 @@
      node <kit>/print.mjs refs [--out <dir>]              download the study set (see refs.json) into the cache, with a sheet
      node <kit>/print.mjs house <dir> <dir>...              pieces made in one job: do any two share one template (face, value, frame, edge ...)?
      node <kit>/print.mjs check <piece.png>... --route <route> [--refs stamps-04,stamps-14] [--n 3] [--out <dir>] [--key <file>]
-                                                          a blind folder: your pieces beside the references, lettered, same size
+                              [--real a.jpg,b.jpg] [--seed N]
+                                                          a blind folder: your pieces beside the references (or any originals
+                                                          given by path), lettered, same size
      node <kit>/print.mjs source <args>                    search and download open-access pictures (see source.mjs)
 
    Needs Google Chrome (or CHROME_PATH) and the npm package playwright-core, found from the kit's own node_modules
@@ -31,6 +33,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -266,6 +269,8 @@ async function cmdRender(a) {
     await shot(out);
     const audit = await page.evaluate(() => (window.Print && Print.audit ? Print.audit() : []));
     for (const line of audit) console.log(line);
+    for (const line of spellCheck(await page.evaluate(() => (window.Print && Print.words ? Print.words() : [])))) console.log(line);
+    for (const line of glyphCheck(await page.evaluate(() => (window.Print && Print.faces ? Print.faces() : { stacks: {}, files: {} })), dir)) console.log(line);
     const house = await page.evaluate(() => (window.Print && Print.house ? Print.house() : null));
     if (house && !a.out && a.step === undefined) fs.writeFileSync(path.join(outDir, 'house.json'), JSON.stringify(house, null, 1));
     for (const p of [...new Set(problems)]) console.log(`PROBLEM ${p}`);
@@ -276,6 +281,118 @@ async function cmdRender(a) {
     console.log(`phone    ${path.relative(process.cwd(), phone)} (${pw} px wide: look at this one too)`);
     if (a.jpg) { const jpg = out.replace(/\.png$/, '.jpg'); writeB64(jpg, await (await ops()).evaluate(([u, w]) => Ops.resize(u, w, 'image/jpeg', 0.93), [srv.file(out), Math.round(box.width * scale)])); console.log(`jpg      ${path.relative(process.cwd(), jpg)}`); }
   } finally { await br.close(); await srv.close(); }
+}
+
+/* ---- words: the piece's words against the system's word list, for the typos a maker reading its own render misses ---- */
+let DICT;
+// words the 1934 word list on a Mac lacks that posters use: past tenses it leaves out, today's words, American
+// spellings it gives only the British way, and the short forms of days and months
+const MODERN = 'held paid heard became began blew woken forgave okay ok online offline email website internet app apps ' +
+  'podcast livestream smartphone laptop wifi startup lineup rooftop skyline lifestyle exhibitor reopen catalog sulfide sulfur ' +
+  'mon tue tues wed thu thur thurs fri sat sun jan feb mar apr jun jul aug sep sept oct nov dec';
+function dictionary() {
+  if (DICT === undefined) {
+    const lists = ['/usr/share/dict/words', '/usr/dict/words'].filter((p) => fs.existsSync(p)).slice(0, 1);
+    if (lists.length && fs.existsSync('/usr/share/dict/propernames')) lists.push('/usr/share/dict/propernames');
+    DICT = lists.length ? new Set([...lists.flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')), ...MODERN.split(' ')].map((w) => w.trim().toLowerCase()).filter(Boolean)) : null;
+  }
+  return DICT;
+}
+function spellCheck(words) {
+  if (!words.length) return [];
+  const D = dictionary();
+  if (!D) return ['check: no word list at /usr/share/dict/words, so the words were not spell-checked: read each one'];
+  // a stem the list has, with an ending English adds to it: plurals, possessives, -ed, -ing, -er, -est, -ly, and the
+  // British -ise, -our and -re the American list spells -ize, -or and -er
+  const stems = (w) => {
+    const out = [w];
+    for (const [end, puts] of [["'s", ['']], ['\u2019s', ['']], ["s'", ['s']], ['s\u2019', ['s']], ['ies', ['y']], ['es', ['']], ['s', ['']],
+      ['ied', ['y']], ['ed', ['', 'e']], ['ing', ['', 'e']], ['ier', ['y']], ['iest', ['y']], ['er', ['', 'e']], ['est', ['', 'e']], ['ily', ['y']], ['ly', ['']]]) {
+      if (w.length > end.length + 2 && w.endsWith(end)) {
+        const b = w.slice(0, -end.length);
+        for (const put of puts) out.push(b + put);
+        if (/(.)\1$/.test(b) && /^(ed|ing|er|est)$/.test(end)) out.push(b.slice(0, -1));      // running, stopped
+      }
+    }
+    return out.flatMap((x) => [x, x.replace(/is(e|ed|es|ing|ation|ations)$/, 'iz$1'), x.replace(/our(s?)$/, 'or$1'), x.replace(/(t|b)re(s?)$/, '$1er$2')]);
+  };
+  const known = (w) => {
+    if (stems(w).some((x) => D.has(x))) return true;
+    const m = w.match(/^([a-z]+?)(n['\u2019]t|['\u2019](?:t|s|re|ve|ll|d|m))$/);       // contractions: isn't, can't, we're
+    return !!(m && (D.has(m[1]) || D.has(m[1] + 'n')));
+  };
+  const odd = new Set();
+  for (const raw of words) for (const part of raw.split(/[-\u2010-\u2015/]/)) {
+    const w = part.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    if (w.length <= 2 || /\d/.test(w) || /[^A-Za-z'\u2019]/.test(w)) continue;       // numbers, codes and other scripts
+    if (!known(w.toLowerCase())) odd.add(w);
+  }
+  if (!odd.size) return ['check: every word is in the dictionary'];
+  const list = [...odd];
+  return [`check: words not in the dictionary (check each one's spelling; names and other languages land here too): ${list.slice(0, 40).join(', ')}${list.length > 40 ? `, and ${list.length - 40} more` : ''}`];
+}
+
+/* ---- glyphs: every character in a face its stack names, read from the font files' character maps ---- */
+function cmapOf(file) {
+  let b = fs.readFileSync(file);
+  const tables = {};
+  const tag = (o) => b.toString('latin1', o, o + 4);
+  if (tag(0) === 'ttcf') b = b.subarray(b.readUInt32BE(12));                 // a collection: its first font
+  if (tag(0) === 'wOFF') {
+    const n = b.readUInt16BE(12);
+    for (let i = 0; i < n; i++) {
+      const o = 44 + i * 20, off = b.readUInt32BE(o + 4), comp = b.readUInt32BE(o + 8), orig = b.readUInt32BE(o + 12);
+      tables[tag(o)] = comp < orig ? zlib.inflateSync(b.subarray(off, off + comp)) : b.subarray(off, off + orig);
+    }
+  } else if (tag(0) === 'wOF2') return null;                                   // Brotli and transforms: not read here
+  else { const n = b.readUInt16BE(4); for (let i = 0; i < n; i++) { const o = 12 + i * 16; tables[tag(o)] = b.subarray(b.readUInt32BE(o + 8), b.readUInt32BE(o + 8) + b.readUInt32BE(o + 12)); } }
+  const c = tables.cmap; if (!c) return null;
+  const subs = [];
+  for (let i = 0; i < c.readUInt16BE(2); i++) { const o = 4 + i * 8; subs.push({ pid: c.readUInt16BE(o), eid: c.readUInt16BE(o + 2), off: c.readUInt32BE(o + 4) }); }
+  const rank = (t) => { const f = c.readUInt16BE(t.off); return f === 12 ? 0 : f === 4 ? 1 : 9; };
+  const t = subs.filter((x) => (x.pid === 3 && (x.eid === 1 || x.eid === 10)) || x.pid === 0).sort((x, y) => rank(x) - rank(y))[0];
+  if (!t) return null;
+  const at = t.off, fmt = c.readUInt16BE(at), ranges = [];
+  if (fmt === 12) {
+    for (let i = 0, n = c.readUInt32BE(at + 12); i < n; i++) { const o = at + 16 + i * 12; ranges.push([c.readUInt32BE(o), c.readUInt32BE(o + 4)]); }
+    return (cp) => ranges.some(([a, z]) => cp >= a && cp <= z);
+  }
+  if (fmt !== 4) return null;
+  const seg = c.readUInt16BE(at + 6) / 2, ends = at + 14, starts = ends + seg * 2 + 2, deltas = starts + seg * 2, offs = deltas + seg * 2;
+  return (cp) => {
+    if (cp > 0xffff) return false;
+    for (let i = 0; i < seg; i++) {
+      const end = c.readUInt16BE(ends + i * 2); if (cp > end) continue;
+      const start = c.readUInt16BE(starts + i * 2); if (cp < start) return false;
+      const ro = c.readUInt16BE(offs + i * 2), d = c.readInt16BE(deltas + i * 2);
+      if (!ro) return ((cp + d) & 0xffff) !== 0;
+      const gi = offs + i * 2 + ro + (cp - start) * 2; return gi + 1 < c.length && c.readUInt16BE(gi) !== 0;
+    }
+    return false;
+  };
+}
+const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[a-z-]+|emoji|math|fangsong|-apple-system|blinkmacsystemfont)$/i;
+function glyphCheck(faces, dir) {
+  const maps = {};
+  const where = (u) => { const d = decodeURIComponent(u); return d.startsWith('/fonts/') ? path.join(FONT_DIR, d.slice(7)) : d.startsWith('/piece/') ? path.join(dir, d.slice(7)) : d.startsWith('/kit/') ? path.join(KIT, d.slice(5)) : null; };
+  for (const [fam, urls] of Object.entries(faces.files || {})) {
+    const fns = urls.map(where).filter((f) => f && fs.existsSync(f)).map((f) => { try { return cmapOf(f); } catch (e) { return null; } }).filter(Boolean);
+    if (fns.length) maps[fam.toLowerCase()] = (cp) => fns.some((fn) => fn(cp));
+  }
+  const out = [], fallen = new Map(), borrowed = new Map();
+  for (const [stack, chars] of Object.entries(faces.stacks || {})) {
+    const fams = stack.split(',').map((f) => f.trim().replace(/^["']|["']$/g, '')).filter((f) => f && !GENERIC.test(f));
+    if (!fams.length || fams.some((f) => !maps[f.toLowerCase()])) continue;      // a system face: its map isn't known here
+    for (const ch of chars) {
+      const cp = ch.codePointAt(0), from = fams.find((f) => maps[f.toLowerCase()](cp));
+      const k = !from ? fams[0] : from !== fams[0] ? `${fams[0]}, from ${from}` : null; if (!k) continue;
+      const m = from ? borrowed : fallen; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(ch);
+    }
+  }
+  const list = (set) => [...set].slice(0, 12).map((c) => `"${c}"`).join(' ');
+  for (const [f, set] of fallen) out.push(`PROBLEM ${list(set)} ${set.size > 1 ? 'are' : 'is'} in no face the type's stack names ("${f}" first), so a system font draws ${set.size > 1 ? 'them' : 'it'}: use a face that has ${set.size > 1 ? 'them' : 'it'} (fonts.json), or another character`);
+  for (const [k, set] of borrowed) out.push(`check: ${list(set)} not in "${k.split(', from ')[0]}": drawn by the next face in its stack, "${k.split(', from ')[1]}". Right for Japanese beside Latin; a slip for a dash, an arrow or a quote mark`);
+  return out;
 }
 
 /* ---- house: do pieces made in one job share one template? ---- */
@@ -385,18 +502,25 @@ async function cmdRefs(a) {
   console.log(`references: ${have.length} images in ${out}\nroutes: ${Object.entries(REFS.routes).map(([k, v]) => `${k} (${v.join(', ')})`).join('; ')}`);
 }
 async function cmdCheck(a) {
-  if (!a._.length) fail('usage: print.mjs check <piece.png>... --route botanical [--refs stamps-04,stamps-14] [--n 3] [--out <dir>] [--width 1080]');
-  const have = await ensureRefs();
-  let refs = a.refs ? a.refs.split(',') : (REFS.routes[a.route] || []);
-  refs = refs.filter((n) => have.includes(n));
-  if (a.n) refs = refs.slice(0, parseInt(a.n, 10));
-  if (!refs.length) console.error('check: no references available for this route; the folder will hold only your pieces');
+  if (!a._.length) fail('usage: print.mjs check <piece.png>... (--route botanical [--refs stamps-04,stamps-14] [--n 3] | --real a.jpg,b.jpg) [--seed N] [--out <dir>] [--width 1080]');
+  // the study set's pieces for a route, and any originals named by path (a swipe file's pieces in the look)
+  let refs = [];
+  if (a.route || a.refs) {
+    const have = await ensureRefs();
+    refs = (a.refs ? a.refs.split(',') : (REFS.routes[a.route] || [])).filter((n) => have.includes(n));
+    if (a.n) refs = refs.slice(0, parseInt(a.n, 10));
+  }
+  const real = (a.real ? a.real.split(',') : []).map((f) => path.resolve(f.trim())).filter(Boolean);
+  for (const f of real) if (!fs.existsSync(f)) fail(`no such original: ${f}`);
+  if (!refs.length && !real.length) console.error('check: no references or originals given; the folder will hold only your pieces');
   const id = crypto.randomBytes(4).toString('hex');
   const out = path.resolve(a.out || path.join(path.dirname(a._[0]), `blind-${id}`));
+  if (fs.existsSync(out) && fs.readdirSync(out).length) fail(`${out} is not empty: give each check a new folder`);
   fs.mkdirSync(path.join(out, 'phone'), { recursive: true });
-  const items = [...a._.map((f) => ({ file: path.resolve(f), who: 'ours' })), ...refs.map((n) => ({ file: path.join(REF_DIR, n + '.jpg'), who: n }))];
-  // shuffle with a seed from the id so the order is random but the key can be rebuilt
-  let s = parseInt(id, 16); const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  const items = [...a._.map((f) => ({ file: path.resolve(f), who: 'ours' })), ...refs.map((n) => ({ file: path.join(REF_DIR, n + '.jpg'), who: n })),
+    ...real.map((f) => ({ file: f, who: 'real' }))];
+  // shuffle with --seed, or a seed from the id, so the order is random but the key can be rebuilt
+  let s = a.seed !== undefined ? (parseInt(a.seed, 10) >>> 0) : parseInt(id, 16); const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
   for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
   const width = parseInt(a.width || '1080', 10), key = {};
   await withOps(async (page, srv) => {
@@ -405,7 +529,7 @@ async function cmdCheck(a) {
       // every image goes through the same resize and the same JPEG encoder, so file type and sharpness give nothing away
       writeB64(path.join(out, `${letter}.jpg`), await page.evaluate(([x, w]) => Ops.resize(x, w, 'image/jpeg', 0.9), [u, width]));
       writeB64(path.join(out, 'phone', `${letter}.jpg`), await page.evaluate(([x, w]) => Ops.resize(x, w, 'image/jpeg', 0.9), [u, Math.round(width * PHONE)]));
-      key[letter] = items[i].who === 'ours' ? `ours: ${items[i].file}` : items[i].who;
+      key[letter] = items[i].who === 'ours' || items[i].who === 'real' ? `${items[i].who}: ${items[i].file}` : items[i].who;
     }
     const tiles = items.map((_, i) => ({ url: srv.file(path.join(out, `${String.fromCharCode(97 + i)}.jpg`)), label: String.fromCharCode(97 + i) }));
     writeB64(path.join(out, 'sheet.jpg'), await page.evaluate(([t, o]) => Ops.sheet(t, o), [tiles, { cols: Math.min(4, tiles.length), width: 520 }]));

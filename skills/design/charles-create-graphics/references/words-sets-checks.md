@@ -117,7 +117,8 @@ node <kit>/print.mjs render <dir>          # out/piece.png (2x), out/piece-phone
      an edge that misses a corner by a sliver, reads as a mistake;
    - no two letters touch that the face did not join, and no letter reads as another at phone size;
    - every figure against notes.md.
-4. The blind check. A fresh agent gets only `out/piece-phone.png` and this: "Name this poster's look in two or three
+4. tells.md: its four tells, then its blind check, among the swipe file's posters when there are 4 or more. Without
+   them, its blind check is this one. A fresh agent gets only `out/piece-phone.png` and this: "Name this poster's look in two or three
    words. What reads as cheap, generated, templated, or like some other look? Name its three weakest things." Fix
    what it names and repeat with a new agent until it names the look (its own name, or the plain words the look's
    Goal uses) and calls nothing generated or templated, twice running. Why its first answer matters: a sheet the

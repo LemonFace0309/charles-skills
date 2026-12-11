@@ -90,6 +90,13 @@ words must carry the look alone: whoever has no swipe file gets only them.
 - **A person is asked for candid,** unless the look's page names the pose it needs: caught mid-laugh, glancing
   back, hair across the face, hard direct flash, real skin with pores and uneven tone, no hands near the face. Why:
   judges called posed, symmetrical, evenly lit faces generated, twice, and "a stock head-thrown-back pose" once.
+- **Name the light: where it comes from, and where the darkest dark sits,** in the scene's terms ("a low sun from
+  the left; the darkest dark under the awning, lower right"), unless the look's pictures page names both (untested
+  until a run uses it). Why: an even picture was the tell critics named most on ours (tells.md), and a request that
+  names no source gives the model nothing to light from.
+- **Try on the model's quick setting, and make the three you count on its best,** where it has both (GPT Image 2.6:
+  Flare to try, Sunburst for the three). Why: the kept picture is what the viewer sees, and a try only has to show
+  whether the words work.
 - Ask at the sheet's shape and the model's largest size. Enlarge with Lanczos and no sharpening: sharpening crumples
   generated skin.
 
@@ -132,12 +139,16 @@ What fails the count, in this order:
 2. Fade it out before it reaches a rule or an edge (a limb that fades above the foot rule reads as a choice; one
    that crosses it reads as unfinished).
 3. Paint it out from what surrounds it and put the picture's grain back.
-4. Generate again. Never keep a fault that reads on the phone copy.
+4. Edit it once with the model: the picture as its only reference, and a request that names the one fault and keeps
+   the rest ("Keep everything in this picture as it is; give the left hand five fingers"). Count the edit as a new
+   take (untested until a run uses it). Why before generating again: an edit keeps what the take got right, where a
+   new take brings new faults.
+5. Generate again. Never keep a fault that reads on the phone copy.
 
 ## Record it
 
 Write the picture, and each part the model made alone, into `pic/sources.json`: `file`, `"generated": true`, the
-model, the full request, the day, and with references, `refs`: each file given, in order, with what it gave. In the
+model and its setting, the full request, any edit's request, the day, and with references, `refs`: each file given, in order, with what it gave. In the
 line that delivers the piece, say which picture and which parts are generated, and with references, each one and what
 it gave. Never pass it off as a photograph of a real
 thing or person.
