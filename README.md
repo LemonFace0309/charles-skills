@@ -129,6 +129,7 @@ Each drop goes deep on a single craft.
 
 | Skill | Use it when |
 | --- | --- |
+| [charles-analytics-deep-dive](skills/qol/charles-analytics-deep-dive/) | You want your subscription app's analytics gone through in depth: paywall, trials, cancels, revenue and price tests against benchmarks, with what to fix first |
 | [charles-eli14](skills/qol/charles-eli14/) | You want something explained clearly, the way a great teacher would explain it to a sharp 14-year-old |
 | [charles-learn-anything](skills/qol/charles-learn-anything/) | You want to properly understand a topic in a few minutes: a narrated lesson with demos and quick checks, in Chrome |
 | [charles-review-artifact](skills/qol/charles-review-artifact/) | An agent finished some work and you want to check it on one page, with each change recorded in the real app |

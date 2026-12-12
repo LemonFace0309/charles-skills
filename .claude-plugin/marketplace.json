@@ -42,14 +42,15 @@
     },
     {
       "name": "qol",
-      "description": "Quality of life: explain anything like you're 14, turn any topic into a narrated interactive lesson, check an agent's work on one page of recordings, and find what's filling your Mac",
+      "description": "Quality of life: explain anything like you're 14, turn any topic into a narrated interactive lesson, check an agent's work on one page of recordings, find what's filling your Mac, and go through a subscription app's analytics in depth",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/qol/charles-storage-cleanup",
         "./skills/qol/charles-eli14",
         "./skills/qol/charles-learn-anything",
-        "./skills/qol/charles-review-artifact"
+        "./skills/qol/charles-review-artifact",
+        "./skills/qol/charles-analytics-deep-dive"
       ]
     },
     {
