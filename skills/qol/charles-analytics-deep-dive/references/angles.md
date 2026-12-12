@@ -80,6 +80,9 @@ Plain words, no shorthand.
   the same plays bringing fewer installs over time?
 - What kind of post works per play: the product on screen early, length, format, caption call to action. Hour-level
   matching can't separate posts that go up together; a link per post can.
+- Saturation: installs per 1,000 plays of posts that mention the product, by week, and the installs no post explains.
+  Falling while plays hold means the existing audience is used up, and growth has to come from people who don't
+  follow yet (collabs, formats shown to non-followers, search and long-form).
 - Self-reported source against attribution and timing: how often people name the wrong channel, and which channels
   the question is missing.
 - Source × segment, mix-adjusted: is a channel's value its audience or its intent?

@@ -27,15 +27,17 @@ Check each of these against the live source before you rely on it, and quote the
 - Apple's guidelines advise against asking for a rating during onboarding.
 - Purchases can arrive as "pending" (Ask to Buy, some payment methods): the trial starts seconds or days later, and
   some paywall platforms never attribute it to the paywall that sold it.
-- Apple charges a trial's conversion a few hours before the trial's end.
+- Apple charges a trial's conversion about 8 hours before the trial's stated end. Copy that names the day the
+  charge lands ("your membership begins Friday") is wrong whenever those hours cross local midnight: check it.
 
 ## Google Play facts
 
 - Real-time developer notifications travel through Pub/Sub. An expired subscription or topic leaves days with zero
   Play events: find gaps by counting server events per day per store before any Android analysis.
-- A purchase whose payment never completes is cancelled by Google after about 72 hours; it shows as a cancellation
-  with a support or system reason, not as the user's choice. Countries with slow or mandate-based payment rails show
-  more of them.
+- A purchase the app never acknowledges is refunded and revoked by Google after 3 days. Trials ending at exactly
+  72 hours are this, not the user's choice: check the subscription SDK's version notes for acknowledgement fixes, and
+  acknowledge on the server as a backstop. A payment that stays pending is cancelled the same way; countries with
+  mandate-based payment rails show more of both.
 - Billing errors on trial conversion cluster by country and payment method. Report them by country before calling a
   country a poor converter.
 - Android's system Back reaches the paywall; on some SDKs it closes the paywall from any page unless the paywall
@@ -62,4 +64,17 @@ Check each of these against the live source before you rely on it, and quote the
 - Backfilled events (sent late from a queue) carry their original time but arrive later: a recent day keeps rising
   for a while. Leave the last day out of trends, or mark it as still filling.
 - Person merges on sign-in can move a purchase to another person id: reconcile the number of payers with the store's
-  count.
+  count. Deleted accounts can pool their events under one placeholder person: leave it out of person counts and
+  count it on its own.
+- A purchase can be logged as failed in the app while the store started it (pending approval, or an SDK that reports
+  a failure): match app-side failures to server trials within 30 minutes before calling them failures. Those people
+  often never see the app's welcome for paying members.
+- A "finished" key action can be a one-tap "mark all done", and an action the app starts by itself (after a video,
+  say) inflates starts and discards. Define activation with a floor (a duration, or content logged) and read how
+  each start began.
+- Leaving the app with the paywall up often sends nothing: infer quits from what happens next (a relaunch, the next
+  event), and recommend a "paywall abandoned" event.
+- On Android, a paywall shown as its own screen can send the app to the background: don't count those as sessions
+  ending, or as people leaving.
+- Server events may carry no time zone: an analysis by local day or hour that mixes server and app events needs each
+  person's offset.
