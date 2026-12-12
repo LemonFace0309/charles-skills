@@ -9,7 +9,10 @@ grain on it. Type and marks go on top in HTML, so they stay clean (the grain is 
       [--lens r=0.03]
       [--zoom amount=0.10,cx=0.5,cy=0.5]
       [--sat 1.0] [--gain 1.0] [--lo 0.035] [--hi 0.96] [--wb 1,1,1]
-      [--grain fine|heavy|none|sigma=7.5,clump=1.8] [--seed 7]
+      [--grain fine|heavy|dark|none|sigma=7.5,clump=1.8] [--seed 7] [--dark]
+
+  --dark   the dark ground (soft-focus-bare.md, "The two grounds"): the tones line checks the dark ground's ranges
+           instead of daylight's, and the grain is `dark` unless --grain says otherwise.
 
   python3 <style>/bare.py tries <photo>... --out work/tries.jpg [--size 2160x2700] [--box x,y,w,h]
       [--sweep ... | --lens ... | --zoom ...]
@@ -38,12 +41,15 @@ The grain (on the photograph only; the HTML type over it stays clean), tuned whe
   fine     sigma 7.5/255 at 2160 px wide, two clump sizes (0.9 and 2.4 px): at 1080 noise 6.3, clumping 0.69; the
            set's fine grain at 1080 (r1 to r3): noise 5.0 to 6.7, clumping 0.57 to 0.90
   heavy    sigma 18/255, clumped 1.2 px: coarse film grain. At 1080: noise 17, clumping 0.47; r13 at 1080: 16, 0.45
+  dark     the dark ground's: finer and less clumped than fine, strong in the mid and dark tones and fading almost to
+           nothing in the near-black, as the dark ground's original does (its grain, high-passed at 3 px at 1080:
+           8 to 9.5 from sRGB luma 0.20 up, 6 at 0.14 to 0.20, 3 at 0.06 to 0.10, 1.3 under 0.06; clumping 0.42 to 0.51)
   none     the photograph's own surface
   (speckle, per-pixel noise, was cut after round 1: at 1080 its clumping is 0.1, under every original's 0.43, and a
   critic read it as digital noise.)
   Its strength follows the tone only a little, as the set's does: the shadows carry 0.75 to 0.85 of the mid-tones'
   grain and the highlights about 0.75 (the set at 1080: shadows 0.4 to 0.95 of the mids, highlights 0.8 to 1.2).
-  It is grey (no colour noise).
+  `dark` is the exception: it fades out below sRGB luma 0.20 and is gone by 0.02. It is grey (no colour noise).
 
 Every run also writes <name>-330.jpg, the sheet 330 px wide: name what the photograph is of there, before any type.
 Needs python3 with Pillow and NumPy.
@@ -52,7 +58,9 @@ import sys, math
 import numpy as np
 from PIL import Image, ImageDraw
 
-GRAIN = {"fine": (7.5, ((0.9, 0.5), (2.4, 0.87))), "heavy": (18.0, ((1.2, 1.0),)), "none": (0.0, ())}
+GRAIN = {"fine": (7.5, ((0.9, 0.5), (2.4, 0.87))), "heavy": (18.0, ((1.2, 1.0),)), "none": (0.0, ()),
+         "dark": (9.6, ((1.2, 1.0),))}
+TONE_FADE = {"dark": (0.02, 0.20)}      # the grain fades in below the second sRGB luma and is gone at the first
 
 
 def kv(s, **defaults):
@@ -70,7 +78,7 @@ def parse():
         print(__doc__)
         sys.exit(1)
     o = {"cmd": a[0], "photos": []}
-    flags = {"--flip"}
+    flags = {"--flip", "--dark"}
     i = 1
     while i < len(a):
         if a[i] in flags:
@@ -248,24 +256,48 @@ def grain(img, spec, rng):
         n += w * g / (g.std() + 1e-9)
     n /= n.std() + 1e-9
     L = (img * [0.2126, 0.7152, 0.0722]).sum(-1)
-    amp = (sigma / 255.0) * (0.6 + 0.4 * 4 * L * (1 - L))
+    if spec in TONE_FADE:
+        gone, full = TONE_FADE[spec]
+        amp = (sigma / 255.0) * np.clip((L - gone) / (full - gone), 0, 1) * (1 - 0.15 * L)
+    else:
+        amp = (sigma / 255.0) * (0.6 + 0.4 * 4 * L * (1 - L))
     return img + (n * amp)[..., None]
 
 
-def tones(arr):
-    """The numbers soft-focus-bare.md's rules ask for (step 3), on the finished ground (OKLCH, measured on a 540 px copy)."""
-    im = Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8))
-    a = np.asarray(im.resize((540, round(540 * im.height / im.width)), Image.LANCZOS), dtype=np.float32) / 255
+def oklab_of(im, width):
+    a = np.asarray(im.resize((width, round(width * im.height / im.width)), Image.LANCZOS), dtype=np.float32) / 255
     l = srgb2lin(a).reshape(-1, 3)
     M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],
                    [0.0883024619, 0.2817188376, 0.6299787005]], np.float32)
     M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099],
                    [0.0259040371, 0.7827717662, -0.8086757660]], np.float32)
-    lab = np.cbrt(l @ M1.T) @ M2.T
+    return np.cbrt(l @ M1.T) @ M2.T
+
+
+def tones(arr, dark=False):
+    """The numbers soft-focus-bare.md's rules ask for (step 3), on the finished ground (OKLCH, measured on a 540 px copy;
+    the span of light and dark on a 270 px copy)."""
+    im = Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8))
+    lab = oklab_of(im, 540)
     L, C = lab[:, 0], np.hypot(lab[:, 1], lab[:, 2])
-    print(f"tones: L mean {L.mean():.2f} (0.47 to 0.77), darker than L 0.40 {100 * (L < 0.40).mean():.0f}% (55% at most), "
-          f"L p1 {np.percentile(L, 1):.2f} (0.12 or more: no black), L p99 {np.percentile(L, 99):.2f} (under 0.95: white is the type's), "
-          f"C mean {C.mean():.3f} (0.04 to 0.13), C p99 {np.percentile(C, 99):.3f} (under 0.20)")
+    L270 = oklab_of(im, 270)[:, 0]
+    span = np.percentile(L270, 95) - np.percentile(L270, 5)
+    if not dark:
+        print(f"tones: L mean {L.mean():.2f} (0.47 to 0.77), darker than L 0.40 {100 * (L < 0.40).mean():.0f}% (55% at most), "
+              f"L p1 {np.percentile(L, 1):.2f} (0.12 or more: no black), L p99 {np.percentile(L, 99):.2f} (under 0.95: white is the type's), "
+              f"C mean {C.mean():.3f} (0.04 to 0.13), C p99 {np.percentile(C, 99):.3f} (under 0.20), "
+              f"span L p5 to p95 {span:.2f} (0.42 or more on leaves, a field or flowers; 0.25 or more on an open sky)")
+        return
+    # the dark ground: one original, so each range is its value with room either side (soft-focus-bare.md, step 3)
+    h = (np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) + 360) % 360
+    lit = L >= 0.25
+    warm = lit & (C > 0.08) & (h > 20) & (h < 75)
+    cool = lit & (h > 140) & (h < 240)
+    print(f"tones (dark ground): L mean {L.mean():.2f} (0.36 to 0.47), darker than L 0.40 {100 * (L < 0.40).mean():.0f}% (40 to 60%), "
+          f"near-black, under L 0.25, {100 * (~lit).mean():.0f}% (10 to 25%), L p1 {np.percentile(L, 1):.2f} (0.12 or more: no black), "
+          f"L p99 {np.percentile(L, 99):.2f} (0.60 to 0.80: a glow, never white), C mean {C.mean():.3f} (0.06 to 0.11), "
+          f"C p99 {np.percentile(C, 99):.3f} (0.15 to 0.20), the warm light {100 * warm.mean():.0f}% (30 to 50%), "
+          f"the cool hue {100 * cool.mean():.0f}% (5 to 20%), span L p5 to p95 {span:.2f} (0.42 or more)")
 
 
 def save(arr, path):
@@ -290,9 +322,9 @@ def ground(o):
     s = tone(lin, o)
     big = np.stack([np.asarray(Image.fromarray(s[..., c].astype(np.float32), mode="F").resize((W, H), Image.BICUBIC))
                     for c in range(3)], axis=-1)
-    out = grain(np.clip(big, 0, 1), o.get("grain", "fine"), rng)
+    out = grain(np.clip(big, 0, 1), o.get("grain", "dark" if o.get("dark") else "fine"), rng)
     save(out, o["out"])
-    tones(out)
+    tones(out, bool(o.get("dark")))
     base = o["out"].rsplit(".", 1)[0]
     Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).resize((330, round(330 * H / W)), Image.LANCZOS) \
         .save(base + "-330.jpg", quality=90)

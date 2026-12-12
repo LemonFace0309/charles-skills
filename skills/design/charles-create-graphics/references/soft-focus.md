@@ -3,8 +3,8 @@
 The soft focus look: one photograph of nature thrown out of focus until it becomes the sheet's colour, with
 quiet type on it. It has two ways, and this page is the screened way: the photograph under a screen of
 small white squares and hairline contour lines, with a light grotesk set large. The bare way, with nothing over the
-photograph but film grain and one small white thing dead centre, is [soft-focus-bare.md](soft-focus-bare.md).
-Choose the way first, then read its page whole before making one.
+photograph but film grain and one small white thing dead centre, in daylight or on a dark ground of warm light, is
+[soft-focus-bare.md](soft-focus-bare.md). Choose the way first, then read its page whole before making one.
 
 ```
 Does the sheet carry a headline, or facts to act on (an open day, a release with its date and place)?
@@ -12,7 +12,8 @@ Does the sheet carry a headline, or facts to act on (an open day, a release with
 └── No: a mark or one short line for a brand, a studio  → the bare way: soft-focus-bare.md, and nothing more of
     or a product, nothing to act on; or they ask for a     this page
     blurred photo with a small logo in the middle, a
-    photograph from a moving train, film grain
+    photograph from a moving train, film grain, a dark
+    grainy gradient with a white mark in the middle
 ```
 
 **Contents:** Goal · 1. The plain title, then the idea the texture acts out · 2. The photograph · 3. The ground ·

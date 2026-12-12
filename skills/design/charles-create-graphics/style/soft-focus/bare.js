@@ -7,7 +7,8 @@
    w       its width on the sheet in px: layout A 20 to 26% of the width (216 to 280 px on 1080), layout D 24 to 40%
    rule    nonzero (default) or evenodd, for a path with holes
    stroke  draw the path as one line of this width (in box units) with round ends and joins, instead of filling
-           it: a mark drawn like a marker's single stroke (about 8 to 14% of the box's width)
+           it: a mark drawn like a marker's single stroke (about 8 to 14% of the box's width), or the dark ground's
+           line drawing, finer (5 to 6% of the box's width: the original's lines are 24 px on a 427 px mark)
    bars    cut it into this many bars (14 to 22) with round ends where the silhouette ends, so the mark moves the way the
            photograph moved. Only on a swept photograph, and only on one sheet of a set
    fill    each bar's height as a share of the bar pitch: 0.55 to 0.65 (default 0.6)
@@ -15,6 +16,10 @@
    trail   the chance (0.1 to 0.2) that each bar leaves a faint extension behind them, 12 to 23% white, as if the mark had
            moved during the exposure too; dir="1" trails to the right, the default -1 to the left
    seed    which bars trail
+   back    the dark ground only: the thing's far side, seen through it, as a second path in the same box, drawn behind
+           the mark in the same way (stroked when `stroke` is set) in the ground's warm light, never a second white
+   back-color    its colour: the ground's warm light (default #E07020)
+   back-opacity  its strength over the ground (default 0.65: the original's far side measures #E07020 at 0.65)
    It draws in the current colour (var(--white) from bare.css), flat: never an outline, a shadow or a glow. */
 (() => {
   class BareMark extends HTMLElement {
@@ -32,7 +37,13 @@
       const body = bars > 0 ? this.cut(d, bx, by, bw, bh, bars, rule, sw)
                  : sw > 0 ? `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`
                  : `<path d="${d}" fill="currentColor" fill-rule="${rule}"/>`;
-      this.innerHTML = `<svg viewBox="${bx} ${by} ${bw} ${bh}" width="${w}" height="${h}" overflow="visible">${body}</svg>`;
+      const back = this.getAttribute('back');                          // the far side, behind the mark
+      const bc = this.getAttribute('back-color') || '#E07020';
+      const bo = +(this.getAttribute('back-opacity') || 0.65);
+      const under = !back ? ''
+                  : sw > 0 ? `<path d="${back}" fill="none" stroke="${bc}" stroke-opacity="${bo}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`
+                  : `<path d="${back}" fill="${bc}" fill-opacity="${bo}" fill-rule="${rule}"/>`;
+      this.innerHTML = `<svg viewBox="${bx} ${by} ${bw} ${bh}" width="${w}" height="${h}" overflow="visible">${under}${body}</svg>`;
     }
 
     cut(d, bx, by, bw, bh, bars, rule, sw) {

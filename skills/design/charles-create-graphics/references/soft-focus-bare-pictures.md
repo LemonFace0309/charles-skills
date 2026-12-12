@@ -12,7 +12,10 @@ theirs (generated-pictures.md, "When"). Otherwise the model makes it from the re
 fallback (the end of this page). This order is untested until a run uses it.
 
 **Contents:** What it must be · Who makes what · The request · Choose on the blurred sheet · The crop · Keep one ·
-When it fails · The fallback
+When it fails · The dark ground · The fallback
+
+Everything up to "The dark ground" is the daylight ground's; the dark ground's photograph differs in what it shows and
+how it is asked for, and shares the rest (who makes what, choosing on the blurred sheet, the crop, the record).
 
 ## What it must be
 
@@ -126,7 +129,8 @@ other words, before loosening a test.
 
 `--box x,y,w,h` is the part of the photograph the sheet uses, as fractions of it; the tool then takes the sheet's
 shape (its `--size`) from the middle of the box. `--rot 90` turns a photograph taken sideways and `--flip` mirrors it;
-both apply before `--box`. A take made from the request is framed already: leave `--box` out, or tighten it only to
+both apply before `--box`. Turn only by quarter turns: any other angle leaves black corners that the crop takes in
+as a black wedge along an edge. A take made from the request is framed already: leave `--box` out, or tighten it only to
 fix what the model placed roughly.
 
 - **Crop out what would smudge** (a dark trunk across the centre, a fence, a road) before trying to blur it away.
@@ -173,7 +177,45 @@ Copy the take you keep to `pic/<name>.png` and record it as generated-pictures.m
 | Round discs | point lights through a lens | another photograph, or a sweep instead of the lens |
 | Smudged clouds | a zoom on a plain sky | a lens on that sky, or a zoom on flowers or leaves |
 
-## The fallback
+## The dark ground
+
+The photograph for soft-focus-bare.md's dark ground: the last light after sunset in nature, looking into it, which
+a wide lens turns into a warm glow against near-black and one cool hue. Its numbers are step 3's "Dark ground" lines,
+read off the tones line that `--dark` prints.
+
+- **Large plain areas of light and shade, and no small detail:** the lens (`r` 0.05 to 0.065) keeps nothing smaller
+  than about a tenth of the width, so the photograph's big masses are the ground's whole structure.
+- **Name the dark mass and the corner it fills, to the frame's edge.** Why: asked for a dark hillside "in the top right
+  quarter", the model drew it as a thin band under a brown sky, and the grounds came back at 4 to 5% near-black
+  (the original: 20%); with the hillside rising from the right edge and filling the top right quarter up to the top
+  edge, the next three came back at 12 to 16%.
+- **Name each colour with its hex,** as the daylight request does: the glow, the brown where it meets the dark, the
+  near-black, the cool water and its pale band.
+- **No point of light:** no sun's disc, stars, lamps, boats' lights or glints, which a lens turns into round discs.
+- **Never ask for blur, haze, a glow effect or grain:** `bare.py` makes them. The glow is the sky's own.
+
+The request, the words all three of the test's second takes passed with on 12 Dec 2026 (with `--lens r=0.05 --sat
+1.2 --dark`); untested by critics. Keep its shape and change the subject's details only:
+
+> An unretouched colour photograph of nature just after sunset, from the shore of a still lake, running past all four
+> edges of the frame. A steep, dark wooded hillside rises from the right edge and fills the top right quarter of the
+> frame up to the top edge, near-black (#15161B) but never pure black. To its left, the last afterglow low in the sky
+> fills the left third of the frame, a deep saturated orange (#E07020) brightest at the left edge, falling to a dark
+> warm brown (#3A2A20) where it meets the hill. The lower half is the lake: a muted dark teal-green (#41594C) on the
+> right, the glow's orange reflection on the left, and one pale tan band of reflected sky (#B8A27A) curving across it.
+> Large plain areas of light and shade, with no small detail. Taken at eye level with a 35 mm lens at f/8, so
+> everything is sharp to the corners. No sun disc, no stars, no lights, no people, animals, buildings, roads or boats.
+> No grain, blur, haze, lens flare or vignette. No text, numbers, logos or watermarks anywhere.
+
+Other subjects that keep the same masses: a ridge of dark pines against the afterglow over a field going blue-green,
+or a dark headland against the last light over the sea. Untested: check each on the blurred sheet with the lens you
+will use, then on its tones line.
+
+| On the dark ground's tones line | Because | Do |
+| --- | --- | --- |
+| Near-black under 10% | the dark mass came back as a band | make it again with the mass and its corner named, as above |
+| The warm light under 30%, or chroma short | the glow too small or too grey | `--sat 1.2`; else crop toward the glow's side |
+| The cool hue under 5% | the crop cut the water away | widen `--box` toward it |
 
 No image model, no credit, or the request refused on 3 tries: find the photograph on Commons as this page did before
 the model made it, choose it on the blurred sheet and crop it as above, and say why in the line that delivers the
