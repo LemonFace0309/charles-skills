@@ -68,6 +68,11 @@ Playback · Voice · Research
   s/o and inspired by stuff. Instead just do IB: <name 1> and <name 2> (or whatever names are relevant) near the end of
   the caption". The line is now `IB:` in capitals, names joined with "and", just above the hashtags, and a person with
   no Instagram is named rather than linked to a site.
+- 8 Dec: a reel that gave only the format (its structure, pacing or frame) stopped being credited ("formats are
+  interchangeable").
+- 12 Dec: reversed. The `IB:` line names the format's reference reel's creator as well as everyone whose art, idea or
+  work the reel takes: "continue citing people that we reference in terms of the format too ... now I want to also cite
+  the art and the reel reference".
 
 ## Playback
 
