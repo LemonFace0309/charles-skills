@@ -11,7 +11,7 @@ Free real space on the Mac's data volume without losing anything someone still n
 ## What the request allows
 
 - **"Clean up", "delete", "free up space"** allows deleting what this skill confirms is disposable, without asking again for each item. Why: the person asked for the result, and a question per cache wastes their time.
-- **"What's taking space", "report only", "don't delete"** is read-only. Measure and list. Change nothing.
+- **"What's taking space?", "What would it take to get to 100 GB free?", "report only", "don't delete"** call for a read-only plan. Measure and list. Change nothing.
 - **Loading this skill allows nothing.** Only the person's own words do.
 - **Their choices carry forward** across passes: the items they picked, what they said to keep, age limits ("older than a month") and recent-use conditions. "Look in more places" never cancels an earlier "keep X". Why: a later pass that forgets a keep deletes something they protected.
 - **A generic "clear unused files" never covers** source code, uncommitted work, credentials, unique research or media, current releases, or the data inside VMs and containers. Those need the person to name them.
@@ -60,7 +60,8 @@ Is it inside what the person asked to clean, and not something they said to keep
         ├── Something installed (an app, extension, runtime, simulator, emulator)
         │   → only when the request covers it and its row below passes. Try the vendor's or tool's uninstaller first.
         ├── A duplicate (an installer, an APK or IPA, an archived profile)
-        │   → only when a kept copy matches by version or hash and the current release stays.
+        │   → require a SHA-256 match with a copy that stays. Keep any path still needed. Two signed builds
+        │     can have the same version and different contents.
         └── Something people made (source, media, research, chats, credentials, VM and container disks)
             → never as cleanup. List it as a decision for the person.
 ```
@@ -70,6 +71,7 @@ On top of being idle, each kind needs its evidence:
 | Candidate | Evidence it also needs |
 | --- | --- |
 | Dependencies and builds | It's known generated output; its lockfiles, build inputs or environment metadata stay; no tracked or custom file goes with it |
+| Intermediate files | Trace the file back to readable inputs and the steps that made it. Check which later jobs read it. An old output can be the next job's only input. |
 | Installers, APKs, IPAs | It's obsolete or a duplicate; the current release, the builds reviewers use and any unique analysis evidence stay |
 | Emulators and simulators | It's a known throwaway test device with no current task or data on it. Being shut down isn't enough |
 | Git temporary packs | Git classifies it as garbage; its size and inode stay the same across separate checks; no live writer or open handle; history stays readable |
@@ -86,7 +88,9 @@ On top of being idle, each kind needs its evidence:
 
 ## Report
 
-- **Lead with free space now,** the measured change, and any space other jobs used up in the meantime.
+- **Lead with free space now,** the net change since the first reading and any space other jobs used in the meantime.
+- **Give the gap to the target.** "Get to 100 GB free" means 100 GB total. "Free up 100 GB" means 100 GB above the starting point. If ambiguous, show both.
+- **If safe cleanup falls short,** separate what can go now from what must wait or move to another drive. If moving a folder would also move its caches, leave those caches out of the cleanup estimate for that plan.
 - **List what was removed:** path, size, reason, and what reinstalls it. Then what's unresolved, and the families or folders that weren't fully inspected.
 - **Then the opportunities that are left,** grouped as regenerable caches, optional installed software, and data that needs the person's decision. Each line has a stable number, the exact path or selector, the measured size of the part that's eligible, what it holds, the evidence of use, and the condition that would make it safe.
 - **Never inflate a total:** no parent and child counted twice, no "all versions" when one must stay, no empty device registrations, no virtual disk's maximum capacity, no personal files called cache. Folder sizes and deletion totals aren't recovered space: only `df` before and after is.
@@ -96,7 +100,7 @@ On top of being idle, each kind needs its evidence:
 ## Tools
 
 - [The discovery checklist](references/discovery.md) for broad audits.
-- [The macOS notes](references/macos.md). Read the section for what you're about to touch before an app or runtime uninstall, an administrator batch, Git objects, devices and SDKs, or compression. They also cover use probes, APFS block sharing and the DeviceFS virtual view.
+- [The macOS notes](references/macos.md). Read the section for what you're about to touch before an app or runtime uninstall, an administrator batch, Git objects, devices and SDKs, deduplication or compression. They also cover use probes, APFS block sharing and the DeviceFS virtual view.
 - `<skill>/scripts/inventory.py`, where `<skill>` is this skill's folder, reads metadata only. It never decides what to delete and never removes anything. It skips symlinks and other filesystems, counts a hardlinked file once per root, and compares with an earlier snapshot.
 
 ```bash

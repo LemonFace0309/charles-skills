@@ -1,6 +1,6 @@
 # macOS cleanup notes
 
-Contents: Space accounting and audit records · Active-use checks · Applications and complete uninstalls · Package stores and runtime retirement · Administrator batches and reliable completion · Generated dependencies, builds, and caches · Android, iOS, and downloaded builds · Git temporary pack recurrence · Optional transparent compression
+Contents: Space accounting and audit records · Active-use checks · Applications and complete uninstalls · Package stores and runtime retirement · Administrator batches and reliable completion · Generated dependencies, builds, and caches · Android, iOS, and downloaded builds · Git temporary pack recurrence · Optional APFS deduplication and compression
 
 Read only the sections relevant to the candidates under consideration. Commands below are inspection examples, not authorization to mutate their targets.
 
@@ -97,7 +97,9 @@ xcrun simctl list runtimes --json
 
 To explain a large object database, inspect dominant pack/index sizes and use read-only Git object/path metadata to identify large retained blobs. Keep reachable history, reflog/recovery objects and unique unreachable content unless their removal has separate informed authorization. An old downloaded package embedded in a valid pack cannot be removed by unlinking that pack without losing its other objects. Separate a history-rewrite/archive proposal from routine cache or temporary-file cleanup.
 
-## Optional transparent compression
+## Optional APFS deduplication and compression
+
+If asked to shrink duplicates while keeping both paths, skip backups and files that already share storage. For two idle files on the same APFS volume, require matching SHA-256 hashes. Apply the replacement checks below to both files and use `clonefile` to make a copy-on-write clone. Verify both hashes, shared data blocks and distinct inodes afterward. Never substitute a hard link because writes through one path would change both files.
 
 Consider native filesystem compression only for old, inactive, compressible data that should retain its path. Preservation is preferable to deleting unique evidence; no savings is also a valid outcome.
 
