@@ -17,7 +17,7 @@ Each kept line is measured on the raw take (painted as cuts.json says, so it rea
 - the reel's ends: at most 0.06 s before his first word and 0.15 s after his last.
 - identity: every kept line is the raw take sample for sample between its in and out.
 It also lists, without failing, the fade of a word that runs on past its cut (soft: lengthen the out if it sounds abrupt),
-and every pause of 0.35 s or more inside a line (dead air to cut, unless it is a beat he holds looking at the lens).
+and every pause of 0.2 s or more inside a line (dead air to cut, unless it is a beat he holds looking at the lens).
 
 usage (from a video's edit folder; the defaults are cut_take.py's layout):
   python3 <skill>/scripts/check_cut.py [--raw ../footage/raw.mov] [--cuts cuts.json] [--work work] [--sheet joins.png]
@@ -37,7 +37,7 @@ from cut_take import paint  # noqa: E402
 JOIN_MAX = 0.07      # silence kept at a join, both sides together
 LEAD_MAX = 0.06      # before his first word, at the reel's start
 TAIL_MAX = 0.15      # after his last word, at the reel's end
-PAUSE_MIN = 0.35     # a pause inside a line this long is dead air to cut, unless it's a held beat
+PAUSE_MIN = 0.2     # a pause inside a line this long is dead air to cut, unless it's a held beat
 SOFT_MIN = 0.02      # a fade running on this far past the cut gets mentioned
 XF_NOISE = 6.0       # dB over a band's sound threshold that a crossfade may not carry
 HISS_BAND = (4000, 16000)   # where a final s, sh, f, th, t or ch carries its energy

@@ -8,7 +8,7 @@ then keeps one frame of room tone before the word and 35-50 ms after it, so ever
 Where a breath or click runs straight into a line (voice_map.py merged it into the line's stretch of sound), the proposal
 adds an "avoid" range, so the join's room tone stops short of it.
 
-It also lists every pause of 0.35 s or more inside a phrase: dead air to cut unless it's a beat he holds looking at the
+It also lists every pause of 0.2 s or more inside a phrase: dead air to cut unless it's a beat he holds looking at the
 lens. --split cuts those pauses out (each phrase becomes two), taking the words on either side from work/voice_map.json.
 
 usage (from a video's edit folder, after voice_map.py and a first cuts.json with one phrase per kept line):
@@ -25,7 +25,7 @@ import soundmap  # noqa: E402
 from cut_take import paint  # noqa: E402
 
 DEFAULTS = {"gap": 0.10, "out_max": 0.05, "lead": 0.03, "tail": 0.12, "lead_max": 0.035}
-PAUSE_MIN = 0.35
+PAUSE_MIN = 0.2
 GUARD = 0.015        # how far an avoid range stays from his word
 CLICK_LOOK = 0.08    # how far past a word's edge a click under the join is looked for
 LISTEN = 0.06        # an inward move this big gets a note to listen: the rare quiet ending the sound can't tell from a breath
@@ -40,7 +40,7 @@ def main():
     ap.add_argument("--raw", default="../footage/raw.mov")
     ap.add_argument("--cuts", default="cuts.json")
     ap.add_argument("--work", default="work")
-    ap.add_argument("--split", action="store_true", help="split phrases at pauses of 0.35 s or more")
+    ap.add_argument("--split", action="store_true", help="split phrases at pauses of 0.2 s or more")
     ap.add_argument("--write", action="store_true", help="replace cuts.json (after a cuts.json.bak copy)")
     a = ap.parse_args()
 
