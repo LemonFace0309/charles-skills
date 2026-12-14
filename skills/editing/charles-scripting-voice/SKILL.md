@@ -65,8 +65,10 @@ Check every free line against this list, in order. Each one comes from his rewri
 4. **A verdict with no verb** outside a fixed format line ("Solid.", "Freezing.", "A broken bowl."): say it as a full sentence or cut it. His verbless lines are other kinds: the answer to a question he just asked ("…they blew up for two reasons. UGC and influencer marketing."), a label for what's on screen ("Mini fridge, 500 bucks."), a reaction ("Let's go."). Short sentences with a verb are fine too: "Use OKLCH instead."
 5. **Compressed grammar** ("World Labs, Fei-Fei Li's company"; "like this Kyoto temple you scroll through"): put the small words back ("World Labs, which is Fei-Fei Li's company"; "just like this Kyoto temple that you can scroll through").
 6. **Em dashes, semicolons and colons** inside a spoken line: use a comma or a full stop. None of his speech uses them, and they make a line read like writing.
+7. **"Real" as an intensifier** ("the real reason", "the real story"): AI writes it that way and he doesn't. Say "actually" instead ("It was actually…"). "Real" in its plain sense (a real page, not a copy) stays.
+8. **"As a designer"**: he doesn't call himself one, so it's out. Keep at most one in a batch, only where it lands as a pattern interrupt. Where his angle helps, it's an engineer's ("As an engineer, this is the part I love").
 
-Why: these six are what he took out of every AI draft he filmed. Wit he didn't come up with sounds rehearsed when he says it, and compressed grammar sounds like a narrator, not a person.
+Why: these are what he took out of every AI draft he filmed (7 and 8 are his notes of 14 Dec). Wit he didn't come up with sounds rehearsed when he says it, and compressed grammar sounds like a narrator, not a person.
 
 ## 4. Add what he adds
 
@@ -75,6 +77,7 @@ Why: these six are what he took out of every AI draft he filmed. Wit he didn't c
 - **The screen**: "just like this", "You can see here that…" whenever the edit shows the thing he's talking about.
 - **One fact of his own per video, at least**: what he uses, built, tested or thinks ("I personally have two of these at home on all the time", "In my opinion, hardware is still a moat with AI, at least for now"). The exception is a fast list (hacks, list reels): there he sticks to the items and never says "I", so don't ask him for an angle.
 - **His intensifiers, at his rate for the format**: "literally", "basically", "actually", "really" and "super", all five counted together, come about 2 times per 100 words in a roundup, where he's reacting to each thing (Parts 1 and 2 of the GitHub libraries series), about once per 100 words in stories and explainers, and not at all in a list of fixes (the hack reels). Going past his rate reads like an impression of him, not like him.
+- **"Actually" on the turn**: he puts it in front of the line that overturns what the viewer assumed, to make it land as a shock ("The first design actually had it in the bottom left", "And yet Apple actually called double-clicking a shortcut "for the expert user""). Two or three a video at most, never twice in a row, and inside his intensifier rate below.
 - **The viewer's tools**: tie the thing to what his audience builds with ("paste it straight into your Claude Code", "export it as code to your AI agent").
 - **His hedges in stories**: a "like" in front of a rough number ("a startup of like seven people", "say you're making like $100,000 a month"), and once a reel, "right?" on an obvious point ("Yeah, he still has to sustain himself, right?").
 
