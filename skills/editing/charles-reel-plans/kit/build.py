@@ -486,6 +486,47 @@ def greenscreen(plan, vd, beats):
     return gs
 
 
+# No picture flashes by: each one stays up at least MIN_PICTURE_S, and one with words to read MIN_READ_S. Why: "we only
+# show a screen like 0.3secs. This looks like a bug" (Charles, 14 Dec 2026).
+MIN_PICTURE_S, MIN_READ_S = 1.0, 1.5
+
+
+def short_pictures(plan, vd, beats):
+    """Every picture on screen for less than MIN_PICTURE_S, or MIN_READ_S when it has words to read, timed by the lines
+    as the page plays them. A picture is a line's visual, and one that carries on across lines (the same src on the next
+    line) counts once. Words to read: the visual is marked "text": true (a document, a tweet, small type), or its
+    sources.json kind is "screen" (a screenshot or screen recording), the pair the sharpness check reads as small text.
+    Not checked: a plan whose pictures change on the music's beat by design ("on_beat": true at its top, for a format
+    whose card says so), a picture on a line marked "on_beat": true (one quick run on the beat), and a list reel's rows,
+    whose pace is the list's own."""
+    if plan.get("on_beat"):
+        return []
+    out, run = [], None
+    for n, b in enumerate(beats + [{"visual": None, "dur": 0}], 1):
+        v = b["visual"]
+        if run and v and v["file"] == run["file"]:
+            run["dur"] += b["dur"]
+            run["last"] = n
+            run["skip"] = run["skip"] or bool(plan["beats"][n - 1].get("on_beat")) or b.get("row") is not None
+            run["reads"] = run["reads"] or bool(v.get("text"))
+            continue
+        if run and not run["skip"]:
+            need = MIN_READ_S if run["reads"] else MIN_PICTURE_S
+            if run["dur"] < need - 0.05:
+                where = f"Line {run['first']}" if run["first"] == run["last"] else f"Lines {run['first']}-{run['last']}"
+                kind = "a picture with words to read needs" if run["reads"] else "a picture needs"
+                out.append(f"{where}: {Path(run['file']).name} is on screen {run['dur']:.1f} s, under the {need:g} s {kind}, "
+                           "so it flashes by. Start its picture on the line before (split that beat) or keep the picture "
+                           "before it running.")
+        run = None
+        if v:
+            src = vd / v["file"]
+            run = {"file": v["file"], "first": n, "last": n, "dur": b["dur"],
+                   "reads": bool(v.get("text")) or sources(src.parent).get(src.name, {}).get("kind") == "screen",
+                   "skip": bool(plan["beats"][n - 1].get("on_beat")) or b.get("row") is not None}
+    return out
+
+
 def checks(plan, vd, beats, hook, lst, music, under_chin):
     """The rules from charles-claude-editing that a plan can break, measured. Each failure is one sentence for the page."""
     out = []
@@ -612,6 +653,7 @@ def checks(plan, vd, beats, hook, lst, music, under_chin):
                 out.append(f"{where}: {run:.1f} s with nothing new on screen; give {'it' if start == n else 'one of them'} an "
                            f"asset (the limit is {PACE['max_without_new_s']:g} s).")
                 run = -1e9
+    out += short_pictures(plan, vd, beats)
     if hook.get("style") == "tiktok" and hook.get("lines"):
         hw = measurer(hook["size"])
         if len(hook["lines"]) > 2:

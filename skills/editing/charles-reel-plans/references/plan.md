@@ -31,6 +31,7 @@ Contents: The whole file · A beat · Places · Backdrops · Green screen · A h
 | `references` | Every post, reel, video and page the video came from, in order, for the page's References section. Each is `{"url", "title", "by", "why"}`, plus `"stats"`, `"image"`, `"local"` or `"kind"` when they apply. `why` is what it gave this video, in a sentence ("The structure. The title and subtitle, the list that fills in as he speaks, the stopwatch"). `by` is the name and handle, `stats` the counts with the day they were read ("2.4M views and 28K likes on 16 Nov 2026"), `image` a still in the video folder (a screenshot or a contact sheet, never someone else's video; one that isn't on this computer, like a still of someone else's post that stays local, is left out with a warning), and `local` the folder of one of our own videos. The kit names each link's platform ("X post", "Instagram reel", "TikTok", "YouTube video", or the site's host); `kind` overrides it | the idea and the structure from `reference` |
 | `footage`, `reframe` | For the edit: the take's path and its reframe | none |
 | `script` | The script file the page's Script section shows, line for line | `SCRIPT.md` |
+| `on_beat` | `true` when every picture changes on the music's beat by design (a format whose card says so, like a poster built one swap a hit), so no picture is checked for flashing by (Checks) | none |
 
 ## A beat
 
@@ -53,6 +54,7 @@ Contents: The whole file · A beat · Places · Backdrops · Green screen · A h
 | `sfx` | The sound effect on this line, for the edit ("camera shutter as the screenshot lands"). The page lists it and the checks count it |
 | `note` | One sentence for the edit: what happens on screen, a filming note |
 | `me` | `"front"` makes it a green-screen line: he's cut out and stands in front of the line's visual at the bottom of the frame (Green screen, below) |
+| `on_beat` | `true` on a line of one quick run on the music's beat, so its pictures aren't checked for flashing by (Checks) |
 | `ask` | `true` on each line of the comment ask, which TikTok, YouTube and Facebook's cut leaves out. Without it the build takes the last line where "Comment" and a keyword start, through the end of that sentence, and prints them as `two cuts`; set it only when those are the wrong lines, since marking any line turns the guess off |
 
 ## Places
@@ -125,13 +127,16 @@ numbers, and prints what fails. They are: caption lines longer than `captions.wo
 others; captions wider than the room at their height (inside the side insets, and clear of the button column below its
 top); a list that runs into the insets or the button column (the build stops); words TikTok blocks, on screen; one still
 up past `pacing.max_still_s` across consecutive lines without `long_ok`; longer than `pacing.max_without_new_s` with
-nothing new (talk reels); a focal graphic further past the usable area than its slack (below); captions sitting on an
-asset; an asset over his face (brows to chin) with nothing blurred behind it; captions on his face, chin included, with
-nothing blurred behind them, where an asset at the caption line may push them up to just under his chin but never onto
-it; "bottom" without room under the captions; an image stretched past its pixels (2x for `screen` kinds and `"text":
-true`), or drawn under 240×160 in its box; a hook of more than 2 lines, wider than the insets, or up less than 2.5 s or
-more than 5.5 s; no music, music outside `audio.music_under_voice_db` under the voice, or (when the repository has
-`assets/music/`) a track outside a mood folder; more sound effects a minute than `audio.sfx_per_minute_max`, or more
+nothing new (talk reels); a picture on screen under 1 s, or under 1.5 s with words to read (`"text": true`, or a
+`screen` kind in sources.json), timed by the lines as the page plays them, one shown across lines counted once, and none
+checked in a plan or on a line marked `on_beat` or in a list reel's rows ("we only show a screen like 0.3secs. This
+looks like a bug", 14 Dec 2026); a focal graphic further past the usable area than its slack (below); captions sitting
+on an asset; an asset over his face (brows to chin) with nothing blurred behind it; captions on his face, chin included,
+with nothing blurred behind them, where an asset at the caption line may push them up to just under his chin but never
+onto it; "bottom" without room under the captions; an image stretched past its pixels (2x for `screen` kinds and
+`"text": true`), or drawn under 240×160 in its box; a hook of more than 2 lines, wider than the insets, or up less than
+2.5 s or more than 5.5 s; no music, music outside `audio.music_under_voice_db` under the voice, or (when the repository
+has `assets/music/`) a track outside a mood folder; more sound effects a minute than `audio.sfx_per_minute_max`, or more
 meme sounds than `audio.meme_sfx_per_reel_max`; a caption whose TikTok, YouTube and Facebook version would keep an @
 that no `caption_no_cta` or `text_no_cta` decided on.
 
