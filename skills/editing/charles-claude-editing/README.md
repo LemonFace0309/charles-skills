@@ -14,7 +14,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Cuts dead space, breaths and stumbles, and keeps the last clean take of each line
+- Cuts dead space, breaths, stumbles and every reach for the phone, and keeps the last clean take of each line
 - Puts each picture on screen on the word that names it, big enough to see on a phone
 - Adds 2-3 word captions, overlays, split screens, green screen, sound effects and music
 - Writes a hook title when you ask for one
