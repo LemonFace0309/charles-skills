@@ -1412,7 +1412,14 @@ def write_site(data, vd):
                 p["poster"] = put(p["poster"], 0, 0, "poster")
         for im in a["pieces"]:
             if im["video"]:
-                im["src"] = im["large"] = put(im["src"], 0, 0, "reel")
+                pair = done.get((im["src"], "alpha"))
+                if pair:
+                    # a clip a line shows with its transparency keeps its pair here too: an opaque copy would land on
+                    # its HEVC's path, and Safari and iOS would show a black box wherever the clip is clear
+                    im["src"] = im["large"] = pair[0]
+                    im["alt"] = pair[1]
+                else:
+                    im["src"] = im["large"] = put(im["src"], 0, 0, "reel")
                 im["thumb"] = None
                 continue
             im["large"] = put(im["src"], 1400, 80, "large")

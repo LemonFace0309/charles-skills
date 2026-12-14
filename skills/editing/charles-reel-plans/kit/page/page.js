@@ -16,7 +16,10 @@
   const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent);
   if (WEBKIT) {
     beats.forEach((b) => { if (b.visual && b.visual.alt) b.visual.src = b.visual.alt; });
-    assets.forEach((a) => { if (a.plate && a.plate.alt) a.plate.src = a.plate.alt; });
+    assets.forEach((a) => {
+      if (a.plate && a.plate.alt) a.plate.src = a.plate.alt;
+      (a.pieces || []).forEach((im) => { if (im.alt) im.src = im.large = im.alt; });
+    });
   }
   // The media loader (below) keeps the page's own copies in memory, where a seek always works; a page opened from disk
   // has its files right there instead.
