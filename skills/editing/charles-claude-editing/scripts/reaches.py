@@ -8,7 +8,10 @@ the audio's timestamps. He reaches for the phone before each join and his hand c
 starts the next line; the take starts just after he taps record and ends just after he taps stop. So this finds the
 joins, then measures the picture's movement (mean change per frame, which catches an arm crossing toward the lens, the
 frame shaking as he taps and his face leaving its place) around each join and at both ends of the take, against his
-own movement while he talks. A reach runs from the first frame the movement rises to the first frame he's still again;
+own movement while he talks. Before a join or the stop, a reach is a big movement or a slow one: a steady rise in his
+silence (his arm lifting, his head rising) that never peaks but lasts until just before the join. Only his silence
+counts for the slow kind, so his gestures while he talks never do. A reach runs from the first frame the movement leaves
+his still level to the first frame he's still again;
 one that ends in a pause runs on to the join, because his hand is on the phone until then.
 
 usage (from a video's edit folder, after voice_map.py; the defaults are cut_take.py's layout):
@@ -31,6 +34,8 @@ FPS = 30
 SW = 108                 # the take is measured at this width
 LOOK = 3.0               # how far from a join or an end of the take a reach is looked for (s)
 SPEECH = 0.25            # a stretch of sound at least this long, with words when the map has them, is his voice
+RISE_RUN = 8             # frames in a row over the rise level, in his silence, for a slow reach (0.27 s)
+RISE_GAP = 0.6           # and that rise lasts until this close to the join or the end of the take (s)
 EDGE = 2                 # frames added on a reach's silent side: the movement starts before the measure shows it
 TW = 108                 # a tile in the sheet
 
@@ -117,6 +122,8 @@ def main():
     still = float(np.percentile(m, 10))
     th = np.where(voiced, 1.2 * talk, max(2 * still, 0.6 * talk))   # moving: while he talks, only beyond his talking
     peak = max(1.5 * talk, 3 * still, 3.0)         # a reach peaks over this; 3.0 keeps a very still take's nods out
+    rise = max(4 * still, 1.0)                     # or, in his silence before a join, rises over this and stays there
+    lift = 2.5 * still                             # in his silence a reach starts where the movement first leaves his still level
 
     def walk(k, step, limit):
         """From k, the last frame of the movement going in direction step: it ends after 3 frames at or under limit(j)."""
@@ -131,10 +138,24 @@ def main():
 
     def toward(k_anchor):
         """A reach that ends at k_anchor (a pause, or the stop): its first frame, or None. The first big movement after
-        his last word, walked back to where it began, inside his word if that's where it began."""
+        his last word, or the first steady rise in his silence that carries on to within RISE_GAP of the anchor (a slow
+        reach that never peaks, like an arm lifting and his head rising), walked back to where it began, inside his
+        word if that's where it began."""
         k0 = max(1, round(max(max([e for s, e in voice if e <= k_anchor / FPS + 0.05] + [0.0]) - 0.1, k_anchor / FPS - LOOK) * FPS))
         big = [k for k in range(k0, k_anchor) if m[k] > peak]
-        return walk(big[0], -1, lambda j: th[j]) if big else None
+        starts = big[:1]
+        run = 0
+        for k in range(k0, k_anchor):       # silent frames over the rise level, RISE_RUN in a row
+            run = run + 1 if m[k] > rise and not voiced[k] else 0
+            if run >= RISE_RUN:
+                k_end = k
+                while k_end + 1 < k_anchor and m[k_end + 1] > rise:
+                    k_end += 1
+                if k_anchor - k_end <= RISE_GAP * FPS:
+                    starts.append(k - run + 1)
+                    break
+                run = 0
+        return walk(min(starts), -1, lambda j: th[j] if voiced[j] else lift) if starts else None
 
     def back(k_anchor):
         """A reach that starts at k_anchor (a resume, or the start): the first frame after it, or None. The biggest
