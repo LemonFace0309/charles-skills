@@ -298,8 +298,8 @@ What does the viewer get from this asset?
 
 # Fixing a Word
 
-* When I misspeak one word and there's no clean take, a clone of my voice can say that one word (ElevenLabs, my voice). One word fits in: a long phrase, sped up to fit, sounds generated. For more than a word, keep my take and correct the caption with an asterisk
-* Only swap a word when what I said breaks the reel's logic or a fact (a number the maths on screen depends on). A number a point off, or a word that only differs from the script, stays as I said it. Keep the unswapped mix too, and tell me, so I can choose
+* When I misspeak and there's no clean take, keep my voice as I said it and put the right word in the caption. When more than one word changes, mark the corrected caption with an asterisk. Never drop an AI clone of my voice into my take, not even for one word. Why: "Why does it sound weird when I say anemone. Go back to the original version ... but make the captions anemone" (15 Dec 2026). That word was the closest of twelve clone reads and still sounded pasted in. It was crisper than my phone mic, with about 17 dB more top end than the words around it. It also came from a separate read of the line, so its pitch and rhythm didn't follow mine
+* Only correct a word when what I said breaks the reel's logic or a fact: a number the maths on screen depends on, or a word that names something not on screen. A number a point off, or a word that only differs from the script, stays as I said it, in the caption too. Tell me every word you corrected
 * When I record a pickup myself (audio only, from a voice memo), splice in the whole phrase, not single words, with my lips hidden under an overlay, and paste it raw: loudness matched only, no stretching, pitch shifting or EQ. Check the read sounds as lively as the take around it first
 * A line that's voice-over keeps me on screen: a blurred replay of me, or a B-roll card over my face
 
