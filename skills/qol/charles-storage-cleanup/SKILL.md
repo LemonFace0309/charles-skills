@@ -84,7 +84,7 @@ On top of being idle, each kind needs its evidence:
 
 **A cache that rebuilds.** `~/Library/Caches/ms-playwright` is 2.4 GB and holds two Chromium builds. The project's lockfile pins the newer Playwright, and `ps -axo pid=,args=` shows nothing running from that folder. Delete the older build's exact folder, keep the newer one, and log that Playwright downloads the old one again if an old project asks for it. Then run `df` again: the change it shows is the result, not the folder's size on paper.
 
-**An old simulator runtime.** The person asked to remove simulators they haven't used in a month. `xcrun simctl list devices --json` shows four devices on iOS 18.2, none booted, each with a `lastBootedAt` from August, and no project's deployment target or test plan needs 18.2. Delete the four with `xcrun simctl delete <UDID>`, then the runtime with `xcrun simctl runtime delete <id>`. If the runtime only exists under `/System/Library/AssetsV2` with the `restricted` flag, the tool can't remove it: point the person to Xcode Settings › Components if it's listed there, or leave it and report it. Never turn off SIP.
+**An old simulator runtime.** Four disposable iOS 18.2 devices meet the person's age limit. A test is running on an iPhone with a newer iOS version. Remove the four idle devices by UDID with `xcrun simctl delete <UDID>`. Leave the runtime installed. Removing one runtime can shut down a simulator on another platform, even when the dry run lists only the intended download. Before removing any runtime, [check every Apple simulator](references/macos.md#android-ios-and-downloaded-builds).
 
 ## Report
 
