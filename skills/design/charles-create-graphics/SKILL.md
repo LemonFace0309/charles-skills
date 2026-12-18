@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, motion blur sports poster, hard tech, soft focus, magazine cover, American dynamism, duotone anime, torn paper poster and editorial brutalism among others, or two fused; foil on request. Use for a poster in one of these aesthetics, or a stamp. Not for a one-idea brand poster, a logo or a screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, motion blur sports poster, hard tech, soft focus, magazine cover, American dynamism, duotone anime, torn paper poster, editorial brutalism and type collage among others, or two fused; foil on request. Use for a poster in these looks or a stamp. Not for a one-idea brand poster, a logo or a screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -79,10 +79,11 @@ Match in two passes:
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
 | "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
 | "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
+| "type collage", "type collage poster", a type and photo collage, giant condensed capitals split across the head and foot round black-and-white photographs cut into blocks, a poster of black-and-white photograph blocks with one spot ink, small mono labels, arrows and line diagrams | a term from a trade or field acted out as a picture, or a run of them: a glossary, a lexicon, a course's words | A phrase of one to three words in giant heavy compressed capitals built wall to wall into their own blocks and split head and foot or side and foot, hard-cut black-and-white photographs at a hard print's contrast doing literally what it says in a world outside its trade, one saturated spot ink on blocks and the one coloured thing, a heavy kanji gloss and a ruled mono cell with a series number, a tagline and a diagram, all on one worn, grainy cream or black stock | [type-collage.md](references/type-collage.md) |
 
 <!-- /looks:step2 -->
 
-Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
+Seventeen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission in one photograph of its period is space age.
@@ -162,6 +163,12 @@ Sixteen pairs sit close. Decide them by what the sheet shows, never by mood:
   hot red line, orange, a pale yellow, a near-white core, pale blue, blue, violet), cut by one steep edge (a horizon,
   an eclipse's rim, a column's white base) and fading long the other way, with white type or one hue of the light and
   either a dense block of facts in Japanese and Latin or almost nothing, is spectrum glow.
+- **Black-and-white photographs in hard blocks with big type: editorial brutalism or type collage?** Neutral white
+  paper, dead-flat type in one grotesk at the scale's two ends, photographs in full tone, a programme's facts and no
+  dressing, with one move across the grid, is editorial brutalism; worn cream or black stock whose grain runs through
+  the photographs, the ink and the letters, one phrase in heavy compressed capitals filling its own blocks, photographs
+  pushed to a hard print's contrast acting the phrase out, one spot ink, a kanji gloss and a ruled mono cell with a
+  series number and a diagram, is type collage.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -231,6 +238,7 @@ pages in your row, all in `references/`, and no others:
 | Grainy gradient | grain-gradient.md and words-sets-checks.md | grain-gradient.md, stamp-steps.md, stamp.md |
 | Experimental poster | experimental-poster.md, which sends you to experimental-poster-pictures.md at step 2, and words-sets-checks.md | experimental-poster.md and its pictures page, stamp-steps.md, stamp.md |
 | Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
+| Type collage | type-collage.md, which sends you to type-collage-pictures.md at step 3, and words-sets-checks.md | type-collage.md and its pictures page, stamp-steps.md, stamp.md |
 
 <!-- /looks:step4 -->
 

@@ -650,6 +650,37 @@
       ]
     },
     {
+      "id": "type-collage",
+      "name": "type collage",
+      "says": [
+        "\"type collage\"",
+        "\"type collage poster\"",
+        "a type and photo collage",
+        "giant condensed capitals split across the head and foot round black-and-white photographs cut into blocks",
+        "a poster of black-and-white photograph blocks with one spot ink",
+        "small mono labels",
+        "arrows and line diagrams"
+      ],
+      "subject": "a term from a trade or field acted out as a picture, or a run of them: a glossary, a lexicon, a course's words",
+      "look": "A phrase of one to three words in giant heavy compressed capitals built wall to wall into their own blocks and split head and foot or side and foot, hard-cut black-and-white photographs at a hard print's contrast doing literally what it says in a world outside its trade, one saturated spot ink on blocks and the one coloured thing, a heavy kanji gloss and a ruled mono cell with a series number, a tagline and a diagram, all on one worn, grainy cream or black stock",
+      "page": "type-collage.md",
+      "poster": [
+        "type-collage.md"
+      ],
+      "words_sets_checks": true,
+      "pictures": {
+        "page": "type-collage-pictures.md",
+        "steps": [
+          3
+        ]
+      },
+      "stamp": [
+        "type-collage.md",
+        "stamp-steps.md",
+        "stamp.md"
+      ]
+    },
+    {
       "id": "two-looks",
       "name": "two looks",
       "page": null,
@@ -713,6 +744,7 @@
     "second-world",
     "grain-gradient",
     "experimental-poster",
-    "spectrum-glow"
+    "spectrum-glow",
+    "type-collage"
   ]
 }
