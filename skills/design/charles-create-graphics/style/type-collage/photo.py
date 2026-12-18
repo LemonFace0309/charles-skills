@@ -5,8 +5,8 @@
                        [--seed 3] [--grain 12] [--keep '#FF5102'] [--halftone 4.2 [--ink '#082BE4'] [--angle 45]]
                        [--cut [--stroke]] [--dark 0.10] [--light 0.93] [--contrast 12]
 
---size is the block's size in CSS px on the 1080-wide canvas; the picture comes out at twice that (the kit renders at
-2x) and goes in the block as <img class="tc-pic" src="pic/a.png">, filling it. --focus is the point of the take to keep
+--size is the block's size in CSS px on the piece's canvas, whatever its width; the picture comes out at twice that
+(the kit renders at 2x) and goes in the block as <img class="tc-pic" src="pic/a.png">, filling it. --focus is the point of the take to keep
 in the block (fractions of its width and height) and --zoom how far to enlarge round it (1 = the take just covers
 the block). What it does, in order, each from the set's measurements at 1080 px wide:
 

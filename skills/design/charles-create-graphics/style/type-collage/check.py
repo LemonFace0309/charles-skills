@@ -388,7 +388,7 @@ def small_voice(html_path):
     and the tagline on 6 (02, 05, 06, 07, 08, 09); the bold grotesk only labels a few words (04's LOOK HERE)."""
     s = re.sub(r'<!--.*?-->', '', Path(html_path).read_text(), flags=re.S)
     monos, labels, probs = 0, [], []
-    for m in re.finditer(r'<(div|span|p)\b[^>]*class="([^"]*)"[^>]*>(.*?)</\1>', s, re.S):
+    for m in re.finditer(r'<(div|span|p)\b[^>]*class="([^"]*)"[^>]*>(?=(.*?)</\1>)', s, re.S):   # (?=...): a classed wrapper doesn't hide what it holds
         cls = m.group(2).split()
         text = ' '.join(re.sub(r'<[^>]+>', ' ', m.group(3)).split())
         if 'tc-mono' in cls:
@@ -417,7 +417,7 @@ def counter(html_path):
     d = Path(html_path).parent
     s = re.sub(r'<!--.*?-->', '', Path(html_path).read_text(), flags=re.S)
     probs, found, totals, places = [], False, [], []
-    for m in re.finditer(r'<(div|span|p)\b[^>]*class="([^"]*)"[^>]*>(.*?)</\1>', s, re.S):
+    for m in re.finditer(r'<(div|span|p)\b[^>]*class="([^"]*)"[^>]*>(?=(.*?)</\1>)', s, re.S):   # (?=...): a classed wrapper doesn't hide what it holds
         cls = m.group(2).split()
         text = ' '.join(re.sub(r'<[^>]+>', ' ', m.group(3)).split())
         f = re.search(r'(?<!\d)(\d{2})\s*/\s*(\d{2})(?!\d)', text)
@@ -509,7 +509,7 @@ def measure_piece(path, html, render_log, placed):
     blind = at1080(as_blind(img))
     rgb = np.asarray(blind, np.float64)
     W = rgb.shape[1]
-    sx = 1080 / 1080.0          # the canvas is 1080 CSS px wide
+    # every box below arrives on this 1080-wide copy's scale: main() and picture_boxes() map it from the canvas
     m = grade(rgb)
     pics = np.zeros(rgb.shape[:2], bool)
     for (px, py, pw, ph) in (picture_boxes(html) if html and Path(html).exists() else []):
@@ -639,8 +639,21 @@ def word_is_black(style):
     return False
 
 
+def canvas_scale(html_path):
+    """1080 over the page's canvas width (<print-canvas w>). The page gives every box in its canvas's CSS px, and this
+    script measures the sheet shrunk to 1080 px wide, so a canvas of any other width maps its boxes by this factor.
+    Without it, a piece on a 1214-wide canvas had its words' caps read 1.12 times too large and every box read in the
+    wrong place (the 18 Dec sample poster)."""
+    if not html_path or not Path(html_path).exists():
+        return 1.0
+    m = re.search(r'<print-canvas\b[^>]*\bw="([\d.]+)"', Path(html_path).read_text())
+    return 1080.0 / float(m.group(1)) if m and float(m.group(1)) > 0 else 1.0
+
+
 def picture_boxes(html_path):
-    """The page's pictures: (left, top, width, height) in CSS px of each block holding an img.tc-pic."""
+    """The page's pictures: (left, top, width, height) of each block holding an img.tc-pic, from the CSS px of the
+    canvas onto the 1080-wide copy (canvas_scale)."""
+    scale = canvas_scale(html_path)
     s = re.sub(r'<!--.*?-->', '', Path(html_path).read_text(), flags=re.S)
     out = []
     for m in re.finditer(r'<div[^>]*style="([^"]*)"[^>]*>\s*<img[^>]*class="[^"]*tc-pic', s):
@@ -650,7 +663,7 @@ def picture_boxes(html_path):
             if k not in d and re.search(k + r'\s*:\s*0\b', st):
                 d[k] = 0.0
         if len(d) == 4:
-            out.append((d['left'], d['top'], d['width'], d['height']))
+            out.append((d['left'] * scale, d['top'] * scale, d['width'] * scale, d['height'] * scale))
     return out
 
 
@@ -788,7 +801,7 @@ def mottle_scale(rgb):
 
 def edge_wobble(rgb, boxes):
     """Proof 3's critic: "clean, unworn letters", where the set's are "printed unevenly, with ... ink-starved or chipped
-    edges". Inside each giant word's box (CSS px), every straight run of a letter's edge, linked row to row: the std of
+    edges". Inside each giant word's box (on the 1080-wide copy), every straight run of a letter's edge, linked row to row: the std of
     its subpixel position after a quadratic fit over 32 px windows, the median over all, in px at 1080."""
     g = rgb @ LUMA
     H, W = g.shape
@@ -934,6 +947,10 @@ def main():
                       for t, x in words if num(x, 'data-w')]
             placed += [{'text': t, 'kind': 'jp-v' if x.get('data-v') == '1' else 'jp',
                         'box': [num(x, 'data-x'), num(x, 'data-y'), num(x, 'data-w'), num(x, 'data-h')]} for t, x in jps if num(x, 'data-w')]
+        # the boxes are in the canvas's CSS px: map them onto the 1080-wide copy every measure reads (canvas_scale)
+        k = canvas_scale(html)
+        for wd in placed:
+            wd['box'] = [v * k if v is not None else None for v in wd['box']]
         m, extra = measure_piece(p, html, log, placed)
         print(f'== {p} (as the blind set stores it, measured at 1080 px wide)')
         n = report(m, extra, p)
