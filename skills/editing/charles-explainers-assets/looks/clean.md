@@ -1,6 +1,6 @@
 # The clean look
 
-Contents: Ground and colour · What points at the change · Chrome · Gold
+Contents: Ground and colour · What points at the change · Software on screen · Chrome · Gold
 
 Sleek and minimal: the real component and its code on one calm ground. Nothing decorates the card. What makes it worth watching is the flaw happening, the fix landing on my word, and the marks, targets and agent cursor that put the eye on the change before it happens. Everything in SKILL.md applies; this file adds only what's this look's own.
 
@@ -19,6 +19,18 @@ The pointer, the mark and the highlighted token are this look's signature, never
 - **The code block** under the subject, its changing token morphing under a soft green highlight (`references/text.md`, Code block).
 
 Why: on a minimal card the eye has nothing else to follow, so these tell it where to look. I asked for coloured cursors like Figma's, and for "fake agent cursors that move components around".
+
+## Software on screen
+
+When the line is about using software (a prompt, an AI tool's setting, a rules file, code), the subject is that software's own interface:
+
+- **Drawn from the real thing, looked at first:** the app's composer and its menus, the terminal's transcript, the file in its editor, the API's request and response, or the source's own figure redrawn with its numbers and labels. Open the app or its docs and screenshot it before drawing; never imagine a control. No logo is needed.
+- **The words inside it:** the prompt or rule sits where people type it (the composer, the terminal's prompt, the file), never in a code block under a scene, so the card keeps one subject. Two lines of prompt at most; a transcript shows only the few lines the point needs.
+- **Its own motion only:** typing and deleting, a menu opening and closing, a run streaming one step at a time, a bar growing, a dot moving along a figure's path. Nothing prints, slides in, flies or stamps.
+- **An absence said by the interface:** a missing thing reads only once the product says so (the agent's own reply, "Skipped the docstring, per CLAUDE.md."), and a reply cut short reads as cut only when it stops mid-sentence.
+- **The after claims only what the source gives:** a cost shows only where the source measured it, and no step is claimed without its line on screen.
+
+Why: a set that drew an AI prompting reel's support-desk example as props (order slips stamped REFUNDED, a till, a rubber stamp, a shop under scaffolding, a tokens gauge) read as AI slop to me: "Too animated/cartoon-ey ... Ideally anchor on real things but keep it engaging (not just walls of text pls)". Redrawn on the interfaces, one mark and one change each, every blind round passed it and still called the props AI-made (`references/history.md`, Software on screen).
 
 ## Chrome
 

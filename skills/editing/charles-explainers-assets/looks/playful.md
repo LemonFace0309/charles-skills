@@ -22,6 +22,9 @@ Why: clean, correct UI side by sides didn't hold a scroll on my principles reels
    ├── What AI or a real product makes (a tell, a habit, a default)
    │   └── THE REAL INSTANCE: a crop of a page that really did it, rendered from its own code, the tell put back
    │       with one move, then marked in red (references/real-instances.md). Never recreate it
+   ├── How people use software (what they type into an AI, a setting, a file, code)
+   │   └── THAT SOFTWARE'S OWN INTERFACE, drawn from the real thing (looks/clean.md, Software on screen), on
+   │       this card's colour world. Never an object or a made-up scene standing in for it
    ├── A principle people have felt in an app or game → recreate that moment, big (below)
    └── Neither → the real-world object that is a pun on it (below)
    ```

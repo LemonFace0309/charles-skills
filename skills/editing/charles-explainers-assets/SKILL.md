@@ -36,13 +36,15 @@ Which look?
 ├── The plan or the editor's brief for this video names one → that one
 ├── The video continues a series → the series' last video's look: its explain.json "look", or,
 │   for one made before 25 Nov 2026, the list below
+├── A new video whose lines are about using software (what people type into an AI, its settings,
+│   a file, code) → clean, on the real interfaces (looks/clean.md, Software on screen)
 ├── Its format's playbook names a look for a new series → that one
 └── Otherwise → ask me, with one frame from each look's gold, before writing the beat sheet
 ```
 
 A series is one topic's run under one name: design hacks part 1 and part 2 are one series, and the animation, mobile and typography hacks are three. The latest of each made before 25 Nov 2026, in the claude-editing repository: playful for design hacks part 2, app psychology, claude principles and slop tells 2; clean for the animation, mobile and typography hacks, practical design tips, 20 design laws, UX principles, design terms and the Day N reels.
 
-Why: the look is my call for each video, and a series keeps its look because viewers know a series by its cards. A reel never mixes looks: its chrome (the card, the tab, the labels, the code block, the cursor) stays the same from the first item to the last.
+Why: the look is my call for each video, and a series keeps its look because viewers know a series by its cards. A reel never mixes looks: its chrome (the card, the tab, the labels, the code block, the cursor) stays the same from the first item to the last. A line about using software already has its real thing on screen: the app, the terminal, the file. On a reel about AI prompting habits, the playful look's props stood in for them (order slips, a till, a rubber stamp, a shop under scaffolding), and I rejected the set: "feel like ai slop. Too animated/cartoon-ey ... Redo them to make them more simple and easy to follow. Ideally anchor on real things but keep it engaging (not just walls of text pls)" (18 Dec 2026). The redo on the real interfaces passed.
 
 # The contract
 
