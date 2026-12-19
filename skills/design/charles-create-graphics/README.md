@@ -6,7 +6,7 @@
 <img src="examples/first-week-of-june.jpg" width="32%" alt="A botanical stamp on a deep red ground: a bouquet of foxglove, pansies, a poppy and a peony from Prévost's 1805 plate, titled First week of June">
 </p>
 
-Posters and postage stamps in twenty-five looks, from a botanical plate to a magazine cover: pictures made in the
+Posters and postage stamps in twenty-six looks, from a botanical plate to a magazine cover: pictures made in the
 look's own words, live type, true words, and foil when you want it.
 
 ```bash
@@ -18,7 +18,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 
 ## What it does
 
-- Reads your request, or a reference image, and picks one look of the twenty-five below. Name a look and you get
+- Reads your request, or a reference image, and picks one look of the twenty-six below. Name a look and you get
   that look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp, at whatever size and shape you need: every look is set in shares of
@@ -66,6 +66,7 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Spectrum glow | No picture but light: one big glow running the whole spectrum through a near-white core, cut by one sharp edge (a horizon, the rim of a dark disc, a column's white base) on near-black, paper, grey or a sky, with the type never touched by it: one dense block of real facts in Japanese and Latin letters, or almost nothing |
 | Type collage | A phrase of one to three words in giant heavy compressed capitals built into the sheet like walls, with black-and-white photographs cut into hard blocks between them doing literally what it says, one spot ink, a heavy Japanese gloss and a ruled cell of small mono type with a series number and a diagram, all on one worn, grainy cream or black stock |
 | Fragment photography | One calm daylight photograph of a single building, tree or tower alone in open country or sky, its subject cut into small upright rectangles that mostly shift or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched sky, with a two-word didone title and small tracked capitals set apart at the left like a museum label, all in one flat ink |
+| Industrial tech | A machine's operating screen, printed: one giant code in a squared face with cut corners, broken by a card, a drawing or a hatch band, on flat grey panels stepped edge to edge, one light carrot orange mostly in one block, small capital mono labels and interface marks that each state something true, and a thin-line drawing or a clean render of the machine, or none |
 
 ## Examples
 
@@ -157,7 +158,7 @@ David Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the un
 event posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran
 Dogaroglu, Reinaldo Camejo, Thea Kleinhempel, Carl Dair, Nicolas Konecki, the unknown designers of the other
 posters that show their grid, xiaoxiaodong, Sairah, Nakano, Kotaro Okusu, the unknown designers of the other
-grainy gradient posters, Ty Kawabe, Mitsuo Katsui, Callmeeasya and the unknown designers of the other spectrum glow posters,
+grainy gradient posters, Ty Kawabe, Mitsuo Katsui, creativemints, Callmeeasya and the unknown designers of the other spectrum glow posters,
 plus my own ideas. It takes the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's

@@ -711,6 +711,36 @@
       ]
     },
     {
+      "id": "industrial-tech",
+      "name": "industrial tech",
+      "says": [
+        "\"industrial tech\"",
+        "\"sci-fi industrial\"",
+        "industrial sci-fi said of a poster (not concept art)",
+        "a dark sheet of charcoal and grey blocks with one light orange",
+        "squared techno capitals with mono labels",
+        "a machine's operating screen printed"
+      ],
+      "subject": null,
+      "look": "A machine's operating screen, printed: one giant squared code with 45° cut corners, broken by a card, a drawing or a hatch band, on opaque neutral-grey panels stepped on shared edges, one light carrot orange mostly in one block, a fine 45° hatch and a dot field as the only texture, capital mono labels and interface marks that each state something true, and a machine drawn in thin one-weight lines or rendered clean, or none",
+      "page": "industrial-tech.md",
+      "poster": [
+        "industrial-tech.md"
+      ],
+      "words_sets_checks": true,
+      "pictures": {
+        "page": "industrial-tech-pictures.md",
+        "steps": [
+          2
+        ]
+      },
+      "stamp": [
+        "industrial-tech.md",
+        "stamp-steps.md",
+        "stamp.md"
+      ]
+    },
+    {
       "id": "two-looks",
       "name": "two looks",
       "page": null,
@@ -776,6 +806,7 @@
     "experimental-poster",
     "spectrum-glow",
     "type-collage",
-    "fragment-photography"
+    "fragment-photography",
+    "industrial-tech"
   ]
 }

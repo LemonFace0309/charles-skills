@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, neo-Swiss, motion blur sports poster, hard tech, soft focus, magazine cover, American dynamism, duotone anime, torn paper poster, type collage and fragment photography among others, or two fused; foil on request. Use for a poster in these looks or a stamp. Not for a one-idea brand poster, logo or screen."
+description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, motion blur sports poster, hard tech, industrial tech, magazine cover, American dynamism, duotone anime, torn paper poster, type collage and fragment photography among others, or two fused; foil on request. Use for a poster in these looks or a stamp. Not for a one-idea brand poster, logo or screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -81,10 +81,11 @@ Match in two passes:
 | "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
 | "type collage", "type collage poster", a type and photo collage, giant condensed capitals split across the head and foot round black-and-white photographs cut into blocks, a poster of black-and-white photograph blocks with one spot ink, small mono labels, arrows and line diagrams | a term from a trade or field acted out as a picture, or a run of them: a glossary, a lexicon, a course's words | A phrase of one to three words in giant heavy compressed capitals built wall to wall into their own blocks and split head and foot or side and foot, hard-cut black-and-white photographs at a hard print's contrast doing literally what it says in a world outside its trade, one saturated spot ink on blocks and the one coloured thing, a heavy kanji gloss and a ruled mono cell with a series number, a tagline and a diagram, all on one worn, grainy cream or black stock | [type-collage.md](references/type-collage.md) |
 | "fragment photography", photo fragments, a fragmented photo poster, a photograph whose subject breaks into floating rectangles, a subject dispersing into small rectangular pieces in its own sky, a square dispersion effect | one building, tree, tower, monument or figure standing alone in open country or open sky: a place, a landmark, a memory of a thing | One calm daylight photograph in its own muted colour, its subject alone cut into small upright rectangles that mostly shift, enlarge or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched cyan sky; a two-word didone title and small tracked geometric capitals set apart at the left as a museum label, one flat ink | [fragment-photography.md](references/fragment-photography.md) |
+| "industrial tech", "sci-fi industrial", industrial sci-fi said of a poster (not concept art), a dark sheet of charcoal and grey blocks with one light orange, squared techno capitals with mono labels, a machine's operating screen printed | none: by their words only | A machine's operating screen, printed: one giant squared code with 45° cut corners, broken by a card, a drawing or a hatch band, on opaque neutral-grey panels stepped on shared edges, one light carrot orange mostly in one block, a fine 45° hatch and a dot field as the only texture, capital mono labels and interface marks that each state something true, and a machine drawn in thin one-weight lines or rendered clean, or none | [industrial-tech.md](references/industrial-tech.md) |
 
 <!-- /looks:step2 -->
 
-Eighteen pairs sit close. Decide them by what the sheet shows, never by mood:
+Nineteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
 - **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
   picture, is American dynamism; a mission in one photograph of its period is space age.
@@ -176,6 +177,14 @@ Eighteen pairs sit close. Decide them by what the sheet shows, never by mood:
   wrong; one outdoor daylight photograph left in its own colour, whose subject alone breaks into dozens of small
   upright pieces that barely move and thin out into its own open sky, with no frames, paper or hue and a quiet
   serif label apart at the left that nothing crosses, is fragment photography.
+- **A dark tech sheet with a giant code and an orange accent: hard tech, tech spec or industrial tech?** Hard tech
+  shows one machine seen through, white shells on black with its joints lit in safety orange and its name fitted
+  margin to margin; tech spec stacks a name giant in a drawn stencil face over see-through accent panels that collide
+  with it, among dozens of tiny capitals and a ghost, a faded photograph or a glow; a sheet built of opaque
+  neutral-grey panels stepped on shared edges, one short code giant in a squared face with cut corners, one light
+  carrot orange mostly in one flat block, a fine 45° hatch, capital mono labels and interface marks (a progress
+  bar, a menu, a chevron button), dead flat with no grain or glow and the machine at most a thin-line drawing or a
+  clean render, is industrial tech.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -247,6 +256,7 @@ pages in your row, all in `references/`, and no others:
 | Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
 | Type collage | type-collage.md, which sends you to type-collage-pictures.md at step 3, and words-sets-checks.md | type-collage.md and its pictures page, stamp-steps.md, stamp.md |
 | Fragment photography | fragment-photography.md, which sends you to fragment-photography-pictures.md at step 2, and words-sets-checks.md | fragment-photography.md and its pictures page, stamp-steps.md, stamp.md |
+| Industrial tech | industrial-tech.md, which sends you to industrial-tech-pictures.md at step 2, and words-sets-checks.md | industrial-tech.md and its pictures page, stamp-steps.md, stamp.md |
 
 <!-- /looks:step4 -->
 
