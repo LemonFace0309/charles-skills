@@ -681,6 +681,36 @@
       ]
     },
     {
+      "id": "fragment-photography",
+      "name": "fragment photography",
+      "says": [
+        "\"fragment photography\"",
+        "photo fragments",
+        "a fragmented photo poster",
+        "a photograph whose subject breaks into floating rectangles",
+        "a subject dispersing into small rectangular pieces in its own sky",
+        "a square dispersion effect"
+      ],
+      "subject": "one building, tree, tower, monument or figure standing alone in open country or open sky: a place, a landmark, a memory of a thing",
+      "look": "One calm daylight photograph in its own muted colour, its subject alone cut into small upright rectangles that mostly shift, enlarge or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched cyan sky; a two-word didone title and small tracked geometric capitals set apart at the left as a museum label, one flat ink",
+      "page": "fragment-photography.md",
+      "poster": [
+        "fragment-photography.md"
+      ],
+      "words_sets_checks": true,
+      "pictures": {
+        "page": "fragment-photography-pictures.md",
+        "steps": [
+          2
+        ]
+      },
+      "stamp": [
+        "fragment-photography.md",
+        "stamp-steps.md",
+        "stamp.md"
+      ]
+    },
+    {
       "id": "two-looks",
       "name": "two looks",
       "page": null,
@@ -745,6 +775,7 @@
     "grain-gradient",
     "experimental-poster",
     "spectrum-glow",
-    "type-collage"
+    "type-collage",
+    "fragment-photography"
   ]
 }
