@@ -1,5 +1,6 @@
-/* Spectrum glow: the grounds, the type's colours and the type's voices. Sizes are CSS px on the template's 1080-wide
-   canvas. Faces come from the kit: <html data-fonts="jost shippori-mincho ..."> with the two or three this piece uses.
+/* Spectrum gradient: the grounds, the type's colours and the type's voices. Sizes are CSS px on the template's
+   1080-wide canvas. Faces come from the kit: <html data-fonts="jost shippori-mincho ..."> with the two or three
+   this piece uses.
    The ground and the light are ONE picture from light.py (pic/light.png); the type sits on it, clean and flat.
    Light hues are not here: they go in light.json, picked from spectrum-glow.md, step 3 (the hue order). */
 :root {

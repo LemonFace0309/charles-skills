@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second world: the sheet's picture, made in two steps from our own pictures. First a travel photograph; then the
+"""Photo doodle: the sheet's picture, made in two steps from our own pictures. First a travel photograph; then the
 page, made from it by an image editor: the photograph stops along its own content above bare cream paper, and a tiny
 pen figure on the paper does one thing to it. The caption is live type on the sheet (template/poster.html), never in
 the picture.

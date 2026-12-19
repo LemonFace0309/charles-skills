@@ -1,4 +1,4 @@
-/* Space-age style parts. A piece loads this after /kit/lib/print.js, as style.js in its own folder.
+/* Space photography style parts. A piece loads this after /kit/lib/print.js, as style.js in its own folder.
    1. Inks for a dark sheet and for solid type (#sa-knock, #sa-knock-small: see space-age.css), and the press's
       finishes (#sa-clean for OFFSET, #sa-knock for LETTERPRESS, #sa-typed for TELETYPE: a ribbon's weave and strikes of uneven weight).
    2. data-fit="574" on a wordmark: every <span class="line"> is sized until it fills that measure (two flush sides).

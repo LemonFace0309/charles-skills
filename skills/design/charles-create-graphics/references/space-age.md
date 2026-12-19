@@ -1,8 +1,8 @@
-# Space age
+# Space photography
 
-The space-age look: one photograph of the space race's vehicles, places and moments in grain on a black sheet or bone
-paper, one second ink taken from the subject, and the record's words set as its press set them. Read it whole before
-making one.
+The space photography look: one photograph of the space race's vehicles, places and moments in grain on a black
+sheet or bone paper, one second ink taken from the subject, and the record's words set as its press set them. Read
+it whole before making one.
 
 **Contents:** Goal · 1. Find the number before the picture · 2. Make the photograph · 3. Let the photograph choose the
 structure, and the record the press · 4. Crop, cut the plates, find the dark · 5. One second ink, taken from the

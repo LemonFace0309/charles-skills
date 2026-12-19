@@ -1,4 +1,4 @@
-# Fragment photography: the picture
+# Fragmented photography: the picture
 
 The image model makes this look's picture.
 

@@ -1,6 +1,6 @@
-# Fragment photography
+# Fragmented photography
 
-The fragment photography look: one calm, sunlit photograph of one thing alone under a plain sky, its subject
+The fragmented photography look: one calm, sunlit photograph of one thing alone under a plain sky, its subject
 quietly coming apart into small upright rectangles that thin out into its own sky, like a memory being put back
 together, with a small catalogue label beside it. Read it whole before making one.
 

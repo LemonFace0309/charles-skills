@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Type collage: a photograph prepared for one block of the sheet, the way the set prints its pictures.
+"""Brutalist typography: a photograph prepared for one block of the sheet, the way the set prints its pictures.
 
     python3 -I photo.py <take.png> --size 760x520 --out <dir>/pic/a.png [--focus 0.5,0.45] [--zoom 1.0]
                        [--seed 3] [--grain 12] [--keep '#FF5102'] [--halftone 4.2 [--ink '#082BE4'] [--angle 45]]

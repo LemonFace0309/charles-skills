@@ -30,18 +30,18 @@ card of BOTH looks: this is the one case where two looks are read for one piece.
 ## What each look gives
 
 A fusion takes the hero picture from one look and the system (sheet, faces, small type, marks) from the other
-(steps 2 and 4). Botanical, space age, Japanese Swiss, neo-Swiss and motion blur sports poster can give either. The four
-below give what this table says, read from the look's own page for that part only. Their pages give px on their
-own templates' canvases: scale a number by the fusion's sheet width over the template's.
+(steps 2 and 4). Botanical, space photography, Japanese Swiss, neo-Swiss and motion blur sports poster can give
+either. The four below give what this table says, read from the look's own page for that part only. Their pages
+give px on their own templates' canvases: scale a number by the fusion's sheet width over the template's.
 
 | Look | As the hero | As the system | In a fusion, never |
 | --- | --- | --- | --- |
-| Hard tech | the machine seen through, screened onto the dark sheet so its black is the sheet's black | the name fitted to both margins, leaders and mono rows, each measuring the other look's picture | on a light sheet: the picture has no black to sit in |
-| American dynamism | nothing: it has no picture | the printed grid, one giant fitted word, mono rows on cell lines; the other look's picture stands on a cell line | a second giant headline |
+| X-ray poster | the machine seen through, screened onto the dark sheet so its black is the sheet's black | the name fitted to both margins, leaders and mono rows, each measuring the other look's picture | on a light sheet: the picture has no black to sit in |
+| Utilitarian design | nothing: it has no picture | the printed grid, one giant fitted word, mono rows on cell lines; the other look's picture stands on a cell line | a second giant headline |
 | Supergraphics | one stripe device that runs on from a line the other look's picture already rules | its stepped inks and the faces of its years | stripes boxed inside a frame |
 | Soft focus | one photograph out of focus as the sheet's whole field, with the other look's sharp subject on it | one glass object and a light grotesk | glass the tone of its ground |
 
-Two of these fused with each other work only when one is a pure system (American dynamism) and the other a pure
+Two of these fused with each other work only when one is a pure system (utilitarian design) and the other a pure
 picture. Two pictures, or two systems, give "two things on one sheet"
 (step 1, rule 3).
 
@@ -139,8 +139,8 @@ What are the two sources?
   or vignette.
 - **The field belongs to a look too.** A figure cut onto a bare field read to three judges as "a cut-out on flat, empty
   black ... a sticker on a studio backdrop", even ranked first. Give the field the other look's own texture, faint and
-  real: for the space age, a sparse field of a real star map round the figure (the space half then owns the whole
-  sheet, not one strip of it); for a print, its paper.
+  real: for space photography, a sparse field of a real star map round the figure (the space half then owns the
+  whole sheet, not one strip of it); for a print, its paper.
 - **Trap, then measure it.** "A hair under its lines" means no paper between a flat shape and the picture's line at
   100%: one fusion shipped to its critics with crescents of bare paper up to 20 px wide between a wave and its disc.
 - **A live shape that stops at the picture's edge** (a disc behind a wave, a word behind a figure) goes in a group

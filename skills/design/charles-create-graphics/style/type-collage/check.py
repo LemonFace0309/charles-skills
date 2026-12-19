@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Type collage: measures a rendered piece the way the set was measured, as a blind critic sees it, and prints a
+"""Brutalist typography: measures a rendered piece the way the set was measured, as a blind critic sees it, and prints a
 PROBLEM line for every number outside the set's range. Run it before saving and fix every PROBLEM.
 
     node <kit>/print.mjs render <dir> > <dir>/work/render.txt 2>&1

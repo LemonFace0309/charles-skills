@@ -1,4 +1,4 @@
-# Hard tech: the picture
+# X-ray poster: the picture
 
 The image model makes this look's picture.
 

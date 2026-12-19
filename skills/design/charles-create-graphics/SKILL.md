@@ -1,6 +1,6 @@
 ---
 name: charles-create-graphics
-description: "Makes posters and stamps with live type in one look: botanical, space age, Japanese Swiss, motion blur sports poster, hard tech, industrial tech, magazine cover, American dynamism, duotone anime, torn paper poster, type collage and fragment photography among others, or two fused; foil on request. Use for a poster in these looks or a stamp. Not for a one-idea brand poster, logo or screen."
+description: "Makes posters and stamps with live type in one look: botanical, space photography, Japanese Swiss, motion blur sports poster, X-ray poster, industrial sci-fi, magazine cover, utilitarian design, duotone anime, brutalist typography and fragmented photography among others, or two fused; foil on request. Use for a poster in these looks or a stamp. Not for a one-idea brand poster, logo or screen."
 compatibility: "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it). python3 with Pillow and NumPy for the looks' picture tools, and uv for the tools that need more than those two (each says so in its first lines). Pictures and fonts are fetched from the network on first use. A look that may use a generated picture needs an image model in the session, or a picture from the person."
 ---
 
@@ -35,9 +35,9 @@ Why: a look is its picture, palette and type, and those carry to whatever sheet 
 - **POSTER:** the look's own reference carries its poster steps. Ask for the size only if they will print it. With no
   size named, a poster that walks poster.md (below) takes the sheet its tree gives, and any other poster the default
   sheet: 1214 x 2048, and 3:4 (1080 x 1440) when they name Instagram or a feed.
-  - A Japanese Swiss, botanical or space age poster walks [references/poster.md](references/poster.md), which holds
-    its sheet, how large the subject is, where headline and picture meet, its type sizes and what its render must
-    show. A botanical poster also has its own compose tree and type table at sheet size:
+  - A Japanese Swiss, botanical or space photography poster walks [references/poster.md](references/poster.md),
+    which holds its sheet, how large the subject is, where headline and picture meet, its type sizes and what its
+    render must show. A botanical poster also has its own compose tree and type table at sheet size:
     [references/botanical-poster.md](references/botanical-poster.md).
   - A fusion walks poster.md too; its steps are in [references/fusion.md](references/fusion.md).
   - Every other look carries all its steps in its own reference and does not use poster.md.
@@ -49,7 +49,8 @@ Why: a look is its picture, palette and type, and those carry to whatever sheet 
 Match in two passes:
 
 1. **Their words.** A look they name, or describe in the first column's words, is the look, whatever the subject: a
-   supergraphics poster of a rocket is supergraphics, never space age. Why: the name is the one thing they were sure of.
+   supergraphics poster of a rocket is supergraphics, never space photography. Why: the name is the one thing they
+   were sure of.
 2. **The subject,** only when their words named none: the second column, top to bottom. The first row that fits wins.
 
 <!-- looks:step2 -->
@@ -57,16 +58,16 @@ Match in two passes:
 | They say | Or the subject is | Look | Read |
 | --- | --- | --- | --- |
 | "botanical", herbarium, an old plate | flowers, plants, fruit, fungi, insects, a garden | 16th- to 19th-century plates, cropped hard, printed as their period would have printed them, true words in the plate's own period face | [botanical.md](references/botanical.md) |
-| "space age", NASA | space, the Moon, orbit, rockets, astronauts | One photograph of the space race, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
+| "space photography", "space age", NASA | space, the Moon, orbit, rockets, astronauts | One photograph of the space race, one frame in grain on a black sheet or bone paper, one second ink taken from the subject, the record's own numbers set as its press set them | [space-age.md](references/space-age.md) |
 | "Japanese Swiss", a red sun, kanji, Kamekura, ink landscape | Japan, a Japanese place or word | Bone paper, black ink and one red sun behind a monochrome photograph or ink painting, true vertical Japanese, a few checked facts | [japanese-swiss.md](references/japanese-swiss.md) |
 | "motion blur sports poster", "sports micrographics", "micrographics", a blurred athlete with a big number or a spec column, a sports data poster | sport, an athlete, a team, a race, match day | One athlete smeared by a slow shutter along its travel, graded into one quiet colour over lifted blacks with no lit face, filed like equipment in small white paperwork printed into the photograph on all four margins: a giant numeral in a top or bottom corner, one mono column, or a form on a black scrim | [sports-micrographics.md](references/sports-micrographics.md) |
-| "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
-| "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
+| "X-ray poster", "hard tech", an X-ray of a machine, a hardware spec sheet, "defence tech" | a robot, an exoskeleton, a drone, a device shown as hardware | The machine itself seen through, white shells on a black sheet with the joints that matter lit in one safety orange, its name fitted to the margins, leaders to mono data | [hard-tech.md](references/hard-tech.md) |
+| "utilitarian design", "American dynamism", "new world", "neo-industrial", "machine age", a job ticket | a shipyard, a factory, a power plant, a works that builds | No picture: a printed drawing-office grid on cream, safety orange or olive-black, one giant piece of type, squared mono rows set like a works' paperwork, one drawing in bars or one line | [american-dynamism.md](references/american-dynamism.md) |
 | "magazine cover", a cover, a designed cover with framed windows, tabs and sparkles | one person as the star: them, a friend, a client | One person's polished studio portrait run through one heavy treatment (a dot screen, black and white, a duotone, a blur) and shown again in clean, hard-edged windows, eye strips or framed insets, one deep hue on frames, tabs and sparkles, a giant title crossing it all and a few slogans: a cover laid out by hand, never a newsstand's | [magazine-cover.md](references/magazine-cover.md) |
 | "supergraphics", "70s stripes", retro stripes, a racing stripe, a cassette sleeve, op-art lines | none: by their words only | One stripe device (a bend, an echo, an arc) in a flat stepped warm spectrum, running off the sheet as paint runs off a wall, with the faces of 1968 to 1985 | [supergraphics.md](references/supergraphics.md) |
 | "soft focus", a blurred photograph as the colour, blurred flowers, dreamy, calm and organic, a blurred nature photo with a small logo in the middle, a photo from a moving train with film grain, a dark grainy gradient with a white mark in the middle | none: by their words only | One photograph of nature thrown out of focus until it is the sheet's colour, in one of two ways: under a fine dot screen and hairline contours taken from it, a frosted glass object and a light grotesk headline (screened), or swept by a slow shutter or a lens in daylight, with film grain and one small white mark or caption dead centre (bare); the bare way also takes a dark ground, the last light after sunset blurred to a warm glow against near-black and one cool hue under heavier grain, with one white line drawing alone at its centre | [soft-focus.md](references/soft-focus.md) |
-| "Swiss", "International Style", "brutalist", "grotesk", a gradient computed from two inks | a studio or event poster with no other cue, a label stamp | A monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour | [neo-swiss.md](references/neo-swiss.md) |
-| "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
+| "Swiss", "International Style", "grotesk", a gradient computed from two inks | a studio or event poster with no other cue, a label stamp | A monochrome photograph or a grainy gradient, a grotesk headline stating the one fact the picture proves, small type from the record, one hot colour | [neo-swiss.md](references/neo-swiss.md) |
+| "vintage editorial poster", "halftone poem", "vintage print", a poem poster, "poetic vintage editorial poster", a big word behind the photo, a photo turned poster with the original in the corner | a short poem, a mood or a season, with a photograph of it in sun | A sunlit colour photograph hazing up into warm ivory paper through soft specks, one giant packed serif word in a bled dot screen of the photograph's own red or green standing behind its subject, two typed couplets, and top right the photograph it was made again from, labelled ORIGINAL | [halftone-poem.md](references/halftone-poem.md) |
 | "ethereal", "night glow", "photo manipulation", a dark photo composite, a glowing figure in the dark | a feeling or a line someone would say at night, in the dark: love, loss, patience, keeping going | A night photograph built from several and graded to one dark hue, in which one subject gives off the only light (a figure burned white, a flower on fire, a clock in an eye), glowing past its outline onto what is nearest it, with a few white words in small Helvetica, a fast hand script or a ghost word | [night-glow.md](references/night-glow.md) |
 | "tech spec", "blueprint aesthetic", "schematic", a tech poster with a codename and its serial | a piece of technology issued as a product with a code: a vehicle, an engine, a chip, an instrument, a program or protocol, made-up or real | The thing's name stacked giant in a drawn stencil or techno face and its code giant elsewhere in a heavy grotesk, flat panels of one saturated accent crossing each other and the type, dozens of tiny capitals hung on the edges of things among small dot clusters and triangles, and depth behind: a pale ghost on white, a photograph of its world faded into grey, or a glow on near-black | [tech-spec.md](references/tech-spec.md) |
 | "bitmap poster", "bitmap editorial", "bitmap", "1-bit", a dithered or photocopied photo, "a daily poster", a poster-a-day series | a festival, a holiday or a day of the year | One photograph of the theme's most literal sign printed as a grainy photograph in one pale tint's own dark ink, a light screen over its darks, cut by the trim, on cold white paper ruled edge to edge with pale hairlines that run across the picture and through the type, a second picture or layer, one worn headline crossing the picture, a soft light, and small worn notes in the designer's own voice | [bitmap-editorial.md](references/bitmap-editorial.md) |
@@ -75,20 +76,20 @@ Match in two passes:
 | "editorial brutalism", "editorial blocks", a poster tiled into blocks, a photo-grid programme poster, a club or festival poster in black-and-white blocks | an event with a programme of several parts: a club night with a line-up, a film or music festival, a season or series of dates, an exhibition told in several photographs | The sheet tiled edge to edge into hard rectangles: two or more black-and-white photographs of people or things seen close butt blocks of flat black type in one grotesk at the two ends of the scale, on neutral white paper with at most one clean accent ink, and one big move plays across the grid: the name's giant letters changing ink at the photographs' edges, or the name or date run from a photograph over its edge | [editorial-blocks.md](references/editorial-blocks.md) |
 | "line and spectrum", "Japanese geometric", geometric lines and colours, hairline fans, wire meshes, wireframe geometry on black, the rainbow in steps, a 1980s Japanese geometric poster | none: by their words only | One constructed object or scene in ruled hairlines of one weight and flat hard-edged inks on near-black or a drawn night sky, the spectrum laid down in printed steps round the printer's wheel through magenta to violet and blue, light graded off hard edges, halos and horizons, and the facts small in Japanese gothic with Latin capitals; no photograph | [line-and-spectrum.md](references/line-and-spectrum.md) |
 | "visible grid", "construction grid", "show the grid", grid lines on the poster | architecture or design: a building, an exhibition of architecture or design, a lecture series at a school of architecture, design or engineering | The layout's own grid drawn on the sheet in the type's black or a paler grey: a few big square cells running off the trim, or a fine module grid the title is built from, with every word and photograph placed on its lines and cut by them; a light grotesk set solid, a greyed black-and-white photograph at most, one ink on white or pale grey paper | [construction-grid.md](references/construction-grid.md) |
-| "second world", 第二世界, "photo doodle", a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
+| "photo doodle", "second world", 第二世界, a photo that turns into a drawing, half photo half drawing, a tiny drawn figure playing with a photograph, a travel photo cut out onto paper with a doodle, photo meets doodle | a trip: their own travel photograph, or a place they visited, seen from a viewpoint | A colour travel photograph that stops at a clean cut along its own lowest row of things above bare cream paper, where one tiny felt-tip person uses something in it for a second job, with one short handwritten aside | [second-world.md](references/second-world.md) |
 | "grainy gradient", "grain gradient", "noise gradient", "gradient horizon", "horizon gradient", a glowing colour field in grain, soft bands bowed like a horizon, a sky at dawn or sunset in grain, a colour field fading into pale paper, a gradient poster with a serif or mincho title | none: by their words only | One soft field of screen-bright colour, a red or magenta core set once against a cool, pale or dark field, bowed like rings in a lens, set on a horizon as a wide low sun or held in one orb running off one side, under a faint monochrome grain, falling into a calm ground of pale paper or near-black, where plain near-black type sets small true facts against one didone, mincho or numeral cut unevenly by the trim | [grain-gradient.md](references/grain-gradient.md) |
 | "experimental poster", "experimental poster design", "Photoshop poster", a poster of one photograph pushed through one treatment (burned to light, a one-ink print, a cut-out) with a short line of feeling, a poster with a line of feeling and a row of tiny credits | none: by their words only | One photograph, most often a person shown only in part, pushed through one hard treatment (burned to white, a one-ink print or screen, a map into one hue, a cut-out, a blur), on clean flat white, charcoal or one hue, with one short line of feeling said once in a small, tight grotesk at the trim and a row of tiny credits | [experimental-poster.md](references/experimental-poster.md) |
-| "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
-| "type collage", "type collage poster", a type and photo collage, giant condensed capitals split across the head and foot round black-and-white photographs cut into blocks, a poster of black-and-white photograph blocks with one spot ink, small mono labels, arrows and line diagrams | a term from a trade or field acted out as a picture, or a run of them: a glossary, a lexicon, a course's words | A phrase of one to three words in giant heavy compressed capitals built wall to wall into their own blocks and split head and foot or side and foot, hard-cut black-and-white photographs at a hard print's contrast doing literally what it says in a world outside its trade, one saturated spot ink on blocks and the one coloured thing, a heavy kanji gloss and a ruled mono cell with a series number, a tagline and a diagram, all on one worn, grainy cream or black stock | [type-collage.md](references/type-collage.md) |
-| "fragment photography", photo fragments, a fragmented photo poster, a photograph whose subject breaks into floating rectangles, a subject dispersing into small rectangular pieces in its own sky, a square dispersion effect | one building, tree, tower, monument or figure standing alone in open country or open sky: a place, a landmark, a memory of a thing | One calm daylight photograph in its own muted colour, its subject alone cut into small upright rectangles that mostly shift, enlarge or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched cyan sky; a two-word didone title and small tracked geometric capitals set apart at the left as a museum label, one flat ink | [fragment-photography.md](references/fragment-photography.md) |
-| "industrial tech", "sci-fi industrial", industrial sci-fi said of a poster (not concept art), a dark sheet of charcoal and grey blocks with one light orange, squared techno capitals with mono labels, a machine's operating screen printed | none: by their words only | A machine's operating screen, printed: one giant squared code with 45° cut corners, broken by a card, a drawing or a hatch band, on opaque neutral-grey panels stepped on shared edges, one light carrot orange mostly in one block, a fine 45° hatch and a dot field as the only texture, capital mono labels and interface marks that each state something true, and a machine drawn in thin one-weight lines or rendered clean, or none | [industrial-tech.md](references/industrial-tech.md) |
+| "spectrum gradient", "spectrum glow", "spectrum light", "light and colour", "rainbow glow", a glow that runs the whole rainbow through a white core, a spectrum halo round a dark disc, a column of rainbow light on a white base | none: by their words only | One big light on the centre line running the whole spectrum from a hot edge through a pale, near-white core into blue and violet, cut by one steep edge (a horizon, a rim, a column's white base) on a quiet near-black, paper, grey or sky ground, one smooth blend under a fine grain; the type never touched by it, one dense block of real facts in Japanese and Latin, or almost nothing | [spectrum-glow.md](references/spectrum-glow.md) |
+| "brutalist typography", "brutalist poster", "brutalist", "type collage", "type collage poster", a type and photo collage, giant condensed capitals split across the head and foot round black-and-white photographs cut into blocks, a poster of black-and-white photograph blocks with one spot ink, small mono labels, arrows and line diagrams | a term from a trade or field acted out as a picture, or a run of them: a glossary, a lexicon, a course's words | A phrase of one to three words in giant heavy compressed capitals built wall to wall into their own blocks and split head and foot or side and foot, hard-cut black-and-white photographs at a hard print's contrast doing literally what it says in a world outside its trade, one saturated spot ink on blocks and the one coloured thing, a heavy kanji gloss and a ruled mono cell with a series number, a tagline and a diagram, all on one worn, grainy cream or black stock | [type-collage.md](references/type-collage.md) |
+| "fragmented photography", "fragment photography", photo fragments, a fragmented photo poster, a photograph whose subject breaks into floating rectangles, a subject dispersing into small rectangular pieces in its own sky, a square dispersion effect | one building, tree, tower, monument or figure standing alone in open country or open sky: a place, a landmark, a memory of a thing | One calm daylight photograph in its own muted colour, its subject alone cut into small upright rectangles that mostly shift, enlarge or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched cyan sky; a two-word didone title and small tracked geometric capitals set apart at the left as a museum label, one flat ink | [fragment-photography.md](references/fragment-photography.md) |
+| "industrial sci-fi", "industrial tech", "sci-fi industrial", a dark sheet of charcoal and grey blocks with one light orange, squared techno capitals with mono labels, a machine's operating screen printed | none: by their words only | A machine's operating screen, printed: one giant squared code with 45° cut corners, broken by a card, a drawing or a hatch band, on opaque neutral-grey panels stepped on shared edges, one light carrot orange mostly in one block, a fine 45° hatch and a dot field as the only texture, capital mono labels and interface marks that each state something true, and a machine drawn in thin one-weight lines or rendered clean, or none | [industrial-tech.md](references/industrial-tech.md) |
 
 <!-- /looks:step2 -->
 
 Nineteen pairs sit close. Decide them by what the sheet shows, never by mood:
 
-- **The machine or the works?** The machine itself is hard tech; the yard, plant or firm that builds it, with no
-  picture, is American dynamism; a mission in one photograph of its period is space age.
+- **The machine or the works?** The machine itself is an X-ray poster; the yard, plant or firm that builds it, with
+  no picture, is utilitarian design; a mission in one photograph of its period is space photography.
 - **Chrome, glass or grain: a look or a finish?** "Chrome" or "frosted glass" asked for on a subject is a finish
   (step 3) on the look the subject picks. A blurred photograph under glass is soft focus, and a gradient computed
   from two inks is neo-Swiss.
@@ -97,17 +98,19 @@ Nineteen pairs sit close. Decide them by what the sheet shows, never by mood:
 - **A word behind a head?** A studio portrait reworked in hard-edged windows, strips or insets, a giant title behind
   or over the person, one deep hue on frames, tabs and sparkles and a few slogans, is magazine cover; a colour
   photograph filling only the lower half and dissolving into bare paper, its word printed in the photograph's own
-  colour through a dot screen, with only a typed poem and ORIGINAL for small type, is halftone poem; a drawn face (a
-  manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking into the series' name
-  in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is duotone anime.
-- **A dark photograph in grain: space age or ethereal?** One photograph of the space race lit by its own world, with
-  the record's numbers set as its press set them, is space age; a scene built from several photographs, in which
-  one subject is the only light and falls on what is beside it, with small plain white type, is the ethereal look.
-- **A machine with its name and specs: hard tech or tech spec?** Hard tech shows one machine seen through, white
-  shells on black with the joints that matter lit in one orange and leaders to mono data; tech spec never shows the
-  inside: its name and its code are the two biggest things, the name stacked in a drawn face, over flat accent
-  panels, a ghost or a glow and dozens of tiny capitals, on white, grey or black, with the machine as an elevation, a
-  faded photograph of its world or a render in a cut window.
+  colour through a dot screen, with only a typed poem and ORIGINAL for small type, is a vintage editorial poster; a
+  drawn face (a manga panel or an anime still) printed in one hue and a charcoal, its hair or head breaking into the
+  series' name in condensed capitals as big as the sheet, with no masthead furniture and no photograph, is duotone
+  anime.
+- **A dark photograph in grain: space photography or ethereal?** One photograph of the space race lit by its own
+  world, with the record's numbers set as its press set them, is space photography; a scene built from several
+  photographs, in which one subject is the only light and falls on what is beside it, with small plain white type,
+  is the ethereal look.
+- **A machine with its name and specs: X-ray poster or tech spec?** An X-ray poster shows one machine seen through,
+  white shells on black with the joints that matter lit in one orange and leaders to mono data; tech spec never
+  shows the inside: its name and its code are the two biggest things, the name stacked in a drawn face, over flat
+  accent panels, a ghost or a glow and dozens of tiny capitals, on white, grey or black, with the machine as an
+  elevation, a faded photograph of its world or a render in a cut window.
 - **One monochrome photograph and small type: neo-Swiss or bitmap poster?** A photograph printed as grainy tones
   of one pale tint's own dark ink, with a light dot screen or scanlines over it, under pale hairlines ruled across
   the whole sheet and through the small type, with a worn headline crossing the picture and small notes scattered
@@ -120,26 +123,26 @@ Nineteen pairs sit close. Decide them by what the sheet shows, never by mood:
   crossing the person and a few slogans; a torn paper poster breaks one face through the eyes in real torn paper with
   its grey core and shadow, puts the pieces back visibly wrong and lays its one-ink title into the break, with no
   frames, tabs, labels or sparkles.
-- **Black-and-white photographs and a grotesk: neo-Swiss or editorial brutalism?** "Brutalist" on its own is
-  neo-Swiss's word. Neo-Swiss sets one photograph by its shape, with air round a grotesk headline stating the
-  one fact it proves; editorial brutalism leaves no air: the sheet is tiled edge to edge into rectangles, two or more
-  photographs, or one photograph through several blocks, butt blocks of type set at the two ends of the scale, and
-  one move (the name's letters, or a giant date) crosses the blocks' edges.
+- **Black-and-white photographs and a grotesk: neo-Swiss or editorial brutalism?** Neo-Swiss sets one photograph by
+  its shape, with air round a grotesk headline stating the one fact it proves; editorial brutalism leaves no air: the
+  sheet is tiled edge to edge into rectangles, two or more photographs, or one photograph through several blocks,
+  butt blocks of type set at the two ends of the scale, and one move (the name's letters, or a giant date) crosses
+  the blocks' edges.
 - **Stepped spectrum: supergraphics or line and spectrum?** Supergraphics is one device of warm flat stripes at wall
   scale, running off the sheet, with no glow and no gradient, on cream or black card; line and spectrum runs the
   whole printer's wheel, through magenta, violet and blue to teal and green, as one part of a construction of ruled
   hairlines and flat solids on near-black or a drawn sky, with light glowing off hard edges and horizons, and its
   type stays small, in Japanese gothic with Latin capitals.
-- **A grid the type stands on: American dynamism or visible grid?** Both print one. Orange graph-paper lines on
+- **A grid the type stands on: utilitarian design or visible grid?** Both print one. Orange graph-paper lines on
   every small cell of a cream sheet, behind everything, with giant condensed capitals, squared mono rows, a bar
-  drawing and no photograph, is American dynamism; a few big cells (or a fine module grid with built letters) drawn
+  drawing and no photograph, is utilitarian design; a few big cells (or a fine module grid with built letters) drawn
   in the type's black or a paler grey on white or pale grey paper, open at the trim, running through a light grotesk
   set solid and over a greyed black-and-white photograph, with no second colour, is the visible grid look.
-- **A photograph on bare paper: halftone poem or second world?** A colour photograph filling only the lower half and
-  dissolving upward into ivory paper, under a giant word printed through a dot screen, with a typed poem and
-  ORIGINAL for small type, is halftone poem; a travel photograph filling the top half and stopping at a clean cut
-  along its own lowest row of things, with a tiny pen-drawn person and one handwritten line on the bare cream paper
-  below, is second world.
+- **A photograph on bare paper: vintage editorial poster or photo doodle?** A colour photograph filling only the
+  lower half and dissolving upward into ivory paper, under a giant word printed through a dot screen, with a typed
+  poem and ORIGINAL for small type, is a vintage editorial poster; a travel photograph filling the top half and
+  stopping at a clean cut along its own lowest row of things, with a tiny pen-drawn person and one handwritten line
+  on the bare cream paper below, is a photo doodle.
 - **A grainy gradient: neo-Swiss, grainy gradient or soft focus?** One hot ink falling to paper or near-black, laid
   as fields the subject's numbers divide, under a black grotesk headline stating one fact, is neo-Swiss; a blend of
   two or three hues round one red or magenta core that is the whole picture, bowed like rings in a lens, set on a
@@ -158,33 +161,34 @@ Nineteen pairs sit close. Decide them by what the sheet shows, never by mood:
   on only 14 of 49), a person shown only in part or one object close, pushed through one hard treatment (burned to
   white, a one-ink print, a map into one hue, a cut-out, a blur) on clean flat ground, with one short line of feeling
   tight at the trim and a row of tiny credits, is an experimental poster.
-- **A glow on a quiet ground: grainy gradient or spectrum glow?** Two or three hues round one red or magenta core,
-  the core the most saturated colour and never the lightest, in edgeless bands bowed like rings in a lens, with at
-  most one level horizon for a hard edge, falling into calm paper or near-black under plain small type and one
+- **A glow on a quiet ground: grainy gradient or spectrum gradient?** Two or three hues round one red or magenta
+  core, the core the most saturated colour and never the lightest, in edgeless bands bowed like rings in a lens, with
+  at most one level horizon for a hard edge, falling into calm paper or near-black under plain small type and one
   didone, mincho or numeral cut by the trim, is grainy gradient; one big light running the whole spectrum in order (a
   hot red line, orange, a pale yellow, a near-white core, pale blue, blue, violet), cut by one steep edge (a horizon,
   an eclipse's rim, a column's white base) and fading long the other way, with white type or one hue of the light and
-  either a dense block of facts in Japanese and Latin or almost nothing, is spectrum glow.
-- **Black-and-white photographs in hard blocks with big type: editorial brutalism or type collage?** Neutral white
-  paper, dead-flat type in one grotesk at the scale's two ends, photographs in full tone, a programme's facts and no
-  dressing, with one move across the grid, is editorial brutalism; worn cream or black stock whose grain runs through
-  the photographs, the ink and the letters, one phrase in heavy compressed capitals filling its own blocks, photographs
-  pushed to a hard print's contrast acting the phrase out, one spot ink, a kanji gloss and a ruled mono cell with a
-  series number and a diagram, is type collage.
-- **A photograph cut into rectangles: magazine cover, torn paper poster or fragment photography?** A magazine cover
-  shows one person's polished studio portrait again in a few clean windows, strips and framed insets, one deep hue
-  on frames and tabs, a giant title crossing it; a torn paper poster tears one face in real paper and puts it back
-  wrong; one outdoor daylight photograph left in its own colour, whose subject alone breaks into dozens of small
+  either a dense block of facts in Japanese and Latin or almost nothing, is spectrum gradient.
+- **Black-and-white photographs in hard blocks with big type: editorial brutalism or brutalist typography?**
+  "Brutalist" on its own is brutalist typography's word. Neutral white paper, dead-flat type in one grotesk at the
+  scale's two ends, photographs in full tone, a programme's facts and no dressing, with one move across the grid, is
+  editorial brutalism; worn cream or black stock whose grain runs through the photographs, the ink and the letters,
+  one phrase in heavy compressed capitals filling its own blocks, photographs pushed to a hard print's contrast
+  acting the phrase out, one spot ink, a kanji gloss and a ruled mono cell with a series number and a diagram, is
+  brutalist typography.
+- **A photograph cut into rectangles: magazine cover, torn paper poster or fragmented photography?** A magazine
+  cover shows one person's polished studio portrait again in a few clean windows, strips and framed insets, one deep
+  hue on frames and tabs, a giant title crossing it; a torn paper poster tears one face in real paper and puts it
+  back wrong; one outdoor daylight photograph left in its own colour, whose subject alone breaks into dozens of small
   upright pieces that barely move and thin out into its own open sky, with no frames, paper or hue and a quiet
-  serif label apart at the left that nothing crosses, is fragment photography.
-- **A dark tech sheet with a giant code and an orange accent: hard tech, tech spec or industrial tech?** Hard tech
-  shows one machine seen through, white shells on black with its joints lit in safety orange and its name fitted
-  margin to margin; tech spec stacks a name giant in a drawn stencil face over see-through accent panels that collide
-  with it, among dozens of tiny capitals and a ghost, a faded photograph or a glow; a sheet built of opaque
-  neutral-grey panels stepped on shared edges, one short code giant in a squared face with cut corners, one light
-  carrot orange mostly in one flat block, a fine 45° hatch, capital mono labels and interface marks (a progress
-  bar, a menu, a chevron button), dead flat with no grain or glow and the machine at most a thin-line drawing or a
-  clean render, is industrial tech.
+  serif label apart at the left that nothing crosses, is fragmented photography.
+- **A dark tech sheet with a giant code and an orange accent: X-ray poster, tech spec or industrial sci-fi?** An
+  X-ray poster shows one machine seen through, white shells on black with its joints lit in safety orange and its
+  name fitted margin to margin; tech spec stacks a name giant in a drawn stencil face over see-through accent panels
+  that collide with it, among dozens of tiny capitals and a ghost, a faded photograph or a glow; a sheet built of
+  opaque neutral-grey panels stepped on shared edges, one short code giant in a squared face with cut corners, one
+  light carrot orange mostly in one flat block, a fine 45° hatch, capital mono labels and interface marks (a
+  progress bar, a menu, a chevron button), dead flat with no grain or glow and the machine at most a thin-line
+  drawing or a clean render, is industrial sci-fi.
 
 If they gave a reference image, read it before the table: the picture's kind (plate, painting, photograph, a
 machine seen through, none), the ground (paper, black, a blurred photograph, a printed grid), the headline's face
@@ -232,15 +236,15 @@ pages in your row, all in `references/`, and no others:
 | Look | Poster | Stamp |
 | --- | --- | --- |
 | Botanical | botanical.md, botanical-poster.md, poster.md | botanical.md, stamp-steps.md, stamp.md |
-| Space age | space-age.md, poster.md | space-age.md, stamp-steps.md, stamp.md |
+| Space photography | space-age.md, poster.md | space-age.md, stamp-steps.md, stamp.md |
 | Japanese Swiss | japanese-swiss.md, which sends you to japanese-swiss-pictures.md at step 2, and poster.md | japanese-swiss.md and its pictures page, stamp-steps.md, stamp.md |
 | Motion blur sports poster | sports-micrographics.md, which sends you to sports-micrographics-pictures.md at step 2, and words-sets-checks.md | sports-micrographics.md and its pictures page, stamp-steps.md, stamp.md |
 | Neo-Swiss | neo-swiss.md, which sends you to neo-swiss-pictures.md at step 3 | neo-swiss.md and its pictures page, stamp-steps.md, stamp.md |
-| Hard tech, American dynamism, supergraphics or soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (hard tech, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
+| X-ray poster, utilitarian design, supergraphics or soft focus | the look's page and words-sets-checks.md. The look's page sends you to its pictures page at the step that needs one (X-ray poster, soft focus) | the look's page (and its pictures page, where it has one), stamp-steps.md, stamp.md |
 | Magazine cover | magazine-cover.md, which sends you to magazine-cover-pictures.md at step 3, and words-sets-checks.md | magazine-cover.md and its pictures page, stamp-steps.md, stamp.md |
 | Two looks | fusion.md, poster.md, and each look's page (or its card in fusion-looks.md) | the leading look's row |
 | No look | none: ask (step 2) | stamp-steps.md, stamp.md |
-| Halftone poem | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | halftone-poem.md and its pictures page, stamp-steps.md, stamp.md |
+| Vintage editorial poster | halftone-poem.md, which sends you to halftone-poem-pictures.md at step 2, and words-sets-checks.md | halftone-poem.md and its pictures page, stamp-steps.md, stamp.md |
 | Ethereal | night-glow.md, which sends you to night-glow-pictures.md at steps 2, 3 and 5, and words-sets-checks.md | night-glow.md and its pictures page, stamp-steps.md, stamp.md |
 | Tech spec | tech-spec.md, which sends you to tech-spec-pictures.md at step 3, and words-sets-checks.md | tech-spec.md and its pictures page, stamp-steps.md, stamp.md |
 | Bitmap poster | bitmap-editorial.md, which sends you to bitmap-editorial-pictures.md at step 2, and words-sets-checks.md | bitmap-editorial.md and its pictures page, stamp-steps.md, stamp.md |
@@ -250,13 +254,13 @@ pages in your row, all in `references/`, and no others:
 | Line and spectrum | line-and-spectrum.md and words-sets-checks.md | line-and-spectrum.md, stamp-steps.md, stamp.md |
 | Visible grid | construction-grid.md, which sends you to construction-grid-pictures.md at step 3, and words-sets-checks.md | construction-grid.md and its pictures page, stamp-steps.md, stamp.md |
 | Soft focus, the bare way | soft-focus.md's opening tree, then soft-focus-bare.md, which sends you to soft-focus-bare-pictures.md at step 2, and words-sets-checks.md | soft-focus-bare.md and its pictures page, stamp-steps.md, stamp.md |
-| Second world | second-world.md, which sends you to second-world-pictures.md at steps 2 and 3, and words-sets-checks.md | second-world.md and its pictures page, stamp-steps.md, stamp.md |
+| Photo doodle | second-world.md, which sends you to second-world-pictures.md at steps 2 and 3, and words-sets-checks.md | second-world.md and its pictures page, stamp-steps.md, stamp.md |
 | Grainy gradient | grain-gradient.md and words-sets-checks.md | grain-gradient.md, stamp-steps.md, stamp.md |
 | Experimental poster | experimental-poster.md, which sends you to experimental-poster-pictures.md at step 2, and words-sets-checks.md | experimental-poster.md and its pictures page, stamp-steps.md, stamp.md |
-| Spectrum glow | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
-| Type collage | type-collage.md, which sends you to type-collage-pictures.md at step 3, and words-sets-checks.md | type-collage.md and its pictures page, stamp-steps.md, stamp.md |
-| Fragment photography | fragment-photography.md, which sends you to fragment-photography-pictures.md at step 2, and words-sets-checks.md | fragment-photography.md and its pictures page, stamp-steps.md, stamp.md |
-| Industrial tech | industrial-tech.md, which sends you to industrial-tech-pictures.md at step 2, and words-sets-checks.md | industrial-tech.md and its pictures page, stamp-steps.md, stamp.md |
+| Spectrum gradient | spectrum-glow.md and words-sets-checks.md | spectrum-glow.md, stamp-steps.md, stamp.md |
+| Brutalist typography | type-collage.md, which sends you to type-collage-pictures.md at step 3, and words-sets-checks.md | type-collage.md and its pictures page, stamp-steps.md, stamp.md |
+| Fragmented photography | fragment-photography.md, which sends you to fragment-photography-pictures.md at step 2, and words-sets-checks.md | fragment-photography.md and its pictures page, stamp-steps.md, stamp.md |
+| Industrial sci-fi | industrial-tech.md, which sends you to industrial-tech-pictures.md at step 2, and words-sets-checks.md | industrial-tech.md and its pictures page, stamp-steps.md, stamp.md |
 
 <!-- /looks:step4 -->
 
@@ -374,9 +378,9 @@ and what those lines guarded against, a copied subject or copied words, stays fo
 - **Never pass off a generated picture as a real one, and never generate one where generated-pictures.md's "When"
   puts another picture first:** the person's own, or a found one on a look still on its tools. Every look with a
   picture has the image model make it, as its pictures page says, with that page's fallback: the look's own tools, or
-  a picture asked of the person where the tools make none. The one exception is spectrum glow, whose light its tools
-  draw: in blind rounds their light beat the model's. Why one way: making any look takes the same steps, and a look
-  keeps a way of its own only where it measured better. Say so in the line that delivers the piece.
+  a picture asked of the person where the tools make none. The one exception is spectrum gradient, whose light its
+  tools draw: in blind rounds their light beat the model's. Why one way: making any look takes the same steps, and a
+  look keeps a way of its own only where it measured better. Say so in the line that delivers the piece.
 
 # Deliver
 

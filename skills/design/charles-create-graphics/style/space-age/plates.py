@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plates for a space-age piece, cut from one photograph. Needs Pillow and NumPy.
+"""Plates for a space photography piece, cut from one photograph. Needs Pillow and NumPy.
 
     python3 plates.py probe <photo> x,y [x,y ...]
         Prints hue, saturation and value at points (fractions of the picture): read the range a `key` needs.

@@ -1,6 +1,6 @@
-# American dynamism
+# Utilitarian design
 
-The American dynamism look: the paperwork of a works, made into a poster. Cream grid paper, black and safety
+The utilitarian design look: the paperwork of a works, made into a poster. Cream grid paper, black and safety
 orange, one giant piece of type, a strip of squared mono capitals that reads like a job ticket, and one drawing made
 of bars. No picture. Read it whole before making one.
 

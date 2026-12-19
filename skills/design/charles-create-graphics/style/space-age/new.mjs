@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Starts a space-age piece on one press:
+/* Starts a space photography piece on one press:
      node <skill>/style/new.mjs <dir> --format dark-poster|paper-stamp|slit-stamp --press offset|letterpress|teletype
    Writes <dir>/piece.html from the template with the press's own parts in it (the wordmark's face and finish, the
    facts block's form, the small type's face), the style's files beside it (style.css, style.js, and fonts/ for

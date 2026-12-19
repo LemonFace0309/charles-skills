@@ -1,0 +1,6 @@
+[
+  {
+    "why": "charles-create-graphics names its looks in SKILL.md's two tables, its README, its description and its row in README.md and skills/design/README.md: looks.json is the one list, and the script writes the tables and rows from it and checks the rest. Change a look in looks.json, then run the script.",
+    "script": "skills/design/charles-create-graphics/scripts/looks.mjs"
+  }
+]

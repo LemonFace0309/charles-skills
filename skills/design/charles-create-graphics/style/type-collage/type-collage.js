@@ -1,4 +1,4 @@
-/* Type collage: giant words that fill their blocks, and the Japanese squeezed to its cell. Load after print.js:
+/* Brutalist typography: giant words that fill their blocks, and the Japanese squeezed to its cell. Load after print.js:
      <script src="type-collage.js"></script>
 
    <span class="tc-word" data-x="8" data-y="11" data-w="612" data-h="486">GRID</span>

@@ -38,7 +38,7 @@ you do not have one yet.
 Which look did SKILL.md's step 2 choose?
 ├── botanical plates, flowers, fungi, insects      → botanical.md
 ├── Japan, a red sun, vertical Japanese            → japanese-swiss.md
-├── grotesk type, gradients, labels, brutalist     → neo-swiss.md
+├── grotesk type, gradients, labels                → neo-swiss.md
 └── none of these, or they handed you finished artwork → stay here: step 3 with their artwork as the picture
 ```
 

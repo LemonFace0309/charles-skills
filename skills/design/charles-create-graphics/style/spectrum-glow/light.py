@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spectrum glow: draws the sheet's light (the ground and every glow, body and beam) as ONE picture that sits under
+"""Spectrum gradient: draws the sheet's light (the ground and every glow, body and beam) as ONE picture that sits under
 the live type. Every blend is mixed in OKLab in floats and dithered once at the end, so no fade bands.
 
     python3 -I light.py light.json --out pic/light.png [--preview work/light-780.png]

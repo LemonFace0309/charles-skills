@@ -1,6 +1,6 @@
-# Second world
+# Photo doodle
 
-The second world look: a colour travel photograph that stops partway down the sheet at a clean cut along its own
+The photo doodle look: a colour travel photograph that stops partway down the sheet at a clean cut along its own
 lowest row of things, bare warm cream paper below it, and on the paper one tiny pen-drawn person using something in
 the photograph for a second job, with one short handwritten line saying so. Read it whole before making one.
 

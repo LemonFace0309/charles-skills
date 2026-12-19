@@ -97,7 +97,7 @@ Failed: the stock set (barcode, hazard stripes, wireframe globe, weather icons, 
 "a techwear overlay kit". A bracket round something that is not what its label says ("HELD SHARP" on a soft head).
 
 This card is the layer of marks alone, laid on another look's picture. When the machine itself is the picture, the
-look is hard tech and its own page is read instead.
+piece is an X-ray poster and that look's own page is read instead.
 
 ## Recording a picture the kit cannot fetch
 

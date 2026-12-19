@@ -365,7 +365,7 @@
     },
     "roboto-serif": {
       "family": "Roboto Serif",
-      "role": "Serif with width and optical-size axes: American dynamism's condensed serif headline.",
+      "role": "Serif with width and optical-size axes: utilitarian design's condensed serif headline.",
       "licence": "OFL-1.1",
       "dir": "robotoserif",
       "ask": true,
@@ -405,7 +405,7 @@
     },
     "martian-mono": {
       "family": "Martian Mono",
-      "role": "Squared mono with a width axis: American dynamism's job-ticket rows in tracked caps.",
+      "role": "Squared mono with a width axis: utilitarian design's job-ticket rows in tracked caps.",
       "licence": "OFL-1.1",
       "dir": "martianmono",
       "ask": true,

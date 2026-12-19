@@ -1,4 +1,4 @@
-/* Fragment photography: the sheet's parts, for a sheet of any shape. The canvas is a size container, so every size
+/* Fragmented photography: the sheet's parts, for a sheet of any shape. The canvas is a size container, so every size
    here is a share of the sheet: 1cqw is 1% of its width (W), 1cqh 1% of its height (H). Sizes in px are CSS px
    on the template's canvas and scale by the ratio of the widths.
    The picture is one whole-sheet layer from frag.py (pic/fragments.png); everything else is live type in two voices

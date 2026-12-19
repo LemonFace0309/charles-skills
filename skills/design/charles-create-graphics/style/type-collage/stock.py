@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Type collage: the sheet's print grain, one texture through the stock, the inks and the letters, from a seed.
+"""Brutalist typography: the sheet's print grain, one texture through the stock, the inks and the letters, from a seed.
 
     python3 -I stock.py <dir>/pic --seed 7 [--w 1080 --h 1440] [--scale 2]
 

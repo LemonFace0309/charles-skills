@@ -1,4 +1,4 @@
-/* Industrial tech: the patterns and the interface marks, drawn crisp. Load after /kit/lib/print.js.
+/* Industrial sci-fi: the patterns and the interface marks, drawn crisp. Load after /kit/lib/print.js.
 
    Patterns (an element with the class, placed and sized in the page's CSS):
      .it-hatch    data-gap (2.2: px between lines, square to them; the set 2 to 3.5), data-line (1.1 px), --tone; data-dir="down"

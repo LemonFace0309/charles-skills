@@ -22,9 +22,9 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
   that look, whatever the subject. Ask for two styles in one poster and it fuses them at the one thing they share
   (Vermeer's milkmaid pouring the Milky Way); for a stamp it asks you once which look leads
 - Makes a poster unless you ask for a stamp, at whatever size and shape you need: every look is set in shares of
-  the sheet, so it carries to any aspect. In a botanical, space age or Japanese Swiss poster the subject fills the
-  sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block of four
-  or a cluster, with real perforations, in any look
+  the sheet, so it carries to any aspect. In a botanical, space photography or Japanese Swiss poster the subject
+  fills the sheet and stands in front of its own title. A stamp can be a single, a se-tenant pair, a strip, a block
+  of four or a cluster, with real perforations, in any look
 - Uses your picture, or has an image model make one from the look's own words, with any references you give it,
   and tells you. With no image model, it finds a real picture in open collections (museums, the Library of
   Congress, NASA, the Biodiversity Heritage Library) and credits it, draws it with the look's own tools, or asks you
@@ -42,16 +42,16 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Look | What you get |
 | --- | --- |
 | Botanical | A 16th- to 19th-century plate, cropped hard, with true words in the plate's own period face |
-| Space age | One photograph of the space age in grain on black or bone paper, with one second ink taken from the subject |
+| Space photography | One photograph of the space age in grain on black or bone paper, with one second ink taken from the subject |
 | Japanese Swiss | A red sun behind a black-and-white photograph or ink painting, with true vertical Japanese |
 | Neo-Swiss | A monochrome photograph or a grainy gradient under one grotesk headline that states a fact |
 | Motion blur sports poster | An athlete smeared by a slow shutter and graded into one quiet colour, filed like lab equipment in small white paperwork: a giant number, a spec column or a form |
-| Hard tech | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
-| American dynamism | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
+| X-ray poster | A machine seen through on black, the joints that matter lit in one orange, with its name and spec rows |
+| Utilitarian design | A drawing-office grid, one giant piece of type and a works' paperwork in mono capitals, on cream, orange or olive |
 | Magazine cover | One person's studio portrait made strange by one treatment, like a dot screen or a blur, and shown again in sharp framed windows, with a giant title across it and one deep colour on the frames, tabs and stars |
 | Supergraphics | One band of flat warm stripes that bends, echoes or arcs off the sheet, in the faces of the 1970s |
 | Soft focus | One photograph blurred until it is the sheet's colour, with a dot screen, fine contours and frosted glass, or bare: film grain and one small white mark or line in the middle |
-| Halftone poem | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
+| Vintage editorial poster | A vintage print: a sunlit photograph hazing up into ivory paper, one giant word printed in its colour behind the subject, and a typed poem |
 | Ethereal | A night photograph built from several, where one subject glows as the only light and lights what is nearest it, with a few small white words |
 | Tech spec | A machine's or a program's datasheet as a poster: its name and code set giant over flat panels of one bright colour, with dozens of tiny capitals |
 | Bitmap poster | A poster a day: one photograph printed grainy in a pale tint's own dark ink, pale grid lines running through everything, one worn headline across the picture and small notes |
@@ -60,13 +60,13 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 | Editorial brutalism | A club night, festival or show programme cut into hard rectangles: black-and-white photographs (yours, or made for it) butting blocks of flat black type, with the name or the date breaking across the grid |
 | Line and spectrum | A 1980s Japanese event poster with no photograph: one construction of fine ruled lines and flat inks glowing on near-black, the spectrum in printed steps, and the facts small in Japanese with Latin capitals |
 | Visible grid | An architecture or design poster that shows the grid it was laid out on: a few big square cells drawn in black and running off the sheet, cutting through a light grotesk title and a greyed black-and-white photograph, in one ink on white or pale grey paper |
-| Second world | A travel photograph cut along its own bushes, rocks or piers above bare cream paper, where one tiny pen-drawn person finds a second use for something in it, with one short handwritten line |
+| Photo doodle | A travel photograph cut along its own bushes, rocks or piers above bare cream paper, where one tiny pen-drawn person finds a second use for something in it, with one short handwritten line |
 | Grainy gradient | No picture but light: one soft glow of screen-bright colour under a faint grain, a single red or magenta core bowed like rings in a lens, sitting on a horizon or running off one side as one orb, fading into pale paper or near-black, with small true facts and one serif, Japanese or numeral title cut unevenly by the edge |
 | Experimental poster | One photograph, most often a person seen only in part, pushed through one hard treatment (burned to white, printed in one ink, mapped into one colour, cut out or blurred) on clean flat ground, with one short line of feeling set small and tight at the edge and a row of tiny credits |
-| Spectrum glow | No picture but light: one big glow running the whole spectrum through a near-white core, cut by one sharp edge (a horizon, the rim of a dark disc, a column's white base) on near-black, paper, grey or a sky, with the type never touched by it: one dense block of real facts in Japanese and Latin letters, or almost nothing |
-| Type collage | A phrase of one to three words in giant heavy compressed capitals built into the sheet like walls, with black-and-white photographs cut into hard blocks between them doing literally what it says, one spot ink, a heavy Japanese gloss and a ruled cell of small mono type with a series number and a diagram, all on one worn, grainy cream or black stock |
-| Fragment photography | One calm daylight photograph of a single building, tree or tower alone in open country or sky, its subject cut into small upright rectangles that mostly shift or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched sky, with a two-word didone title and small tracked capitals set apart at the left like a museum label, all in one flat ink |
-| Industrial tech | A machine's operating screen, printed: one giant code in a squared face with cut corners, broken by a card, a drawing or a hatch band, on flat grey panels stepped edge to edge, one light carrot orange mostly in one block, small capital mono labels and interface marks that each state something true, and a thin-line drawing or a clean render of the machine, or none |
+| Spectrum gradient | No picture but light: one big glow running the whole spectrum through a near-white core, cut by one sharp edge (a horizon, the rim of a dark disc, a column's white base) on near-black, paper, grey or a sky, with the type never touched by it: one dense block of real facts in Japanese and Latin letters, or almost nothing |
+| Brutalist typography | A phrase of one to three words in giant heavy compressed capitals built into the sheet like walls, with black-and-white photographs cut into hard blocks between them doing literally what it says, one spot ink, a heavy Japanese gloss and a ruled cell of small mono type with a series number and a diagram, all on one worn, grainy cream or black stock |
+| Fragmented photography | One calm daylight photograph of a single building, tree or tower alone in open country or sky, its subject cut into small upright rectangles that mostly shift or swap their crop yet still read whole, breaking up at the outline into a cloud of pieces, glass panes and slivers that thins sideways into the untouched sky, with a two-word didone title and small tracked capitals set apart at the left like a museum label, all in one flat ink |
+| Industrial sci-fi | A machine's operating screen, printed: one giant code in a squared face with cut corners, broken by a card, a drawing or a hatch band, on flat grey panels stepped edge to edge, one light carrot orange mostly in one block, small capital mono labels and interface marks that each state something true, and a thin-line drawing or a clean render of the machine, or none |
 
 ## Examples
 
@@ -92,12 +92,12 @@ Stamps: a pair that shows one lily shut and open, and an etching's own lines sta
 A botanical poster, made by an agent that had only the skill. A blind judge ranked it first of six.
 
 <p align="center">
-<img src="examples/saturn-v.jpg" width="30%" alt="A space age poster on black: the Apollo 11 Saturn V on its pad in bone ink with the launch tower printed in vermilion, SATURN V set vertically up the tower's edge, and four lines of facts above it">
-<img src="examples/untethered.jpg" width="30%" alt="A space age poster on black: Bruce McCandless floating free in bone ink above the Earth printed in its own blue, UNTETHERED set vertically beside him, three lines of facts at the top">
+<img src="examples/saturn-v.jpg" width="30%" alt="A space photography poster on black: the Apollo 11 Saturn V on its pad in bone ink with the launch tower printed in vermilion, SATURN V set vertically up the tower's edge, and four lines of facts above it">
+<img src="examples/untethered.jpg" width="30%" alt="A space photography poster on black: Bruce McCandless floating free in bone ink above the Earth printed in its own blue, UNTETHERED set vertically beside him, three lines of facts at the top">
 </p>
 
-Space age: NASA's own photographs, one second ink taken from the subject. Both were made by agents that had only the
-skill, and each ranked first of six with a blind judge.
+Space photography: NASA's own photographs, one second ink taken from the subject. Both were made by agents that had
+only the skill, and each ranked first of six with a blind judge.
 
 <p align="center">
 <img src="examples/banking.jpg" width="40%" alt="A motion blur sports poster: a track cyclist leaning into the boards under amber light, 42° in giant type behind his helmet, and small marks for the velodrome's coordinates on a globe, the banking on a protractor and the 250 m lap">
@@ -108,7 +108,7 @@ Motion blur sports posters: one giant number from the sport's own rules, and sma
 photographs are generated; the motion blur and the matte, one-colour grade are made in code.
 
 <p align="center">
-<img src="examples/melk-weg.jpg" width="40%" alt="A fusion of the Dutch Golden Age and space age: Vermeer's milkmaid pours from her jug on a starry black sheet, and the milk falls, turns to stars and becomes NASA's map of the Milky Way, under MELK WEG in heavy capitals">
+<img src="examples/melk-weg.jpg" width="40%" alt="A fusion of the Dutch Golden Age and space photography: Vermeer's milkmaid pours from her jug on a starry black sheet, and the milk falls, turns to stars and becomes NASA's map of the Milky Way, under MELK WEG in heavy capitals">
 <img src="examples/kirifuri.jpg" width="40%" alt="A fusion of a Japanese print and Swiss design: Hokusai's Kirifuri waterfall, whose strands run straight down into a field of Prussian blue columns onto the name Kirifuri, with きりふりの滝 in red">
 </p>
 
@@ -128,7 +128,7 @@ field. A blind critic ranked them first and second of eight posters and stamps.
 /charles-create-graphics a poster for our record fair with those big 70s stripes running off the edge
 /charles-create-graphics a soft focus poster for our flower farm's open day, from our tulip photo ./tulips.jpg
 /charles-create-graphics a magazine cover of my friend Mira for her birthday, here's her photo ./mira.jpg
-/charles-create-graphics an American dynamism poster for our machine shop's open house
+/charles-create-graphics a utilitarian design poster for our machine shop's open house
 /charles-create-graphics which look is this? ./reference.jpg
 ```
 
@@ -158,7 +158,7 @@ David Voss, onlab, Präsens Büro, Wolfgang Schwärzler, Vanja Golubovic, the un
 event posters tiled into blocks, Kazumasa Nagai, Marek Nedelka, Ondřej Báchor, Wim Crouwel, Philippe Apeloig, Devran
 Dogaroglu, Reinaldo Camejo, Thea Kleinhempel, Carl Dair, Nicolas Konecki, the unknown designers of the other
 posters that show their grid, xiaoxiaodong, Sairah, Nakano, Kotaro Okusu, the unknown designers of the other
-grainy gradient posters, Ty Kawabe, Mitsuo Katsui, creativemints, Callmeeasya and the unknown designers of the other spectrum glow posters,
+grainy gradient posters, Ty Kawabe, Mitsuo Katsui, creativemints, Callmeeasya and the unknown designers of the other spectrum gradient posters,
 plus my own ideas. It takes the art direction, never anyone's pictures or words.
 
 The pictures in the examples: Alpsdake's photograph of Mount Fuji from Mount Tonmaku, 2026, and Suicasmo's

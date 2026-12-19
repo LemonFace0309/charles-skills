@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Halftone poem: the photograph at the sheet's shape, its layers, where the word goes, and the render's measures.
+"""Vintage editorial poster: the photograph at the sheet's shape, its layers, where the word goes, and the render's
+measures.
 
     python3 -I <style>/halftone-poem.py again <dir>/takes/original.png --prompt "Make this photograph again ..." [--name sheet]
     python3 -I <style>/halftone-poem.py fit <dir>/takes/sheet.png --original <dir>/takes/original.png --out <dir>/pic/photo.jpg [--zoom 1]

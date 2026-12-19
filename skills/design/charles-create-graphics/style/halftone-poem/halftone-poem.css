@@ -1,4 +1,4 @@
-/* Halftone poem: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet.
+/* Vintage editorial poster: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet.
    The word's face and the poem's face come with this style (fonts/, SIL Open Font License 1.1); the label's face is
    the kit's: <html data-fonts="jetbrains-mono">. The picture, the backdrop mask and the word's screen are made by
    halftone-poem.py at the sheet's own shape, so all three fill the sheet and line up with no offsets. */

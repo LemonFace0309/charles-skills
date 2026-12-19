@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Industrial tech's drawing tool: turns a technical line drawing (dark lines on white, as industrial-tech-pictures.md has the
-image model make it) into the set's kind: every line one weight, and one part flat orange. It writes two masks that the
-CSS colours, both at twice the box's size so the kit's 2x render keeps them crisp:
+"""Industrial sci-fi's drawing tool: turns a technical line drawing (dark lines on white, as industrial-tech-pictures.md
+has the image model make it) into the set's kind: every line one weight, and one part flat orange. It writes two masks
+that the CSS colours, both at twice the box's size so the kit's 2x render keeps them crisp:
 
     python3 -I lines.py <drawing.png> --out <dir>/pic/<name> --box <css px of the box's longer side>
                         [--line 1.5] [--fill "x,y;x,y"] [--trace] [--orange auto|off] [--black 0.55] [--trim]

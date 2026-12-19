@@ -254,8 +254,8 @@ times", three rounds running.
 - **Never the hero in the stock grotesk,** patched or slit, and never a second hero: a big figure or a third giant line.
 - **Never a photograph or render pasted whole** in an upright frame or a band, the glow showing through it, or the
   subject washed out.
-- **Never the machine seen through,** an X-ray or a cutaway with numbered callouts: that is hard tech. The drawing is
-  an elevation, the photograph or render the outside.
+- **Never the machine seen through,** an X-ray or a cutaway with numbered callouts: that is an X-ray poster. The
+  drawing is an elevation, the photograph or render the outside.
 - **Never warm paper, halftone, or grain over panels or type.**
 - **Never interface:** no pill, rounded tag, row of tab-like boxes or four-point sparkle.
 - **Never a real product's name or code for a made-up subject,** or a real company's logo or insignia.

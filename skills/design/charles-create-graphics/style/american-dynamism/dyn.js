@@ -1,4 +1,4 @@
-/* American dynamism: the drawn parts, and the grid check the render prints. Copy it beside piece.html with dyn.css and
+/* Utilitarian design: the drawn parts, and the grid check the render prints. Copy it beside piece.html with dyn.css and
    load it after /kit/lib/print.js and /kit/lib/fit.js (which fits the giant type by its ink).
 
    Drawn parts, in the current colour (set `color` on the element). A sheet has ONE drawing:

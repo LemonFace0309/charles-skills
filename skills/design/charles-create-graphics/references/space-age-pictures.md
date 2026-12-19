@@ -1,4 +1,4 @@
-# Space age: the picture
+# Space photography: the picture
 
 The image model makes this look's picture.
 

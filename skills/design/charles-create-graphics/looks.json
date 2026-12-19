@@ -1,5 +1,6 @@
 {
-  "about": "Every look charles-create-graphics offers, and the two rows that route without one. scripts/looks.mjs writes SKILL.md's step 2 and step 4 tables from this file: change a look here, then run it (its header says what each field holds).",
+  "about": "Every look charles-create-graphics offers, and the two rows that route without one. scripts/looks.mjs writes SKILL.md's step 2 and step 4 tables, and the skill's row in the repo's catalogs (\"catalog\"), from this file: change a look here, then run it (its header says what each field holds).",
+  "catalog": "You want a poster or a postage stamp in a named look, with live type, real pictures and true words: {looks}, or two looks fused in one poster, with foil when you ask",
   "looks": [
     {
       "id": "botanical",
@@ -27,8 +28,9 @@
     },
     {
       "id": "space-age",
-      "name": "space age",
+      "name": "space photography",
       "says": [
+        "\"space photography\"",
         "\"space age\"",
         "NASA"
       ],
@@ -108,8 +110,9 @@
     },
     {
       "id": "hard-tech",
-      "name": "hard tech",
+      "name": "X-ray poster",
       "says": [
+        "\"X-ray poster\"",
         "\"hard tech\"",
         "an X-ray of a machine",
         "a hardware spec sheet",
@@ -133,8 +136,9 @@
     },
     {
       "id": "american-dynamism",
-      "name": "American dynamism",
+      "name": "utilitarian design",
       "says": [
+        "\"utilitarian design\"",
         "\"American dynamism\"",
         "\"new world\"",
         "\"neo-industrial\"",
@@ -243,7 +247,6 @@
       "says": [
         "\"Swiss\"",
         "\"International Style\"",
-        "\"brutalist\"",
         "\"grotesk\"",
         "a gradient computed from two inks"
       ],
@@ -268,8 +271,9 @@
     },
     {
       "id": "halftone-poem",
-      "name": "halftone poem",
+      "name": "vintage editorial poster",
       "says": [
+        "\"vintage editorial poster\"",
         "\"halftone poem\"",
         "\"vintage print\"",
         "a poem poster",
@@ -534,11 +538,11 @@
     },
     {
       "id": "second-world",
-      "name": "second world",
+      "name": "photo doodle",
       "says": [
+        "\"photo doodle\"",
         "\"second world\"",
         "第二世界",
-        "\"photo doodle\"",
         "a photo that turns into a drawing",
         "half photo half drawing",
         "a tiny drawn figure playing with a photograph",
@@ -625,8 +629,9 @@
     },
     {
       "id": "spectrum-glow",
-      "name": "spectrum glow",
+      "name": "spectrum gradient",
       "says": [
+        "\"spectrum gradient\"",
         "\"spectrum glow\"",
         "\"spectrum light\"",
         "\"light and colour\"",
@@ -651,8 +656,11 @@
     },
     {
       "id": "type-collage",
-      "name": "type collage",
+      "name": "brutalist typography",
       "says": [
+        "\"brutalist typography\"",
+        "\"brutalist poster\"",
+        "\"brutalist\"",
         "\"type collage\"",
         "\"type collage poster\"",
         "a type and photo collage",
@@ -682,8 +690,9 @@
     },
     {
       "id": "fragment-photography",
-      "name": "fragment photography",
+      "name": "fragmented photography",
       "says": [
+        "\"fragmented photography\"",
         "\"fragment photography\"",
         "photo fragments",
         "a fragmented photo poster",
@@ -712,11 +721,11 @@
     },
     {
       "id": "industrial-tech",
-      "name": "industrial tech",
+      "name": "industrial sci-fi",
       "says": [
+        "\"industrial sci-fi\"",
         "\"industrial tech\"",
         "\"sci-fi industrial\"",
-        "industrial sci-fi said of a poster (not concept art)",
         "a dark sheet of charcoal and grey blocks with one light orange",
         "squared techno capitals with mono labels",
         "a machine's operating screen printed"

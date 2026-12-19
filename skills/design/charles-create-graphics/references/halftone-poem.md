@@ -1,8 +1,8 @@
-# Halftone poem
+# Vintage editorial poster
 
-The halftone poem look: a sunlit colour photograph that hazes up into warm ivory paper, one giant serif word printed
-in the photograph's own colour and standing behind its subject, two typed couplets, and in the corner the photograph
-it was made again from, labelled ORIGINAL. Read it whole before making one.
+The vintage editorial poster look: a sunlit colour photograph that hazes up into warm ivory paper, one giant serif
+word printed in the photograph's own colour and standing behind its subject, two typed couplets, and in the corner
+the photograph it was made again from, labelled ORIGINAL. Read it whole before making one.
 
 **Contents:** Goal · 1. The idea · 2. The two pictures · 3. Fit, cut out and read · 4. The word · 5. The layers ·
 6. The sheet · 7. Render, check, measure · A set · Never · Deliver

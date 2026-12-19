@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 // Writes SKILL.md's two look tables (step 2, "Look", and step 4, "Read, then make") from looks.json, between their
 // marker comments (<!-- looks:step2 --> ... <!-- /looks:step2 -->, and the same for step4). Change a look in
-// looks.json, never in the tables, then run this.
+// looks.json, never in the tables, then run this. In the charles-skills repo it also writes this skill's row in the
+// catalogs (README.md and the shelf's README.md) from "catalog", naming every look, so a new or renamed look reaches
+// them too.
 //
-//   node scripts/looks.mjs           rewrite both tables (the first run adds the markers round them)
-//   node scripts/looks.mjs --check   exit 1 if the tables differ from looks.json, a page they name isn't in
-//                                    references/, or two looks share a word a person would type
+//   node scripts/looks.mjs           rewrite both tables and the catalog rows (the first run adds the markers)
+//   node scripts/looks.mjs --check   exit 1 if the tables or catalog rows differ from looks.json, a page they name
+//                                    isn't in references/, two looks share a word a person would type, or the
+//                                    hand-written text drifts: README.md's table of looks and its count, or a name
+//                                    in the description that isn't a look's (scripts/check.mjs runs this)
 //
+// looks.json → "catalog": the catalog cell, with {looks} where the looks' names go.
 // looks.json → "looks": one entry per look, in step 2's order (a look not in step 2 has no "says"):
 //   id                 the look's id: its reference page and style folder are named after it
 //   name               the look's name as it reads mid-sentence ("neo-Swiss"); the tables capitalise its first letter
@@ -142,11 +147,72 @@ for (const [key, table] of Object.entries({ step2, step4 })) {
   out = lines.join('\n');
 }
 
+// Everywhere else a look is named stays one-to-one with step 2's rows, the looks a person can ask for.
+const named = data.looks.filter((l) => l.says);
+const names = named.map((l) => l.name);
+const or = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs.at(-1)}`);
+
+// The catalog rows: written here, and only inside the charles-skills repo (an installed copy has no catalogs).
+const REPO = path.resolve(SKILL, '..', '..', '..');
+const catalogs = fs.existsSync(path.join(REPO, '.claude-plugin', 'marketplace.json'))
+  ? ['README.md', path.join('skills', path.basename(path.dirname(SKILL)), 'README.md')] : [];
+const catalogOut = new Map();
+if (catalogs.length && !data.catalog?.includes('{looks}')) problems.push('looks.json needs "catalog", the catalog cell with {looks} where the names go');
+else for (const rel of catalogs) {
+  const file = path.join(REPO, rel);
+  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const i = lines.findIndex((line) => line.startsWith(`| [${path.basename(SKILL)}](`));
+  if (i < 0) { problems.push(`${rel} has no row for ${path.basename(SKILL)}`); continue; }
+  const row = `${lines[i].split(' | ')[0]} | ${data.catalog.replace('{looks}', or(names))} |`;
+  if (lines[i] === row) continue;
+  if (check) problems.push(`${rel}'s row for ${path.basename(SKILL)} differs from looks.json: run node scripts/looks.mjs`);
+  lines[i] = row;
+  catalogOut.set(file, lines.join('\n'));
+}
+
+// The hand-written text that names the looks: this script can't write it, so it says what drifted. The README's
+// table of looks names every look once, and its count ("twenty-six looks", "the twenty-six below") is theirs.
+const drift = [];
+const readmeFile = path.join(SKILL, 'README.md');
+if (fs.existsSync(readmeFile)) {
+  const readme = fs.readFileSync(readmeFile, 'utf8');
+  const section = readme.split('\n## The looks\n')[1]?.split('\n## ')[0];
+  if (!section) drift.push('README.md has no "## The looks" table');
+  else {
+    const rows = section.split('\n').filter((line) => line.startsWith('| ') && !/^\| (Look|---) /.test(line)).map((line) => line.split('|')[1].trim());
+    for (const n of names.map(cap)) if (!rows.includes(n)) drift.push(`README.md's table of looks has no row for ${n}`);
+    for (const n of rows) if (!names.map(cap).includes(n)) drift.push(`README.md's table of looks has a row for ${n}, which isn't a look in looks.json`);
+  }
+  const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const n = names.length;
+  const word = n < 10 ? ONES[n] : n < 20 ? TEENS[n - 10] : `${TENS[Math.floor(n / 10) - 2]}${n % 10 ? `-${ONES[n % 10]}` : ''}`;
+  const count = new RegExp(`\\b((?:${TENS.join('|')})(?:-(?:${ONES.slice(1).join('|')}))?|${TEENS.join('|')})(?= (?:looks|below)\\b)`, 'gi');
+  for (const m of readme.matchAll(count)) if (m[1].toLowerCase() !== word) drift.push(`README.md says "${m[1]}" looks, and looks.json has ${word}`);
+}
+// The description names a few looks ("in one look: a, b and c among others"): each must be a look's name today.
+const desc = text.match(/^description:\s*"?(.*?)"?\s*$/m)?.[1] ?? '';
+const listed = desc.match(/in one look: (.*?) among others/)?.[1];
+if (listed === undefined) drift.push('the description has no "in one look: ... among others" list to check against looks.json');
+else {
+  const isName = (s) => names.some((x) => x.toLowerCase() === s.trim().toLowerCase());
+  for (const piece of listed.split(', ')) {
+    if (isName(piece)) continue;
+    const at = [...piece.matchAll(/ and /g)].map((m) => m.index).find((k) => isName(piece.slice(0, k)) && isName(piece.slice(k + 5)));
+    if (at === undefined) drift.push(`the description names "${piece}", which isn't a look's name in looks.json`);
+  }
+}
+
 for (const p of problems) console.log(`problem  ${p}`);
+for (const p of drift) console.log(`drift    ${p}`);
 if (check) {
-  console.log(problems.length ? `\nlooks.json: ${problems.length} problems` : `looks.json: ${data.looks.length} entries, tables match`);
-  process.exit(problems.length ? 1 : 0);
+  const all = problems.length + drift.length;
+  console.log(all ? `\nlooks.json: ${all} problems` : `looks.json: ${data.looks.length} entries; tables, catalog rows, README.md and the description match`);
+  process.exit(all ? 1 : 0);
 }
 if (problems.length) process.exit(1);
 if (out !== text) { fs.writeFileSync(skillFile, out); console.log('SKILL.md: tables written from looks.json'); }
 else console.log('SKILL.md: tables already match looks.json');
+for (const [file, t] of catalogOut) { fs.writeFileSync(file, t); console.log(`${path.relative(REPO, file)}: catalog row written from looks.json`); }
+if (drift.length) console.log('\nFix the drift above by hand: --check (and scripts/check.mjs) fail until it is gone.');

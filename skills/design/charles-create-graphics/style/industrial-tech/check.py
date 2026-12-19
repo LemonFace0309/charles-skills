@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Industrial tech: measures a rendered piece the way the set was measured, as a blind critic sees it, and prints a
+"""Industrial sci-fi: measures a rendered piece the way the set was measured, as a blind critic sees it, and prints a
 PROBLEM line for every number outside the set's range. Run it before saving and fix every PROBLEM.
 
     node <kit>/print.mjs render <dir> > <dir>/work/render.txt 2>&1
@@ -565,7 +565,7 @@ def page_problems(html_path, render_log):
         t = re.sub(r'\s+', '', gtxt)
         if len(t) > 4:
             out.append(f'a giant line of {len(t)} characters ("{gtxt.strip()}"): the set\'s giant type is a code or '
-                       'number of 2 to 4 characters, never the name spelled out across the sheet (hard tech\'s)')
+                       'number of 2 to 4 characters, never the name spelled out across the sheet (the X-ray poster\'s)')
         if t and not set(t.upper()) & set(CUT_GLYPHS):
             out.append(f'a giant code with no letter the face cuts ("{gtxt.strip()}"): every giant in the set holds one '
                        f'of Chakra Petch\'s 45-degree corners ({CUT_GLYPHS}: ND01, 04, 86, HO/ZK, PTRN), and one '

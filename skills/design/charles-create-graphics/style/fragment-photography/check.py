@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fragment photography: measures a rendered piece the way the set was measured, as a blind critic sees it, and
+"""Fragmented photography: measures a rendered piece the way the set was measured, as a blind critic sees it, and
 prints a PROBLEM line for every number outside the set's range. Run it before saving and fix every PROBLEM.
 
     node <kit>/print.mjs render <dir> --layers

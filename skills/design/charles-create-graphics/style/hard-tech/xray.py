@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hard tech: the picture's tool. python3 with Pillow and NumPy.
+"""X-ray poster: the picture's tool. python3 with Pillow and NumPy.
 
 The look's picture is an X-ray of the machine: neutral white on true black, with ONE safety orange where a joint is
 lit. On the sheet it lies with mix-blend-mode: screen, so its black must be black or a box shows.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Industrial tech's picture treatment: brings a render from the image model onto the look's one hue. Every render
+"""Industrial sci-fi's picture treatment: brings a render from the image model onto the look's one hue. Every render
 goes through it before it is placed, and it adds nothing else (no grain, no blur, no tint: the set's renders are
 clean).
 

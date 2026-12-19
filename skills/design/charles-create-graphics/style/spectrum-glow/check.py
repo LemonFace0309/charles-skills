@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spectrum glow: measures a rendered piece the way the ten originals were measured. Prints a PROBLEM line for every
+"""Spectrum gradient: measures a rendered piece the way the ten originals were measured. Prints a PROBLEM line for every
 number outside the set's own range (every original passes), and a RULE line for every number outside what 8 or more
 of the ten do. Fix every PROBLEM. Fix every RULE line too, unless spectrum-glow.md, step 7, names your layout as the
 exception.

@@ -1,4 +1,4 @@
-/* Second world: the caption's hand. Load it after the kit's print.js, beside second-world.css.
+/* Photo doodle: the caption's hand. Load it after the kit's print.js, beside second-world.css.
 
    Each .hand is set letter by letter from its seed (data-seed, or its own words): every letter sits a little off its
    line, turns a little and is a little larger or smaller, so no two of the same letter match (a font's repeats give

@@ -1,4 +1,4 @@
-# Second world: the pictures
+# Photo doodle: the pictures
 
 The image model makes this look's picture.
 

@@ -21,7 +21,7 @@ The first four tell most looks apart before anything else.
 | --- | --- | --- |
 | Neo-Swiss (Swiss, International Typographic Style) | One photograph or a grainy gradient, one big grotesk headline, small data in the corners, one hot colour, a strict grid | 1950s Zurich and Basel, Josef Müller-Brockmann's concert posters; Helvetica came out of the same scene in 1957 |
 | Japanese Swiss (Japanese modernism) | Bone paper, black ink, one red sun or seal, Japanese set top to bottom, everything flush left on a grid | 1960s Tokyo; Yusaku Kamekura's poster for the 1964 Olympics, a red sun over gold rings |
-| Space age (retro-futurism, space race) | A grainy black-and-white photograph from the 1950s or 60s, a planet or moon, one red disc, instrument marks, extended or mono type | Sputnik (1957) to Apollo 17 (1972); NASA's own photographs are public domain |
+| Space photography (space age, retro-futurism, space race) | A grainy black-and-white photograph from the 1950s or 60s, a planet or moon, one red disc, instrument marks, extended or mono type | Sputnik (1957) to Apollo 17 (1972); NASA's own photographs are public domain |
 | Agitprop (Constructivism, protest poster) | One shouted word or a heroic face looking up, red and black, diagonals | Agitation plus propaganda, the 1920s Soviet department; Rodchenko's red-and-black "Books" poster (1924) |
 | Botanical plates (natural-history plates) | Plants from an old engraved plate cropped tight, cream paper, a serif title, the Latin name in italic | 16th to 19th century plates; Pierre-Joseph Redouté painted Empress Joséphine's roses |
 | Old masters (classical, museum) | A museum oil painting or a marble bust, a cream border, serif type in the corners | "Renaissance" is only about 1400 to 1600; Vermeer is the Dutch Golden Age, the 1660s |
@@ -38,8 +38,8 @@ The first four tell most looks apart before anything else.
 
 - **Neo-Swiss or Japanese Swiss?** Japanese set vertically, a red sun or seal, and bone paper make it Japanese
   Swiss. A grotesk headline on a photograph with no Japanese makes it neo-Swiss.
-- **Space age, synthwave or Y2K?** Real grainy photographs of the space race make it space age. Drawn sunsets and
-  grid floors in 80s neon make it synthwave. Chrome type as the whole idea, glossy, makes it Y2K.
+- **Space photography, synthwave or Y2K?** Real grainy photographs of the space race make it space photography.
+  Drawn sunsets and grid floors in 80s neon make it synthwave. Chrome type as the whole idea, glossy, makes it Y2K.
 - **Ukiyo-e or Japanese Swiss?** Woodblock keylines with flat fills make it ukiyo-e. A photograph or ink painting
   under one red sun on a Swiss grid makes it Japanese Swiss.
 - **Botanical or old masters?** An engraved or hand-coloured plate makes it botanical. An oil painting makes it old

@@ -1,7 +1,7 @@
 # Words, sets and checks
 
-What every poster in these looks shares: hard tech, supergraphics, soft focus, magazine cover and American
-dynamism. The look's own page decides the picture,
+What every poster in these looks shares: X-ray poster, supergraphics, soft focus, magazine cover and utilitarian
+design. The look's own page decides the picture,
 the palette, the type and the layout; this page decides whose facts go on the sheet, how small type may be, how a
 set of pieces differs, and how a render is checked. Where the look's page gives a number for the same thing, the
 look's page wins.

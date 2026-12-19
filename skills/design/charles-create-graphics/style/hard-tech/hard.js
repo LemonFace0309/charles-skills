@@ -1,4 +1,4 @@
-/* Hard tech: the leader, from a lit joint to its two-line label. Load after print.js (and after /kit/lib/fit.js).
+/* X-ray poster: the leader, from a lit joint to its two-line label. Load after print.js (and after /kit/lib/fit.js).
 
      <ht-leader of="xr" at="0.356,0.509" r="30" side="left" to="524">
        <b>Knee actuator</b><br>310 <span class="u">N&middot;m</span> peak

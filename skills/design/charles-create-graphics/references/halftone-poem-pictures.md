@@ -1,4 +1,4 @@
-# Halftone poem: the pictures
+# Vintage editorial poster: the pictures
 
 The image model makes this look's picture.
 

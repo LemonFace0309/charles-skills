@@ -1,6 +1,6 @@
-/* Halftone poem: pads the word's box out to its ink and lines the word's screen up with the sheet, and the checks the
-   render prints. Copy it beside piece.html with halftone-poem.css and load it after /kit/lib/fit.js, so the word is
-   fitted before its screen is placed.
+/* Vintage editorial poster: pads the word's box out to its ink and lines the word's screen up with the sheet, and
+   the checks the render prints. Copy it beside piece.html with halftone-poem.css and load it after /kit/lib/fit.js,
+   so the word is fitted before its screen is placed.
 
    The checks (lines after the kit's own in `print.mjs render`):
      check: halftone-poem: word ...     its capitals, the width of its ink, its cap tops and baseline (fractions of the height)

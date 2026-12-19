@@ -1,9 +1,9 @@
-# Type collage
+# Brutalist typography
 
-The type collage look: a field manual for one phrase. The phrase's words are built into the sheet like walls, in a
-heavy compressed grotesk that fills each block, a black-and-white photograph does what the words say, a heavy kanji
-gloss and the fine print of a freight label say it twice more, and one grainy print runs through all of it. Read it
-whole before making one.
+The brutalist typography look: a field manual for one phrase. The phrase's words are built into the sheet like
+walls, in a heavy compressed grotesk that fills each block, a black-and-white photograph does what the words say, a
+heavy kanji gloss and the fine print of a freight label say it twice more, and one grainy print runs through all of
+it. Read it whole before making one.
 
 **Contents:** Goal · 1. The phrase and the move · 2. Layout, ground and ink · 3. The pictures · 4. The blocks and
 the giant words · 5. The Japanese and the label cell · 6. The stock · 7. Render, check, look · A set · Never ·

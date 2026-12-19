@@ -1,4 +1,4 @@
-/* Hard tech: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet with 54 px margins.
+/* X-ray poster: the parts every sheet shares. Sizes are CSS px on a 1080 x 1440 sheet with 54 px margins.
    Faces come from the kit: <html data-fonts="archivo jetbrains-mono">. */
 :root {
   --black: #0a0a0b;               /* the sheet: near-black, never #000 */

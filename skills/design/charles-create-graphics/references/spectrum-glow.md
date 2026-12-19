@@ -1,9 +1,9 @@
-# Spectrum glow
+# Spectrum gradient
 
-The spectrum glow look: one light in a quiet room. A single big glow runs the whole spectrum from a hot edge through a
-pale, near-white core into blue and violet, cut somewhere by one steep edge (a horizon, a rim, a column's base), on a
-near-black, paper, grey or sky ground; the type is one dense block of real facts in two scripts, or almost nothing. No
-picture but the light. Read it whole before making one.
+The spectrum gradient look: one light in a quiet room. A single big glow runs the whole spectrum from a hot edge
+through a pale, near-white core into blue and violet, cut somewhere by one steep edge (a horizon, a rim, a column's
+base), on a near-black, paper, grey or sky ground; the type is one dense block of real facts in two scripts, or
+almost nothing. No picture but the light. Read it whole before making one.
 
 **Contents:** Goal · 1. The facts and what the light is · 2. The layout · 3. The light · 4. The ground and the grade ·
 5. The type · 6. Words · 7. Render, check, look · A set · Never · Deliver

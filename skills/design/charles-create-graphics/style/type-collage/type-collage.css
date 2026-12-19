@@ -1,6 +1,6 @@
-/* Type collage: the palette and the type voices. Copy it beside piece.html with type-collage.js and the fonts/ folder.
-   Faces from the kit: <html data-fonts="noto-sans-jp jetbrains-mono">. The giant face is TC Display, static
-   cuts of Roboto Flex (OFL, fonts/OFL-RobotoFlex.txt) at weight 900 with tall capitals, one file per width.
+/* Brutalist typography: the palette and the type voices. Copy it beside piece.html with type-collage.js and the
+   fonts/ folder. Faces from the kit: <html data-fonts="noto-sans-jp jetbrains-mono">. The giant face is TC Display,
+   static cuts of Roboto Flex (OFL, fonts/OFL-RobotoFlex.txt) at weight 900 with tall capitals, one file per width.
 
    Colours are set BEFORE the grain: stock.py's overlays darken the lights about 6% and lift the darks about 9 levels,
    which lands each on the set's measured value (after "prints as"). Never #000 or #fff. */

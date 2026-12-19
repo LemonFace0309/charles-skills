@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fragment photography: the model's plain photograph, fitted to the sheet and cut into fragments, for a sheet of any
+"""Fragmented photography: the model's plain photograph, fitted to the sheet and cut into fragments, for a sheet of any
 shape.
 
 The sheet is the print-canvas's w x h in CSS px: --sheet WxH on any command (default: the template's canvas). Every layer this writes is the whole sheet at 2x, in register, so it lies under the type as one

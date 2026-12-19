@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks the repo the way the installer and a visitor see it. Errors fail the run; warnings are a to-do list.
 //   node scripts/check.mjs
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, REPO, SHELVES, listSkills, readJSON, relativeTargets } from './skills.mjs';
@@ -114,6 +115,16 @@ for (const group of readJSON('scripts/copies.json')) {
     if (!exists(copy)) err(`${copy} is missing: copy it from ${group.source} (${group.why})`);
     else if (!fs.readFileSync(path.join(ROOT, copy)).equals(want)) err(`${copy} differs from ${group.source}: change the source, then copy it across (${group.why})`);
   }
+}
+
+// Text a script writes or checks from one list still matches it (scripts/generated.json says which, and why). Each
+// script runs with --check and prints its problems one to a line.
+for (const g of readJSON('scripts/generated.json')) {
+  if (!exists(g.script)) { err(`scripts/generated.json: ${g.script} doesn't exist`); continue; }
+  const r = spawnSync(process.execPath, [path.join(ROOT, g.script), '--check'], { encoding: 'utf8' });
+  if (r.status === 0) continue;
+  const lines = `${r.stdout}${r.stderr}`.split('\n').filter((line) => /^(problem|drift) /.test(line)).map((line) => line.replace(/^\w+ +/, ''));
+  err(`node ${g.script} --check fails (${g.why}):${lines.map((line) => `\n           ${line}`).join('') || ` exit ${r.status}`}`);
 }
 
 const mdFiles = (s) => {

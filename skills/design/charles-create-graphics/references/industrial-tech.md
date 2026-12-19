@@ -1,8 +1,8 @@
-# Industrial tech
+# Industrial sci-fi
 
-The industrial tech look: a machine's operating screen, printed. One giant code read from across the room, everything
-else quiet interface furniture on flat charcoal, and one light carrot orange where the eye should land. Read it whole
-before making one.
+The industrial sci-fi look: a machine's operating screen, printed. One giant code read from across the room,
+everything else quiet interface furniture on flat charcoal, and one light carrot orange where the eye should land.
+Read it whole before making one.
 
 **Contents:** Goal · 1. The subject and its words · 2. The layout, the light and the picture · 3. Panels and the
 giant · 4. The mono · 5. Pattern and marks · 6. Render, check, look · A set · Never · Deliver
@@ -259,9 +259,9 @@ menu, a bar, the same stripes, the same orange tile) were grouped as one templat
 
 - **Never the source's marks and words:** a project's codes, logo, maker's name, headings, swatch names or its
   printed hex. Never a reference piece, or any crop of one, given to the image model.
-- **Never hard tech's moves:** an X-ray, a grotesk name fitted margin to margin, safety orange #FF5512, a lit joint
-  with a glow, grain. **Never tech spec's:** see-through accent panels, parts colliding, a grainy photograph cropped
-  hard into a window, a drawn stencil face, several accents (check.py prints each).
+- **Never the X-ray poster's moves:** an X-ray, a grotesk name fitted margin to margin, safety orange #FF5512, a
+  lit joint with a glow, grain. **Never tech spec's:** see-through accent panels, parts colliding, a grainy
+  photograph cropped hard into a window, a drawn stencil face, several accents (check.py prints each).
 - **Never rounded sci-fi faces; neon, blue or hard rim light on a render; white, thick or glowing wireframes, or a
   drawing in perspective** (the set's are axonometric, thin grey lines, one part orange).
 - **Never a centred layout, even padding all round, a sheet filled edge to edge, pure black, pure-white panels,

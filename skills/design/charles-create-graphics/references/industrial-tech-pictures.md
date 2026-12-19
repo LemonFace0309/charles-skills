@@ -1,4 +1,4 @@
-# Industrial tech: the picture
+# Industrial sci-fi: the picture
 
 The image model makes this look's picture.
 

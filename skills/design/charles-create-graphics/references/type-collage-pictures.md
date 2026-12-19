@@ -1,12 +1,12 @@
-# Type collage: the pictures
+# Brutalist typography: the pictures
 
 The image model makes this look's picture.
 
-Every photograph on a type collage sheet: the main one (40 to 52% of the sheet), which acts the phrase out, and the
-one or two smaller ones, another thing from the subject's world or one named part for a halftone cell. Read this at
-step 3 of [type-collage.md](type-collage.md). The model makes each plain photograph from the request below; `<style>`
-is the skill's `style/type-collage/` folder, whose `photo.py` makes every treatment (python3 with Pillow and NumPy;
-its first lines explain every option).
+Every photograph on a brutalist typography sheet: the main one (40 to 52% of the sheet), which acts the phrase out,
+and the one or two smaller ones, another thing from the subject's world or one named part for a halftone cell. Read
+this at step 3 of [type-collage.md](type-collage.md). The model makes each plain photograph from the request below;
+`<style>` is the skill's `style/type-collage/` folder, whose `photo.py` makes every treatment (python3 with Pillow
+and NumPy; its first lines explain every option).
 
 This page is as one blind round tested it, every picture generated from words alone, with one line from the climb
 after it, marked. In that round no critic told to find copies caught one of ours.
