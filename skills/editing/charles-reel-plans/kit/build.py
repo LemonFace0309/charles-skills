@@ -712,10 +712,25 @@ def sources(folder):
     for p in sorted(folder.glob("sources*.json")):
         try:
             for e in json.loads(p.read_text()):
+                if isinstance(e, dict) and e.get("looked_at"):
+                    continue
                 entries[e["file"].split("/")[-1]] = e
         except (json.JSONDecodeError, KeyError, TypeError) as err:
             print(f"skipping {p}: {err}")
     return entries
+
+
+def looked_at(folder):
+    """What a group's visual was drawn from but doesn't show (an app's help pages and their pictures, looked at
+    before drawing its interface): entries in sources*.json with "looked_at": true and no file. Opt-in; SOURCES.md
+    lists them under the group's table."""
+    out = []
+    for p in sorted(folder.glob("sources*.json")):
+        try:
+            out += [e for e in json.loads(p.read_text()) if isinstance(e, dict) and e.get("looked_at")]
+        except (json.JSONDecodeError, TypeError):
+            pass
+    return out
 
 
 def link_for(vd, root, link):
@@ -766,7 +781,7 @@ def groups_for(plan, vd, beats):
                            "license": e.get("license", ""), "author": e.get("author", ""), "size": size,
                            "video": p.suffix.lower() in VID})
         out.append({"id": str(g), "title": b.get("label") or b["say"], "number": b.get("number"), "beat": i,
-                    "plate": None, "images": images})
+                    "plate": None, "images": images, "looked_at": looked_at(folder) if folder.exists() else []})
     return out
 
 
@@ -785,6 +800,13 @@ def write_sources(plan, vd, groups):
             out.append(f"| `{im['src'].split('/')[-1]}` | {'yes' if im['used'] else 'spare'} | {cell(im['what'])} | {src} | "
                        f"{cell(im['license'])} | {cell(im['author'])[:80]} |")
         out.append("")
+        if g.get("looked_at"):
+            out += ["Looked at before drawing it, not on screen:", "", "| Page | What it showed | By |", "| --- | --- | --- |"]
+            for e in g["looked_at"]:
+                url = e.get("source_url") or ""
+                page = f"[{cell(e.get('source')) or 'link'}]({url})" if url.startswith("http") else cell(e.get("source"))
+                out.append(f"| {page} | {cell(e.get('what'))} | {cell(e.get('author'))[:80]} |")
+            out.append("")
     (vd / adir / "SOURCES.md").write_text("\n".join(out))
 
 
