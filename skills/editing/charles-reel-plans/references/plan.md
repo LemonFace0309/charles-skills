@@ -51,6 +51,7 @@ Contents: The whole file · A beat · Places · Backdrops · Green screen · A h
 | `captions` | `true` or `false`, overriding the plan's default for this line |
 | `caption_y` | Moves this line's captions, when an asset sits at the caption line |
 | `pace`, `dur` | This line's pace, or a fixed length in seconds |
+| `hold` | Seconds the line runs on after his voice while its visual finishes (a clip still typing its last words when he stops), before the next line cuts in: the list format's beat, which lasts until the example goes still. Added to the estimate; captions and word times spread over the speech only. Without it, the next line starts as he stops |
 | `sfx` | The sound effect on this line, for the edit ("camera shutter as the screenshot lands"). The page lists it and the checks count it |
 | `note` | One sentence for the edit: what happens on screen, a filming note |
 | `me` | `"front"` makes it a green-screen line: he's cut out and stands in front of the line's visual at the bottom of the frame (Green screen, below) |
@@ -105,6 +106,8 @@ TikTok's green screen, which is what Charles means by "green screen myself": the
 These are the numbers of claude-editing's list renderer (`formats/list/tools/list_reel.py`), with the rows 4 px lower to clear the bigger subtitle.
 
 Rows run from y 372 every 35 px in two columns, the left one holding half the rows rounded up. The years or numbers show at 60% white from the first frame, each label fills in on its line, and the newest is orange (255, 150, 60). The stopwatch is digital-7 (mono) at 84 px in red (255, 42, 42) on a 246 × 96 plate, and it stops when the last numbered line ends. `zone` is where any collage corner may go. `safe` is what counts as seen: left of x 70 or right of 950 sits under the buttons, and below 1500 under the caption. A collage's images are complementary (reel-spec.json's `graphics`), so they may run into the bottom zone and under the buttons where the search lays them, and nothing shrinks or drops one to keep it inside the usable area. `seed` is the collage search's.
+
+A list whose timed part starts after its first line or ends before its last (a hook and a definition first, a bonus after the steps) sets `"clock": {"from_beat": 2, "to_beat": 4}`, beats counted from 0: the stopwatch shows 00.00 until beat `from_beat` starts, counts from there and freezes as beat `to_beat` ends. Either key alone moves only its end, and `{under}` takes the time the stopwatch runs. A list with no numbered lines (steps named on their example instead) draws no rows and keeps the title, subtitle and stopwatch; give it `to_beat`, or the stopwatch runs to the last line. Without `clock`, nothing changes.
 
 A list that leads into something else (a tutorial after ten styles) can count down to it: `"countdown": {"until": 10, "label": "Video tutorial in", "hide": true}`. The stopwatch then shows the seconds left until beat `until` starts (beats counted from 0), with `label` in Helvetica Neue Bold `label_size` px (30) over the plate, and with `hide` the title, list and stopwatch leave the screen as that beat starts, for a split or a new screen to take over.
 

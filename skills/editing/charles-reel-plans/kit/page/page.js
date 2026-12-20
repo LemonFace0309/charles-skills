@@ -528,7 +528,9 @@
       const cs = Math.ceil(Math.max(0, list.countdown.to - t) * 100 - 1e-6);
       swOn.textContent = `${String(Math.floor(cs / 100)).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
     } else if (list && list.stopwatch) {
-      const cs = Math.floor(Math.min(t, list.stop_at) * 100 + 1e-6);
+      // 00.00 until the clock's first line (list.clock), then the time since, frozen as its last line ends
+      const from = list.start_at || 0;
+      const cs = Math.floor(Math.min(Math.max(0, t - from), list.stop_at - from) * 100 + 1e-6);
       swOn.textContent = `${String(Math.floor(cs / 100)).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
     }
     $("#t-now").textContent = secs(Math.min(t, total));

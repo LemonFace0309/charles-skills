@@ -173,10 +173,10 @@ def estimate(say, pace):
 BEAT_AFTER = 0.27          # charles-claude-editing: a list item ends on a beat of about 0.27 s, him still on the lens
 
 
-def word_offset(say, change, dur, pace):
+def word_offset(say, change, dur, pace, hold=0.0):
     """Seconds into its line where the word a visual's change names starts ("change": {"word", "occurrence"}), or None
     when the line doesn't have it. An estimate until the edit aligns his take: the line's syllables spread evenly over
-    its length, less the beat a list item ends on."""
+    its length, less the beat a list item ends on and any `hold` (its visual running on after his voice)."""
     toks = [w.lower() for w in re.findall(r"[A-Za-z']+|\d+", say)]
     want = [w.lower() for w in re.findall(r"[A-Za-z']+|\d+", str(change.get("word", "")))]
     hits = [k for k in range(len(toks) - len(want) + 1) if want and toks[k:k + len(want)] == want]
@@ -184,7 +184,7 @@ def word_offset(say, change, dur, pace):
     if len(hits) < n:
         return None
     total = syllables(say)
-    speech = max(0.0, dur - (BEAT_AFTER if pace == "list" else 0.0))
+    speech = max(0.0, dur - (BEAT_AFTER if pace == "list" else 0.0) - hold)
     return speech * syllables(" ".join(toks[:hits[n - 1]])) / total if total else 0.0
 
 
@@ -246,18 +246,30 @@ def list_block(plan, beats):
     per_col = L.get("per_col") or math.ceil(len(rows) / 2)
     width = measurer(L["size"])
     widths = [L["number_width"] + width(r["label"]) for r in rows]
-    colw = [max(widths[:per_col]), max(widths[per_col:] or [0])]
+    # a list reel with no rows on screen (steps named on their example instead) keeps the title and the stopwatch
+    colw = [max(widths[:per_col] or [0]), max(widths[per_col:] or [0])]
     x0 = (1080 - colw[0] - colw[1] - L["col_gap"]) / 2
     x1 = x0 + colw[0] + L["col_gap"] + colw[1]
     lo, hi = SIDE - LIST_SLACK, W - SIDE + LIST_SLACK
     # rows that reach below the button column's top have to stay left of it too
     hi = min(hi, RAIL_X) if L["row0"] + (per_col - 1) * L["pitch"] + L["size"] / 2 > RAIL_Y else hi
-    if x0 < lo or x1 > hi:
+    if rows and (x0 < lo or x1 > hi):
         widest = max(rows, key=lambda r: width(r["label"]))["label"]
         sys.exit(f"The list is too wide ({x0:.0f} to {x1:.0f} px; it has to stay inside {lo:.0f} to {hi:.0f}, from "
                  f"reel-spec.json's text inset and button column). Shorten the widest labels (\"{widest}\" is "
                  f"{width(widest):.0f} px) or narrow number_width / col_gap.")
-    stop_at = max(b["start"] + b["dur"] for b in beats if b.get("row") is not None)
+    # The stopwatch counts from 0 s and freezes as the last numbered line ends. A list whose timed part starts later
+    # (a hook and a definition first) or ends before its last line (a bonus after the steps) sets "clock": {"from_beat":
+    # <beat index>, "to_beat": <beat index>}, beats counted from 0: it shows 00.00 until that first line starts and
+    # freezes as the second ends. Either key alone moves only its end.
+    ck = L.get("clock") or {}
+    stop_at = (beats[ck["to_beat"]]["start"] + beats[ck["to_beat"]]["dur"] if ck.get("to_beat") is not None else
+               max((b["start"] + b["dur"] for b in beats if b.get("row") is not None),
+                   default=beats[-1]["start"] + beats[-1]["dur"]))
+    start_at = beats[ck["from_beat"]]["start"] if ck.get("from_beat") is not None else 0.0
+    if stop_at <= start_at:
+        sys.exit(f"list.clock: the stopwatch would stop ({stop_at:.2f} s) before it starts ({start_at:.2f} s); "
+                 "from_beat has to come before to_beat.")
     # A list that leads into a tutorial can count DOWN instead ("countdown": {"until": <beat index>, "label": "Video
     # tutorial in", "hide": true}): the timer reaches 00.00 as that line starts, with its label over the plate, and with
     # "hide" the title, list and timer leave the screen there.
@@ -267,7 +279,8 @@ def list_block(plan, beats):
         countdown = {"label": cd.get("label", ""), "to": round(beats[cd["until"]]["start"], 3), "label_size": cd.get("label_size", 30)}
     return {"rows": rows, "per_col": per_col, "colx": [round(x0, 1), round(x0 + colw[0] + L["col_gap"], 1)],
             "numw": L["number_width"], "row0": L["row0"], "pitch": L["pitch"], "size": L["size"],
-            "stopwatch": L.get("stopwatch"), "stop_at": round(stop_at, 3), "edges": [round(x0, 1), round(x1, 1)],
+            "stopwatch": L.get("stopwatch"), "start_at": round(start_at, 3), "stop_at": round(stop_at, 3),
+            "edges": [round(x0, 1), round(x1, 1)],
             "countdown": countdown, "hide_from": countdown["to"] if countdown and cd.get("hide") else None}
 
 
@@ -1130,12 +1143,15 @@ def build(vd):
     beats, t, row, planned = [], 0.0, 0, []
     for i, b in enumerate(plan["beats"]):
         pace = b.get("pace") or ("end" if is_list and b.get("number") is None and i == len(plan["beats"]) - 1 else default_pace)
-        planned.append(round(b.get("dur") or estimate(b["say"], pace), 2))
+        # "hold": seconds the line runs on after his voice, its visual finishing (the list format's beat lasts until the
+        # example goes still): added to the estimate, and kept out of the speech that captions and word times spread over
+        hold = float(b.get("hold") or 0)
+        planned.append(round(b.get("dur") or estimate(b["say"], pace) + hold, 2))
         if cuts:
             dur = round(cuts[i]["e"] - cuts[i]["s"], 3)
         else:
-            dur = round(b.get("dur") or estimate(b["say"], pace), 2)
-        cards, explicit = cards_for(b, default_caps, t, dur)
+            dur = round(b.get("dur") or estimate(b["say"], pace) + hold, 2)
+        cards, explicit = cards_for(b, default_caps, t, max(0.1, dur - hold) if hold else dur)
         v = copy.deepcopy(b.get("visual"))
         if v:
             if v.get("src"):
@@ -1155,7 +1171,7 @@ def build(vd):
         change = None
         if v and v.get("type") == "video" and isinstance(v.get("change"), dict):
             ch, start_in = v["change"], float(v.get("from") or 0)
-            off = word_offset(b["say"], ch, dur, pace)
+            off = word_offset(b["say"], ch, dur, pace, hold)
             if off is None:
                 sys.exit(f"line {i + 1}: its visual's change names \"{ch.get('word')}\", which isn't in \"{b['say']}\" "
                          f"(occurrence {ch.get('occurrence', 1)})")
@@ -1203,7 +1219,8 @@ def build(vd):
         "beats": [{"i": i, "start": b["start"], "dur": b["dur"], "say": b["say"], **({"change": b["change"]} if b["change"] else {})}
                   for i, b in enumerate(beats)]}, indent=1))
     lst = list_block(plan, beats) if is_list else None
-    hook = hook_block(plan, beats, first_sentence_end(beats), lst["stop_at"] if lst else total)
+    # "(… in under {under} seconds)" promises what the stopwatch shows: the time it runs
+    hook = hook_block(plan, beats, first_sentence_end(beats), lst["stop_at"] - lst["start_at"] if lst else total)
     groups = groups_for(plan, vd, plan["beats"])
     for g in groups:
         g["plate"] = beats[g["beat"]]["visual"]["src"] if beats[g["beat"]]["visual"] else None
@@ -1246,7 +1263,8 @@ def build(vd):
     (vd / "build").mkdir(exist_ok=True)
     (vd / "build/plan.html").write_text(page(player, site=False))
     n_vis = sum(1 for b in beats if b["visual"])
-    ends = f", list ends {lst['stop_at']:.1f} s" if lst else ""
+    ends = (f", list ends {lst['stop_at']:.1f} s" if not lst or not lst["start_at"] else
+            f", stopwatch {lst['start_at']:.1f}-{lst['stop_at']:.1f} s ({lst['stop_at'] - lst['start_at']:.1f} s)") if lst else ""
     subtitle = f", subtitle {hook['sub']}" if hook.get("sub") else ""
     tied = sum(1 for ln in player["script"] if ln["i"] is not None)
     print(f"build/plan.html: {len(beats)} lines, {n_vis} with an asset, {len(player['assets'])} asset cards, {total:.1f} s "
