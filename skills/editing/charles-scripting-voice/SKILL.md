@@ -67,8 +67,10 @@ Check every free line against this list, in order. Each one comes from his rewri
 6. **Em dashes, semicolons and colons** inside a spoken line: use a comma or a full stop. None of his speech uses them, and they make a line read like writing.
 7. **"Real" as an intensifier** ("the real reason", "the real story"): AI writes it that way and he doesn't. Say "actually" instead ("It was actually…"). "Real" in its plain sense (a real page, not a copy) stays.
 8. **"As a designer"**: he doesn't call himself one, so it's out. Keep at most one in a batch, only where it lands as a pattern interrupt. Where his angle helps, it's an engineer's ("As an engineer, this is the part I love").
+9. **"One ___" as a mark of restraint** ("one word breaking the grid", "one orange block", "one deep colour", "one loud colour"): name the thing that's on screen instead, its colour as he'd say it or the actual element ("a lime green background", "black, cream and burgundy"). It reads as an AI tell, and the name tells the viewer more.
+10. **List items built differently** ("Try fonts like X, Y or Z" on one item and "Try A, B or C" on the next; "or a font called The Future"): give every item the same build, so the list keeps its rhythm ("Try GT Maru, Nunito, or The Future").
 
-Why: these are what he took out of every AI draft he filmed (7 and 8 are his notes of 14 Dec). Wit he didn't come up with sounds rehearsed when he says it, and compressed grammar sounds like a narrator, not a person.
+Why: these are what he took out of every AI draft he filmed (7 and 8 are his notes of 14 Dec, 9 and 10 of 21 Dec). Wit he didn't come up with sounds rehearsed when he says it, and compressed grammar sounds like a narrator, not a person.
 
 ## 4. Add what he adds
 
