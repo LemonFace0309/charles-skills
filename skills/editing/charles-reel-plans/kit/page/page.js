@@ -949,41 +949,53 @@
     if (a) a.hidden = true;
   };
 
-  // Copy puts the text on the clipboard (the script with its bold title, for his notes); where the frame blocks the
-  // clipboard, it selects the text instead.
-  async function copy(btn, target, plain, html) {
-    try {
-      if (html && window.ClipboardItem && navigator.clipboard.write) {
-        await navigator.clipboard.write([new ClipboardItem({
-          "text/plain": new Blob([plain], { type: "text/plain" }), "text/html": new Blob([html], { type: "text/html" }) })]);
-      } else {
-        await navigator.clipboard.writeText(plain);
-      }
-      btn.textContent = "Copied";
-    } catch {
+  // Copy puts plain text on the clipboard; where the frame blocks the clipboard it copies through a hidden field, and
+  // failing that it selects the text on the page, from the first of `els` to the last.
+  function copyByField(text) {
+    const field = h("textarea", { readonly: true, "aria-hidden": "true", tabindex: "-1",
+      style: { position: "fixed", top: "0", left: "0", opacity: "0", fontSize: "16px" } });
+    field.value = text;
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0, text.length);
+    let done = false;
+    try { done = document.execCommand("copy"); } catch { /* select it on the page instead */ }
+    field.remove();
+    return done;
+  }
+  async function copy(btn, els, text) {
+    let done = true;
+    try { await navigator.clipboard.writeText(text); } catch { done = copyByField(text); }
+    if (!done) {
       const range = document.createRange();
-      range.selectNodeContents(target);
+      range.setStartBefore(els[0]);
+      range.setEndAfter(els[els.length - 1]);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
-      btn.textContent = "Selected";
     }
+    btn.textContent = done ? "Copied" : "Selected";
     setTimeout(() => { btn.textContent = "Copy"; }, 1600);
   }
 
-  // The script: SCRIPT.md line for line, as his notes lay it out (a bold title, "Text hook:", the lines he says).
+  // The script: SCRIPT.md line for line, as his notes lay it out (a bold title, "Text hook:", the lines he says). Its
+  // Copy takes only what he says, to paste into a teleprompter and read: no title, no text hook, no italic label, and no
+  // list number the line's `say` leaves out. Why: "make sure that the copy button doesn't copy the text hook and the
+  // title above it. I just want the script itself" (21 Dec 2026).
   const S = V.script || [];
   const scriptBox = $("#script-lines");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const plain = [], rich = [];
+  const said = [], saidEls = [];
   const tiedEls = [];                  // [element, the plan's lines it stands for]: dimmed where the cut leaves them all out
   S.forEach((ln) => {
     const t0 = ln.text.trim();
     const bold = /^\*\*(.+)\*\*$/.exec(t0);
     const ital = !bold && /^\*([^*].*)\*$/.exec(t0);
     const text = bold ? bold[1] : ital ? ital[1] : t0.replace(/\*\*(.+?)\*\*/g, "$1");
-    plain.push(text);
-    rich.push(`<div>${!t0 ? "<br>" : bold ? `<b>${esc(text)}</b>` : ital ? `<i>${esc(text)}</i>` : esc(text)}</div>`);
-    if (!t0) { scriptBox.append(h("div", { class: "gap" })); return; }
+    if (!t0) {
+      if (said.length && said[said.length - 1]) said.push("");
+      scriptBox.append(h("div", { class: "gap" }));
+      return;
+    }
     const el = h("p", { class: bold ? "s-title" : ital ? "s-label" : "s-line", text });
     if (ln.i != null) {
       el.classList.add("seekable");
@@ -992,9 +1004,16 @@
       for (let k = ln.i; k <= (ln.last ?? ln.i); k += 1) { tie(el, k); span.push(k); }   // lit through every beat of its sentence
       tiedEls.push([el, span]);
     }
+    if (!bold && !ital && !/^text hook\s*:/i.test(text)) {
+      const number = /^\d{1,3}[.)]\s+/.exec(text);
+      const counted = number && (ln.i == null || beats[ln.i].say.startsWith(number[0].trim()));
+      said.push(number && !counted ? text.slice(number[0].length) : text);
+      saidEls.push(el);
+    }
     scriptBox.append(el);
   });
-  if (S.length) $("#copy-script").addEventListener("click", (e) => copy(e.currentTarget, scriptBox, plain.join("\n"), rich.join("")));
+  if (saidEls.length) $("#copy-script").addEventListener("click", (e) => copy(e.currentTarget, saidEls, said.join("\n").trim()));
+  else if (S.length) $("#copy-script").hidden = true;
   else hideSection("script");
 
   // The caption options, each ready to paste, for the cut the switch picks: Instagram's as the plan writes them, or
@@ -1008,7 +1027,7 @@
       const text = (cut === "no-cta" && NC_CAPS[label]) || ig;
       const pre = h("pre", { text });
       const btn = h("button", { class: "copy", type: "button", text: "Copy" });
-      btn.addEventListener("click", () => copy(btn, pre, text));
+      btn.addEventListener("click", () => copy(btn, [pre], text));
       return h("div", { class: "capbox" }, h("div", { class: "capbox-head" }, h("span", { text: label }), btn), pre);
     }));
   }

@@ -15,6 +15,8 @@
 //    resizes (1440×900 → 1000×900 → 1000×640, which shrinks the reel, → 1440×900) and in full screen, the browser's
 //    own and the page filling its window where the browser refuses (as an iPhone does). The hatched zones and the usable
 //    area's edge must sit at the lines of the reel-spec.json beside this kit, so a page built before the spec changed fails.
+// 5. Presses Copy on the script and checks that it takes only the lines he says, without the title or the text hook, so
+//    it pastes straight into a teleprompter.
 // On a plan with green-screen lines ("me": "front"), 1 and 3 also time the stand-in loop against the reel's clock.
 // --guides runs only 4, for a quick check after a change to the guides; --shots <folder> saves a screenshot of each
 // state 4 checks there, to look at. It exits 1 when a check fails. It needs Google Chrome (or CHROME_PATH) and
@@ -221,6 +223,24 @@ if (!GUIDES_ONLY) {
   console.log(`whole files: playing ${a.t.toFixed(2)} s, paused at ${b.t.toFixed(2)}, playing again ${c.t.toFixed(2)} `
     + `(${c.t > b.t ? "carried on" : "STARTED OVER"}); ${jump}`);
   if (!(c.t > b.t)) failures.push("pause and play started the reel over");
+
+  // 5. The script's Copy
+  const copied = await page.evaluate(async () => {
+    const btn = document.querySelector("#copy-script");
+    if (!btn || btn.hidden || btn.closest("[hidden]")) return null;
+    let text = null;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t) => { text = t; } } });
+    btn.click();
+    await new Promise((r) => setTimeout(r, 50));
+    return { text, says: [...document.querySelectorAll("#script-lines .s-line")].map((el) => el.textContent)
+      .filter((t) => !/^text hook\s*:/i.test(t)) };
+  });
+  if (copied) {
+    const got = (copied.text || "").split("\n").filter(Boolean);
+    const ok = got.length === copied.says.length && got.every((t, k) => copied.says[k].endsWith(t));
+    console.log(`copy: ${got.length} lines, from "${(got[0] || "").slice(0, 60)}" (${ok ? "only what he says" : "WRONG"})`);
+    if (!ok) failures.push("the script's Copy takes more, or less, than the lines he says");
+  }
   await browser.close();
 }
 
