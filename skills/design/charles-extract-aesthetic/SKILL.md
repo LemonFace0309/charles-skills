@@ -108,9 +108,8 @@ Then copy its 3s into `refs/`, each with its `refs.json` entry, and never a 2, e
 2 has something off, and step 4 would count that as the look. Blind judges put 71% of its 3s squarely in the look and 5%
 of its 2s, and a run that added four 2s to reach 8 took all four out again.
 
-Don't open its wall, because step 2's shows the finds beside the person's own pieces. Look at a doubtful one again at
-1080 px wide (a thumbnail hides blur and grain), and move one that doesn't belong, with its entry, to `work/left-out/`.
-Its `LOOK.md` gives step 3 a name to check, never a rule: nothing in it was measured.
+Don't open its wall: step 2's shows the finds beside the person's own pieces. Its `LOOK.md` gives step 3 a name to check,
+never a rule, because nothing in it was measured.
 
 Without charles-find-references, search Cosmos signed out, for at most 20 minutes:
 
@@ -129,8 +128,8 @@ Why search and not the maker: the person wants the look of the pieces in front o
 makers' work. A set from many hands also keeps one maker's habits out of the rules. One run read a single maker's
 archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to its 4 pieces.
 
-- 12 to 30 pieces, never fewer than 8 without saying so. Why: an aesthetic is what repeats, and below 8 a rule can't
-  be told apart from one piece's subject.
+- 12 to 30 pieces. Still under 8 after the search? Go on with what there is, count every rule out of it, and say so.
+  Why: an aesthetic is what repeats, and below 8 a rule can't be told apart from one piece's subject.
 - Full-size files, never feed screenshots: a screenshot halves the resolution and adds the app's compression, which
   measures as grain and blur that aren't in the work.
 - Every file goes in `refs/refs.json` (`fetch` writes it; add entries by hand for saved files): file, source, maker,
@@ -141,7 +140,9 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
 
 1. **The wall.** `E sheet refs --labels --out work/wall.jpg`. Look once and write in LOG.md the 3 things
    every piece shares and the 3 that change most, before measuring anything. Why: thumbnails show what repeats, and
-   a first impression written down early gets tested later instead of quietly confirmed.
+   a first impression written down early gets tested later instead of quietly confirmed. A find that doesn't belong
+   beside the person's own pieces goes to `work/left-out/` with its entry, once you've seen it 1080 px wide: a
+   thumbnail hides blur and grain.
 2. **The set's numbers.** `E set refs --width 1080 --json work/set.json`. Read across the rows: a column with a
    narrow range is a candidate rule (near-black in all of them, 45 to 60% flat ground). A shared aspect is not: it is
    the test sheet's shape (step 6). Measure at 1080 px wide, the size the critics see: two runs had to measure their
@@ -172,10 +173,10 @@ archive for 1 hour 47 minutes, looked at about 2,800 images and added nothing to
    Why: one agent tagging 30 pieces drifts, and a second look that tries to disprove catches the misreads. Those
    five words are read off whole sheets: one run wrote "every solid and every ramp is clean" after measuring only
    the solids. A rule is a count across the set, which doesn't need every piece tagged in depth.
-6. **The critic's reading.** Before any rule, one fresh critic reads 8 to 12 originals that span the set, alone
-   (blind-rounds.md, "The critic's reading"). Write its answer in LOG.md. Why: in 8 runs, round 1's same-hand critic
-   named the decision the guide had missed ("sharp hairlines always meet grainy, soft-focus light"), and that cost a
-   round to learn.
+6. **The critic's reading.** Before any rule, one fresh critic reads 8 to 12 originals that span the set (all of a
+   smaller one), alone (blind-rounds.md, "The critic's reading"). Write its answer in LOG.md. Why: in 8 runs, round 1's
+   same-hand critic named the decision the guide had missed ("sharp hairlines always meet grainy, soft-focus light"),
+   and that cost a round to learn.
 
 ## 3. Name it
 
