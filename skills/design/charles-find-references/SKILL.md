@@ -136,8 +136,9 @@ prints, and score each piece:
 Drop every 0 and 1. A piece whose reason names two of them off is a 1, even when it's the nearest you found. Drop these
 whatever their score:
 
-- **Anything that reads as AI-made:** garbled small type, melted hands or edges. The tool only drops what admits it, and
-  most doesn't. An invented event is no tell: designers make posters for nothing real all the time.
+- **Anything that reads as AI-made:** garbled small type, melted hands or edges. The tool drops what admits it and what
+  has ChatGPT's exact picture sizes, and most of it shows neither. An invented event is no tell: designers make posters for
+  nothing real all the time.
 - **What isn't the piece itself:** a mockup, a print photographed in a room, a grid of several works, a bare wallpaper or
   texture, a type specimen, a tutorial. A real screen in a plain phone frame is fine.
 - **What isn't what they asked for:** a painting when they said photographs, a template or a concept when they said real.

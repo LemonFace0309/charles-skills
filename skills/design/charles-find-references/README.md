@@ -17,7 +17,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Works out what your look is, and what people call it when it has a name. Blue-green CD covers and early phone ads
   turned out to be Gen X Soft Club.
 - Searches twice. The second round uses the words that worked in the first, and follows the best finds to more like them.
-- Drops AI pictures. A script removes the ones that admit it, and the rest get caught by eye.
+- Drops AI pictures. A script removes the ones that admit it or come in ChatGPT's exact sizes, and the rest get caught by
+  eye.
 - Scores every piece, keeps only what belongs, and never pads the set.
 - Writes down what the pieces share, with counts ("one hue plus black: 14 of 16"), so you know which part is the look.
 

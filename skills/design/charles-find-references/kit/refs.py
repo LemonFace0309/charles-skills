@@ -27,8 +27,8 @@
   refs.py script cosmos                  the script to run in Cosmos' page with a browser tool, when there is no Aside
 
 Dropped before you look: videos and ads, files under --min px (500 on the long side), anything this run has already
-shown, second copies of a piece (the larger file is kept), and pictures the site flags as AI or whose own credit, caption
-or link says so (--keep-ai keeps those).
+shown, second copies of a piece (the larger file is kept), and pictures the site flags as AI, whose own credit, caption or
+link says so, or that have the exact size ChatGPT makes (--keep-ai keeps those).
 """
 import argparse, base64, fcntl, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.parse, urllib.request
@@ -54,6 +54,10 @@ MU = threading.Lock()
 AI_SAID = re.compile(r"mid ?journey|\bsref\b|\bai[ -]?(art|generated|made|expanded|enhanced|images?|posters?|designs?|designer|creator|artist|creative|visuals?|studio|video|film|fashion|photo|photography|anime|model|prompts?)\b|\b(made|created|generated) (with|by|using) ai\b|#ai\b|\baiart|gen ?ai\b|stable ?diffusion|dall[ -·]?e\b|nano ?banana|chat ?gpt|gpt[ -]?image|ideogram|adobe firefly|\bprompts?\b", re.I)
 AI_WHO = re.compile(r"\bAI\b|(?i:prompt|midjourney|sref|lovart|higgsfield|(^|[._])ai([._]|$)|aiart|ai_?art|_ai\b)")
 AI_SITE = re.compile(r"promptbase|prompthero|midjourney|lexica\.art|civitai|openart\.ai|krea\.ai|ideogram|lovart|higgsfield|leonardo\.ai|playground\.com|nightcafe|seaart|tensor\.art|youmind", re.I)
+
+# ChatGPT's picture tool writes these exact sizes, and both sites keep them. Of 16,144 finds, 100 had one and were posted
+# since it came out in April 2025: nearly all looked generated, and only 4 said so.
+GPT = {(1254, 1254), (1086, 1448), (1448, 1086), (1024, 1536), (1536, 1024), (941, 1672), (1672, 941), (1122, 1402), (1402, 1122)}
 
 # Runs in the page. Each tile's own data holds the file, size, date, credit and AI flag; `bare` is what is left if the
 # site changes how it stores them.
@@ -386,7 +390,9 @@ def open_collections(words):
 
 clean = lambda s: re.sub(r"\s+", " ", re.sub(r"</?n>", "", s or "")).strip()
 named = lambda r: [clean(n) for n in re.findall(r"<n>(.*?)</n>", r.get("caption") or "")]
-says_ai = lambda r: bool(r.get("ai") or AI_SAID.search(clean(r.get("caption"))) or AI_WHO.search(f"{clean(r.get('by'))} {r.get('handle') or ''}") or AI_SITE.search(r.get("src") or ""))
+when = lambda r: (re.search(r"\d{4}(-\d\d)?", str(r.get("date") or "")) or ["9999"])[0]
+gpt_size = lambda r: (r.get("w"), r.get("h")) in GPT and when(r) >= "2025-04"
+says_ai = lambda r: bool(r.get("ai") or gpt_size(r) or AI_SAID.search(clean(r.get("caption"))) or AI_WHO.search(f"{clean(r.get('by'))} {r.get('handle') or ''}") or AI_SITE.search(r.get("src") or ""))
 
 
 def own(log):
@@ -488,7 +494,7 @@ def draw(rows, big=False, known=None, most=99):
     def one(r):
         try:
             im = Image.open(io.BytesIO(view(r, big)))
-            if not r.get("w") and (r.get("true_size") or not r.get("thumb")):
+            if not r.get("w") and r["site"] != "cosmos" and (r.get("true_size") or not r.get("thumb")):
                 r["w"], r["h"] = im.size
             im = im.convert("RGB")
             if big:
@@ -660,6 +666,8 @@ def cmd_save(a):
         except Exception as e:
             print(f"{ref}: the full-size file didn't load ({str(e)[:60]}). Save again and only this one is fetched")
             continue
+        if gpt_size({**r, "w": im.width, "h": im.height}):
+            print(f"{ref}: exactly a size ChatGPT makes. Keep it only if its link shows who made it")
         score, why = (int(why[0]), why[1:].lstrip(" :,-")) if re.match(r"[0-3]\b", why) else (None, why.strip())
         maker = re.search(r"(?:^|,? )by ([A-Z0-9][^,;]{2,60})$", why)
         host = urllib.parse.urlsplit(r.get("src") or "").netloc.replace("www.", "")
