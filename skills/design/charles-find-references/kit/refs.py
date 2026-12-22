@@ -6,8 +6,7 @@
       like:<s03:12>        more like that picture (signed in): on its own page when it's from Cosmos or Pinterest, and
                            through Cosmos' search by picture when it's from anywhere else
       photo:<file>         Cosmos' search by picture (signed in). It uploads a 1600 px copy with no metadata
-      pin:<words>          search Pinterest: the backup, signed in and only through Aside. One page at a time, 30 seconds
-                           apart, 3 a run and 10 a day, so give this command a 5-minute timeout
+      pin:<words>          search Pinterest (signed in, and only through Aside)
       board:<address>      one board: /user/slug on Cosmos, /user/slug/ on Pinterest, or s03:12 for the Pinterest
                            board a pin sits on
       boards:<name>        the two biggest Cosmos boards with that name
@@ -45,7 +44,7 @@ Image.MAX_IMAGE_PIXELS = 300_000_000                                            
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "charles-find-references.json"
 LOCKS = [Path(tempfile.gettempdir()) / f"find-references-{i}.lock" for i in (0, 1)]   # two pages at a time, whoever asks
 PAGES = 16                                                                            # signed-in pages a run may open
-PIN = {"run": 3, "day": 10, "gap": 30}            # Pinterest at a person's pace: pages a run, pages a day, seconds between
+PIN = {"day": 75, "gap": 5}                       # Pinterest: pages a day (what a day of tests opened with no trouble), seconds between two
 PIN_LOCK = Path(tempfile.gettempdir()) / "find-references-pinterest.lock"
 TERMS = {"cosmos": "Cosmos' terms restrict automated tools, and signed-in pages are read on the person's own account",
          "pinterest": "Pinterest's terms forbid automated searching without permission, and it can suspend the account"}
@@ -85,7 +84,7 @@ try {
   else {
     for (let i = 0; i < 40; i++) { rows = await ask(A.site); if (rows.length > 3) break; if (pin && i > 8 && i % 6 === 0) { await pg.mouse.move(640, 500); await pg.mouse.wheel(0, 1500); } await sleep(500); }
     const shut = await ask('signedOut'); out('AUTH', { in: !shut });
-    const stop = pin && ((await ask('trouble')) || (rows.length || shut ? '' : 'an empty page')); if (stop) out('STOP', stop);
+    const stop = pin ? await ask('trouble') : ''; if (stop) out('STOP', stop);
     if (!stop && !(shut && A.login)) {
       if (A.photo) {
         await fs.mkdir('./artifacts', { recursive: true }); await fs.writeFile('./artifacts/photo.jpg', Buffer.from(A.photo, 'base64')); const was = rows.map(r => r.id).join();
@@ -98,7 +97,7 @@ try {
         const before = all.size;
         await pg.evaluate(q => { const t = [...document.querySelectorAll(q)].pop(); if (t) t.scrollIntoView({ block: 'end' }); }, tile);
         if (pin) { await pg.mouse.move(640, 500); await pg.mouse.wheel(0, 2600); }
-        await sleep(pin ? 4000 : 1700);
+        await sleep(pin ? 2800 : 1700);
         for (const r of await ask(A.site)) if (!all.has(r.id)) all.set(r.id, r);
         still = all.size === before ? still + 1 : 0;
       }
@@ -189,36 +188,29 @@ def signed_out_chrome(url):
     return rows
 
 
-def pinterest(url, args, run=None, profile=None):
-    """One Pinterest page, read at a person's pace and only ever looked at: one at a time on this computer, whoever asks,
-    with a pause after each. Anything that goes wrong ends it for the run, and a warning turns it off until the person
-    says yes again."""
+def pinterest(url, args, profile=None):
+    """One Pinterest page, only ever looked at: one at a time on this computer, with a short pause between. A captcha or a
+    warning turns Pinterest off until the person has had a look."""
     with open(PIN_LOCK, "a") as h:
         fcntl.flock(h, fcntl.LOCK_EX)
         c, today = config(), time.strftime("%Y-%m-%d")
         was = c.get("pinterest", {})
         n = was.get("pages", 0) if was.get("day") == today else 0
-        if run and (run.s.get("pins_over") or "pinterest" not in c.get("allow", [])):
-            raise RuntimeError("Pinterest went wrong once already, so this run leaves it alone. Go on without it")
+        if not profile and "pinterest" not in c.get("allow", []):
+            raise RuntimeError("Pinterest has just been turned off. Go on without it")
         if n >= PIN["day"]:
-            raise RuntimeError(f"{PIN['day']} Pinterest pages a day is the limit, to look after the account. Go on without it today")
+            raise RuntimeError(f"{n} Pinterest pages today is plenty. Go on without it")
         time.sleep(max(0, was.get("last", 0) + PIN["gap"] - time.time()))
         note = lambda **k: keep({**(now := config()), **k, "pinterest": {**now.get("pinterest", {}), "day": today, "pages": n + 1, "last": round(time.time(), 1), **k.get("pinterest", {})}})
         note()                                                                 # counted before it opens, in case this is cut short
-        try:
-            got = aside("pinterest", {"url": url, "want": 50, "login": True, **args}, profile)
-        except (RuntimeError, subprocess.TimeoutExpired) as e:
-            got = {"STOP": "an empty page", "error": str(e)[:160]}
-        shown = got.get("STOP") or ("" if got.get("AUTH", {}).get("in") else "a signed-out page")
-        if not run or not shown:
-            note()
-            return got
-        run.s["pins_over"] = True
-        if shown == "an empty page":
-            note()
-            raise RuntimeError(f"Pinterest came back empty, so this run leaves it alone. Go on without it. {got.get('error', '')}")
-        note(allow=[s for s in config().get("allow", []) if s != "pinterest"], pinterest={"stopped": f"{today}, it showed {shown!r}"})
-        raise RuntimeError(f"Pinterest showed {shown!r}, so it's off now. Don't open it again, here or any other way. Tell the person, who can look at the account and turn it back on")
+        got = aside("pinterest", {"url": url, "login": True, **args}, profile)
+        note()
+        if got.get("STOP") and not profile:
+            note(allow=[s for s in config().get("allow", []) if s != "pinterest"], pinterest={"stopped": f"{today}, it showed {got['STOP']!r}"})
+            raise RuntimeError(f"Pinterest showed {got['STOP']!r}, so it's off now. Don't open it again, here or any other way. Tell the person, who can look at the account and turn it back on")
+    if not profile and "ROWS" not in got:
+        raise RuntimeError("Pinterest is signed out in this browser. Ask the person to sign in there, and go on without it")
+    return got
 
 
 def page(run, site, path, login=False, **args):
@@ -230,14 +222,11 @@ def page(run, site, path, login=False, **args):
     with MU:
         if run.s["pages"] >= run.limit:
             raise RuntimeError(f"{run.limit} site pages is this run's limit, to keep use light. `--more` doubles it, only when the person asked for more")
-        if site == "pinterest" and run.s.get("pins", 0) >= PIN["run"]:
-            raise RuntimeError(f"{PIN['run']} Pinterest pages is a run's limit, to look after the account. Go on with what you have")
         run.s["pages"] += 1
-        run.s["pins"] = run.s.get("pins", 0) + (site == "pinterest")
     if site == "pinterest":
         if not aside_bin():
             raise RuntimeError("Pinterest is read only through Aside, and there's no Aside here. Go on without it")
-        return pinterest(url, args, run)["ROWS"]
+        return pinterest(url, args)["ROWS"]
     if aside_bin() and yes:
         got = aside(site, {"url": url, "login": login, **args})
         if "ROWS" not in got and "BOARDS" not in got:
@@ -291,7 +280,7 @@ def cmd_sites(a):
             how = "signed in through Aside" if c.get("profile", {}).get(s) else "allowed, no signed-in Aside profile found"
             if s == "pinterest":
                 p = c.get("pinterest", {})
-                how += f", as the backup: {PIN['run']} pages a run, {p.get('pages', 0) if p.get('day') == time.strftime('%Y-%m-%d') else 0} of today's {PIN['day']} used"
+                how += f", {p.get('pages', 0) if p.get('day') == time.strftime('%Y-%m-%d') else 0} pages opened today"
         else:
             how = ("signed-out search and boards only (no `like`, no `photo`)" if s == "cosmos" else "off") + f". {TERMS[s]}. The person's yes: `refs.py allow {s}`"
             if s == "pinterest" and c.get("pinterest", {}).get("stopped"):

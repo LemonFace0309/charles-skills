@@ -21,14 +21,14 @@ are other people's work, kept on this computer to look at.
 ├── Cosmos signed out → ask once, with the line it prints: may it read Cosmos in the browser they're signed in to?
 │     ├── Yes → `R allow cosmos`
 │     └── No, or nobody there to answer → go on signed out: every Cosmos job is a search, with no `like:` or `photo:`
-├── Pinterest on → it's the backup, for step 5 only. No `pin:` jobs in rounds one and two
+├── Pinterest on → three of round one's five jobs are `pin:`
 └── Pinterest off → leave it off and don't offer it. Only when the person asks for Pinterest: show them the line it
       prints, and `R allow pinterest` on their yes to that
 ```
 
 Why ask: both sites restrict automated tools, so it's the person's account and the person's call. Why Pinterest starts
-off, and is only the backup when it's on: its terms forbid automated searching, and it can suspend the account. It was the
-best single source in blind tests, but its whole lead came from the one look Cosmos was weak on.
+off: its terms forbid automated searching, and it can suspend the account. Why it leads round one when it's on: in blind
+tests a `pin:` search gave 1.9 good pieces a sheet to a `cosmos:` one's 0.9, and far fewer came back with none.
 
 # Who searches
 
@@ -66,6 +66,8 @@ Does the look have a name?
 ├── They want pieces from a movement or period before about 1950 (Art Nouveau, Bauhaus, WPA posters) → `open:` jobs are two
 │     of round one's jobs. "Like old Danish paintings, but photographs" isn't this: the name finds the paintings
 ├── They want pictures to publish, whatever the look → every job in both rounds is `open:`
+├── It's a style people search for today ("brutalist typography") → the name goes in `pin:` jobs, and Cosmos still gets a
+│     description. Pinterest off → describe it
 └── None of these → describe it, and never invent a name for it
 ```
 
@@ -91,8 +93,11 @@ two or three visible decisions that matter most.
 - Five different things it's made for, never five wordings of one. Why: for one look, five wordings of "album cover" found
   nothing, and the first "magazine advertisement" found four.
 - No mood words and no bare "texture" or "grunge". They're taken literally.
-- No lists of designers: every search naming two or three came back empty. One name works once a caption on a sheet has
-  given it to you (`cosmos:Koichi Sato poster`).
+- No lists of designers on Cosmos: every search naming two or three came back empty. One name works once a caption on a
+  sheet has given it to you (`cosmos:Koichi Sato poster`).
+- **`pin:` jobs take keywords,** never a description: 6 to 12 of them, the format, what it's made for and the visible things
+  (`pin:robotics brand guidelines black orange monospace typography isometric line drawing`). Designers' names do work there
+  (`pin:Kazumasa Nagai Mitsuo Katsui poster 1980s glowing light gradient`).
 - With photos, one job is `photo:<the most typical one>`, if the person is happy for it to be uploaded to Cosmos.
 - `open:` jobs match titles and subjects, so they take plain nouns, never a description: the movement or period, the
   format, and a different subject each time (`open:WPA poster wildlife`, `open:See America travel poster`).
@@ -104,12 +109,12 @@ few do.
 
 ## 4. Round two: five jobs built on round one
 
-- **Two searches** rebuilt from the words that worked, aimed at what the set still lacks: a format, a decade, one of the
-  five decisions.
+- **Two searches** rebuilt from the words that worked, on the site where they worked, aimed at what the set still lacks: a
+  format, a decade, one of the five decisions.
 - **Three `like:<sheet>:<n>`** from your best three finds, on any sheet: each a different kind of piece, each with type,
-  layout and a picture in it (for rooms, clothes or film: a whole scene, never a detail). Why those: it follows the
-  strongest shape. An abstract one brought phone wallpapers, a poster of one big word brought more of that word, and a
-  carousel frame brought grids of thumbnails.
+  layout and a picture in it (for rooms, clothes or film: a whole scene, never a detail). Between equals, a Cosmos one: a
+  pin's came back with nothing half the time. Why those: it follows the strongest shape. An abstract one brought phone
+  wallpapers, a poster of one big word brought more of that word, and a carousel frame brought grids of thumbnails.
 - With a named aesthetic, `cari:<slug>@2` takes the place of one search: page two gave 3 more of one set of 16.
 - Websites and app screens: five searches or galleries and no `like:`, which drifts to magazines, type samples and home
   screens.
@@ -120,8 +125,8 @@ Open these five in one message too.
 ## 5. Shortlist
 
 `R final --run DIR` with your best 20 to 24, which makes two sheets large enough to read the type. Look at each once,
-beside the photos or the five decisions, with the size, average colour, credit and link the command prints, and score each
-piece:
+beside the photos or the five decisions, with the size, average colour, credit and link (when it has one) the command
+prints, and score each piece:
 
 - **3** belongs. Hang it beside the photos and nobody asks why it's there.
 - **2** the same look with one of the five decisions off.
@@ -131,8 +136,8 @@ piece:
 Drop every 0 and 1. A piece whose reason names two of them off is a 1, even when it's the nearest you found. Drop these
 whatever their score:
 
-- **Anything that reads as AI-made:** garbled small type, melted hands or edges, a poster for nothing real. The tool only
-  drops what admits it, and most doesn't.
+- **Anything that reads as AI-made:** garbled small type, melted hands or edges. The tool only drops what admits it, and
+  most doesn't. An invented event is no tell: designers make posters for nothing real all the time.
 - **What isn't the piece itself:** a mockup, a print photographed in a room, a grid of several works, a bare wallpaper or
   texture, a type specimen, a tutorial. A real screen in a plain phone frame is fine.
 - **What isn't what they asked for:** a painting when they said photographs, a template or a concept when they said real.
@@ -144,12 +149,8 @@ whatever their score:
 `R see --run DIR s03:12` opens one picture at full size, when a sheet can't settle it. Three at most in the whole run.
 `SMALL` (under 900 px) is no reason to drop a piece: it's still good to look at.
 
-Fewer than eight 3s? One more `go` of three jobs, and one more `final` for what they bring:
-
-- Pinterest on → three `pin:` searches. Read [references/sources.md](references/sources.md), "Pinterest", first.
-- Pinterest off → `cosmos:` jobs, worded from the captions and formats of the 3s you have.
-
-Then stop, whatever the count. Never pad: nine that belong beat sixteen with seven that don't. Nothing scores 2 or more?
+Fewer than eight 3s? One more `go` of three jobs, worded from the captions and formats of the 3s you have (`pin:` ones when
+Pinterest is on), and one more `final` for what they bring. Then stop, whatever the count. Never pad: nine that belong beat sixteen with seven that don't. Nothing scores 2 or more?
 Save the three nearest as 1s, and say plainly that the look didn't turn up.
 
 ## 6. Save

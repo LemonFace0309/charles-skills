@@ -42,9 +42,9 @@ line, signed in to [Cosmos](https://www.cosmos.so). Any browser tool that can ru
 neither, it still searches Cosmos signed out through Chrome, but it can't follow a piece to more like it.
 
 Cosmos and Pinterest both limit automated tools in their terms, so it asks before it uses your account, opens at most 16
-pages a run, and leaves Pinterest off unless you turn it on. Turned on, Pinterest is only a backup for when everything
-else comes up short. It's read slowly, in Aside: one page at a time, three a run, ten a day, and off again at the first
-warning. It could still cost you the account, so that's your call.
+pages a run, and leaves Pinterest off unless you turn it on. Pinterest finds the most, but its terms forbid automated
+searching, so it could cost you the account. That's your call. Turned on, it's read in Aside, one page at a time, and it
+stops if Pinterest shows a captcha or a warning.
 
 A run takes 10 to 30 minutes. It costs nothing beyond your agent.
 
