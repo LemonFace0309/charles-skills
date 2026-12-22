@@ -25,14 +25,16 @@ are other people's work, kept on this computer to look at.
       prints, and `R allow pinterest` on their yes to that
 ```
 
-Why ask: both sites restrict automated tools, so it's the person's account and the person's call. Why Pinterest stays
-off: in blind tests it added about one good piece in sixteen, which isn't worth an account.
+Why ask: both sites restrict automated tools, so it's the person's account and the person's call. Why Pinterest starts
+off: its terms forbid automated searching, and it can suspend the account. It was the best single source in blind tests,
+but on top of the others it added about one good piece in sixteen.
 
 # Who searches
 
-One fresh agent, on the strongest model the session has, does steps 1 to 7. Give it this file's path, the request word
-for word, the photos' paths and `DIR`. It replies in under 100 words, and you open only `wall.jpg`. Never use a cheaper
-model, and never split the search between agents. Without an Agent tool, do the steps here.
+One fresh agent, on the strongest model the session has (Opus in Claude Code, which the tests ran on), does steps 1 to 7.
+Give it this file's path, the request word for word, the photos' paths and `DIR`. It replies in under 100 words, and you
+open only `wall.jpg`. Never use a cheaper model, and never split the search between agents. Without an Agent tool, do the
+steps here.
 
 Why: quality is decided by whoever looks at the sheets, and cheaper models kept under half as many good pieces on the same
 steps. The sheets also stay in the conversation that opened them, and are paid for again at every later message.
@@ -125,7 +127,8 @@ piece:
 - **1** a neighbour: two or more things off, or another look that shares a trait.
 - **0** not it.
 
-Drop every 0 and 1. Drop these whatever their score:
+Drop every 0 and 1. A piece whose reason names two things off is a 1, even when it's the nearest you found. Drop these
+whatever their score:
 
 - **Anything that reads as AI-made:** garbled small type, melted hands or edges, a poster for nothing real. The tool only
   drops what admits it, and most doesn't.
@@ -141,7 +144,8 @@ Drop every 0 and 1. Drop these whatever their score:
 `SMALL` (under 900 px) is no reason to drop a piece: it's still good to look at.
 
 Fewer than eight 3s? One more `go` of three jobs, worded from the captions and formats of the 3s you have. Then stop,
-whatever the count. Never pad: nine that belong beat sixteen with seven that don't.
+whatever the count. Never pad: nine that belong beat sixteen with seven that don't. Nothing scores 2 or more? Save the
+three nearest as 1s, and say plainly that the look didn't turn up.
 
 ## 6. Save
 
@@ -168,7 +172,7 @@ what was hard to find, and the folder's path. `refs/` holds the full-size files 
 it, link, date, licence).
 
 To make a poster in the look, hand over to charles-create-graphics. To learn it well enough to make new pieces, hand
-`refs/` to charles-extract-aesthetic as its set.
+its 3s to charles-extract-aesthetic as its set.
 
 # Rules
 

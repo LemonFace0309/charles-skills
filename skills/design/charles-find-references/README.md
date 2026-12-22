@@ -42,8 +42,8 @@ line, signed in to [Cosmos](https://www.cosmos.so). Any browser tool that can ru
 neither, it still searches Cosmos signed out through Chrome, but it can't follow a piece to more like it.
 
 Cosmos and Pinterest both limit automated tools in their terms, so it asks before it uses your account, opens at most 16
-pages a run, and leaves Pinterest off unless you turn it on. In blind tests Pinterest added about one good piece in
-sixteen.
+pages a run, and leaves Pinterest off unless you turn it on. In blind tests Pinterest was the best single source, and
+added about one good piece in sixteen on top of the others.
 
 A run takes 10 to 30 minutes. It costs nothing beyond your agent.
 

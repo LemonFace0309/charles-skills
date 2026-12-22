@@ -340,9 +340,19 @@ named = lambda r: [clean(n) for n in re.findall(r"<n>(.*?)</n>", r.get("caption"
 says_ai = lambda r: bool(r.get("ai") or AI_SAID.search(clean(r.get("caption"))) or AI_WHO.search(f"{clean(r.get('by'))} {r.get('handle') or ''}") or AI_SITE.search(r.get("src") or ""))
 
 
+def own(log):
+    """Is this list of saved pieces one this tool wrote, or none at all? Other tools keep a refs/refs.json too."""
+    try:
+        return not log.exists() or all("found_by" in x for x in json.loads(log.read_text()))
+    except (ValueError, TypeError):
+        return False
+
+
 class Run:
     def __init__(self, path, more=False):
         self.dir, self.work = Path(path), Path(path) / "work"
+        if not own(self.dir / "refs" / "refs.json"):
+            raise SystemExit(f"{self.dir / 'refs'} holds pieces this tool didn't save, and `save` would replace them. Give --run a folder of its own")
         self.work.mkdir(parents=True, exist_ok=True)
         if not (self.dir / ".gitignore").exists():                             # other people's work never goes into a repository
             (self.dir / ".gitignore").write_text("*\n!.gitignore\n!LOOK.md\n")
