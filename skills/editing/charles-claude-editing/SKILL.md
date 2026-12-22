@@ -109,6 +109,7 @@ When the repository has `tools/reelkit/` (Charles' claude-editing), its `reelkit
 * The reel has sound effects, and every one lands on the frame its event happens
 * No credit on screen; the sign-off and each next-item intro on my face; the export ends on my last word's tail, with nothing muted or frozen after it
 * The mix: my voice at -16 LUFS while I speak, the music 8-9 dB under it, -14 LUFS integrated
+* The song ends rather than stops: `song_end.py check`, on the song as you mixed it, ends "nothing new is heard starting inside the last fade"
 * The export's size, codec and bitrate (Export)
 * A reel with a comment ask has its cut without it too (Export): it ends on my last other line, whole, with no frame or caption of the ask, and the music ends cleanly
 
@@ -284,6 +285,7 @@ What does the viewer get from this asset?
 * Move the music around to fit the video better. It doesn't need to begin from the start, so skip quiet intros
 * Keep the music 8-9 dB under my voice while I'm talking, with no sidechain ducking. My pauses are too short to duck in and out of, and ducking it harder makes my voice sound isolated
 * End it with the reel: on a beat or the song's own stop, or faded over about a second, never chopped
+* No new note or hit starts inside that last fade: a kick faded out in its first instant sounds cut off, however smooth the fade. Move the song's start so its last hit, or its own final chord, lands on my last word and rings out under my last look (`python3 <skill>/scripts/song_end.py fit` lists those starts), or finish the fade before the next hit (`song_end.py check` says when). A new start moves every other beat too, so check the ones you had placed on changes again
 
 
 # Sound Effects
