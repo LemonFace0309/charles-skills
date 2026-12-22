@@ -21,13 +21,14 @@ are other people's work, kept on this computer to look at.
 ├── Cosmos signed out → ask once, with the line it prints: may it read Cosmos in the browser they're signed in to?
 │     ├── Yes → `R allow cosmos`
 │     └── No, or nobody there to answer → go on signed out: every Cosmos job is a search, with no `like:` or `photo:`
+├── Pinterest on → it's the backup, for step 5 only. No `pin:` jobs in rounds one and two
 └── Pinterest off → leave it off and don't offer it. Only when the person asks for Pinterest: show them the line it
       prints, and `R allow pinterest` on their yes to that
 ```
 
 Why ask: both sites restrict automated tools, so it's the person's account and the person's call. Why Pinterest starts
-off: its terms forbid automated searching, and it can suspend the account. It was the best single source in blind tests,
-but on top of the others it added about one good piece in sixteen.
+off, and is only the backup when it's on: its terms forbid automated searching, and it can suspend the account. It was the
+best single source in blind tests, but its whole lead came from the one look Cosmos was weak on.
 
 # Who searches
 
@@ -123,11 +124,11 @@ beside the photos or the five decisions, with the size, average colour, credit a
 piece:
 
 - **3** belongs. Hang it beside the photos and nobody asks why it's there.
-- **2** the same look with one thing off.
-- **1** a neighbour: two or more things off, or another look that shares a trait.
+- **2** the same look with one of the five decisions off.
+- **1** a neighbour: two or more of the five off, or another look that shares a trait.
 - **0** not it.
 
-Drop every 0 and 1. A piece whose reason names two things off is a 1, even when it's the nearest you found. Drop these
+Drop every 0 and 1. A piece whose reason names two of them off is a 1, even when it's the nearest you found. Drop these
 whatever their score:
 
 - **Anything that reads as AI-made:** garbled small type, melted hands or edges, a poster for nothing real. The tool only
@@ -143,16 +144,21 @@ whatever their score:
 `R see --run DIR s03:12` opens one picture at full size, when a sheet can't settle it. Three at most in the whole run.
 `SMALL` (under 900 px) is no reason to drop a piece: it's still good to look at.
 
-Fewer than eight 3s? One more `go` of three jobs, worded from the captions and formats of the 3s you have. Then stop,
-whatever the count. Never pad: nine that belong beat sixteen with seven that don't. Nothing scores 2 or more? Save the
-three nearest as 1s, and say plainly that the look didn't turn up.
+Fewer than eight 3s? One more `go` of three jobs, and one more `final` for what they bring:
+
+- Pinterest on → three `pin:` searches. Read [references/sources.md](references/sources.md), "Pinterest", first.
+- Pinterest off → `cosmos:` jobs, worded from the captions and formats of the 3s you have.
+
+Then stop, whatever the count. Never pad: nine that belong beat sixteen with seven that don't. Nothing scores 2 or more?
+Save the three nearest as 1s, and say plainly that the look didn't turn up.
 
 ## 6. Save
 
 `R save --run DIR "s03:12=3: one glow on black, tiny type, by Koichi Sato" "s07:4=2: right type, too clean" ...`
 
 The 3s, then the 2s, best first, 16 at most unless the person asked for more. A 2 says what's off. End with "by ..." only
-when the caption or the piece names its maker.
+when the caption or the piece names its maker. Each `save` writes the whole set, so a second one names every piece again
+(`ref` in `refs.json`).
 
 ## 7. Finish LOOK.md
 

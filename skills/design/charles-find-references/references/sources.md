@@ -10,7 +10,7 @@ Good pieces per sheet of 40, scored blind on six looks (posters, branding, recor
 | Job | Good per sheet | Sheets with none | Reach for it when |
 |---|---|---|---|
 | `cari:` | 3.8 | 38% | the look is on CARI's list |
-| `pin:` | 1.9 | 19% | the person has allowed Pinterest |
+| `pin:` | 1.9 | 19% | Pinterest is on, and everything else came up short |
 | `like:` | 1.2 | 35% | you have a find with type, layout and a picture |
 | `photo:` | 1.0 | 33% | the person gave photos and is happy to upload one |
 | `cosmos:`, one piece described | 0.9 | 52% | always. Half come back empty, which is why a round has five |
@@ -33,10 +33,19 @@ Good pieces per sheet of 40, scored blind on six looks (posters, branding, recor
 
 ## Pinterest
 
-Only after `R allow pinterest`. It reads keywords, not sentences: 6 to 12 of them, the format, what it's made for and the
-visible things (`pin:robotics brand guidelines black orange monospace typography isometric line drawing`). Designers' names
-do work here (`pin:Kazumasa Nagai Mitsuo Katsui poster 1980s glowing light gradient`). Use searches; its `like:` drifts to
-phone wallpapers and came back with nothing good half the time.
+The backup, for step 5, once the person has allowed it. It's their own account, so the tool reads it at a person's pace and
+only ever looks: one page at a time on the whole computer, 30 seconds apart, 3 a run and 10 a day. Three searches take two
+to three minutes, so give that `go` a 5-minute timeout.
+
+- **Plan all three before the first,** each a different thing the look is made for, because there's no fourth.
+- It reads keywords, not sentences: 6 to 12 of them, the format, what it's made for and the visible things
+  (`pin:robotics brand guidelines black orange monospace typography isometric line drawing`). Designers' names do work here
+  (`pin:Kazumasa Nagai Mitsuo Katsui poster 1980s glowing light gradient`).
+- Spend the three on searches. A pin's `like:` and its board count as pages too, and `like:` drifted to phone wallpapers and
+  came back with nothing good half the time.
+- **A warning ends it.** At a captcha, a login page or a note about unusual activity, the tool turns Pinterest off. Never
+  open it again yourself, and tell the person what it showed. Why: it's their account, and the next page could cost it.
+- **Never read it any other way:** no other browser tool, no fetch, no script of your own. The limits live in this tool.
 
 ## Named aesthetics (CARI)
 
