@@ -68,6 +68,14 @@ Record script/manifest identity, the actual privileged child's UID, start/comple
 - Use native package-manager cache cleanup where possible. For Conda, `clean --tarballs --index-cache --dry-run --json` distinguishes cached archives from installed packages. The CLI's `--packages` mode does not detect every symlink-backed environment; never force-remove its entire package directory.
 - Preserve credentials, auth caches, active runtime distributions, container volumes, Docker disks, VM images, app databases, chat history, and offline content with unconfirmed disposability. A re-downloadable model cache differs from a custom trained model or active model installation.
 
+### Repeated files in Git worktrees
+
+Several branches can each check out the same gigabytes of old screenshots. If the owner allows a smaller checkout, keep the main copy and use `git sparse-checkout` in secondary worktrees. Deleting tracked files by hand would leave changes for the next commit.
+
+1. Check each worktree's actual branch. Match the files on disk to the index, `HEAD` and the retained copy. Keep branch-specific files, local edits, ignored and untracked files, and anything a build, test or live link needs.
+2. Save existing sparse rules. Preview the proposed rules against every tracked path with `git sparse-checkout check-rules`. It lists **included** paths. Apply only if the missing paths exactly match the approved copies.
+3. Verify the branch, staged contents and remaining files stayed intact. Record how to restore the prior rules. Use `git sparse-checkout disable` only for a formerly full checkout whose rules haven't changed since.
+
 ## Android, iOS, and downloaded builds
 
 Discover the configured SDK, AVD homes, and custom emulator directories; Android data may live under a project's output tree or `~/.local/share/`, not just `~/.android/avd`.
