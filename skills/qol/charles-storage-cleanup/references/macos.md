@@ -111,6 +111,13 @@ To explain a large object database, inspect dominant pack/index sizes and use re
 
 If asked to shrink duplicates while keeping both paths, skip backups and files that already share storage. For two idle files on the same APFS volume, require matching SHA-256 hashes. Apply the replacement checks below to both files and use `clonefile` to make a copy-on-write clone. Verify both hashes, shared data blocks and distinct inodes afterward. Never substitute a hard link because writes through one path would change both files.
 
+For an aggressive pass, look for old versions of the same render. Changing one scene can leave long stretches identical at the same offsets. Test one pair first.
+
+1. Apply the same exclusions and replacement checks. Record each version’s own SHA-256. Sample aligned blocks to find promising pairs. A sample can miss an edit.
+2. Clone version A to a temporary file beside B. Set the clone’s length to B’s, compare every block with B and write every difference to the clone. Leave A and B alone during the test.
+3. Require a byte-for-byte match with B, including its last partial block. Give the clone B’s metadata and verify it. Compare private bytes allocated to the clone and to B. Skip the pair if the saving is small.
+4. Recheck both originals, then atomically swap the clone and B. Keep the old B until each path matches its own original hash and metadata. If verification fails, roll back. Measure free space again after releasing the old copy.
+
 Consider native filesystem compression only for old, inactive, compressible data that should retain its path. Preservation is preferable to deleting unique evidence; no savings is also a valid outcome.
 
 `ditto --hfsCompression --noclone --rsrc --extattr --qtn --acl` is a native option on supported macOS filesystems. Check the installed tool's help. Pilot one file and verify a meaningful allocation reduction before considering a batch; some large or media-heavy files yield no benefit.
