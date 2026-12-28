@@ -75,6 +75,7 @@ The cuts generated screens need most:
 - **Dividers.** Delete every one that spacing can replace; proximity already groups. Lists, settings rows and suggestion chips almost never need them. Lines in a ledger or table that help the eye along a row can stay.
 - **Restated text.** A subtitle, eyebrow or caption that says what its heading says goes.
 - **Nesting.** A container inside a container is a tell. If a map, image or chart is the content, run it to its parent's edges. Delete wrappers until each surface has a job.
+- **Status on every row.** Badge only the exception, like `Delayed`; what's normal goes unmarked. When every row wears a badge, the one that needs someone looks like the rest.
 - **Two mechanisms for one job,** like a progress bar and a step counter, a toast and a visible change, or an icon and a label saying the same thing. Keep the better one; the job still gets done.
 - **Bolted-on controls.** A button floating beside a field belongs inside it, as part of its empty or focused state.
 - **Chrome the moment doesn't need,** like a Share button on something with nothing to share yet.
@@ -86,10 +87,25 @@ Words come first, because their length decides type size and layout. Layout come
 ### 1. Copy
 - The headline says what this product does for whom, with its own nouns and the facts already on the page. If a competitor's name fits it, rewrite it: generic words make everything near them look generated, real screenshots included.
 - Read each line next to what's already on screen. If it repeats a number or a word nearby, cut it. A short line that's trying to sound charming reads as AI; say the plain thing.
+- A button says what pressing it does: `Send invite`, `Archive class`, never `Submit`, `OK` or `Confirm`. People read the button and skip the text above it, so it has to make sense alone.
+- Inside an app, a heading or a setting is the thing's own name: `Storage`, never `Room to breathe`. A slogan there makes people open it to find out what it is.
+- Only punctuation people type: commas and full stops, never an em dash, `§ 2`, `¶` or a `✦`. They dress a line up and say nothing.
 - Mock content is specific: a real-sounding person and detail. "We burnt the first batch, so yours is from the second" beats "Thank you for your purchase".
 - A claim nobody can check: ask. Real ones become quiet and specific; the rest go with their section, even if that leaves a gap, because one invented number makes people doubt the real ones. A real number is the strongest copy there is.
 
 ### 2. Layout
+- A screen people already know (a checkout, an inbox, a calendar, settings) starts from apps that shipped, not from nothing. Open three that do it well and write down what all three share: the order, what sits beside the main button, what they leave out. Keep all of it, and put the new idea in the content. Can't open any? Name three from memory and say so in the report. Why: arranged from nothing, a checkout's total lands above the form, when every shop puts it over the Pay button.
+- One dialog at a time. A dialog that opens a dialog buries the work and makes the way back longer with each one. When a dialog needs something it doesn't have:
+  ```
+  One field (a guest, a tag, a new group's name)
+    → do it in the field: it searches as people type, and offers to create what isn't there
+  A few fields
+    → swap this dialog's content for that step, with Back, and keep what was typed
+  A page's worth
+    → close the dialog, go to that page, and come back to the draft
+  "Discard changes?"
+    → don't ask: close it, keep the draft and offer it next time
+  ```
 - Let the content set each section's shape. The feature people come for gets the width and a real view of the product, small ones share a short list, and a section with one thing to say is one sentence. Equal cards, bento cells and a centred stack fit any content, which is why they say nothing about this one.
 - Keep the conventions people already know: the logo top left and linking home, navigation where they look for it, links that look like links. Break the template, not the conventions; the new idea goes into content and craft.
 - One primary action and at most one secondary, visibly quieter: an outline or a text link. Navigation holds the logo, the existing links and one button, with Log in as a text link; on phones the links fold into one menu button.
@@ -134,7 +150,11 @@ Words come first, because their length decides type size and layout. Layout come
 - Each surface gets one way of showing depth: a border, a shadow or a lighter step. Stacking two makes a card heavier, not clearer.
 - Stat cards are numbers: a label, the figure and its change. An object belongs in one only when it's the thing the number counts, like a receipt beside paid revenue.
 - One main chart, the biggest thing on its screen, on a muted grid with muted labels and one accent. The type fits the data: a trend is a line, a comparison is bars, a share is one stacked bar, a single goal is a progress bar. A chart of placeholder noise gets data that says something.
-- Every state exists and reads apart: hover and focus inside the palette, with a visible focus ring; an active item as a small surface step with a hairline highlight; a table's header, hover, selection and keyboard focus; loading as a skeleton the size of the result, with nothing reflowing when it lands; empty and error states that say what to do next.
+- Every state exists and reads apart: hover and focus inside the palette, with a visible focus ring; an active item as a small surface step with a hairline highlight; a table's header, hover, selection and keyboard focus; loading as one skeleton in the shape of the result, held until all of it is ready (never a spinner, then blocks, then lines); empty and error states that say what to do next.
+- Nothing moves once it's drawn. Every image has a `width` and `height` or an `aspect-ratio`, and whatever arrives late (a banner, an error line, a count) has its room kept from the first paint. Otherwise a photo lands above the button as someone reaches for it, and they press the wrong thing.
+- A row that opens something is one link from edge to edge, with a hover step. The chevron is only its sign, and a button inside the row keeps its own click. A `View` at the end is a 40 px target in an 800 px row.
+- One job, one component. Every on/off setting is the same switch and every date the same picker, from the project's own library when it has one. A second look makes people ask what's different about it.
+- Anything that scrolls gets the thin scrollbar in tokens.md, never the browser's default and never a hidden one. The default is the one part of the screen nobody designed, and it pushes the content over when it appears; hiding it hides that there's more.
 - Keyboard shortcuts are small keycaps. The logo is the product's name in the type, plus a simple flat mark if there is one.
 
 ### 8. The moment

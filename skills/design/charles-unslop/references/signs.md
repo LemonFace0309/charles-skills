@@ -4,12 +4,13 @@ Contents: Subtract · Copy · Layout · Spacing · Type · Colour and surfaces �
 
 Go through every group and note each sign you find with where it lives. Each line pairs the sign with its fix, and the groups follow the steps in SKILL.md, so a sign goes under the step that fixes it. One sign alone can be a choice; a stack of them is what reads as generated.
 
-Checked 24 Nov 2026 against current model output. Tells change as models change: a list this old can flag what models no longer do and miss what they do now. When it is more than three months old, have a current model build one screen from a plain one-line prompt, compare that screen with this list, and treat what it does by default as a sign even if it isn't listed.
+Checked 24 Nov 2026 against current model output, with the signs of an app's own screens added 28 Dec 2026. Tells change as models change: a list this old can flag what models no longer do and miss what they do now. When it is more than three months old, have a current model build one screen from a plain one-line prompt, compare that screen with this list, and treat what it does by default as a sign even if it isn't listed.
 
 ## Subtract
 
 Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Questions, answered` or a clear button floating beside a search box, and:
 
+- A status badge on every row, like `Delivered`, `Delivered`, `Delayed`, `Delivered` → only `Delayed` keeps its badge
 - Everything boxed: a border round every cell of a grid, dividers between the cells and a ring round every icon → let space group it, and keep a box only where it does a job
 - `PRO`, `New ✨`, `Beta 🚀` badges everywhere → remove, or one quiet text badge where it's true
 - Readouts nobody came for: latency, gas price, `Synced` on every row, a status label on every section → remove, and keep the one status people act on
@@ -24,6 +25,9 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 - Hype words, like supercharge, seamless, unlock, magic, revolutionize, game-changing, all-in-one, and `AI-powered` on everything → what the thing actually does
 - The words models reach for now: real (`Built for the real world`), quiet and quietly, thoughtful, dependable, genuinely, `this matters`, `more than an X, it's a Y` → the plain claim, or nothing
 - Short parallel slogans, like `Plans first. Acts second.` or `Real papers. Cited answers.` → one plain sentence
+- `Submit`, `OK` or `Confirm` on a button → the action: `Send invite`, `Create term`
+- A slogan where a name belongs, like `Room to breathe` over the storage setting or `Sleep well tonight` over backups → `Storage`, `Backups`
+- Symbols dressing a line up, like `§ 2`, `¶`, `✦`, `◆` or an em dash → words, commas and full stops
 - Trailing periods on labels, buttons and headlines → none; only paragraphs keep them
 - Changes without a reference, like `+12%!!` or `3 less!!` → `+12% vs last month`, `3 fewer vs last month`
 - Wordy placeholders, like `Search anything...` → `Search`
@@ -44,6 +48,8 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 - A dead band: an empty strip of the first screen with no material and no job → fill it with the world or compose the content into it
 - A picture panel beside a form column → the form sitting in the material
 - An app squeezed into a narrow centred column → app proportions
+- A dialog that opens a dialog, like New event → Add guests → Create group → one dialog, by the tree in SKILL.md, Layout
+- An order no shipped app uses, like a checkout's total above the form → the order three good ones share
 
 ## Spacing
 
@@ -97,7 +103,11 @@ Every cut listed under Subtract first in SKILL.md, like an eyebrow `FAQ` over `Q
 - Every chart or stack in several shades of the accent, so nothing leads → neutral steps, with the accent only on the one thing that matters
 - Sparklines, tallies or mini bars added to every stat card → the number, its label and its change
 - A table whose header, hover, selection and keyboard focus look alike → four states that read apart
-- A blank region or a spinner while content loads → a skeleton the size of the result
+- A blank region or a spinner while content loads, or a spinner, then grey blocks, then lines → one skeleton in the shape of the result, until all of it is ready
+- A photo, banner or error that lands late and pushes the page down → its room kept from the first paint
+- A row that opens only from a small `View` or its chevron → the whole row, with a hover step
+- One job done several ways, like a switch, a checkbox, a Yes/No menu and an On/Off pair in one settings list → one component
+- The browser's default scrollbar in a panel, a menu or a sidebar → the thin one in tokens.md
 - A logo as a gradient tile with a sparkle, a gradient wordmark, a glossy orb or a glowing dot → the name in the type plus a flat mark in one solid colour, or the wordmark alone
 
 ## Visuals

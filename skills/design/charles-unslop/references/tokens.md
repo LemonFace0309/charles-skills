@@ -1,6 +1,6 @@
 # Tokens
 
-Contents: Spacing scale · App layout · Neutral ramps · Status colours · Accent · Several hues · Buttons · Type · Radius · Icons · Depth · Motion
+Contents: Spacing scale · App layout · Neutral ramps · Status colours · Accent · Several hues · Buttons · Type · Radius · Icons · Scrollbar · Depth · Motion
 
 Starting values for each pass. When the project already has a good system, keep its values and only fix how they are used. These are starting points, not a house style, so let the direction move them.
 
@@ -131,6 +131,18 @@ A display face belongs to large headlines only, never to labels or buttons. For 
 ## Icons
 
 One set, at one size (16 or 18px) and one stroke that matches the text beside it (about 1.5px next to 400 to 500 weights), in the muted or secondary text colour, in an icon box of one width, 8 to 10px from its label. Pick the set by the character: rounded ends for soft products, square ends and sharp corners for exact ones. The set every generated screen ships with is a tell, so choose one on purpose.
+
+## Scrollbar
+
+On every element that scrolls, the page included:
+
+```css
+scrollbar-width: thin;
+scrollbar-color: var(--scroll-thumb) transparent; /* a neutral from the ramp, 3:1 or more on its surface */
+scrollbar-gutter: stable; /* its room is kept, so nothing moves when it appears */
+```
+
+Never write `::-webkit-scrollbar` rules as well: Chrome ignores them wherever these are set.
 
 ## Depth
 

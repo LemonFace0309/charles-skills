@@ -141,7 +141,7 @@ Each drop goes deep on a single craft.
 
 - `charles-unslop` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and draws on Emil
   Kowalski's unslop design skill, Contra Labs' Frontier Design Benchmark, Impeccable, Anthropic's frontend-design
-  skill and Nate Parrott. Its README credits each one.
+  skill, Nate Parrott and gokhan's How to unslop your UI videos. Its README credits each one.
 - `charles-design-principles` takes its inspiration from Josh Puckett's
   [Interface Craft](https://www.interfacecraft.dev) and Emil Kowalski's design skills ([aiforui.dev](https://aiforui.dev)).
 - `charles-polish` is built from Emil Kowalski's UI polish and animation skills ([aiforui.dev](https://aiforui.dev))

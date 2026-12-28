@@ -16,6 +16,8 @@ Add `-g` to install it for every project, or copy this folder into `~/.claude/sk
 - Lists every tell on the screen: glows, gradient text, sparkle pills, emoji icons, slogan headlines, made-up proof
 - Writes a direction from what the product is, deletes what doesn't earn its place, then fixes the words, layout,
   spacing, type, colour and icons, in that order
+- Fixes how an app's own screens behave too: one dialog at a time, a badge only on what needs you, rows you can click
+  anywhere, one loading skeleton, and nothing that jumps as the page loads
 - Gives the screen one moment only that product could have, like a sleeper-train site where you pick your bunk inside
   the train's open compartment
 
@@ -62,7 +64,8 @@ skill writes the prompt for you and leaves the slot empty.
   Puckett's [Interface Craft](https://www.interfacecraft.dev), Nate Parrott on
   [Behind the Craft](https://www.youtube.com/watch?v=604T-74s3KE), Contra Labs'
   [Frontier Design Benchmark](https://contralabs.com/frontierdesign), Ayush Soni's
-  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898), Diego Haz's
+  [design slop indicators](https://x.com/ayushsoni_io/status/2115322579187867898), gokhan's
+  [How to unslop your UI](https://x.com/gkurttech/status/2136014514784989589) videos, Diego Haz's
   [nested corners](https://x.com/diegohaz/status/2127073853612462480) video, [Impeccable](https://impeccable.style),
   Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and
   [Graphite's study](https://graphite.io/research/ai-tells-opus-5-5-update) of the words Claude overuses.
