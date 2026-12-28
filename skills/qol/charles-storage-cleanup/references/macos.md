@@ -12,6 +12,7 @@ Read only the sections relevant to the candidates under consideration. Commands 
 - A file flagged `dataless` (`ls -lO`, `st_flags & 0x40000000`) is in iCloud only: it allocates nothing locally, so it is not a recovery candidate however large it looks. Reading its content (ffprobe, hashing, copying, previews) makes macOS download it, which can fill a nearly full disk. Use metadata only (`ls -lsO`, `mdls`) and check the flag before running any content reader on Desktop, Documents or CloudStorage files.
 - `~/Library/Developer/CoreDevice/DeviceFS` can be a mounted virtual view of device/simulator files. Check `df`, `mount`, and filesystem IDs; do not count it as an independent local cache or delete through it.
 - File creation/modification dates support attribution, not an exact historical ledger. Compare prior inventories and free-space readings. Concurrent jobs can consume gains during cleanup.
+- When cleanup jobs overlap, take one disk reading before the first starts and one after the last finishes. List what each job cleared separately. Adding their individual disk changes can count the same gain twice.
 - Use a new private audit directory, with manifests and configuration/lockfile hashes outside Git repositories. Avoid collecting file contents, secrets, full process environments, or unredacted command lines.
 
 ## Active-use checks
@@ -123,5 +124,7 @@ Consider native filesystem compression only for old, inactive, compressible data
 `ditto --hfsCompression --noclone --rsrc --extattr --qtn --acl` is a native option on supported macOS filesystems. Check the installed tool's help. Pilot one file and verify a meaningful allocation reduction before considering a batch; some large or media-heavy files yield no benefit.
 
 For any replacement: reject symlinks/shared hardlinks, recently modified files, open writers, and flagged files; preserve mode, owner, ACLs, extended attributes, and timestamps. Copy to a unique temporary sibling, hash original and copy, recheck original inode/size/mtime and content, then replace atomically only if stable. Verify the final hash and retain receipts. Always clean up only the temporary files created by this operation. Do not transform live databases, current logs/history, Git objects, or active VM/emulator disks.
+
+Before recommending a command to make an uncompressed copy, try it on one file at a new path. Compare the contents with `cmp` and check the copy with `ls -lO`. Even when the bytes match, `ditto --nohfsCompression` can leave the `compressed` flag set.
 
 Never report compression as deletion or add apparent compression savings to physical recovery without checking free space. Do not replace native file reads with archives or change original paths merely to increase a claimed total.
