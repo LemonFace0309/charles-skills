@@ -1,18 +1,18 @@
-# The clean look
+# The look
 
 Contents: Ground and colour · What points at the change · Software on screen · Chrome · Gold
 
-Sleek and minimal: the real component and its code on one calm ground. Nothing decorates the card. What makes it worth watching is the flaw happening, the fix landing on my word, and the marks, targets and agent cursor that put the eye on the change before it happens. Everything in SKILL.md applies; this file adds only what's this look's own.
+Sleek and minimal: the real component and its code on one calm ground. Nothing decorates the card. What makes it worth watching is the flaw happening, the fix landing on my word, and the marks, targets and agent cursor that put the eye on the change before it happens. Everything in SKILL.md applies; this file adds the ground, the colour, what points at the change, and software on screen.
 
 ## Ground and colour
 
 - **One calm neutral ground for the whole reel:** #e6e9ee in the hack-reel card, white in the term card, as posted (`references/slots.md`). Match the slot's, or the gold check reads yours as greyer. Why: a quiet ground lets the component's own colour carry the card, and a ground that never changes is chrome the viewer stops seeing.
 - **One accent for the UI;** the content brings the rest (SKILL.md, Real colour). The accent rule was never a reason to keep a card grey.
-- **Never cream, a gradient ground, grain or glow.** Why: cream and gradient grounds are on my AI-tells list, and colour worlds, grain and light are the playful look's tools; borrowing them blurs the two looks.
+- **Never cream, a gradient ground, grain or glow.** Why: they're on my AI-tells list, and each is one more thing to look at that isn't the point.
 
 ## What points at the change
 
-The pointer, the mark and the highlighted token are this look's signature, never a colour or a material. The playful look uses them too wherever no object causes the flaw; here they're all that points at the change:
+The pointer, the mark and the highlighted token are the look's signature, never a colour or a material:
 
 - **Marks and targets** on every flip whose difference is a still property: a guide that straightens, a hatched band, a dimension line, corner brackets, a selection box or a sweep, red on the flaw and green as it's fixed (`references/marks.md`).
 - **The agent cursor** where the agent changes the design itself: it drags a hit area out, carries a part, retypes a label (`references/agent-cursor.md`). Otherwise a plain arrow or a fingertip uses the product, and the code changes by itself on the word.

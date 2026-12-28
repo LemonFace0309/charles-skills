@@ -1,50 +1,32 @@
 ---
 name: charles-explainers-assets
-description: "Builds the visual for each point Charles makes in a reel, timed to his words: a before/after flip or side by side, the real thing, or an example acting it out, in a clean look (marks, agent cursors) or a colourful playful look (app moments, photographed objects). Use when a reel explains a term, fix or principle, when explainer cards look plain or busy, or when charles-claude-editing asks for one."
-compatibility: "Needs Bun, Google Chrome and ffmpeg (run bun install in <skill>/kit once). The playful look also needs Python 3 with Pillow, and FAL_KEY or OPENAI_API_KEY for its photographed objects. Written for Charles' reel pipeline: charles-claude-editing calls it with a slot, word times and change words. Works in any folder; inside the claude-editing repository it also reuses the hack-reel list kit, reelkit's tags.js and past videos as gold."
+description: "Builds the visual for each point Charles makes in a reel, timed to his words: a before/after flip or side by side, the real thing marked, or an example acting it out, in one clean look (real interfaces, lines and boxes on the change, agent cursors, smooth transitions). Use when a reel explains a term, fix or principle, when explainer cards look plain or busy, or when charles-claude-editing asks for one."
+compatibility: "Needs Bun, Google Chrome and ffmpeg (run bun install in <skill>/kit once). Written for Charles' reel pipeline: charles-claude-editing calls it with a slot, word times and change words. Works in any folder; inside the claude-editing repository it also reuses the hack-reel list kit, reelkit's tags.js and past videos as gold."
 ---
 
 # Goal
 
-Every line I explain gets one visual that a muted viewer understands in the time it's up: the real thing, doing the thing, changing on my word. It comes in one of two looks, and the look changes how a card looks, never what it does.
+Every line I explain gets one visual that a muted viewer understands in the time it's up: the real thing, doing the thing, changing on my word.
 
 **Rich across time, simple within a frame.** Something new happens about every second (a pointer moving in, a state flipping on my word, the fix proving itself, the next asset), and each frame has one subject and one change; everything else waits its turn or gets cut. Why: each visual is up for 1-5 s in a card 270-390 pt wide, beside my face, the list and the captions. My notes have failed it both ways: too much at once ("too busy", "the texts go by too fast") and too little over time ("stale", "not engaging"). And my audience learned Hick's law, ease-out and the AI tells from me, so they notice when a visual breaks them.
 
-This skill runs long. After a context summary or a restart, re-read this file, the look's file in `looks/` and the project's `explain.json` before going on. The reel's layout numbers are in `<skill>/reel-spec.json` (charles-claude-editing owns them), and the notes behind these rules are in `references/history.md`.
+This skill runs long. After a context summary or a restart, re-read this file and the project's `explain.json` before going on. The reel's layout numbers are in `<skill>/reel-spec.json` (charles-claude-editing owns them), and the notes behind these rules are in `references/history.md`.
 
-# The two looks
+# The look
 
-Both looks follow everything in this file: the forms, the frame budget, the timing, the words and the phone check. A look decides only the ground, the colour, how the subject is styled and what points the eye at the change.
+Clean: the real component on one calm ground, and nothing that decorates it. What makes a card worth watching is the flaw happening, the lines, boxes and agent cursor that put the eye on it, and one smooth transition as the fix lands on my word.
 
-| | Clean | Playful |
-|---|---|---|
-| Feel | Sleek and minimal | Colourful and playful |
-| Ground | One calm neutral for the whole reel | A colour world per card, lit from one side, with grain |
-| Subject | The real component, in its product's own colour | A moment from an app or game people know, a real page, or a photographed object that puns on the line |
-| What points at the change | Red-to-green marks, targets and the agent cursor | The object's one move where an object causes the flaw; otherwise the same marks and cursor |
-| Its rules | `looks/clean.md` | `looks/playful.md` |
-| Gold | `examples/clean-marks.jpg` | `examples/playful-flips.jpg`, `examples/playful-list.jpg` |
+| | |
+|---|---|
+| Ground | One calm neutral for the whole reel |
+| Subject | The real component, in its product's own colour |
+| What points at the change | Red-to-green marks, targets and the agent cursor (`references/marks.md`, `references/agent-cursor.md`) |
+| Software on screen | The app's own interface, looked at first (`references/look.md`) |
+| Gold | `examples/clean-marks.jpg` |
 
-Pick the look before the beat sheet, and write it into `explain.json` as `"look"`:
+`references/look.md` has its rules. Every card in a reel wears the same chrome (the card, the tab, the labels, the code block, the cursor), from the first item to the last.
 
-```
-Which look?
-├── I asked for a look by name or by its feel ("the clean look", "minimal", "the playful
-│   look", "colourful", "playful", "studio", a design studio's work as the reference) → that
-│   one. A note about busyness ("too busy", "much more simple") isn't a look: it's the frame
-│   budget
-├── The plan or the editor's brief for this video names one → that one
-├── The video continues a series → the series' last video's look: its explain.json "look", or,
-│   for one made before 25 Nov 2026, the list below
-├── A new video whose lines are about using software (what people type into an AI, its settings,
-│   a file, code) → clean, on the real interfaces (looks/clean.md, Software on screen)
-├── Its format's playbook names a look for a new series → that one
-└── Otherwise → ask me, with one frame from each look's gold, before writing the beat sheet
-```
-
-A series is one topic's run under one name: design hacks part 1 and part 2 are one series, and the animation, mobile and typography hacks are three. The latest of each made before 25 Nov 2026, in the claude-editing repository: playful for design hacks part 2, app psychology, claude principles and slop tells 2; clean for the animation, mobile and typography hacks, practical design tips, 20 design laws, UX principles, design terms and the Day N reels.
-
-Why: the look is my call for each video, and a series keeps its look because viewers know a series by its cards. A reel never mixes looks: its chrome (the card, the tab, the labels, the code block, the cursor) stays the same from the first item to the last. A line about using software already has its real thing on screen: the app, the terminal, the file. On a reel about AI prompting habits, the playful look's props stood in for them (order slips, a till, a rubber stamp, a shop under scaffolding), and I rejected the set: "feel like ai slop. Too animated/cartoon-ey ... Redo them to make them more simple and easy to follow. Ideally anchor on real things but keep it engaging (not just walls of text pls)" (18 Dec 2026). The redo on the real interfaces passed.
+Asked for something else (a colourful or playful card, a photographed object, a made-up scene, a 3D or pixel-art world)? That isn't this skill's job: say so in one line and offer the clean card. Why: on a reel about AI prompting habits, props stood in for the software (order slips, a till, a rubber stamp, a shop under scaffolding), and I rejected the set: "feel like ai slop. Too animated/cartoon-ey ... Redo them to make them more simple and easy to follow. Ideally anchor on real things but keep it engaging (not just walls of text pls)". Redrawn on the real interfaces, it passed.
 
 # The contract
 
@@ -52,7 +34,6 @@ charles-claude-editing usually calls you after picking the layout. You get:
 - **The lines:** what I say, the list term, the change word (the word the fix lands on), and word times once the take is cut. Before it's filmed, estimate 4.7 spoken words a second, counting code and numbers as said aloud (100vh is 4 words, 0.95 is 3) and adding 0.2 s at each full stop or question mark. With no change word given, take the word that names what changes or its cause, and note it.
 - **The slot:** its design size, the band the viewer sees, the area text must stay inside, and where captions sit (`references/slots.md` has the ones in use).
 - **The format:** list reel, hack reel, Day N levels or talking explainer.
-- **The look,** when the plan or the editor names one.
 
 Called on its own, take the lines from the script, estimate the times, pick the slot from `references/slots.md`, and say what you assumed.
 
@@ -60,21 +41,20 @@ You return:
 - **One clip per asset** at the slot's design size, rendered at 2× and 60 fps, with no audio. Every line I explain gets at least one asset, and a long line more.
   - A flip is 9.0 s with the change at exactly 4.50 s, the before looping from the start and the after looping to the end, so the editor can slide it until the change lands on my word. The hack-reel editor slows the first second when my line's before runs past 4.3 s, so keep anything whose timing is the lesson out of that second (the push-in and the scene settling are fine).
   - Anything else is the demo's own run from its opening pose, looping where its form loops, with its main move's time in `explain.json`.
-- **`explain.json`:** the look; per line, the takeaway and the change word and time; per asset, its form and a one-line reason, its in and out times, every word shown with its times, and the cursor's actions; and click cues on the clearest changes, about four in 45 s at most, never on two lines in a row, inside the six sound effects a minute.
+- **`explain.json`:** per line, the takeaway and the change word and time; per asset, its form and a one-line reason, its in and out times, every word shown with its times, and the cursor's actions; and click cues on the clearest changes, about four in 45 s at most, never on two lines in a row, inside the six sound effects a minute.
 - **`check/phone.png`:** the phone check (below), from `kit/check.mjs`.
-- **In the playful look,** its own records too (`looks/playful.md`, Deliver).
 
 Whoever draws the card owns it. In the hack-reel card the list kit draws the card, its tab and the change between assets, from your `explain.json`; check what the editor draws in any other slot. Where clips are only laid end to end, each clip carries its own card, its tab and, in its first 0.12 s, the fade-through from the previous card; a slot rendered as one span (a Day N card) is yours too. Never yours: captions, music, sound, the list, title and timer, and where the slot sits. Never burn my spoken words into a clip.
 
 # Workflow
 
-1. **Pick the look** (The two looks), and read its file in `looks/`.
-2. **Beat sheet first.** Before building anything, write into `explain.json` for every line: the takeaway in 8 words or fewer, the change word, the subject (the real thing the line is about), and the form of each asset. The playful look adds each line's idea: the moment or object, its move and its colour family. Why: a line without a written takeaway gets decoration instead of an explanation.
+1. **Read the look** (`references/look.md`).
+2. **Beat sheet first.** Before building anything, write into `explain.json` for every line: the takeaway in 8 words or fewer, the change word, the subject (the real thing the line is about), and the form of each asset. Why: a line without a written takeaway gets decoration instead of an explanation.
 3. **Pick the form** with the tree below, and give long lines their extra assets. For every flip, pick its mark with `references/marks.md`.
 4. **Fit the frame budget** below.
-5. **Build** with the kit (`references/kit.md`): the form from `references/forms.md`, every word from `references/text.md`, and the look's own steps from its file (the playful look tries three directions before it builds them all). Copy the closest gold scene or `kit/example/`; never start from a blank page.
+5. **Build** with the kit (`references/kit.md`): the form from `references/forms.md`, and every word from `references/text.md`. Copy the closest gold scene or `kit/example/`; never start from a blank page.
 6. **Time it** to my words (Timing).
-7. **Run the phone check,** then the look's own checks. Fix the largest fault first, re-render, check again.
+7. **Run the phone check.** Fix the largest fault first, re-render, check again.
 8. **Hand over** the clips, `explain.json` and the sheet.
 
 # Pick the form
@@ -166,7 +146,7 @@ Before/After labels are chrome, not glance text: the same two words in the same 
 
 Simple within a frame doesn't mean plain. A card is worth watching when its subject is real and in colour, its flaw happens for a reason and costs something, and the change is the best-made moment in the clip, never because of moves laid on top (a camera that punches in, a wipe, a cursor running to the code on every line). Why: one build of design hacks part 2 was "way too boring" (a small grey component that fixed itself) and the next "tacky" (punch-ins, wipes, colour-flipping brackets); the one that shipped kept the colour and the cost and dropped the rest.
 
-- **Real colour.** The subject is a product with its own colour: album art, product photos, a brand panel, a hero image, a dark browser with colourful tabs. The UI keeps its one accent and the content brings the rest. A white or grey component on a grey ground is a wireframe. Each look adds its own colour on top (`looks/`).
+- **Real colour.** The subject is a product with its own colour: album art, product photos, a brand panel, a hero image, a dark browser with colourful tabs. The UI keeps its one accent and the content brings the rest. A white or grey component on a grey ground is a wireframe.
 - **Fill the band:** the subject spans the band's width (the frame budget's 10% rule), drawn at the size where its copy reads at 20 px or more.
 - **The flaw is an event with a cause.** A plain arrow on desktop UI, or a fingertip on touch UI, uses the product, and the flaw follows: a double click prints two receipts, a tap lands beside the x, a refresh flashes white. After the fix the same action runs again and goes right. The kit's `route()` takes the pointer's stops and `ring()` opens a ring on every click and tap.
 - **One thing uses it:** one pointer, one device, one object per card. A touch that has to miss is drawn as its contact patch (about 25 pt), small enough not to overlap the target it misses: a fingertip-sized disc over the target's corner read as a tap on a dead button. Why: a laptop, a mouse and a phone on one card was "the busiest card with the smallest change".
@@ -180,7 +160,7 @@ Simple within a frame doesn't mean plain. A card is worth watching when its subj
 - **The agent comes only where it changes the design itself** (it drags a hit area out, carries a part, retypes a label). When a plain pointer is already using the product, the code changes by itself on the word (`references/agent-cursor.md`). Why: one agent doing both jobs made up to five trips in 3.5 s.
 - **Start at rest.** The editor cuts a flip in at the change minus my line's lead-in (`win.b`). The scene is in a clean pose there, from 0.3 s before it, and its first action starts 0.2-0.4 s later. Why: a hard cut onto a toast half-way down reads as a glitch.
 
-Gold for this section: `examples/playful-flips.jpg`, design hacks part 2's ten approved cards, the build these rules came from (their scenes, when the claude-editing repository is present: `videos/design-hacks/design-part-2/explainers/scenes/src/`). `examples/clean-marks.jpg` holds them in the clean look.
+Gold for this section: `examples/clean-marks.jpg`.
 
 # Timing
 
@@ -191,12 +171,12 @@ Gold for this section: `examples/playful-flips.jpg`, design hacks part 2's ten a
 - **Short items** (a line under 2 s, and every item of a list whose lines mostly are): the main move starts within 0.15 s of the cut and is done by 0.6 s, then the end pose holds under the slow push-in. A flip changes on its word instead and is done 0.45 s after it (a sweep 0.55 s). No loop, no proof beat, and the agent only when its action is the change itself. Why: a replay mid-item reads as a glitch. A short side by side follows `references/forms.md`.
 - **Every main move finishes 0.25 s before the next line starts.**
 - **Demos play at real speed and loop about once a second,** holding the start pose 0.25 s and the end pose 0.4 s, so a 200 ms move is seen four or five times. Never slow a demo whose lesson is timing or feel: slowed down, the fast one looks sluggish. The exception is a line about a path's shape (arcs, squash and stretch), which may run at 0.5× with both versions at the same speed.
-- **Never stale.** Something is always moving: the demo, the cursor, a transition or, when nothing else is, a linear push-in on the whole subject from the cut (1.2-2% a second on an asset up for a second or two, where the kit's `push()` defaults to 2% and the playful card runs 1.2%; 0.6% on one up for more than 3 s; under 4% in all). Nothing sits frozen for more than 0.6 s, and no more than 1.5 s passes between one new thing ending and the next starting. A loop's repeat, or the same action giving the same result, isn't new; an action is new when its result differs. Why: a frozen picture under my voice reads as dead air.
+- **Never stale.** Something is always moving: the demo, the cursor, a transition or, when nothing else is, a linear push-in on the whole subject from the cut (1.2-2% a second on an asset up for a second or two, where the kit's `push()` defaults to 2%; 0.6% on one up for more than 3 s; under 4% in all). Nothing sits frozen for more than 0.6 s, and no more than 1.5 s passes between one new thing ending and the next starting. A loop's repeat, or the same action giving the same result, isn't new; an action is new when its result differs. Why: a frozen picture under my voice reads as dead air.
 - **Between assets in one card,** the same object at a new state morphs (shared parts glide and resize); a new subject fades through (the old one goes in a frame, the card reshapes, the new one comes in from 97.5% scale). Never a cross-dissolve: its double exposure is unreadable at phone size.
 
 # Mark the change
 
-Every flip whose difference is a still property (a colour, a size, a gap, a word, an alignment) marks the part that changes, red on the flaw in the before, moving with the fix on my word as it turns green. A flaw the viewer watches happen is its own mark, and so is a playful object whose move causes the flaw and makes the fix. `references/marks.md` has the tree that picks the mark (a guide, a hatched band, a dimension line, corner brackets, a sweep, or the agent moving the part itself), its timeline and its rules. Why: without a mark, anyone looking at the wrong part sees nothing change.
+Every flip whose difference is a still property (a colour, a size, a gap, a word, an alignment) marks the part that changes, red on the flaw in the before, moving with the fix on my word as it turns green. A flaw the viewer watches happen is its own mark. `references/marks.md` has the tree that picks the mark (a guide, a hatched band, a dimension line, corner brackets, a sweep, or the agent moving the part itself), its timeline and its rules. Why: without a mark, anyone looking at the wrong part sees nothing change.
 
 # Words on screen
 
@@ -218,13 +198,13 @@ Every word on screen adds something I don't say: what a name is or does, why a t
 
 `references/text.md` has the definition tab, the code block, tags and the other captions.
 
-# Every card, in either look
+# Every card
 
 - **The real thing:** a real-looking component from a real kind of product (a checkout, a settings page, a chat), with real copy, at its real CSS size and magnified as a whole; a real screenshot when one exists. Never grey bars or a wireframe. Names in the copy are Charles (charles@example.com), never a stand-in like Maya. Why: real reads faster than abstract, and "use the real thing over a recreation" is my editing rule.
 - **The demo runs on the values it teaches:** the real 150 ms ease-out, the real 0.97, exactly the CSS in its code block. My audience copies them, and some check.
 - **Performance flaws are reproduced on the render's clock:** hold frames at the rate the flaw really causes (a new frame every 33-83 ms), because a frame-stepped render never drops one.
-- **Colour that means something:** red only for the flaw, green only for the fix, and each agent's colour on its cursor and what it selects. The content's own colour (album art, photos, a brand panel) and the code's syntax colours don't count, and the look sets the ground and everything else (`looks/`). Why: colour carries meaning on the controls and the marks.
-- **None of my own AI tells:** no monospace eyebrows or "01/10" labels, pills, badges, emoji, section numbering, stock gradients (the violet, magenta and orange mix) or glows with no source. I made a reel listing them, and my audience watched it. The clean look also refuses cream, gradient grounds and any glow; the playful look uses cream and lit colour only on its own terms (`looks/playful.md`).
+- **Colour that means something:** red only for the flaw, green only for the fix, and each agent's colour on its cursor and what it selects. The content's own colour (album art, photos, a brand panel) and the code's syntax colours don't count. Why: colour carries meaning on the controls and the marks.
+- **None of my own AI tells:** no monospace eyebrows or "01/10" labels, pills, badges, emoji, section numbering, stock gradients (the violet, magenta and orange mix) or glows with no source. I made a reel listing them, and my audience watched it. No cream, gradient ground or glow either.
 - **Same chrome, different subjects:** the card, tab, Before and After labels, code block and cursor look and sit the same all reel; the subjects alternate (type, interface, motion; desktop, phone, close-up) so neighbours never look alike.
 - **Magnify, then mark:** when the difference is under 4 px in the final frame, crop tighter or zoom the whole subject first. Never a lens or a callout bubble.
 - **Render at 2×** and scale down once: 1080-wide cards' small text looked soft in Photos.
@@ -240,5 +220,4 @@ Before handing over, for every clip. Each check names the fault it catches; thes
 5. **Words:** reading time, sizes and contrast, measured with `kit/words.mjs`; say why anything it lists apart passes, or fix it. No word repeats my line, and code is the full recipe at 24 px or more, never a chip with half of it.
 6. **Truth:** the code is complete and is what the demo does, the values are real, and nothing claims what I didn't say.
 7. **Safe area:** everything the viewer must see is inside the slot's text area and band (`references/slots.md`).
-8. **Gold:** put a frame beside the closest gold sheet of the reel's look (The two looks). If yours is smaller, emptier, busier or greyer, that's the first fix: a real subject in colour filling the band, a flaw a pointer causes, its cost, and for a principle in a slower reel the same component without it beside it.
-9. **The look's own checks:** the playful look's six faults and `kit/playful/neighbours.py` (`looks/playful.md`, Steps).
+8. **Gold:** put a frame beside `examples/clean-marks.jpg`. If yours is smaller, emptier, busier or greyer, that's the first fix: a real subject in colour filling the band, a flaw a pointer causes, its cost, and for a principle in a slower reel the same component without it beside it.

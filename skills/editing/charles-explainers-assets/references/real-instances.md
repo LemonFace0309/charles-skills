@@ -4,7 +4,7 @@ When a line claims something about what AI or a real product makes (a tell, a ha
 
 Why: a recreation is a guess at the look, and the viewer checks it against the AI-built pages they've seen, so a recreated tell doesn't look like the real thing. My first AI-tells reel, raw crops of pages four models built with the tell marked in red, is my most-watched list reel.
 
-Steps 1 and 2 (find it, crop it) serve both looks. Steps 3-7 are the playful look's card, where the tell pops back onto the page; the clean look shows the plain crop and marks it (`forms.md`, The real thing, marked).
+Steps 1 and 2 (find it, crop it) and the mark are all most cards need: the plain crop, cut in, then marked (`forms.md`, The real thing, marked). Steps 3-5 are for a card that shows the tell arriving.
 
 The worked example, when the claude-editing repository is present: `videos/eradicating-ai-slop/slop-tells-2/explainers/`. It has `real/instances.mjs` (crops and states), `real/layers.py` (the cut-outs), `real/scan.mjs` (ranking candidates across a corpus), `scenes/src/20-real.js` (the cards) and round 4 of `DESIGN-LOG.md`.
 
@@ -26,7 +26,7 @@ Take the first candidate that passes every check:
 
 ## 2. Crop it
 
-- Crop at the card screen's aspect: 834x314 inside the 18 px mat.
+- Crop at the slot's aspect.
 - Put every edge in a gap between lines of ink. Measure where each line's ink starts and ends on a render, because line boxes overlap in tight headings. Why: every crop set from element boxes cut through a line somewhere: a paragraph's tops along the bottom edge, a pill under the top edge.
 - A crop may cut what carries on past the frame (a dashboard's side, the bottom of a tall card, a page scrolling). It never cuts a line of text through its letters, and never the tell.
 
@@ -55,14 +55,13 @@ The tell starts arriving at 0.1 s and has landed by 0.5 s. Choose the move by wh
 
 ```
 What is the tell?
-├── A glyph or icon → thrown in from the side, or popped from 55% with a twist
-├── A word, pill, card or line on its own → dropped into its gap
-│   └── Lines stacked tight, or a word under another line → lifted 26-30 px from below (a drop crosses the line above)
-├── A label → stamped down from 1.4x
+├── A glyph, icon or label → faded up in place from 97% scale
+├── A word, pill, card or line on its own → eased down into its gap from 12 px above
+│   └── Lines stacked tight, or a word under another line → lifted 26-30 px from below (coming down, it crosses the line above)
 ├── A box drawn under copy (a card's background and border) → drawn open in place from its top-left corner
 ├── A border → drawn along its length
-├── A style change → the new style fades up over the old one with a lean
-├── A colour the whole page takes → painted across by an object (a roller)
+├── A style change → the new style fades up over the old one
+├── A colour the whole page takes → a sweep across it (`marks.md`)
 ├── A glow → spreading out from its centre
 ├── A count → stepped through its states, 0.045 s each
 └── A scroll reveal → the page's own transition (on Sonnet's coffee page, 18 px and 0.8 s ease) under a short scroll that ends on the crop
@@ -80,8 +79,3 @@ Mark the tell the way the first reel did (its `tools/make_examples.py`):
 The mark snaps on 0.06 s after the tell lands. Leave it off when the move already points at the tell: a page changing colour, a glow spreading, a scroll, boxes drawing open, a row of cards dropping in.
 
 Never ring a diagonal glyph. A red ring round ↗ reads as a "no" sign, so box it.
-
-## 7. Frame it (the playful look)
-
-- Set the crop in an 18 px mat of the card's colour, with the screen's corners at 12 px (the card's 30 less the mat). Why: AI pages are mostly near-black or white, so without the mat, neighbouring cards look like one.
-- Grain goes on the mat only. The page is the evidence, so it stays as rendered.
