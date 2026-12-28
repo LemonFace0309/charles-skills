@@ -38,6 +38,7 @@ import argparse
 import hashlib
 import html as htmllib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -1344,9 +1345,16 @@ def cmd_recolor(a):
     print(f"recoloured: {dst}\nbefore/after: {sdst}")
 
 
+# From an administrator terminal on Windows, Chrome restarts itself without admin rights and the call returns before
+# the page is drawn. This keeps it in one process; Chrome ignores it everywhere else.
+ONE_PROCESS = "--do-not-de-elevate"
+
+
 def chrome():
     for p in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",
-              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), shutil.which("chrome")):
+              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), shutil.which("chrome"),
+              *(Path(os.environ[v], "Google/Chrome/Application/chrome.exe")
+                for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA") if v in os.environ)):
         if p and Path(p).exists():
             return p
     return None
@@ -1360,25 +1368,26 @@ def cmd_shot(a):
     w, h = (int(v) for v in a.size.lower().split("x"))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    page = src.read_text()
+    page = src.read_text(encoding="utf-8")
     extra = ""
     if w < 500:
         extra += f"<style>html,body{{width:{w}px!important;max-width:{w}px!important;overflow-x:hidden!important}}</style>"
     if a.dom:
-        js = (HERE / "dom_colors.js").read_text()
+        js = (HERE / "dom_colors.js").read_text(encoding="utf-8")
         extra += ("<script>window.addEventListener('load',()=>setTimeout(()=>{"
                   + (f"window.COLOR_ROOT={json.dumps(a.root)};" if a.root else "") + "const r=(0,eval)(" + json.dumps(js) + ");"
                   "const p=document.createElement('pre');p.id='__color_dom';p.textContent=r;p.style.display='none';"
                   "document.body.appendChild(p);},400));</script>")
     tmp = src.with_name(f".{src.stem}.shot.html")
-    tmp.write_text(page.replace("</body>", extra + "</body>") if "</body>" in page else page + extra)
+    tmp.write_text(page.replace("</body>", extra + "</body>") if "</body>" in page else page + extra, encoding="utf-8")
     try:
-        base = [exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}", "--virtual-time-budget=4000"]
+        base = [exe, "--headless=new", ONE_PROCESS, "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}",
+                "--virtual-time-budget=4000"]
         subprocess.run(base + [f"--force-device-scale-factor={a.scale}", f"--screenshot={out.resolve()}", tmp.as_uri()],
                        check=True, capture_output=True, timeout=180)
         print(f"shot: {out} ({w}x{h} CSS px at scale {a.scale})")
         if a.dom:
-            dump = subprocess.run(base + ["--dump-dom", tmp.as_uri()], capture_output=True, text=True, timeout=180).stdout
+            dump = subprocess.run(base + ["--dump-dom", tmp.as_uri()], capture_output=True, encoding="utf-8", timeout=180).stdout
             m = re.search(r'<pre id="__color_dom"[^>]*>(.*?)</pre>', dump, re.S)
             if not m:
                 raise ValueError("dom_colors.js produced nothing (the page may need longer to load)")
