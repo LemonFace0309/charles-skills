@@ -1,6 +1,6 @@
 ---
 name: charles-launch-videos
-description: "Makes cinematic launch films for software: the real interface rebuilt and filmed like a car commercial (a moving 3D camera, macro and raked shots, whips with motion blur, rack focus, one signature light), with few words, every cut and hit on the song's beats, built in Remotion. Use for a launch video, product announcement, feature teaser or 'a video like this one' for an app or tool. 3D explainers go to charles-3d-explainers."
+description: "Makes cinematic launch films for software: the real interface rebuilt and filmed like a car commercial (a moving 3D camera, macro and raked shots, whips with motion blur, rack focus, one signature light), with few words, every cut and hit on the song's beats, built in Remotion. Use for a launch video, product announcement, feature teaser or 'a video like this one' for an app or tool. Not for explaining how something works in 3D."
 compatibility: "Needs Node 18+, ffmpeg, uv (Python, for the beat grid) and Google Chrome or Remotion's own headless browser. Run npm install in the copied kit once. Works in any folder."
 ---
 
@@ -171,5 +171,5 @@ apply to its proofs.
 
 # Hand-offs
 
-- A 3D explainer or 3D product cutaways → charles-3d-explainers.
+- A 3D explainer or 3D product cutaways aren't this skill's job: say so and stop.
 - Editing talking-head footage → charles-claude-editing.

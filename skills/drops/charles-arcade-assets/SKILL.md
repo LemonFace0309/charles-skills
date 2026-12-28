@@ -1,6 +1,6 @@
 ---
 name: charles-arcade-assets
-description: "Makes retro pixel-art, video-game style motion graphics timed to a voiceover: a pixel mascot acting out each line, rebuilt app UI, the real pages and logos named, and counters, stamps and marks landing on the word, rendered with HyperFrames. Use when Charles asks for arcade, pixel, retro, game-style or 'fun' animations, for a whole reel, or for an asset charles-claude-editing asks for at a size."
+description: "Makes retro pixel-art, video-game style motion graphics timed to a voiceover: a pixel mascot acting out each line, rebuilt app UI, the real pages and logos named, and counters, stamps and marks landing on the word, rendered with HyperFrames. Use for arcade, pixel, retro, game-style or 'fun' animations, as a whole reel or as a card or overlay at any size."
 compatibility: "Needs Node 22+ (HyperFrames runs through npx, hyperframes@0.8.217), ffmpeg, Python 3 with Pillow and numpy, Google Chrome for page captures, and FAL_KEY (environment or a .env) for the generated art. Works in any folder. Charles' sprite library (the claude and gpt sprites, props) lives in his claude-editing repository; without it the code-drawn critter and pal, and characters made with tools/cast.py, still work."
 ---
 

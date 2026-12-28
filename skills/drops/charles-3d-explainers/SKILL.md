@@ -1,6 +1,6 @@
 ---
 name: charles-3d-explainers
-description: "Makes cinematic 3D explainers and 3D cutaways timed to a voiceover: dark worlds with one warm accent, signal paths, hero numbers on the word, live app screens on 3D devices and continuous camera moves with depth of field, rendered with three.js. Use for 3D explainers, 'how X works' visuals or 3D b-roll, for talking-head cutaways, or when charles-claude-editing asks for a 3D asset."
+description: "Makes cinematic 3D explainers and 3D cutaways timed to a voiceover: dark worlds with one warm accent, signal paths, hero numbers on the word, live app screens on 3D devices and continuous camera moves with depth of field, rendered with three.js. Use for 3D explainers, 'how X works' visuals, 3D b-roll and talking-head cutaways."
 compatibility: "Needs Bun, Google Chrome (headless; or set CHROME_PATH) and ffmpeg; run bun install in the skill's kit folder once. FAL_KEY (environment or a .env) pays for transcription (ElevenLabs Scribe on fal) and the optional AI models, plates and character clips; without it, give new.mjs a transcript with --words and build everything in code. Works in any folder."
 ---
 

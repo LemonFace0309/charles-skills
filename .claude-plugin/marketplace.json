@@ -28,7 +28,7 @@
     },
     {
       "name": "editing",
-      "description": "Charles' reel pipeline: plan, script and edit talking-head reels, with explainer, pixel-art and 3D visuals timed to the words, plus beat-cut launch films for software",
+      "description": "Charles' reel pipeline: plan, script and edit talking-head reels, with explainer visuals timed to the words, plus beat-cut launch films for software",
       "source": "./",
       "strict": false,
       "skills": [
@@ -36,8 +36,6 @@
         "./skills/editing/charles-reel-plans",
         "./skills/editing/charles-scripting-voice",
         "./skills/editing/charles-explainers-assets",
-        "./skills/editing/charles-3d-explainers",
-        "./skills/editing/charles-arcade-assets",
         "./skills/editing/charles-launch-videos"
       ]
     },
@@ -56,7 +54,7 @@
     },
     {
       "name": "drops",
-      "description": "Specialist skills that go deep on one craft: poster-like landing-page heroes, live hero effects that arrive one at a time and stack, liquid glass that bends a hero's real photo and headline in four looks, posters for company moments in the Quartr style, a cinematic film grade for any photo, and an audit of what could get an app hacked, sued or billed",
+      "description": "Specialist skills that go deep on one craft: poster-like landing-page heroes, live hero effects that arrive one at a time and stack, liquid glass that bends a hero's real photo and headline in four looks, posters for company moments in the Quartr style, a cinematic film grade for any photo, cinematic 3D explainers, pixel-art motion graphics, and an audit of what could get an app hacked, sued or billed",
       "source": "./",
       "strict": false,
       "skills": [
@@ -67,7 +65,9 @@
         "./skills/drops/charles-app-audit",
         "./skills/drops/charles-cinematic-grade",
         "./skills/drops/charles-hero-effects",
-        "./skills/drops/charles-liquid-glass"
+        "./skills/drops/charles-liquid-glass",
+        "./skills/drops/charles-3d-explainers",
+        "./skills/drops/charles-arcade-assets"
       ]
     }
   ]

@@ -44,5 +44,4 @@ beats).
 
 ## Pairs with
 
-[charles-claude-editing](../charles-claude-editing/), which asks for cutaways at the size of their slot, and
-[charles-explainers-assets](../charles-explainers-assets/) for flat teaching visuals.
+[charles-claude-editing](../../editing/charles-claude-editing/), to cut them into a talking-head reel.

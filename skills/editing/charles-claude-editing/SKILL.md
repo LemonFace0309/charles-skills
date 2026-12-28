@@ -273,7 +273,7 @@ What does the viewer get from this asset?
 * Only make the whole video a split screen when I ask
 * Add a transition into and out of a split (ex: a push)
 * When I ask you to open on a split (ex: me reading a Reddit post, a video demo showing something cool, tech news with a demo), put my first sentence on the seam as hook text, then the 2-3 word captions on the seam while the split is up
-* Motion graphics from charles-arcade-assets, teaching visuals from charles-explainers-assets and 3D cutaways from charles-3d-explainers fit any of these. Pick the layout and slot first, then ask that skill for the asset at that size, with the area its text has to stay inside, and place what it renders. The slot sizes they render to are in reel-spec.json, with the 1280x630 card above my face and the 1280x1550 tall card. Without the skill, build the asset yourself at that size and inside that text area
+* Teaching visuals from charles-explainers-assets fit any of these. Pick the layout and slot first, then ask it for the asset at that size, with the area its text has to stay inside, and place what it renders. The slot sizes it renders to are in reel-spec.json, with the 1280x630 card above my face and the 1280x1550 tall card. Without the skill, build the asset yourself at that size and inside that text area
 
 
 # Music

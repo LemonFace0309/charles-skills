@@ -36,8 +36,7 @@ sources. On a Mac it saves each finished reel to Apple Photos.
 ## Pairs with
 
 [charles-reel-plans](../charles-reel-plans/) and [charles-scripting-voice](../charles-scripting-voice/) before you
-film, and [charles-explainers-assets](../charles-explainers-assets/), [charles-3d-explainers](../charles-3d-explainers/)
-and [charles-arcade-assets](../charles-arcade-assets/) for the visuals it asks for.
+film, and [charles-explainers-assets](../charles-explainers-assets/) for the visuals it asks for.
 
 ## Credits
 

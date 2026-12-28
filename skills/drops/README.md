@@ -12,6 +12,8 @@ Specialist skills that each go deep on a single craft.
 | [charles-create-posters](charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
 | [charles-app-audit](charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
 | [charles-cinematic-grade](charles-cinematic-grade/) | You want a photo to look like a still from a film: the light split into a rainbow at one edge, film grain, a warm glow round the bright parts, more light, and deeper, slightly blue shadows |
+| [charles-3d-explainers](charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
+| [charles-arcade-assets](charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
 
 Install one with `npx skills add LemonFace0309/charles-skills --skill <name>`, or the whole shelf in Claude Code:
 

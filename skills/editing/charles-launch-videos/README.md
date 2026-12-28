@@ -39,7 +39,6 @@ Everything runs on your machine; nothing costs money.
 
 ## Pairs with
 
-- [charles-3d-explainers](../charles-3d-explainers/) when a feature needs a 3D cutaway of how it works
 - [charles-reel-plans](../charles-reel-plans/) for the post's caption and the rest of the launch
 
 ## Credits

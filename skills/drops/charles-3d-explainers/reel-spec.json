@@ -28,7 +28,7 @@
     "talking_head_centre_y": 1380,
     "size_px": 66,
     "words_per_line": [2, 3],
-    "why": "Talking-head reels centre their captions at y 1380, inside the caption band. On a split screen they sit on the seam instead. A full 3D reel draws its own captions lower in the same band (charles-3d-explainers). Below y 840 a centred caption is at most 740 px wide, so it ends left of the button column."
+    "why": "Talking-head reels centre their captions at y 1380, inside the caption band. On a split screen they sit on the seam instead. A full 3D reel draws its own captions lower in the same band. Below y 840 a centred caption is at most 740 px wide, so it ends left of the button column."
   },
   "slots": {
     "screen": [1080, 1920],

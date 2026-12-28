@@ -71,7 +71,6 @@ daily prize wheel.
 
 - [charles-claude-editing](../charles-claude-editing/), which asks for these at the size its layout needs
 - [charles-reel-plans](../charles-reel-plans/), which puts the finished cards into the plan page's mockup of the reel
-- [charles-3d-explainers](../charles-3d-explainers/) when an idea needs depth
 
 ## Credits
 

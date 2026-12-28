@@ -35,4 +35,4 @@ the skill, points it at a library of your own.
 
 ## Pairs with
 
-[charles-claude-editing](../charles-claude-editing/), which picks the layout and asks for an asset at that size.
+[charles-claude-editing](../../editing/charles-claude-editing/), to cut them into a talking-head reel.

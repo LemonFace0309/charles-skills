@@ -24,7 +24,7 @@ there lives here.
 <a href="skills/design/charles-store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="charles-store-screenshots: the first three frames of a Strava set, with one route running across all three"></a>
 <a href="skills/drops/charles-create-posters/"><img src=".github/assets/create-posters.jpg" width="49%" alt="charles-create-posters: a mouse under a Mickey-shaped shadow for Disney, and a ghost in a bedsheet for Snapchat"></a>
 <a href="skills/editing/charles-explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="charles-explainers-assets: six playful explainer cards: a prize wheel, You're a runner, a timed chest, a hungry Tamagotchi, a 46-day streak and top 2%"></a>
-<a href="skills/editing/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
+<a href="skills/drops/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
 </p>
 
 ## Install
@@ -114,6 +114,8 @@ Each drop goes deep on a single craft.
 | [charles-create-posters](skills/drops/charles-create-posters/) | You want a poster people share for a company, brand or project: one witty picture that could only be that subject, with the art direction of Quartr's posters (earnings details only when you ask) |
 | [charles-app-audit](skills/drops/charles-app-audit/) | Your app is about to go live and you want to know what could get you hacked, sued or hit with a surprise bill: keys in the browser, a database anyone can read, texts or AI anyone can trigger, no spending cap, and the privacy and store rules |
 | [charles-cinematic-grade](skills/drops/charles-cinematic-grade/) | You want a photo to look like a still from a film: the light split into a rainbow at one edge, film grain, a warm glow round the bright parts, more light, and deeper, slightly blue shadows |
+| [charles-3d-explainers](skills/drops/charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
+| [charles-arcade-assets](skills/drops/charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
 
 ### [Editing](skills/editing/): how I make my reels
 
@@ -123,8 +125,6 @@ Each drop goes deep on a single craft.
 | [charles-scripting-voice](skills/editing/charles-scripting-voice/) | A script sounds like AI and you want it to sound like you talking |
 | [charles-claude-editing](skills/editing/charles-claude-editing/) | You have raw talking-head footage and want a finished reel with captions, overlays and music |
 | [charles-explainers-assets](skills/editing/charles-explainers-assets/) | A line in your video explains something and needs a visual that teaches it, timed to your words, in a clean look or a playful look |
-| [charles-3d-explainers](skills/editing/charles-3d-explainers/) | You want a cinematic 3D explainer, or 3D cutaways for a talking-head video |
-| [charles-arcade-assets](skills/editing/charles-arcade-assets/) | You want playful pixel-art motion graphics timed to a voiceover |
 | [charles-launch-videos](skills/editing/charles-launch-videos/) | You're launching software and want a fast, beat-cut film of your app's real interface, shot like a car commercial with a moving camera and a lens |
 
 ### [QoL](skills/qol/): small things that save time
