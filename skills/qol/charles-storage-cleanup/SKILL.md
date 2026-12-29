@@ -58,6 +58,7 @@ If only part passes, remove that part now. A large directory often mixes one ind
 | --- | --- |
 | Dependencies and builds | Verify the inputs for a reinstall. Keep lockfiles, tracked files and local changes. Clean a retired build with the tool's scoped clean command or remove its whole disposable build directory. Never remove individual files that an incremental build database still tracks. |
 | Working files | Verify readable inputs and the steps that made each layer. Check which later jobs read it and how they handle a missing file. |
+| Prototypes and review folders | Trace the build and deployment scripts back to their inputs. A live site can still depend on files in an old review folder, including assets Git ignores. |
 | Installers and builds | Clear obsolete downloads and disposable test builds. Keep the last copy of each signed release or beta, its archive, symbols and mappings unless the person explicitly retires it. |
 | Emulators and simulators | It's a known throwaway test device with no current task or data on it. Being shut down isn't enough |
 | Git temporary packs | Git classifies it as garbage; its size and inode stay the same across separate checks; no live writer or open handle; history stays readable |
