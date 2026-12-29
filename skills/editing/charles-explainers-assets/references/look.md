@@ -12,8 +12,9 @@ Sleek and minimal: the real component and its code on one calm ground. Nothing d
 
 ## What points at the change
 
-The pointer, the mark and the highlighted token are the look's signature, never a colour or a material:
+The fade, the mark, the pointer and the highlighted token are the look's signature, never a colour or a material:
 
+- **The rest fades,** so the flaw is what's left (`references/marks.md`, Fade the rest).
 - **Marks and targets** on every flip whose difference is a still property: a guide that straightens, a hatched band, a dimension line, corner brackets, a selection box or a sweep, red on the flaw and green as it's fixed (`references/marks.md`).
 - **The agent cursor** where the agent changes the design itself: it drags a hit area out, carries a part, retypes a label (`references/agent-cursor.md`). Otherwise a plain arrow or a fingertip uses the product, and the code changes by itself on the word.
 - **The code block** under the subject, its changing token morphing under a soft green highlight (`references/text.md`, Code block).

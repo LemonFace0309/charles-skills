@@ -773,6 +773,64 @@
     };
   }
 
+  /* ---------- emphasis and transitions ----------
+     How a card points at its flaw before the word, and the moves a part makes on it (references/marks.md, Fade the rest;
+     references/transitions.md). Each takes its progress u (0..1), from out(t, a, dur) for what leaves or arrives and
+     move(t, a, dur) for what travels or resizes. */
+  const out = (t, a, dur = 0.32) => E.out(prog(t, a, a + dur));
+  const move = (t, a, dur = 0.42) => E.inOut(prog(t, a, a + dur));
+  // The opacity of everything but the flaw: whole, down to `low` over T - 0.6 to T - 0.42, back from T + `back`.
+  const rest = (t, { T = H$.T_FIX, low = 0.32, back = 0.3 } = {}) =>
+    lerp(1, low, E.out(prog(t, T - 0.6, T - 0.42)) * (1 - E.out(prog(t, T + back, T + back + 0.28))));
+  // A part going where it stands: it shrinks to s as it fades, and is gone at u = 1.
+  function leave(e, u, s = 0.88) {
+    e.style.opacity = 1 - clamp(u * 1.5); e.style.transform = `scale(${lerp(1, s, u)})`; e.style.visibility = u >= 0.999 ? 'hidden' : 'visible';
+  }
+  // A part arriving: it comes up dy px as it fades in.
+  function arrive(e, u, dy = 10) { e.style.opacity = clamp(u * 1.3); e.style.transform = `translateY(${(1 - u) * dy}px)`; }
+  // One thing turning into another in the same place (a checkbox into a switch, an emoji into an icon): the old one
+  // shrinks and blurs out as the new one comes up. Build both, one on the other.
+  function swap(a, b, u) {
+    const x = clamp(u / 0.6), y = clamp((u - 0.28) / 0.72);
+    a.style.opacity = 1 - x; a.style.transform = `scale(${lerp(1, 0.7, x)})`; a.style.filter = x > 0 && x < 1 ? `blur(${x * 4}px)` : 'none';
+    b.style.opacity = y; b.style.transform = `scale(${lerp(0.7, 1, y)})`; b.style.filter = y > 0 && y < 1 ? `blur(${(1 - y) * 4}px)` : 'none';
+  }
+  // Words that change: the old line leaves upward behind a mask as the new one comes up from under it. roll(parent,
+  // { x, y, w, h, before, after, style }), h being the line's height; style is the text's. Returns { e, a, b, set(u) }.
+  function roll(parent, { x = 0, y = 0, w = 460, h = 40, before, after, style = {} } = {}) {
+    const e = div(parent, { x, y, w, h, style: { overflow: 'hidden' } });
+    const line = (text) => div(e, { text, style: { whiteSpace: 'nowrap', lineHeight: px(h), ...style } });
+    const a = line(before), b = line(after);
+    return { e, a, b, set(u) {
+      a.style.transform = `translateY(${-u * 104}%)`; a.style.opacity = 1 - clamp(u * 1.4 - 0.3);
+      b.style.transform = `translateY(${(1 - u) * 104}%)`; b.style.opacity = clamp(u * 1.4);
+    } };
+  }
+  // A highlighter behind words that are the flaw: it measures the text on its first frame and draws in left to right.
+  // highlight(textElement, { pad, color }) returns { e, set(draw, o) }.
+  function highlight(text, { pad = 7, color = 'rgb(229 72 77 / 0.17)' } = {}) {
+    const e = div(text.parentNode, { w: 0, h: 0, style: { background: color, borderRadius: '6px', transformOrigin: '0 50%' } });
+    text.before(e);
+    let fitted = false;
+    return { e, set(draw, o = 1) {
+      if (!fitted && text.offsetWidth) { fitted = true; Object.assign(e.style, { left: px(text.offsetLeft - pad), top: px(text.offsetTop - 1), width: px(text.offsetWidth + pad * 2), height: px(text.offsetHeight + 3) }); }
+      e.style.transform = `scaleX(${draw})`; e.style.opacity = o;
+    } };
+  }
+  // The Before/After tab, for a slot whose clip draws its own: black, in the card's top-left corner, rolling over once
+  // the marks have turned green (T + 0.12). stateTab(panel) returns { e, set(t) }.
+  function stateTab(parent, { x = 0, y = 0, at = H$.T_FIX + 0.12, z = 80 } = {}) {
+    const f = fpx, H0 = f(44), e = div(parent, { x, y, h: H0, style: { background: '#000', color: '#fff', overflow: 'hidden', zIndex: z } });
+    const dot = div(e, { x: f(15), y: f(16), w: f(12), h: f(12), style: { borderRadius: '50%' } });
+    const word = (text) => div(e, { x: f(36), text, style: { font: `700 ${f(25)}px/${H0}px "Helvetica Neue", Helvetica, Arial, sans-serif`, whiteSpace: 'nowrap', letterSpacing: '-0.005em' } });
+    const b = word('Before'), a = word('After');
+    return { e, set(t) {
+      const u = E.out(prog(t, at, at + 0.2));
+      b.style.transform = `translateY(${-u * H0}px)`; a.style.transform = `translateY(${(1 - u) * H0}px)`;
+      dot.style.background = css(mix([255, 92, 92], [61, 214, 140], u)); e.style.width = px(f(lerp(131, 112, u)));
+    } };
+  }
+
   // The slow push-in that keeps a still alive (SKILL.md, Never stale): 2% a second from the asset's start, linear.
   const push = (t, rate = 0.02) => 1 + rate * Math.max(0, t);
 
@@ -820,6 +878,7 @@
     hexToRgb, css, el, sv, px, div, zoom, icon, cursor, finger, ring, codeBlock, PAD,
     setSlot, setAgents, fpx, AGENT_COLORS, agent, agentAt, glidePt, pressAt, selection, tab, pair, push, scene, camera, route, pressOf,
     MARK, markColor, markTurn, markLife, markLine, markBand, markBox, markMeasure, sweep,
+    out, move, rest, leave, arrive, swap, roll, highlight, stateTab,
   };
   window.HACKS = {};
 })();

@@ -23,7 +23,7 @@ there lives here.
 <a href="skills/design/charles-ux-animation/"><img src=".github/assets/ux-animation.webp" width="49%" alt="charles-ux-animation: a shoe added to the bag. The button presses, a copy of the shoe arcs into the bag and the count lands"></a>
 <a href="skills/design/charles-store-screenshots/"><img src=".github/assets/store-screenshots.jpg" width="49%" alt="charles-store-screenshots: the first three frames of a Strava set, with one route running across all three"></a>
 <a href="skills/drops/charles-create-posters/"><img src=".github/assets/create-posters.jpg" width="49%" alt="charles-create-posters: a mouse under a Mickey-shaped shadow for Disney, and a ghost in a bedsheet for Snapchat"></a>
-<a href="skills/editing/charles-explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="charles-explainers-assets: three fixes, each before and after: an agent cursor carries Delete away from Save, a zigzag line straightens as text aligns left, and boxes mark the capitals that go"></a>
+<a href="skills/editing/charles-explainers-assets/"><img src=".github/assets/explainers-assets.jpg" width="49%" alt="charles-explainers-assets: two fixes, each before and after: a late photo pushes a button out from under the cursor until its space is kept, and an agent cursor deletes a label above a headline"></a>
 <a href="skills/drops/charles-3d-explainers/"><img src=".github/assets/3d-explainers.jpg" width="49%" alt="charles-3d-explainers: How does sand think? A glowing grain of sand opens a 3D explainer on how chips are made"></a>
 </p>
 

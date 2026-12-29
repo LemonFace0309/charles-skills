@@ -1,8 +1,24 @@
 # Mark the change
 
-Contents: Which mark · The timeline · Rules for every mark · Gold
+Contents: Fade the rest · Which mark · The timeline · Rules for every mark · Gold
 
 A flip in place shows the before and then the after in the same spot, so nothing on screen compares them: the first blind read of the 20 practical design tips cards missed four changes. SKILL.md (Mark the change) says which flips get a mark; this file picks it, times it and sets its rules.
+
+## Fade the rest
+
+On a still flaw in a screen with several parts, everything but the flaw drops to 32% opacity over T − 0.6 to T − 0.42 and comes back as the fix lands (the kit's `rest()`). Why: with the rest faded, the flaw is the only thing at full strength, so the eye has nowhere else to go, and nothing is drawn over the design. Below about 30% the screen it belongs to is gone at phone size, and the viewer can't tell what they're looking at.
+
+```
+What's left at full strength once the rest fades?
+├── The flaw itself, and it's plain to see (coloured bars, badges, emojis, symbols in red)
+│   → the fade is the mark. Add nothing
+├── The flaw, but it could pass as fine (a button's label, a total, helper text, a scrollbar)
+│   → the fade, and one mark from the tree below
+├── A mix: some of these parts are right (three fake dots and a live one)
+│   → the fade, and a mark on each wrong one only
+└── Nothing: the flaw is the whole subject, or something that happens
+    → no fade. Take the mark, the event or the sweep from the tree below
+```
 
 ## Which mark
 
@@ -27,6 +43,15 @@ What does my line say changes?
 ├── How big one part is, or its shape (go bigger, a tighter radius, a bigger hit area)
 │   └── THE AGENT selects it and drags its corner handle (or its radius handle), the new size landing on the word.
 │       A part you can't see, like a hit area, shows as its selection box
+├── Words that shouldn't be there (helper text, slogans)
+│   └── A HIGHLIGHT behind them, drawn in left to right in light red, that leaves with them. When
+│       plain words take their place, those carry a green one that fades
+├── A target you can't see (only the word View opens the row)
+│   └── A DASHED BOX round what can be clicked, which grows to its new size as it turns green
+├── Too many of something (dialogs, loaders, font sizes)
+│   └── A COUNT: numbered dots on the things themselves (1, 2, 3), or a note above the screen in
+│       words ("7 sizes", then "3 sizes"). Never a bare number in a dot beside a title: it
+│       reads as unread messages
 ├── What a part says (a button's label, a link's words)
 │   ├── In one label (a word or a phrase) → THE AGENT selects it in its colour (a double-click
 │   │   for a word, a drag for a phrase); the new words land in the selection, which resizes
@@ -59,13 +84,14 @@ What does my line say changes?
 With the change at T (`markLife` in the kit):
 - **It's on by T − 0.95, in red.** It draws in from T − 1.25, so a before shown for less than 0.95 s opens with it already there. An agent enters in the before on its own timeline (`agent-cursor.md`). Why: the editor can cut in anywhere in the before, and the mark can't wait for a cut it can't know.
 - **It moves on the word, never before it,** on the fix's own curve, and turns green as the fix lands, between 45% and 65% of its progress (`markTurn`): the guide straightens as the lines land, the band shrinks with the padding, the brackets grow ahead of the new part. Why: its motion is the transition the eye follows, so it has to be the fix itself. Green that arrives first marks the unfixed design as right, and a slow blend sits in the muddy grey between red and green.
+- **In a short item** (a list card up under 2 s) all of it is tighter: the mark is drawn in by T − 0.34 with the fade, holds green to T + 0.62 and is gone by T + 0.86.
 - **It holds green until T + 1.0 and is gone by T + 1.25,** so the after ends clean. An agent lets go when its part lands and fades 0.2 s later.
 
 ## Rules for every mark
 
 - **One per flip:** one kind, up to 6 of it (SKILL.md, The frame budget). When the fix changes more than my line names (a swap moves two parts), mark what my line names and let the rest move unmarked. An agent's action is its flip's mark, so it gets no other.
 - **It never covers what it marks.** A guide runs beside the edge, a band fills only empty space, brackets sit 6-8 px clear, and nothing tints what it encloses. Why: the viewer has to see the part change, not the mark.
-- **It never looks like the UI.** Corner brackets, not a full or dashed box, which reads as a drop zone, an empty state or a border. Never a red ring round a field: it reads as a validation error. Never tint a part's own fill: red ends on a toast read as an error toast, and hatching on a black button reads as its colour. Why: in a blind read, every mark that looked like UI was read as UI.
+- **It never looks like the UI.** With nothing faded, corner brackets, not a full or dashed box, which reads as a drop zone, an empty state or a border. With the rest faded, a full box 6-8 px clear of the part reads as a mark, because it's the only line at full strength; keep the dashed one for a target nobody can see. Never a red ring round a field: it reads as a validation error. Never tint a part's own fill: red ends on a toast read as an error toast, and hatching on a black button reads as its colour. Why: in a blind read, every mark that looked like UI was read as UI.
 - **It ends on what changed,** never on what stayed the same.
 - **The change has to be visible before it's marked.** Within what's true, push the values to where the change shows at phone size: a gray tint of 3 to 7 levels a channel showed nothing even under a sweep, so use the visible end of the range. Show one subject magnified rather than two small ones. Then measure a pixel of the changing part in the before and after stills. Why: a stacking bug once left the one part that should change pixel-identical, and only a measurement caught it.
 - **Red only on the flaw, green only on the fix** (the kit's `MARK`), with lines 2.5-3 px wide in the final frame. On a dark surface use the light pair (`dark: true`), where the dark pair vanishes. A sweep waits in grey and turns green once it moves. An agent's selection keeps the agent's colour; only new words or a new value land green.
@@ -74,4 +100,4 @@ With the change at T (`markLife` in the kit):
 
 ## Gold
 
-`examples/clean-marks.jpg`: the 20 practical design tips cards (one left out for its stand-in name), a moment before and after each change, with every branch of the tree among them. Their scenes, when the claude-editing repository is present: `videos/practical-design-tips/explainers/scenes/tips.js`.
+`examples/clean-list.jpg` for the fade, the highlight, the dashed box and the counts, on twenty list cards. `examples/clean-marks.jpg`: the 20 practical design tips cards (one left out for its stand-in name), a moment before and after each change, with every branch of the tree among them. Their scenes, when the claude-editing repository is present: `videos/practical-design-tips/explainers/scenes/tips.js`.

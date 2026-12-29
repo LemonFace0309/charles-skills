@@ -16,7 +16,7 @@ One folder per video: `videos/<video>/explainers/` in the claude-editing reposit
 | `check/phone.png` | The phone sheet, one strip per asset |
 | `build/` | Frames while rendering; git ignores it |
 
-Start by copying `<skill>/kit/example/`: one flip ("Scale from 0.97") where the agent double-clicks the old value in the code block and the new one lands on the word. For a card that's worth watching (a flaw a pointer causes, what it costs, and a change that's the only thing moving), copy the closest gold scene when the claude-editing repository is present: `videos/practical-design-tips/explainers/scenes/tips.js`. Otherwise match the gold sheets in `examples/`.
+Start by copying `<skill>/kit/example/`: one flip ("Scale from 0.97") where the agent double-clicks the old value in the code block and the new one lands on the word. For a card that's worth watching (a flaw a pointer causes, what it costs, and a change that's the only thing moving), copy the closest gold scene when the claude-editing repository is present: `videos/eradicating-ai-slop/unslop-ui/explainers/scenes/src/` for a list card, `videos/practical-design-tips/explainers/scenes/tips.js` for a card with its code. Otherwise match the gold sheets in `examples/`.
 
 ## explain.json
 
@@ -96,6 +96,12 @@ Every scene is a pure function of time: `seek(t)` draws the frame at t, so the r
 | `tab(ctx.panel, { x, y, text })` | The definition tab, for a slot whose clip draws its own |
 | `pair(parent, { x, y, w, h, labels, colors, labelSize, dots })` | A side by side (`forms.md`): two equal wells in the box with a label over each: Before and After at 24 px (chrome), or a fix's two values at 30 px when you pass `colors`. `labelSize` overrides both. Returns `{ b, a, labels, ww, wh }`; build the component once as `build(well, side)` and call it for both |
 | `cursor`, `finger` | A plain pointer and the fingertip disc, for interactions that aren't the agent's |
+| `rest(t, { T, low, back })` | The opacity of everything but the flaw (`marks.md`, Fade the rest). Put the flaw in one layer and the rest in another, and set the rest's |
+| `highlight(textEl, { pad, color })` | A highlighter behind words that go: `.set(draw, o)`. It fits itself to the text |
+| `out(t, a, dur)`, `move(t, a, dur)` | Progress for a transition: `out` for what leaves or arrives, `move` for what travels, resizes or folds (`transitions.md`) |
+| `leave(e, u)`, `arrive(e, u, dy)`, `swap(a, b, u)` | A part going where it stands, a part coming up into place, one thing turning into another |
+| `roll(parent, { x, y, w, h, before, after, style })` | Words that change, behind a mask: `.set(u)` |
+| `stateTab(panel)` | The Before/After tab, for a slot whose clip draws its own: `.set(t)` turns it over at T + 0.12 |
 | `fpx(n)` | n px in the final frame, in panel px: text is `fpx(26)` or more, an outline `fpx(2)` |
 | `AGENT_COLORS` | Blue, violet, magenta, teal, in the order they're assigned |
 | `markLife(t, { T, fix })` | A change mark's timeline (`marks.md`) as `{ draw, k, o }`: drawn in over T − 1.25 to T − 0.95, green as a `fix`-second ease-in-out fix lands, gone by T + 1.25. Pass it to a mark's `set` |
@@ -118,4 +124,4 @@ bun <skill>/kit/glance.mjs <project>                 # check/glance/<id>.png, th
 bun <skill>/kit/words.mjs <project>                  # sizes, contrast and reading rates, measured
 ```
 
-A 9.0 s clip at 60 fps and 2× takes about 30 s, and four render at once (`--jobs`). `check.mjs` draws the state tag on, crops each frame to the band and shrinks it to the slot's width on a phone: 280 px for the hack card.
+A 9.0 s clip at 60 fps and 2× takes about 30 s, and four render at once (`--jobs`). Clips come out BT.709 and tagged as such, so every player shows the colours the page drew. `check.mjs` draws the state tag on, crops each frame to the band and shrinks it to the slot's width on a phone: 280 px for the hack card.

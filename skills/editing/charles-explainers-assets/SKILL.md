@@ -20,9 +20,10 @@ Clean: the real component on one calm ground, and nothing that decorates it. Wha
 |---|---|
 | Ground | One calm neutral for the whole reel |
 | Subject | The real component, in its product's own colour |
-| What points at the change | Red-to-green marks, targets and the agent cursor (`references/marks.md`, `references/agent-cursor.md`) |
+| What points at the change | The rest fades, then lines, boxes and the agent cursor, red while it's wrong and green once it's fixed (`references/marks.md`, `references/agent-cursor.md`) |
+| How it changes | One smooth transition, picked by what happens to the part (`references/transitions.md`) |
 | Software on screen | The app's own interface, looked at first (`references/look.md`) |
-| Gold | `examples/clean-marks.jpg` |
+| Gold | `examples/clean-list.jpg` for list cards, `examples/clean-marks.jpg` for cards with code |
 
 `references/look.md` has its rules. Every card in a reel wears the same chrome (the card, the tab, the labels, the code block, the cursor), from the first item to the last.
 
@@ -50,7 +51,7 @@ Whoever draws the card owns it. In the hack-reel card the list kit draws the car
 
 1. **Read the look** (`references/look.md`).
 2. **Beat sheet first.** Before building anything, write into `explain.json` for every line: the takeaway in 8 words or fewer, the change word, the subject (the real thing the line is about), and the form of each asset. Why: a line without a written takeaway gets decoration instead of an explanation.
-3. **Pick the form** with the tree below, and give long lines their extra assets. For every flip, pick its mark with `references/marks.md`.
+3. **Pick the form** with the tree below, and give long lines their extra assets. For every flip, pick its mark with `references/marks.md` and its transition with `references/transitions.md`.
 4. **Fit the frame budget** below.
 5. **Build** with the kit (`references/kit.md`): the form from `references/forms.md`, and every word from `references/text.md`. Copy the closest gold scene or `kit/example/`; never start from a blank page.
 6. **Time it** to my words (Timing).
@@ -64,6 +65,8 @@ A Day N levels reel skips the tree: every line is a level of the one live demo (
 ```
 What is the line doing?
 ├── Giving a fix ("Use X", "X looks sloppy, do Y")
+│   ├── An item in a list whose cards flip (the slot has a Before/After tab), up over 1.5 s
+│   │   └── FLIP IN PLACE, short: the flaw marked, then one transition on the word
 │   ├── An item in a fast list, or my line never names the flaw, only what to do (fix-first)
 │   │   └── AFTER ONLY: the fix in action (in a fast list it fills the card, with no label)
 │   ├── The flaw shows in a still frame (radius, contrast, alignment, spacing, copy)
@@ -104,6 +107,7 @@ What is the line doing?
 
 Why:
 - Most of my lines are fixes, and a fix lands on my word, so the change itself is the event (a flip) and the subject stays full size.
+- A list that flips shows the flaw even when my line only gives the fix ("Style your scrollbar"): with the rest faded, a marked flaw is found in under half a second. At 1.5 s or less there's no time for both.
 - A fast list leaves no time for a contrast: a Before takes a third of the card for a comparison nobody can read in 1.4 s, so every item is the After alone (my note of 23 Nov 2026, which overruled a side by side there).
 - In a slower reel a principle is taught by its contrast: next to the same card without it, the principle is the only difference. A way of working (pose to pose) has no wrong version, so it gets one demo. In the hack-reel card the frame's Before/After tag flips, so a pair under one tag would be mislabelled.
 - A side by side suits a fix only when the difference is in the feel, because nobody can compare two curves from memory.
@@ -152,7 +156,7 @@ Simple within a frame doesn't mean plain. A card is worth watching when its subj
 - **One thing uses it:** one pointer, one device, one object per card. A touch that has to miss is drawn as its contact patch (about 25 pt), small enough not to overlap the target it misses: a fingertip-sized disc over the target's corner read as a tap on a dead button. Why: a laptop, a mouse and a phone on one card was "the busiest card with the smallest change".
 - **Show the cost** on screen when the flaw costs the user something: the click that lands on a photo because the page jumped, a second charge, a toast that drops as the pointer reaches Undo. A cost is what makes a viewer care about the fix.
 - **The change is the event.** From 0.3 s before the change word to 0.5 s after it, only the fix moves: no pointer travelling (unless it carries the change), the camera still, no mark drawing in.
-  - A state blends in place (0.12-0.45 s), or the same element travels to its new place and size. Nothing wipes across the card, and nothing pops in one frame unless the flaw itself is a pop. Two layouts never cross-fade: the old words go before the new ones come.
+  - It's one transition from `references/transitions.md`: a state blends in place (0.12-0.45 s), or the same element folds, rolls or travels to its new place and size. Nothing wipes across the card, and nothing pops in one frame unless the flaw itself is a pop. Two layouts never cross-fade: the old words go before the new ones come.
   - Something in the UI changes within 0.4 s of the word, not only the code, and the payoff is that change: what a viewer would point at happens on the word (the duplicate receipt goes back in, the white page turns dark, the toast's countdown stops). A button greying or a thin bar stopping is a label for the fix, not its payoff. If the payoff needs a state that isn't there yet, stage the before so it is when the word lands.
   - Nothing goes back on the word: no page reloading, no field cleared and retyped, no parts pulled back. Reset the scene at least 0.3 s before the word, and let the fix carry on from where the flaw left things. Why: a scene that rewound on the word read as the fix deleting what was typed.
 - **The camera holds.** One slow push runs under the whole clip and nothing else moves the frame. Zoom only when the lesson is under 4 px in the final frame, and then once: settled 0.3 s before the change, never reversing, on `E.travel`, with nothing cut by the card's edge or the code block. Why: an ease-in-out zoom reads as a hard zoom cut with soft shoulders.
@@ -160,7 +164,7 @@ Simple within a frame doesn't mean plain. A card is worth watching when its subj
 - **The agent comes only where it changes the design itself** (it drags a hit area out, carries a part, retypes a label). When a plain pointer is already using the product, the code changes by itself on the word (`references/agent-cursor.md`). Why: one agent doing both jobs made up to five trips in 3.5 s.
 - **Start at rest.** The editor cuts a flip in at the change minus my line's lead-in (`win.b`). The scene is in a clean pose there, from 0.3 s before it, and its first action starts 0.2-0.4 s later. Why: a hard cut onto a toast half-way down reads as a glitch.
 
-Gold for this section: `examples/clean-marks.jpg`.
+Gold for this section: `examples/clean-list.jpg` and `examples/clean-marks.jpg`.
 
 # Timing
 
@@ -176,7 +180,7 @@ Gold for this section: `examples/clean-marks.jpg`.
 
 # Mark the change
 
-Every flip whose difference is a still property (a colour, a size, a gap, a word, an alignment) marks the part that changes, red on the flaw in the before, moving with the fix on my word as it turns green. A flaw the viewer watches happen is its own mark. `references/marks.md` has the tree that picks the mark (a guide, a hatched band, a dimension line, corner brackets, a sweep, or the agent moving the part itself), its timeline and its rules. Why: without a mark, anyone looking at the wrong part sees nothing change.
+Every flip whose difference is a still property (a colour, a size, a gap, a word, an alignment) marks the part that changes, red on the flaw in the before, moving with the fix on my word as it turns green. A flaw the viewer watches happen is its own mark. First everything but the flaw fades; then `references/marks.md` has the tree that says whether that's enough, the one that picks the mark (a highlight, a guide, a hatched band, a dimension line, a box, a count, a sweep, or the agent moving the part itself), its timeline and its rules. Why: without a mark, anyone looking at the wrong part sees nothing change.
 
 # Words on screen
 
@@ -220,4 +224,4 @@ Before handing over, for every clip. Each check names the fault it catches; thes
 5. **Words:** reading time, sizes and contrast, measured with `kit/words.mjs`; say why anything it lists apart passes, or fix it. No word repeats my line, and code is the full recipe at 24 px or more, never a chip with half of it.
 6. **Truth:** the code is complete and is what the demo does, the values are real, and nothing claims what I didn't say.
 7. **Safe area:** everything the viewer must see is inside the slot's text area and band (`references/slots.md`).
-8. **Gold:** put a frame beside `examples/clean-marks.jpg`. If yours is smaller, emptier, busier or greyer, that's the first fix: a real subject in colour filling the band, a flaw a pointer causes, its cost, and for a principle in a slower reel the same component without it beside it.
+8. **Gold:** put a frame beside the closest cards in `examples/clean-list.jpg` or `examples/clean-marks.jpg`. If yours is smaller, emptier, busier or greyer, that's the first fix: a real subject in colour filling the band, a flaw a pointer causes, its cost, and for a principle in a slower reel the same component without it beside it.

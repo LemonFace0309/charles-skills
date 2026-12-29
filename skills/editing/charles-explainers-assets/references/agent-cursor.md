@@ -101,6 +101,7 @@ Why: the eye needs about half a second to find a pointer and follow it, the pres
 - **Moving without a reason.** Every move goes to the next action or clears the way. It never circles, wanders or rests on the subject, and it does each action once.
 - **Travelling on the word.** From 0.3 s before the change to 0.5 s after it, the only pointer that moves is one carrying the change. Why: a pointer crossing the card then pulls the eye off the fix.
 - **Entering or leaving clipped.** It starts and ends outside the card or fully faded, never as a sliver cut by the card's edge or with its chip half off it.
+- **A chip level with the UI.** Beside a row of filters, tabs or buttons it reads as one more of them. Aim so it hangs over empty space, or fade it once the arrow has arrived.
 - **A chip over the change.** When the part is small or the agent carries it, fade the chip (`agent().chip`) once it has arrived, 0.3 to 0.12 s before the change, and let the bare arrow do it.
 - **Sharing the screen with a pointer that isn't another agent in my line.** A fingertip and the agent cursor take turns (When it appears).
 - **Faking a state.** The cursor's path drives the demo's own states: the kit's `agentAt()` gives its position and press at every frame for the scene to react to (as `pointerAt()` does in reelkit's `tags.js`, in the claude-editing repository), so hover and press are the component's own. Why: states drawn on top drift off the cursor and look fake.

@@ -1,6 +1,6 @@
 # History
 
-Contents: The notes that set the rules · Design hacks part 2, three builds · Marks · The agent cursor · Words · One look · Software on screen · Gold
+Contents: The notes that set the rules · Design hacks part 2, three builds · Marks · The agent cursor · Words · One look · Software on screen · Twenty list cards · Gold
 
 Where the rules in SKILL.md came from. Read it when a rule seems arbitrary or you're about to break one; never copy a line from it into a card. Video folders named here are in the claude-editing repository, with each video's own `DESIGN-LOG.md` when it has one.
 
@@ -58,7 +58,18 @@ An AI prompting reel (seven habits to drop from prompts, each with Anthropic's m
 
 The redo drew each habit where it's written or where it shows: the app's composer with its effort menu, the agent's terminal transcript (one lookup run twice), a chat with the app's own "Thought for 4s", the source's cost figure redrawn (1.81¢ to 3.42¢), a rules file over the agent's hand-off, the API's request and response (`max_tokens` 12, the reply stopped mid-sentence, then 1024), and the rules file over the agent's edit. A blind critic asked which cards look AI-made, cartoonish or childlike, which it could follow at a glance and which it would keep watching, with his rejected set and the clean gold mixed in, passed it in round 4: none of the seven called AI-made, cartoonish or childlike, the rejected set ranked last. What made the difference became `look.md`, Software on screen: a real interface instead of a world standing in for it, the prompt inside that interface, only the interface's own motion, an absence said by the interface itself, one mark per card, and no claim without its step on screen.
 
+## Twenty list cards (28 Dec 2026)
+
+20 Ways to Unslop Your UI, every card a flip of about 1.9 s, on ideas from gokhan's How to unslop your UI videos: fade everything but the flaw, then one move. What two blind rounds of "what changed?" and one defects check found:
+- Round 1: 14 of 20 clear, 4 slow, 2 lost. The two lost were the ones whose fix is in the motion (a skeleton, a layout shift): the end frame was the same good screen the bad version also reaches. Marking the count of loaders, a ghost of the button where it was, and the kept space made both readable.
+- A bare number in a dot beside "Messages" read as three unread messages, so a count became words above the screen.
+- Fading the rest to 22% lost the screen it belonged to at phone size; 32% kept it.
+- The tab saying After while the marks were still red read, on a paused frame, as calling the flaw the fix. It turns over 0.12 s later now.
+- Its name chip landed level with a row of filters and read as one more filter. The chip goes, or sits where nothing lines up with it, before the change.
+- Neighbouring cards on the same photo looked like one app shown twice.
+
 ## Gold
 
+- `examples/clean-list.jpg` is those twenty cards, `videos/eradicating-ai-slop/unslop-ui/explainers/`.
 - Design hacks part 1's contact sheet (`videos/design-hacks/design/assets/contact-sheet.jpg`) was the gold for colour and fill. It isn't copied into `examples/`, because it also carries what the skill now cuts: "01/10" numbering, verdict pills, a cream ground and a stand-in name.
 - `examples/clean-marks.jpg` is the 20 practical design tips cards a moment before and after each change, rendered from `scenes/tips.js` with the kit's `check.mjs --times 3.9,5.4`. Card 11 is left out: its field still says "maya@northwin", a stand-in name Charles later ruled out.

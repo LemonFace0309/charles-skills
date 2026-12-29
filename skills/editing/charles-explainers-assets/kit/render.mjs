@@ -62,7 +62,10 @@ async function clip(asset) {
   const out = path.join(outDir, `${asset.id}.${asset.alpha ? 'mov' : 'mp4'}`);
   const enc = asset.alpha
     ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-vendor', 'apl0']
-    : ['-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
+    // BT.709, limited range and tagged as such, so every player and editor shows the colours the page drew (an untagged or
+    // full-range clip made from screenshots plays up to 15 levels off).
+    : ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-movflags', '+faststart'];
   ff(['-framerate', String(fps), '-i', path.join(dir, `f%04d.${ext}`), ...enc, out]);
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`${path.relative(P.root, out)}: ${frames} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
