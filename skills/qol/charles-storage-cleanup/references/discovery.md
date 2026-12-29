@@ -10,6 +10,8 @@ Record a compact coverage table: family, roots checked, completion/errors, exclu
 
 For every finding, record exact paths/subsets, allocated size, data type, purpose, evidence of recent use, reconstruction/dependency requirements, and deletion method. Rank by likely recovery and confidence. Keep unique data and optional uninstalls visible as decisions without calling them junk.
 
+When checking references for a batch, use `rg -l` to list matching files, then check each name independently in those files. Names can overlap. A search with `rg -o` for `images/logo` and `logo.png` can print only `images/logo` from `images/logo.png`.
+
 ## Applications, bundles, and remnants
 
 | Family | Where and what to inspect | Interpretation |
