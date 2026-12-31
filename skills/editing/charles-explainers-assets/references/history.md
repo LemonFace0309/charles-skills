@@ -68,6 +68,10 @@ The redo drew each habit where it's written or where it shows: the app's compose
 - Its name chip landed level with a row of filters and read as one more filter. The chip goes, or sits where nothing lines up with it, before the change.
 - Neighbouring cards on the same photo looked like one app shown twice.
 
+## The twenty again (31 Dec 2026)
+
+"They assets look kind of claude generated/childish at times right now ... make them feel more premium/polished/clean", of the twenty clean cards above and of a reel about Claude drawn as navy panels and terminals. Three directions were made for four cards each, side by side: one app edge to edge, a design tool's canvas with its own selection marks, a dark studio set. Shuffled blind with six real apps, the one app won. Then all twenty in it, two makers, one base file. What the edit's viewers still caught: a price whose open 4s met and read as struck out ("$544"), a scrollbar under Instagram's buttons, "study other popular apps" with no other app in sight, loaders shown one after another instead of at once, and a green and off-white palette that "swapped one AI palette for another".
+
 ## Gold
 
 - `examples/clean-list.jpg` is those twenty cards, `videos/eradicating-ai-slop/unslop-ui/explainers/`.

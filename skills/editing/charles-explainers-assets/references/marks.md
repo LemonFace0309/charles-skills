@@ -6,7 +6,7 @@ A flip in place shows the before and then the after in the same spot, so nothing
 
 ## Fade the rest
 
-On a still flaw in a screen with several parts, everything but the flaw drops to 32% opacity over T − 0.6 to T − 0.42 and comes back as the fix lands (the kit's `rest()`). Why: with the rest faded, the flaw is the only thing at full strength, so the eye has nowhere else to go, and nothing is drawn over the design. Below about 30% the screen it belongs to is gone at phone size, and the viewer can't tell what they're looking at.
+On a still flaw in a screen with several parts, everything but the flaw falls back over T − 0.6 to T − 0.42 and comes back as the fix lands (the kit's `rest()`): 38% into the page with half its colour gone, photographs 26% (`references/look.md`, Shipped, not drawn; until 31 Dec 2026 it dropped to 32% opacity, which read as disabled). Why: with the rest faded, the flaw is the only thing at full strength, so the eye has nowhere else to go, and nothing is drawn over the design. Below about 30% the screen it belongs to is gone at phone size, and the viewer can't tell what they're looking at.
 
 ```
 What's left at full strength once the rest fades?

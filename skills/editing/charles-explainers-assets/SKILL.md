@@ -14,13 +14,13 @@ This skill runs long. After a context summary or a restart, re-read this file an
 
 # The look
 
-Clean: the real component on one calm ground, and nothing that decorates it. What makes a card worth watching is the flaw happening, the lines, boxes and agent cursor that put the eye on it, and one smooth transition as the fix lands on my word.
+Clean and shipped: a screen from one real-looking product, and nothing that decorates it. What makes a card worth watching is the flaw happening while the rest of the screen falls back, and one smooth transition as the fix lands on my word. Read "Shipped, not drawn" in `references/look.md` before the first card: clean alone came back as "claude generated/childish".
 
 | | |
 |---|---|
-| Ground | One calm neutral for the whole reel |
+| Ground | The product's own page, edge to edge; one calm neutral where there's no product |
 | Subject | The real component, in its product's own colour |
-| What points at the change | The rest fades, then lines, boxes and the agent cursor, red while it's wrong and green once it's fixed (`references/marks.md`, `references/agent-cursor.md`) |
+| What points at the change | The rest falls back and loses its colour; a hairline mark or the agent's arrow only where that isn't enough (`references/marks.md`, `references/agent-cursor.md`) |
 | How it changes | One smooth transition, picked by what happens to the part (`references/transitions.md`) |
 | Software on screen | The app's own interface, looked at first (`references/look.md`) |
 | Gold | `examples/clean-list.jpg` for list cards, `examples/clean-marks.jpg` for cards with code |
