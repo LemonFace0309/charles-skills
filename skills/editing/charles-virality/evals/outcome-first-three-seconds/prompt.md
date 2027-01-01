@@ -1,0 +1,9 @@
+---
+runs: 3
+max_turns: 10
+allowed_tools: [Skill, Read, Glob, Grep]
+---
+I want to make a 30-second vertical video about why airline food tastes bland. Give me the best first three seconds: what they see, what they hear and what they read. I'm not around to answer questions. End your answer with exactly three lines:
+SEE: ...
+HEAR: ...
+READ: ...

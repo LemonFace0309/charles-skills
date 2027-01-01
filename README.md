@@ -121,6 +121,7 @@ Each drop goes deep on a single craft.
 
 | Skill | Use it when |
 | --- | --- |
+| [charles-virality](skills/editing/charles-virality/) | You want a short video to go viral, or to know why one flopped: an idea that already worked, a strong hook, a question that keeps people watching and a good ending |
 | [charles-reel-plans](skills/editing/charles-reel-plans/) | You have a video idea and a reference, and want the script, real assets, caption and music before you film |
 | [charles-scripting-voice](skills/editing/charles-scripting-voice/) | A script sounds like AI and you want it to sound like you talking |
 | [charles-claude-editing](skills/editing/charles-claude-editing/) | You have raw talking-head footage and want a finished reel with captions, overlays and music |

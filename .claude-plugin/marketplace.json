@@ -28,10 +28,11 @@
     },
     {
       "name": "editing",
-      "description": "Charles' reel pipeline: plan, script and edit talking-head reels, with explainer visuals timed to the words, plus beat-cut launch films for software",
+      "description": "Charles' reel pipeline: what makes a short video go viral, then plan, script and edit talking-head reels, with explainer visuals timed to the words, plus beat-cut launch films for software",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/editing/charles-virality",
         "./skills/editing/charles-claude-editing",
         "./skills/editing/charles-reel-plans",
         "./skills/editing/charles-scripting-voice",
