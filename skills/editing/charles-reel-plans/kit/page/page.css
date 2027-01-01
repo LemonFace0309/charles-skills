@@ -227,6 +227,7 @@ h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spa
   background: var(--surface-2) center / contain no-repeat;
 }
 .thumb:hover { box-shadow: 0 0 0 1px var(--accent); }
+.thumb video { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; pointer-events: none; }
 .p-what { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text); }
 .p-meta { display: block; }
 

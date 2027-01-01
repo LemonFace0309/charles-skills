@@ -1085,7 +1085,10 @@
         class: "thumb", type: "button", "aria-label": `See ${im.what || "this image"} full size`,
         onclick: (e) => { e.stopPropagation(); view({ src: im.large || im.src, video: im.video, what: im.what, meta: im }); },
       });
-      afterReel(() => { thumb.style.backgroundImage = `url("${im.thumb || im.src}")`; });
+      // a clip can't be a background image: with no still of its own it shows its first frame
+      const clip = im.video && !im.thumb ? h("video", { muted: true, playsinline: true, preload: "metadata" }) : null;
+      if (clip) thumb.append(clip);
+      afterReel(() => { if (clip) clip.src = `${im.src}#t=0.1`; else thumb.style.backgroundImage = `url("${im.thumb || im.src}")`; });
       return h("li", { class: im.used ? null : "spare" }, thumb,
         h("span", {}, h("span", { class: "p-what", text: im.what || im.src.split("/").pop() }),
           h("span", { class: "p-meta meta" }, im.used ? null : "Spare · ", ...metaOf(im))));
