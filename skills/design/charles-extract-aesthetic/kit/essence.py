@@ -382,9 +382,9 @@ def cmd_search(a):
     (out / ".gitignore").write_text("*\n!.gitignore\n!search.json\n")
     page = "https://www.cosmos.so/search/elements/" + urllib.parse.quote(a.query)
     with tempfile.TemporaryDirectory() as profile:
-        dom = subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}", "--window-size=1280,2400",
+        dom = subprocess.run([exe, "--headless=new", ONE_PROCESS, "--disable-gpu", f"--user-data-dir={profile}", "--window-size=1280,2400",
                               f"--virtual-time-budget={a.wait}", "--dump-dom", page],
-                             capture_output=True, text=True, timeout=300).stdout
+                             capture_output=True, encoding="utf-8", timeout=300).stdout
     found, seen = [], set()
     for tile in dom.split('data-elt-id="')[1:]:
         img = re.search(r'<img[^>]*data-testid="element-image-img"[^>]*>', tile)
@@ -413,7 +413,8 @@ def cmd_search(a):
         rows.append({"file": name, "source": url, "page": f"https://www.cosmos.so/e/{eid}", "search": page,
                      "size": list(im.size), "note": note})
         print(f"  {out / name}  {im.width}x{im.height}")
-    (out / "search.json").write_text(json.dumps({"query": a.query, "results": rows}, indent=1, ensure_ascii=False) + "\n")
+    (out / "search.json").write_text(json.dumps({"query": a.query, "results": rows}, indent=1, ensure_ascii=False) + "\n",
+                                     encoding="utf-8")
     if rows:
         cols = math.ceil(math.sqrt(len(rows)))
         ims = [load(out / r["file"], (2 * 2400 // cols,) * 2) for r in rows]
@@ -784,9 +785,16 @@ def cmd_set(a):
 
 # shot, site ----------------------------------------------------------------------------------------------------------
 
+# From an administrator terminal on Windows, Chrome restarts itself without admin rights and the call returns before
+# the page is drawn. This keeps it in one process; Chrome ignores it everywhere else.
+ONE_PROCESS = "--do-not-de-elevate"
+
+
 def chrome():
     for p in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",
-              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), shutil.which("chrome")):
+              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), shutil.which("chrome"),
+              *(Path(os.environ[v], "Google/Chrome/Application/chrome.exe")
+                for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA") if v in os.environ)):
         if p and Path(p).exists():
             return p
     raise ValueError("no Chrome or Chromium found: take the screenshot with a browser tool instead")
@@ -797,7 +805,8 @@ def cmd_shot(a):
     w, h = (int(v) for v in a.size.lower().split("x"))
     out = Path(a.out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
-    base = [exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}", f"--virtual-time-budget={a.wait}"]
+    base = [exe, "--headless=new", ONE_PROCESS, "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}",
+            f"--virtual-time-budget={a.wait}"]
     shoot = base + [f"--force-device-scale-factor={a.scale}", f"--screenshot={out}"]
     if re.match(r"https?://", a.page):
         if a.digest:
@@ -813,24 +822,24 @@ def cmd_shot(a):
         extra += f"<style>html,body{{width:{w}px!important;max-width:{w}px!important;overflow-x:hidden!important}}</style>"
     if a.digest:
         extra += ("<script>window.addEventListener('load',()=>setTimeout(()=>{const r=(0,eval)("
-                  + json.dumps((HERE / "site.js").read_text()) + ");const p=document.createElement('pre');"
+                  + json.dumps((HERE / "site.js").read_text(encoding="utf-8")) + ");const p=document.createElement('pre');"
                   "p.id='__site_digest';p.style.display='none';p.textContent=r;document.body.appendChild(p);},400));</script>")
     target = src
     if extra:
-        page = src.read_text()
+        page = src.read_text(encoding="utf-8")
         target = src.with_name(f".{src.stem}.shot.html")
-        target.write_text(page.replace("</body>", extra + "</body>") if "</body>" in page else page + extra)
+        target.write_text(page.replace("</body>", extra + "</body>") if "</body>" in page else page + extra, encoding="utf-8")
     try:
         subprocess.run(shoot + [target.as_uri()], check=True, capture_output=True, timeout=300)
         print(f"shot: {out} ({w}x{h} CSS px at scale {a.scale})")
         if a.digest:
-            dump = subprocess.run(base + ["--dump-dom", target.as_uri()], capture_output=True, text=True, timeout=300).stdout
+            dump = subprocess.run(base + ["--dump-dom", target.as_uri()], capture_output=True, encoding="utf-8", timeout=300).stdout
             m = re.search(r'<pre id="__site_digest"[^>]*>(.*?)</pre>', dump, re.S)
             if not m:
                 raise ValueError("site.js returned nothing: the page may need a longer --wait")
             digest = {**json.loads(html.unescape(m.group(1))), "url": src.as_uri()}
             Path(a.digest).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.digest).write_text(json.dumps(digest, indent=1, ensure_ascii=False) + "\n")
+            Path(a.digest).write_text(json.dumps(digest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"digest: {a.digest} ({digest['walked']} elements, {len(digest['textStyles'])} text styles)")
     finally:
         if target != src:
@@ -838,7 +847,7 @@ def cmd_shot(a):
 
 
 def cmd_site(a):
-    d = json.loads(Path(a.digest).read_text())
+    d = json.loads(Path(a.digest).read_text(encoding="utf-8"))
     vw, vh = d["viewport"]
     print(f"{d['title']}  {d['url']}")
     print(f"viewport {vw}x{vh}, page {d['scrollHeight']} px tall, {d['walked']} elements walked"
@@ -1730,6 +1739,7 @@ def cmd_check(a):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to a codec that can't print → or “
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("fetch", help="download X/Twitter media or plain image URLs, logging refs.json")

@@ -44,6 +44,9 @@ const CHROMES = [
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
   "/usr/bin/chromium-browser",
+  ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]
+    .filter(Boolean)
+    .map((dir) => path.join(dir, "Google/Chrome/Application/chrome.exe")),
 ];
 
 export async function launchChrome() {

@@ -83,6 +83,9 @@ const CHROMES = [
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
   "/usr/bin/chromium-browser",
+  ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]
+    .filter(Boolean)
+    .map((dir) => path.join(dir, "Google/Chrome/Application/chrome.exe")),
 ];
 const executablePath = CHROMES.find((p) => p && fs.existsSync(p));
 const { chromium } = loadPlaywright();
